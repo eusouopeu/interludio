@@ -1,0 +1,9 @@
+# Dados da aba. "titulo" e "subtitulo" aparecem na barra lateral; "cabecalho", no topo da aba;
+# "tempo" é a estimativa de fala; "capitulo" diz de onde o texto vem no trabalho; "rotulo" troca o número na barra.
+
+titulo: Considerações finais
+subtitulo: Objetivo geral, contribuições e limitações
+cabecalho: Objetivo geral, contribuições, limitações e próximos passos
+capitulo: Capítulo 11 do trabalho
+tempo: 1min
+grupo: Plano

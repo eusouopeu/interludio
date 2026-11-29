@@ -3,9 +3,9 @@
 Site de apresentação do TCC *"Dados em jogo: plano de negócios baseado em evidências para uma luderia em
 Salvador"* — Bacharelado em Administração, Escola de Administração, UFBA.
 
-Catorze abas na barra lateral, em dois grupos: nove do **plano** e cinco de **dados de apoio**, para responder à banca.
+Dezessete abas na barra lateral, em dois grupos: doze do **plano** (numeradas de 01 a 11, mais Referências) e cinco de **dados de apoio** (A1 a A5), para responder à banca.
 
-| # | Aba | Capítulo do TMin | Tempo |
+| # | Aba | Capítulo do trabalho | Tempo |
 |---|---|---|---|
 | 1 | Introdução | 1 | 1min |
 | 2 | Referencial teórico | 2 | 1min |
@@ -13,13 +13,16 @@ Catorze abas na barra lateral, em dois grupos: nove do **plano** e cinco de **da
 | 4 | Síntese dos resultados | 9 e 11 | 30s |
 | 5 | Análise de mercado | 5 e 6 | 1min30 |
 | 6 | Plano de marketing | 6 | 1min30 |
-| 7 | Plano operacional | 7 e 8 | 1min |
-| 8 | Plano financeiro | 9 | 1min30 |
-| 9 | Análise de riscos | 10 e 11 | 1min |
-| 10 a 14 | Panorama (B1), por metrópole, por região, análise de conteúdo (B2) e auditoria | dados | apoio |
+| 7 | Plano operacional | 7 | 30s |
+| 8 | Requisitos jurídicos | 8 | 30s |
+| 9 | Plano financeiro | 9 | 1min30 |
+| 10 | Análise de riscos | 10 | 1min |
+| 11 | Considerações finais | 11 | 1min |
+| -- | Referências | Referências | 1min |
+| A1 a A5 | Panorama (B1), por metrópole, por região, análise de conteúdo (B2) e auditoria | dados | apoio |
 
-Cada aba mostra uma seção por vez: os botões do topo escolhem a seção, os do pé da seção passam para a anterior e a
-próxima, e os do rodapé passam de aba. As setas **←** e **→** do teclado passam as seções e, na primeira ou na
+Cada aba mostra uma seção por vez: a navegação do topo escolhe a seção e passa para a anterior e a próxima, e os
+botões do rodapé passam de aba. As setas **←** e **→** do teclado passam as seções e, na primeira ou na
 última, a aba. O endereço guarda a aba e a seção (`#marketing/2`).
 
 Um botão discreto no cabeçalho alterna o **modo simples** (padrão: o roteiro dos slides da defesa, em 20 minutos) e

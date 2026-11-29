@@ -156,9 +156,9 @@ export default function App() {
           <p className="mt-3 text-xs leading-relaxed font-bold text-roxo-700">{META.subtitulo.split(",")[0]}</p>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 pb-4" aria-label={BARRA.rotuloNavegacao}>
-          {GRUPOS.map((g) => (
-            <div key={g} className="mb-3">
+        <nav className="flex flex-1 flex-col overflow-y-auto px-3 pb-4" aria-label={BARRA.rotuloNavegacao}>
+          {GRUPOS.map((g, gi) => (
+            <div key={g} className={gi > 0 ? "mt-auto pt-6" : "mb-3"}>
               <p className="px-3 pt-2 pb-1 text-[10px] font-semibold tracking-[0.16em] text-azul-700/80 uppercase">{g}</p>
               <ul>
                 {SECOES.filter((s) => s.grupo === g).map((s) => {
@@ -173,7 +173,7 @@ export default function App() {
                         }`}
                       >
                         <span className={`mt-[2px] w-5 shrink-0 text-[11px] font-bold tabular-nums ${ativo ? "text-roxo-600" : "text-azul-700/60"}`}>
-                          {String(s.n).padStart(2, "0")}
+                          {s.rotulo}
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className={`block text-[13px] leading-snug font-semibold ${ativo ? "text-roxo-700" : "text-azul-900"}`}>{s.titulo}</span>
@@ -196,21 +196,20 @@ export default function App() {
             <div className="min-w-0">
               <p className="text-xs font-semibold">{META.autor}</p>
               <p className="mt-0.5 text-[11px] leading-snug text-azul-700">{META.curso}</p>
-              {META.orientador && <p className="mt-0.5 text-[11px] leading-snug text-azul-700">{META.orientador}</p>}
+              {META.orientador && (
+                <p className="mt-0.5 text-[11px] leading-snug text-azul-700">
+                  <strong className="font-semibold text-azul-900">{META.orientador.split(": ")[0]}:</strong> {META.orientador.split(": ").slice(1).join(": ")}
+                </p>
+              )}
             </div>
           </div>
-          <p className="flex items-center gap-1.5 text-[10px] text-azul-700/80">
-            <kbd className="rounded border border-papel-200 bg-white px-1.5 py-0.5">←</kbd>
-            <kbd className="rounded border border-papel-200 bg-white px-1.5 py-0.5">→</kbd>
-            <span>{BARRA.dicaTeclado.replace(/^Use ← → para /, "")}</span>
-          </p>
         </div>
       </aside>
 
       {/* ─────────── Conteúdo ─────────── */}
       <div className="papel-milimetrado flex min-w-0 flex-1 flex-col pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-0 lg:pl-64 xl:pl-72">
         <header className="no-print sticky top-0 z-20 flex items-center gap-3 border-b border-papel-200 bg-papel-50/95 px-4 py-3 backdrop-blur lg:hidden">
-          <span className="shrink-0 text-sm font-bold text-roxo-600 tabular-nums">{String(SECOES[indice].n).padStart(2, "0")}</span>
+          <span className="shrink-0 text-sm font-bold text-roxo-600 tabular-nums">{SECOES[indice].rotulo}</span>
           <span className="min-w-0 flex-1 truncate font-display text-lg font-bold">{SECOES[indice].titulo}</span>
           <BotaoTema escuro={escuro} alternar={alternarTema} />
         </header>
@@ -270,7 +269,7 @@ export default function App() {
                     ativo ? "bg-roxo-600 text-on-ink" : "text-azul-700 hover:text-azul-950"
                   }`}
                 >
-                  {String(s.n).padStart(2, "0")}
+                  {s.rotulo}
                 </button>
               </li>
             );

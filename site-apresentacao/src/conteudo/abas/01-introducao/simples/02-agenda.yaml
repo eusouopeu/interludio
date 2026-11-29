@@ -3,6 +3,7 @@
 
 titulo: Agenda
 blocos:
+- tipo: acompanhe
 - tipo: cartoes
   colunas: 5
   itens:

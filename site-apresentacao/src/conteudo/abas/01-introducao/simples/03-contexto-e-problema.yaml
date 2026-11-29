@@ -1,0 +1,42 @@
+# Uma seção da aba. "titulo" aparece no topo; "rotulo" (opcional) no botão da seção; "descricao" e "fonte" são opcionais.
+# Em "blocos", cada item começa por "tipo" (ver LEIA-ME.md). Mudar só o texto depois dos dois-pontos.
+
+titulo: Contexto
+rotulo: Contexto e Problema
+blocos:
+- tipo: cartoes
+  colunas: 3
+  centralizar: true
+  itens:
+  - rotulo: Serviços às famílias
+    titulo: +36,4%
+    texto: Receita bruta (2019 – 2023)
+    nota: '*taxa de crescimento real'
+  - rotulo: Atividades culturais e de entretenimento
+    titulo: +53,5%
+    texto: Receita bruta (2019 – 2023)
+    nota: '*taxa de crescimento real'
+  - rotulo: Atividades culturais e de entretenimento
+    titulo: +35,1%
+    texto: Quantidade de empresas
+- tipo: kpis
+  centralizar: true
+  itens:
+  - rotulo: Levantamentos setoriais
+    valor: '0'
+    detalhe: Não há levantamento setorial sobre luderias no Brasil
+  - rotulo: Estudo de viabilidade
+    valor: '1'
+    detalhe: Caso isolado em uma cidade do interior paulista
+  - rotulo: Em Salvador
+    valor: '1'
+    detalhe: luderia com mais de 100 avaliações; 3ª menor densidade entre as 15 metrópoles
+- tipo: texto
+  paragrafos:
+  - '**Luderias:** estabelecimentos que oferecem jogos de mesa para uso no próprio local. No Brasil, a pioneira foi a Ludus Luderia, inaugurada em 2007, em São Paulo.'
+- tipo: titulo
+  titulo: Problema de pesquisa
+- tipo: chamada
+  tom: destaque
+  texto: Uma luderia em Salvador é viável? E, caso seja, sob quais condições de ponto, formato, preço, acervo e investimento?
+fonte: capítulo 1; IBGE, PAS, tabela 2611; BCB, SGS; KAM Insight (2022); Asakura, Silva e Mello (2018)

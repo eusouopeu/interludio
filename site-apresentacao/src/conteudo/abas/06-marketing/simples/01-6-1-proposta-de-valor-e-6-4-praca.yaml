@@ -2,6 +2,7 @@
 # Em "blocos", cada item começa por "tipo" (ver LEIA-ME.md). Mudar só o texto depois dos dois-pontos.
 
 titulo: 6.1 Proposta de valor e 6.4 Praça
+rotulo: Proposta de valor e praça
 descricao: 'Resultado do objetivo (ii): posicionamento.'
 blocos:
 - tipo: kpis

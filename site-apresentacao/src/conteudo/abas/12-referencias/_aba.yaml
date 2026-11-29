@@ -1,0 +1,10 @@
+# Dados da aba. "titulo" e "subtitulo" aparecem na barra lateral; "cabecalho", no topo da aba;
+# "tempo" é a estimativa de fala; "capitulo" diz de onde o texto vem no trabalho; "rotulo" troca o número na barra.
+
+titulo: Referências
+subtitulo: Principais obras citadas
+cabecalho: Principais obras citadas; a lista completa, em ABNT, está no trabalho
+capitulo: Referências do trabalho
+tempo: 1min
+grupo: Plano
+rotulo: "--"

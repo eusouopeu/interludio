@@ -2,6 +2,7 @@
 # Em "blocos", cada item começa por "tipo" (ver LEIA-ME.md). Mudar só o texto depois dos dois-pontos.
 
 titulo: 1.2 Justificativa
+rotulo: Justificativa
 blocos:
 - tipo: cartoes
   colunas: 3

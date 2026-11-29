@@ -2,6 +2,7 @@
 # Em "blocos", cada item começa por "tipo" (ver LEIA-ME.md). Mudar só o texto depois dos dois-pontos.
 
 titulo: 10.3 Premissas críticas, ruptura e riscos
+rotulo: Premissas críticas e ruptura
 descricao: 'Resultado do objetivo (vi): premissas críticas.'
 blocos:
 - tipo: kpis

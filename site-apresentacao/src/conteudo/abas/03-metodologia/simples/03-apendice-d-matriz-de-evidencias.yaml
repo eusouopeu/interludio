@@ -2,27 +2,34 @@
 # Em "blocos", cada item começa por "tipo" (ver LEIA-ME.md). Mudar só o texto depois dos dois-pontos.
 
 titulo: 'Apêndice D: matriz de evidências'
+rotulo: Matriz de evidências
 descricao: Objetivo, dimensão, variáveis e instrumento.
 blocos:
 - tipo: cartoes
-  colunas: 3
+  colunas: 2
   itens:
-  - rotulo: (i)
+  - selo: (i)
     titulo: Mercado
-    texto: 'Casas, taxa e cesta: B1 cardápios; B4 população.'
-  - rotulo: (ii)
+    subtitulo: B1 cardápios; B4 população
+    texto: Casas, taxa e cesta.
+  - selo: (ii)
     titulo: Satisfação
-    texto: 'Temas e PRC: B2 texto e nota.'
-  - rotulo: (iii)
+    subtitulo: B2 texto e nota
+    texto: Temas e PRC.
+  - selo: (iii)
     titulo: Demanda
-    texto: 'Circulação, grupo e permanência: B3 contagem; B1 pico.'
-  - rotulo: (iv)
+    subtitulo: B3 contagem; B1 pico
+    texto: Circulação, grupo e permanência.
+  - selo: (iv)
     titulo: Operação e jurídico
-    texto: 'Capacidade, equipe e tributo: B3 carga; B4 CAGED e Simples.'
-  - rotulo: (v)
+    subtitulo: B3 carga; B4 CAGED e Simples
+    texto: Capacidade, equipe e tributo.
+  - selo: (v)
     titulo: Financeiro
-    texto: 'Investimento, custos e TMA: B5 orçamentos; B4 FipeZap e BCB.'
-  - rotulo: (vi) e (vii)
+    subtitulo: B5 orçamentos; B4 FipeZap e BCB
+    texto: Investimento, custos e TMA.
+  - selo: (vi) e (vii)
     titulo: Risco
-    texto: 'Ruptura e gatilhos: modelo com 45 premissas.'
+    subtitulo: Modelo com 45 premissas
+    texto: Ruptura e gatilhos.
 fonte: matriz de evidências, Apêndice D

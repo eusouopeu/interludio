@@ -32,7 +32,14 @@ const doPlano = Object.keys(pastas)
     };
   });
 
-export const ABAS = [...doPlano, ...site.secoes].map((s, i) => ({ ...s, n: i + 1 }));
+// rotulo: o que aparece no lugar do número na barra lateral. Abas do plano contam 01, 02...
+// (a que tem "rotulo" no _aba.yaml, como Referências, usa o próprio); abas de dados viram A1, A2...
+let nPlano = 0;
+let nApoio = 0;
+export const ABAS = [...doPlano, ...site.secoes].map((s, i) => {
+  const rotulo = s.rotulo ?? (s.grupo === "Plano" ? String(++nPlano).padStart(2, "0") : `A${++nApoio}`);
+  return { ...s, n: i + 1, rotulo };
+});
 export const META = site.meta;
 export const QRCODE = site.qrcode;
 export const BARRA = site.barraLateral;

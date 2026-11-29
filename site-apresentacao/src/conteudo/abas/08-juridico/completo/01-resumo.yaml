@@ -1,7 +1,13 @@
 # Uma seção da aba. "titulo" aparece no botão da seção e no topo; "descricao" e "fonte" são opcionais.
 # Em "blocos", cada item começa por "tipo" (ver LEIA-ME.md). Mudar só o texto depois dos dois-pontos.
 
-titulo: Acompanhe e baixe
+titulo: Resumo
 blocos:
-- tipo: qrcode
-- tipo: downloads
+- tipo: kpis
+  itens:
+  - rotulo: Natureza jurídica
+    valor: Ltda.
+    detalhe: Sociedade limitada
+  - rotulo: Simples Nacional
+    valor: 7,95% e 11,64%
+    detalhe: Sobre A&B e sobre serviços

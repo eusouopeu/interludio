@@ -5,12 +5,11 @@ nova com o número da posição; para mudar a ordem, troque os números.
 
 ```
 01-introducao/
-  _aba.yaml        título, subtítulo, cabeçalho, capítulo e tempo da aba
+  _aba.yaml        título, subtítulo, cabeçalho, capítulo, tempo e, se quiser, o rótulo da barra (ex.: "--")
   simples/         modo simples (padrão): o roteiro dos slides, uma seção por slide
-    01-acompanhe-e-baixe.yaml
     02-agenda.yaml
   completo/        modo completo: o conteúdo detalhado
-    01-acompanhe-e-baixe.yaml
+    02-agenda.yaml
 ```
 
 O botão discreto no cabeçalho de cada aba alterna os dois modos. Se uma aba não tiver uma das pastas, o modo que
@@ -22,6 +21,7 @@ Um arquivo `.yaml` por seção, na ordem do número no nome. O nome do arquivo n
 
 ```yaml
 titulo: 6.6 Estimativa de demanda      # botão da seção e título no topo
+rotulo: Demanda                      # opcional: texto do botão da seção, quando diferente do título
 descricao: Resultado do objetivo (iii)  # opcional, abaixo do título
 fonte: Bloco B3; Tabela 3              # opcional, no pé da seção ("Fonte: ...")
 blocos:
@@ -37,10 +37,11 @@ entre aspas para não perder o formato.
 
 | tipo | campos |
 |---|---|
-| `chamada` | `texto`; `rotulo` opcional (texto pequeno acima) |
+| `chamada` | `texto`; `rotulo` opcional (texto pequeno acima); quadro lilás; `tom: destaque` aumenta a letra (pergunta de pesquisa) |
+| `titulo` | `titulo` e `descricao`: subtítulo dentro da seção |
 | `kpis` | `itens`: `rotulo`, `valor`, `detalhe`; `centralizar: true` centraliza |
-| `cartoes` | `colunas` (2 a 5); `itens`: `rotulo`, `titulo`, `texto`, `lista` (itens com `-`), `destaque`; `centralizar: true` centraliza e aumenta o título |
-| `texto` | `paragrafos`: um item por parágrafo; `nota` opcional |
+| `cartoes` | `colunas` (2 a 5); `itens`: `rotulo`, `titulo`, `texto`, `nota` (letra miúda abaixo do texto), `lista` (itens com `-`; item que começa por "(i)" usa o numeral como marcador), `destaque`; `colunas: 1` ocupa a largura toda; `centralizar: true` centraliza e aumenta o título |
+| `texto` | `paragrafos`: um item por parágrafo (`**trecho**` em negrito); `nota` opcional |
 | `lista` | `itens` |
 | `passos` | `itens`: `titulo`, `texto` |
 | `tabela` | `id`: o número da tabela ou quadro do TMin (`Tabela 5`, `Quadro 7`); o conteúdo vem de `tabelas.json` (`pnpm run tabelas`) |
@@ -48,3 +49,4 @@ entre aspas para não perder o formato.
 | `barras` | gráfico de barras: `titulo`, `dados` (`rotulo`, `valor`), `unidade`, `decimais`, `fonte` |
 | `qrcode` | sem campos: QR code do site |
 | `downloads` | sem campos: arquivos para baixar (lista em `downloads.json`, gerada no build) |
+| `acompanhe` | sem campos: QR code do site e arquivos para baixar num cartão só |

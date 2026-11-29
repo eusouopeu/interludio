@@ -2,6 +2,7 @@
 # Em "blocos", cada item começa por "tipo" (ver LEIA-ME.md). Mudar só o texto depois dos dois-pontos.
 
 titulo: 3.2.1 a 3.2.4 Blocos de coleta
+rotulo: Blocos de coleta
 blocos:
 - tipo: kpis
   itens:
