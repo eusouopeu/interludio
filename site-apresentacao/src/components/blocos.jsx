@@ -135,7 +135,7 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate }) {
             <tbody>
               {linhas.map((l, i) => {
                 const m = marcada(l, i);
-                const total = /^(Total|Receita bruta|EBITDA|Subtotal|VPL)/i.test(l[0]);
+                const total = /^(Total|Receita bruta|EBITDA|LAJIDA|Subtotal|VPL)/i.test(l[0]);
                 return (
                   <tr key={i} className={`border-t border-papel-200 align-top ${m ? "bg-destaque-50" : ""} ${total ? "font-semibold" : ""}`}>
                     {l.map((c, j) => (

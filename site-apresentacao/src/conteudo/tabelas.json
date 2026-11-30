@@ -1,93 +1,79 @@
 {
- "Quadro 15": {
-  "titulo": "Matriz SWOT",
+ "Quadro 20": {
+  "titulo": "Decisões da análise estratégica e de riscos",
   "colunas": [
-   "Pontos",
-   "Evidência"
+   "Decisão",
+   "Evidência",
+   "Seção"
   ],
   "linhas": [
    [
+    "Investir só depois de visitar os imóveis e confirmar a curva de pico em Salvador",
+    "Aluguel abaixo da ruptura de R$ 124,73 por m² e proporção do pico da São Jogue",
+    "10.4"
+   ],
+   [
+    "Abrir com 249 títulos e ampliar acervo e equipe só por gatilho",
+    "Etapas de expansão com limites medidos por 3 meses seguidos (Quadro 23)",
+    "10.4"
+   ],
+   [
+    "Analisar a queda de demanda do G1 ao G6, da causa específica ao corte de custo",
+    "Gatilhos de contingência em ordem de análise (Quadro 24)",
+    "10.4"
+   ],
+   [
+    "Limitar a perda no pessimista com o G5 e o G6",
+    "VPL de -R$ 1,44 milhão sem os gatilhos e de -R$ 1,08 milhão com eles",
+    "10.2"
+   ]
+  ],
+  "fonte": "elaborado pelo autor, com base nas seções 10.1 a 10.4.",
+  "nota": ""
+ },
+ "Quadro 21": {
+  "titulo": "Matriz SWOT cruzada: pontos internos, pontos externos e ações",
+  "colunas": [
+   "Internas \\ Externas",
+   "Oportunidades",
+   "Ameaças"
+  ],
+  "linhas": [
+   [
+    "",
+    "– Uma só luderia em Salvador, a São Jogue (5.3) · – Nenhuma unidade da São Jogue nos dez bairros de maior renda (6.4)",
+    "– Selic de 13,75% e TMA real de 13,25% (9.1) · – Aluguel comercial com alta de 18,86% em 12 meses (5.2) · – Reação da São Jogue com nova unidade ou preço menor (5.3 e 6.3)"
+   ],
+   [
     "Forças",
-    ""
+    "Ações FO",
+    "Ações FA"
    ],
    [
-    "Taxa de entrada de R$ 15,00 de terça a quinta e de R$ 25,00 na sexta e no sábado, abaixo da São Jogue (R$ 22,00 e R$ 28,00, com 4,80 estrelas em 788 avaliações)",
-    "Seções 6.3 e 9.6"
-   ],
-   [
-    "Ponto entre os dez bairros de maior renda de Salvador, com 8 mesas e 48 lugares",
-    "Seções 6.4 e 7.1"
-   ],
-   [
-    "Dois atendentes e o sócio no salão em todas as horas abertas, com carga de até 7 mesas para 3 pessoas",
-    "Seções 7.3 e 7.5"
-   ],
-   [
-    "Desenho enxuto: 8 mesas, 45 horas por semana, de terça a sábado, que cobrem o pico de cada dia aberto, equipe de 3 e o sócio e investimento por etapas, pago com o caixa gerado",
-    "Seções 7.2 e 10.4"
+    "– Taxa de entrada abaixo da São Jogue (6.3 e 9.6) · – Ponto nos dez bairros de maior renda, com 8 mesas e 48 lugares (6.4 e 7.1) · – Atendentes e sócio no salão em todas as horas abertas (7.3 e 7.5) · – Desenho enxuto e investimento por etapas (7.2 e 10.4)",
+    "Usar a taxa de entrada menor e o ponto nos bairros de maior renda para ocupar a área sem unidade da São Jogue.",
+    "Diferenciar o serviço pela orientação de jogos e pelo atendimento de mesa, mesmo se a concorrente reduzir preços."
    ],
    [
     "Fraquezas",
-    ""
+    "Ações DO",
+    "Ações DA"
    ],
    [
-    "Aluguel com condomínio de 15,37% da receita, contra 3,98% no setor, com ruptura abaixo do 3º quartil dos anúncios",
-    "Seções 9.5 e 9.6; IBGE, PAS 2024"
-   ],
-   [
-    "Viabilidade concentrada na circulação no pico e no gasto por pessoa, com rupturas 20% e 23% abaixo do provável; ruptura da circulação logo acima da mediana das visitas",
-    "Seções 9.4 e 9.5"
-   ],
-   [
-    "Circulação de dia útil sem medida própria: índice \"Horários de pico\" de concorrentes de fora de Salvador (N3)",
-    "Seções 9.1 e 11.3"
-   ],
-   [
-    "Investimento orçado sem projeto do ponto: quantidades da reforma, do mobiliário e da cozinha em N6",
-    "Seção 9.2"
-   ],
-   [
-    "Marca nova contra uma rede com duas unidades",
-    "Seção 5.3"
-   ],
-   [
-    "Oportunidades",
-    ""
-   ],
-   [
-    "Salvador com uma só luderia no recorte do B1, a São Jogue",
-    "Seção 5.3"
-   ],
-   [
-    "Nenhuma unidade da São Jogue entre os dez bairros de maior renda",
-    "Seção 6.4"
-   ],
-   [
-    "Ameaças",
-    ""
-   ],
-   [
-    "Selic de 13,75% e TMA real de 15%",
-    "BCB, novembro de 2026; seção 9.1"
-   ],
-   [
-    "Aluguel comercial de Salvador com alta de 18,86% em 12 meses",
-    "FipeZap, julho de 2026"
-   ],
-   [
-    "Reação da São Jogue com uma terceira unidade ou preço menor",
-    "Seções 5.3 e 6.3"
+    "– Aluguel com 15,37% da receita, contra 3,98% no setor (9.5 e 9.6) · – Viabilidade concentrada no fluxo e no ticket médio (9.4 e 9.5) · – Fluxo dos dias comuns sem medida própria (9.1 e 11.3) · – Investimento orçado sem projeto do ponto (9.2) · – Marca nova contra uma rede com duas unidades (5.3)",
+    "Preservar o desenho enxuto e ampliar o acervo ou a equipe só quando a demanda medida justificar o custo.",
+    "Validar o fluxo dos dias comuns e o custo do ponto antes de abrir, manter reserva de caixa e acionar G5 ou G6 se a receita não sustentar a operação."
    ]
   ],
   "fonte": "elaborado pelo autor, com base nos capítulos 5 a 9.",
   "nota": ""
  },
- "Quadro 16": {
+ "Quadro 22": {
   "titulo": "Matriz de riscos",
   "colunas": [
    "Risco",
-   "Probabilidade",
-   "VPL com a premissa pessimista (R$ mil)",
+   "Chance",
+   "VPL (R$ mil)",
    "Gatilho",
    "Evidência"
   ],
@@ -100,18 +86,18 @@
     ""
    ],
    [
-    "Gasto por pessoa abaixo de R$ 62,35",
+    "Ticket médio abaixo de R$ 61,05",
     "Média",
-    "-605,83",
+    "-611,96",
     "G2",
-    "Gasto médio de R$ 37,50 a R$ 112,74 nos 21 concorrentes (B2)"
+    "Ticket médio de R$ 37,50 a R$ 112,74 nos 21 concorrentes (B2)"
    ],
    [
-    "Circulação no pico abaixo de 5,10 pessoas por hora",
+    "Fluxo no pico abaixo de 5,00 pessoas por hora",
     "Média",
-    "-463,51",
+    "-426,06",
     "G4",
-    "Média de 6,40 nas visitas, de 4,03 a 11,43, mediana de 5,08, e 3,89 pelas NFC-e (B3)"
+    "Média de 6,40 nas visitas, de 4,03 a 11,43, e mediana de 5,08 (B3)"
    ],
    [
     "Abertura de unidade da São Jogue perto do ponto, ou preço menor",
@@ -130,28 +116,28 @@
    [
     "CMV acima de 30% do A&B",
     "Média",
-    "475,74",
+    "594,82",
     "G2",
-    "29,57% no setor (IBGE, PAS 2023)"
+    "29,57% no setor (IBGE, 2026b)"
    ],
    [
-    "Circulação de dia útil abaixo da curva média dos concorrentes",
+    "Fluxo dos dias comuns abaixo da curva média dos concorrentes",
     "Média",
-    "503,59",
+    "626,49",
     "G3",
-    "4,37 a 4,90 horas de pico equivalentes por dia útil, curvas mediana e média do índice de 56 concorrentes (B1); nenhuma visita em dia útil"
+    "4,37 a 4,90 horas de pico equivalentes por dia comum, curvas mediana e média do índice de 56 concorrentes (B1); nenhuma visita em dia comum"
    ],
    [
     "Reforma e cozinha acima do provável",
     "Média",
-    "562,65",
+    "702,28",
     "n.a.",
     "Orçamento do B5: SINAPI e anúncios de sites (N2 e N3), quantidades sem projeto (N6)"
    ],
    [
-    "Aluguel acima de R$ 120,47 por m²",
+    "Aluguel acima de R$ 124,73 por m²",
     "Baixa",
-    "371,74",
+    "479,93",
     "G5",
     "Preço pedido de R$ 48,30 a R$ 91,69 por m² do 1º ao 3º quartil (custo total de R$ 7,37 mil a R$ 13,99 mil por mês) em 26 anúncios de 100 a 150 m² com IPTU informado nos dez bairros de maior renda (B5); alta de 18,86% em 12 meses em Salvador (FipeZap)"
    ],
@@ -172,50 +158,45 @@
    [
     "Salários acima da admissão do Novo CAGED",
     "Média",
-    "595,51",
+    "731,35",
     "G5",
     "Acréscimo de 11,38% no pessimista (seção 9.1)"
    ],
    [
     "Perda e desgaste do acervo acima de 10% ao ano",
     "Média",
-    "654,81",
+    "798,28",
     "n.a.",
     "N6 (C13)"
    ]
   ],
   "fonte": "elaborado pelo autor, com base nos capítulos 5 a 9.",
-  "nota": "aluguel: custo total no 3º quartil; reforma e cozinha: reforma e instalações (I01) e cozinha e bar (I03). Gatilhos G1 a G6 no Quadro 18. n.a.: risco sem premissa própria no modelo (a São Jogue atua sobre a circulação e o gasto; a lotação, sobre o número de mesas) ou sem gatilho na operação."
+  "nota": "aluguel: custo total no 3º quartil; reforma e cozinha: reforma e instalações (I01) e cozinha e bar (I03). Gatilhos G1 a G6 no Quadro 24. n.a.: risco sem premissa própria no modelo (a São Jogue atua sobre o fluxo e o ticket médio; a lotação, sobre o número de mesas) ou sem gatilho na operação."
  },
- "Quadro 17": {
+ "Quadro 23": {
   "titulo": "Etapas de expansão",
   "colunas": [
    "Etapa",
    "O que muda",
-   "Gatilho (3 meses seguidos, depois da maturação)"
+   "Gatilho (qualquer um, por 3 meses seguidos depois da maturação)"
   ],
   "linhas": [
    [
-    "1. Abertura",
-    "8 mesas e 48 lugares desde o início; layout preliminar estimado entre 115 e 135 m², em imóvel na faixa de busca de 100 a 150 m²; terça a sábado, das 14h às 23h; 2 atendentes, 1 cozinheiro e o sócio; acervo de 249 títulos; cozinha completa",
-    "-"
+    "1. Acervo",
+    "Expansão do acervo de 249 para 312 títulos (mediana dos estabelecimentos), com investimento estimado de R$ 12,65 mil (R$ 200,72 por título, I05)",
+    "– Pedidos de jogos fora do acervo em 10% ou mais das mesas · – Fila pelo mesmo jogo em pelo menos um dia de pico por semana · – Buscas frequentes no site por jogos de um número de jogadores ou de uma mecânica com poucos títulos no acervo"
    ],
    [
-    "2. Acervo",
-    "Acervo de 249 para 312 títulos, a mediana do B1, ao custo de R$ 12,65 mil (R$ 200,72 por título, I05), pago com o caixa gerado",
-    "Jogos fora do acervo pedidos em pelo menos 10% das mesas; fila pelo mesmo jogo em um dia de pico por semana; ou buscas frequentes no site por jogos para um número de pessoas ou de uma mecânica com pouca oferta"
-   ],
-   [
-    "3. Equipe",
-    "Um atendente a mais, segundo cozinheiro e abertura no domingo, das 14h às 20h; as 8 mesas e o imóvel completo já existem desde a abertura",
-    "Demanda no pico igual ou superior a 87,50% da capacidade das 8 mesas (limiar de 7/8) por 3 meses seguidos depois da maturação"
+    "2. Equipe",
+    "– Contratação do terceiro atendente e do segundo cozinheiro · – Abertura aos domingos, das 14h às 20h",
+    "– Demanda no pico igual ou superior a 87,50% da capacidade das 8 mesas (limiar de 7/8) · – Nota média no Google Maps 0,2 ponto abaixo da do trimestre anterior, com críticas à demora do atendimento ou da cozinha em 25% ou mais das avaliações do período e demanda no pico de 75% ou mais da capacidade"
    ]
   ],
   "fonte": "elaborado pelo autor. Limites dos gatilhos propostos pelo autor (N6).",
   "nota": ""
  },
- "Quadro 18": {
-  "titulo": "Gatilhos de perda máxima, em ordem de análise",
+ "Quadro 24": {
+  "titulo": "Gatilhos de contingência, em ordem de análise",
   "colunas": [
    "Gatilho",
    "Condição",
@@ -229,27 +210,27 @@
    ],
    [
     "G2. Consumo baixo",
-    "Gasto médio por pessoa abaixo de R$ 62,35 (ruptura, Tabela 12) por 3 meses",
-    "→ Taxa de entrada mais cara, revertida em consumação;→ Combos de entrada com bebidas"
+    "Ticket médio abaixo de R$ 61,05 (ruptura, Tabela 14) por 3 meses",
+    "→ Taxa de entrada mais cara, revertida em consumação; → Combos de entrada com bebidas"
    ],
    [
-    "G3. Dia útil fraco",
-    "Circulação de terça a quinta abaixo de 50% da do fim de semana por 3 meses",
-    "→ Passaporte mensal com direito a um número de dias e de acompanhantes, vendido para os dias úteis; · → Eventos fechados e aluguel do espaço; · → Se persistir, fechar na terça e reduzir staff"
+    "G3. Dias comuns fracos",
+    "Fluxo dos dias comuns abaixo de 50% da dos dias de pico por 3 meses",
+    "→ Passaporte mensal com direito a um número de dias e de acompanhantes, vendido para os dias comuns; · → Eventos fechados e aluguel do espaço; · → Se persistir, fechar na terça e reduzir staff"
    ],
    [
     "G4. Demanda baixa",
-    "Receita abaixo do equilíbrio operacional (R$ 44,74 mil por mês) por 2 meses, sem causa apontada por G1, G2 ou G3",
+    "Receita abaixo do equilíbrio operacional (R$ 44,65 mil por mês) por 2 meses, sem causa apontada por G1, G2 ou G3",
     "→ Marketing dirigido a escolas, empresas e grupos de jogos;→ Eventos de comunidade nos dias fracos;→ Reserva com sinal;→ Taxa de entrada mais barata, e redução da sessão para a média vista nas visitas (1h50)"
    ],
    [
     "G5. Caixa negativo",
-    "EBITDA negativo por 3 meses seguidos, ou caixa abaixo de 1 mês de custo fixo",
+    "LAJIDA negativo por 3 meses seguidos, ou caixa abaixo de 1 mês de custo fixo",
     "→ Renegociação do aluguel; · → Suspensão das etapas de expansão; · → Passaporte mensal e pré-venda para antecipar caixa; · → Troca do cardápio por comidas recebidas prontas (salgados como coxinha e quibe), com a dispensa de um cozinheiro"
    ],
    [
     "G6. Saída",
-    "EBITDA acumulado de 6 meses negativo depois do mês 12, com G5 ativo e as medidas de G1 a G4 já aplicadas",
+    "LAJIDA acumulado de 6 meses negativo depois do mês 12, com G5 ativo e as medidas de G1 a G4 já aplicadas",
     "→ Troca de formato (só eventos, aluguel e venda de jogos, com comidas recebidas prontas); · → Encerramento, com venda do acervo e do mobiliário para limitar a perda ao investimento menos o valor de revenda"
    ]
   ],
@@ -268,127 +249,127 @@
    [
     "Plano de negócios",
     "Ferramenta de gestão que descreve o empreendimento, delineia a estratégia futura, testa a viabilidade econômico-financeira e comunica valor a investidores",
-    "DORNELAS, 2021, p. 4, 7",
-    "Capítulos 1, 4 e 9"
+    "Dornelas, 2021, p. 4, 7",
+    "Caps. 1, 4 e 9"
    ],
    [
     "Análise de oportunidade (3M)",
     "Roteiro que avalia a ideia pela demanda de mercado, pelo tamanho e estrutura do mercado e pela margem",
-    "DORNELAS, 2021, p. 21",
-    "Capítulos 5, 6 e 9"
+    "Dornelas, 2021, p. 21",
+    "Caps. 5, 6 e 9"
    ],
    [
     "Economia da experiência",
     "Oferta econômica distinta de bens e de serviços, em que se vende um momento memorável e o cliente paga pelo tempo que passa nele",
-    "PINE; GILMORE, 1998 apud FITZSIMMONS; FITZSIMMONS, 2014",
+    "Pine; Gilmore, 1998 apud Fitzsimmons; Fitzsimmons, 2014",
     "Seções 5.1 e 6.1"
    ],
    [
     "Esferas da experiência",
     "Cruzamento entre a participação do cliente, ativa ou passiva, e a relação com o ambiente, de absorção ou de imersão: entretenimento, educação, estética e aventura",
-    "PINE; GILMORE, 1998 apud FITZSIMMONS; FITZSIMMONS, 2014",
+    "Pine; Gilmore, 1998 apud Fitzsimmons; Fitzsimmons, 2014",
     "Seção 6.1"
    ],
    [
     "Ambiente de serviço",
     "Arranjo do ambiente que estimula a interação entre os clientes",
-    "FITZSIMMONS; FITZSIMMONS, 2014, p. 154",
+    "Fitzsimmons; Fitzsimmons, 2014, p. 154",
     "Seções 6.2 e 7.1"
    ],
    [
     "Competitive socialising",
     "Lazer em grupo em torno de um jogo ou de uma atividade competitiva, em geral com comida e bebida",
-    "KAM INSIGHT, 2022, p. 8",
+    "KAM Insight, 2022, p. 8",
     "Seção 5.1"
    ],
    [
     "Cinco forças competitivas",
     "A rentabilidade do setor depende da rivalidade, da ameaça de novos entrantes e de substitutos e do poder de negociação de compradores e fornecedores",
-    "PORTER, 2008, p. 19-20",
+    "Porter, 2008, p. 19-20",
     "Seção 5.3"
    ],
    [
     "Macroambiente e PESTEL",
     "Forças externas que a empresa não controla, organizadas em seis dimensões: política, econômica, social, tecnológica, ambiental e legal",
-    "KOTLER; KELLER, 2013, p. 10",
+    "Kotler; Keller, 2013, p. 10",
     "Seção 5.2"
    ],
    [
     "SWOT",
     "Matriz que cruza as forças e fraquezas do negócio com as oportunidades e ameaças do ambiente",
-    "KOTLER; KELLER, 2013, p. 49",
+    "Kotler; Keller, 2013, p. 49",
     "Seção 10.1"
    ],
    [
     "Modelo Kano",
     "Classifica os atributos pela relação entre desempenho e satisfação: obrigatórios, atrativos e indiferentes",
-    "PICOLO; TONTINI, 2008, p. 40",
+    "Picolo; Tontini, 2008, p. 40",
     "Seções 6.1 e 6.2"
    ],
    [
     "Análise do contraste da penalidade e da recompensa (PRC)",
     "Coeficientes de penalidade e de recompensa, estimados por regressão da satisfação geral; penalidade maior indica atributo obrigatório, recompensa maior indica atrativo",
-    "PICOLO; TONTINI, 2008, p. 42, 51",
+    "Picolo; Tontini, 2008, p. 42, 51",
     "Seção 6.1"
    ],
    [
     "Taxa mínima de atratividade (TMA)",
     "Retorno mínimo exigido pelo investidor, que desconta os fluxos futuros para o presente",
-    "BRUNI, 2018, p. 158, 177; ASSAF NETO, 2014, p. 89",
+    "Bruni, 2018, p. 158, 177; Assaf Neto, 2014, p. 89",
     "Seção 9.4"
    ],
    [
     "Valor presente líquido (VPL)",
     "Valor atual dos fluxos de caixa, descontados pela TMA, menos o investimento inicial",
-    "BRUNI, 2018, p. 227",
+    "Bruni, 2018, p. 227",
     "Seção 9.4"
    ],
    [
     "Taxa interna de retorno (TIR)",
     "Taxa que zera o VPL",
-    "BRUNI, 2018, p. 260, 262",
+    "Bruni, 2018, p. 260, 262",
     "Seção 9.4"
    ],
    [
     "Payback descontado",
     "Prazo para recuperar o investimento pelos fluxos trazidos a valor presente",
-    "BRUNI, 2018, p. 220",
+    "Bruni, 2018, p. 220",
     "Seção 9.4"
    ],
    [
     "Margem de contribuição",
     "Receita após os custos variáveis; indica quanto cada venda contribui para cobrir os custos fixos",
-    "BRUNI, 2018, p. 203",
+    "Bruni, 2018, p. 203",
     "Seção 9.3"
    ],
    [
     "Ponto de equilíbrio",
     "Nível de vendas em que a margem de contribuição cobre os custos fixos",
-    "BRUNI, 2018, p. 203",
+    "Bruni, 2018, p. 203",
     "Seções 9.3 e 9.4"
    ],
    [
     "Lei de Little",
     "O número médio de clientes no estabelecimento é igual à taxa de chegada multiplicada pelo tempo médio de permanência",
-    "FITZSIMMONS; FITZSIMMONS, 2014, p. 406",
-    "Capítulo 7 e seção 9.1"
+    "Fitzsimmons; Fitzsimmons, 2014, p. 406",
+    "Cap. 7 e seção 9.1"
    ],
    [
     "Gestão baseada em evidências",
     "Decisões orientadas pelas melhores informações disponíveis, com explicitação das premissas ainda incertas",
-    "PFEFFER; SUTTON, 2006, p. 67, 72",
+    "Pfeffer; Sutton, 2006, p. 67, 72",
     "Caps. 3 e 11"
    ],
    [
     "Análise de sensibilidade e gráfico de tornado",
     "Varia uma premissa por vez e ordena o efeito de cada uma no VPL",
-    "BRUNI, 2018, p. 357, 361",
+    "Bruni, 2018, p. 357, 361",
     "Seção 9.5"
    ],
    [
     "Ponto de ruptura",
     "Valor de uma premissa que zera o VPL",
-    "ASSAF NETO, 2014, p. 423",
+    "Assaf Neto, 2014, p. 423",
     "Seções 9.5 e 10.3"
    ]
   ],
@@ -456,11 +437,11 @@
     "B2 – Avaliações recentes",
     "Página de avaliações de cada concorrente no Google Maps",
     "Avaliações com rótulo de data até \"3 meses atrás\", inclusive",
-    "Proposta de valor, reclamações, gasto por pessoa"
+    "Proposta de valor, reclamações, ticket médio"
    ],
    [
     "B3 – Contagem direta",
-    "Observação nas duas unidades da São Jogue, com leitura da NFC-e",
+    "Observação nas duas unidades da São Jogue",
     "4 visitas, sexta e sábado à noite, outubro de 2026",
     "Taxa de ocupação, permanência, tamanho do grupo, fluxo"
    ],
@@ -537,12 +518,12 @@
    ],
    [
     "Visitas no período das eleições gerais (outubro de 2026)",
-    "Circulação talvez abaixo do habitual",
-    "Circulação em faixa na análise de sensibilidade"
+    "Fluxo talvez abaixo do habitual",
+    "Fluxo em faixa na análise de sensibilidade"
    ],
    [
     "Índice \"Horários de pico\", relativo à hora mais cheia de cada casa",
-    "Proporção entre índice e circulação sem teste; volume não comparável entre casas",
+    "Proporção entre índice e fluxo sem teste; volume não comparável entre casas",
     "Índice só para a forma da curva; nível pela contagem direta; pessimista pela curva mediana"
    ],
    [
@@ -566,14 +547,9 @@
     "Casa fora das estatísticas do Instagram, sem imputação"
    ],
    [
-    "NFC-e só a pedido, um intervalo por unidade",
-    "Vendas subestimadas; sem variação do mês",
-    "Notas como limite inferior, em faixa"
-   ],
-   [
     "Registros incompletos nas visitas",
     "Pessoas por nota sem medida; porta e mesas divergentes",
-    "Circulação pela porta; ocupação e permanência pelas mesas; sem imputação"
+    "Fluxo pela porta; ocupação e permanência pelas mesas; sem imputação"
    ],
    [
     "Falhas do script e erro de codificação",
@@ -600,45 +576,132 @@
   "nota": ""
  },
  "Tabela 1": {
-  "titulo": "Indicadores de viabilidade no cenário provável",
+  "titulo": "Painel de viabilidade, provável e Monte Carlo",
   "colunas": [
    "Indicador",
-   "Provável"
+   "Provável",
+   "P10",
+   "Mediana",
+   "P90"
   ],
   "linhas": [
    [
+    "Porte e resultado operacional",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
     "Investimento inicial (R$ mil)",
-    "390,60"
+    "390,60",
+    "376,51",
+    "398,74",
+    "422,96"
    ],
    [
     "Receita bruta mensal madura (R$ mil)",
-    "68,20"
+    "68,20",
+    "47,59",
+    "68,56",
+    "95,96"
    ],
    [
     "Ponto de equilíbrio mensal (R$ mil)",
-    "44,74"
+    "44,65",
+    "41,67",
+    "44,85",
+    "48,22"
    ],
    [
-    "VPL a 15% real (R$ mil)",
-    "671,88"
+    "Viabilidade",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "VPL a 13,25% real (R$ mil)",
+    "817,56",
+    "-339,48",
+    "681,97",
+    "2.035,09"
    ],
    [
     "VPL sem valor residual (R$ mil)",
-    "172,30"
+    "200,80",
+    "-325,66",
+    "190,20",
+    "842,35"
    ],
    [
     "TIR real (%)",
-    "49,70"
+    "51,72",
+    "-20,54",
+    "47,63",
+    "93,36"
    ],
    [
     "Payback descontado (anos)",
-    "3,65"
+    "3,51",
+    "1,67",
+    "3,60",
+    "mais de 5"
+   ],
+   [
+    "Probabilidade de VPL positivo (%)",
+    "n.a.",
+    "78,91 (P10 a P90)",
+    "",
+    ""
    ]
   ],
-  "fonte": "elaborado pelo autor, com base no modelo financeiro (Apêndice E, 26 de novembro de 2026).",
-  "nota": "faixa do Monte Carlo (P10, mediana e P90) nas Tabelas 10 e 11."
+  "fonte": "elaborado pelo autor, com base no modelo financeiro (Apêndice E, 27 de novembro de 2026).",
+  "nota": "P10, mediana e P90 de 10 mil sorteios do Monte Carlo (Tabelas 12, 13 e G1); n.a.: não se aplica ao cenário provável, que é um só."
  },
  "Quadro 6": {
+  "titulo": "Decisões da análise do mercado",
+  "colunas": [
+   "Decisão",
+   "Evidência",
+   "Seção"
+  ],
+  "linhas": [
+   [
+    "Entrar no mercado de Salvador com uma segunda luderia",
+    "Uma casa para 3,62 milhões de habitantes, a terceira menor densidade entre as 15 metrópoles (B1)",
+    "5.5"
+   ],
+   [
+    "Buscar o ponto nos bairros de maior renda",
+    "O gasto com lazer se concentra na renda alta",
+    "5.2"
+   ],
+   [
+    "Calibrar a taxa de entrada pelo preço do jogo",
+    "57% dos jogadores apontam o preço como a maior preocupação (Figueiredo; Mantovani, 2022, p. 4)",
+    "5.1"
+   ],
+   [
+    "Apoiar a receita em alimentos e bebidas",
+    "A receita de alimentos e bebidas sustenta o setor",
+    "5.2"
+   ],
+   [
+    "Deixar shopping e estação sobre trilhos fora dos critérios do ponto",
+    "Sem diferença nas avaliações dos concorrentes (Mann-Whitney, p = 0,25)",
+    "5.4.2"
+   ],
+   [
+    "Tocar só músicas com licença Creative Commons ou royalty-free",
+    "Evita a retribuição ao ECAD (Brasil, 1998a, art. 68)",
+    "5.2"
+   ]
+  ],
+  "fonte": "elaborado pelo autor, com base nas seções 5.1 a 5.5.",
+  "nota": ""
+ },
+ "Quadro 7": {
   "titulo": "Cinco forças aplicadas à luderia em Salvador",
   "colunas": [
    "Força",
@@ -669,13 +732,55 @@
    [
     "Poder dos clientes",
     "Médio",
-    "– Renda domiciliar per capita de R$ 1.900,00 na RM de Salvador, 27,67% abaixo da média das 13 RMs (PNAD Contínua, 2025); · – Baixo custo da “troca” do estabelecimento; · – Preço do cardápio citado em apenas 4,55% das avaliações, e o da entrada em 2,76% (B2)"
+    "– Renda domiciliar per capita de R$ 1.900,00 na RM de Salvador, 27,67% abaixo da média das 13 RMs (IBGE, 2026c); · – Baixo custo da “troca” do estabelecimento; · – Preço do cardápio citado em apenas 4,55% das avaliações, e o da entrada em 2,76% (B2)"
    ]
   ],
   "fonte": "elaborado pelo autor.",
   "nota": ""
  },
- "Quadro 7": {
+ "Quadro 8": {
+  "titulo": "Decisões do plano de marketing",
+  "colunas": [
+   "Decisão",
+   "Evidência",
+   "Seção"
+  ],
+  "linhas": [
+   [
+    "Afastar a imagem de espaço para jovens ou nerds, com cozinha completa e serviço de mesa",
+    "Temas elogiados e criticados nas 1.628 avaliações (B2) e grade ERRC",
+    "6.1"
+   ],
+   [
+    "Taxa de entrada de R$ 15,00 de terça a quinta e de R$ 25,00 na sexta e no sábado",
+    "Medianas das 21 casas que cobram conforme o dia, abaixo da São Jogue (B1)",
+    "6.3"
+   ],
+   [
+    "Ticket médio de R$ 80,67 no cenário provável",
+    "Mediana do gasto declarado nos concorrentes (B1)",
+    "6.3"
+   ],
+   [
+    "Ponto entre os dez bairros de maior renda, com custo mediano de R$ 10,45 mil por mês",
+    "Renda per capita por bairro (Tabela 2) e anúncios do B5",
+    "6.4"
+   ],
+   [
+    "Marketing de R$ 1.500,00 por mês, com meta de nota 4,70 e de crítica ao atendimento abaixo de 5,65%",
+    "Medianas dos concorrentes (B2); orçamento estimado pelo autor (N6)",
+    "6.5"
+   ],
+   [
+    "Demanda madura de 10,01 mil visitas por ano, com rampa até o mês 9",
+    "Contagem direta na São Jogue (B3)",
+    "6.6"
+   ]
+  ],
+  "fonte": "elaborado pelo autor, com base nas seções 6.1 a 6.6.",
+  "nota": ""
+ },
+ "Quadro 9": {
   "titulo": "Grade ERRC da luderia",
   "colunas": [
    "Decisão",
@@ -777,7 +882,7 @@
     "3.675,82"
    ]
   ],
-  "fonte": "elaborado pelo autor, com base no QUALISalvador (GOMES et al., 2022, p. 185–188).",
+  "fonte": "elaborado pelo autor, com base no QUALISalvador (Gomes et al., 2022, p. 185–188).",
   "nota": ""
  },
  "Tabela 3": {
@@ -790,46 +895,88 @@
   ],
   "linhas": [
    [
-    "Circulação no pico de fim de semana (pessoas por hora)",
-    "3,89",
+    "Fluxo no pico (pessoas por hora)",
+    "4,03",
     "6,40",
     "11,43"
    ],
    [
-    "Horas de pico equivalentes por dia de fim de semana",
+    "Horas de pico equivalentes por dia de pico",
     "7,50",
     "7,69",
     "7,69"
    ],
    [
-    "Horas de pico equivalentes por dia útil",
+    "Horas de pico equivalentes por dia comum",
     "4,37",
     "4,90",
     "4,90"
    ],
    [
-    "Pessoas por dia de fim de semana",
-    "29,18",
+    "Pessoas por dia de pico",
+    "30,23",
     "49,22",
     "87,90"
    ],
    [
-    "Pessoas por dia útil",
-    "17,00",
+    "Pessoas por dia comum",
+    "17,61",
     "31,36",
     "56,01"
    ],
    [
     "Pessoas por mês",
-    "473,84",
+    "490,89",
     "834,22",
     "1.489,86"
    ]
   ],
   "fonte": "elaborado pelo autor, com base nos Blocos B1 (novembro de 2026) e B3 (10 a 30 de outubro de 2026), no modelo financeiro (Apêndice E).",
-  "nota": "pessimista com as notas fiscais da São Jogue convertidas em circulação (seção 9.1) e a curva mediana do índice; otimista com a visita mais cheia e a curva média; fim de semana de sexta e sábado."
+  "nota": "pessimista com 63% do provável, a razão entre a visita menos cheia e a média das visitas (seção 9.1), e a curva mediana do índice; otimista com a visita mais cheia e a curva média; dias de pico: sexta e sábado; dias comuns: terça a quinta."
  },
- "Quadro 8": {
+ "Quadro 10": {
+  "titulo": "Decisões do plano operacional",
+  "colunas": [
+   "Decisão",
+   "Evidência",
+   "Seção"
+  ],
+  "linhas": [
+   [
+    "Alugar desde a abertura um imóvel para a operação completa, com 8 mesas e 48 lugares",
+    "Mudar de ponto custa mais que a folga: o provável usa 27% da capacidade diária do salão",
+    "7.1 e 7.2"
+   ],
+   [
+    "Abrir de terça a sábado, das 14h às 23h",
+    "45 horas por semana cobrem o pico de cada dia aberto dos concorrentes",
+    "7.2"
+   ],
+   [
+    "Equipe de 3 empregados e o sócio; segunda etapa com 7 das 8 mesas ocupadas no pico por 3 meses",
+    "Folha de R$ 8,18 mil por mês, que passa a R$ 13,58 mil na etapa de equipe",
+    "7.3"
+   ],
+   [
+    "Apurar todo mês a ocupação no pico, os jogos pedidos, o CMV e a permanência",
+    "Dados do caixa, do site de recomendação e das compras",
+    "7.5"
+   ],
+   [
+    "Sleeves em todas as cartas e reposição de 10% do acervo por ano",
+    "O desgaste é o principal custo de reposição dos jogos de cartas (C13, N6)",
+    "7.6"
+   ],
+   [
+    "Abrir no início do sexto mês, com contrato, reforma e licenças no caminho crítico",
+    "Dependência entre as etapas da implantação (Quadro 14)",
+    "7.7"
+   ]
+  ],
+  "fonte": "elaborado pelo autor, com base nas seções 7.1 a 7.7.",
+  "nota": ""
+ },
+ "Quadro 11": {
   "titulo": "Requisitos mínimos do ponto",
   "colunas": [
    "Requisito",
@@ -884,14 +1031,14 @@
    ],
    [
     "Aluguel",
-    "Até R$ 120,47 por m², a ruptura do VPL, acima do 3º quartil dos anúncios (R$ 91,69)",
-    "Tabela 12"
+    "Até R$ 124,73 por m², a ruptura do VPL, acima do 3º quartil dos anúncios (R$ 91,69)",
+    "Tabela 14"
    ]
   ],
   "fonte": "elaborado pelo autor, com base nos capítulos 7, 8 e 9.",
   "nota": ""
  },
- "Quadro 9": {
+ "Quadro 12": {
   "titulo": "Áreas do estudo compacto",
   "colunas": [
    "Ambiente",
@@ -958,7 +1105,7 @@
   "fonte": "elaborado pelo autor, a partir da planta da Figura 3.",
   "nota": "salão por lugar de 1,28 m² e bruto por lugar de 2,28 m², para 48 lugares (8 mesas × 6)."
  },
- "Quadro 10": {
+ "Quadro 13": {
   "titulo": "Equipe proposta",
   "colunas": [
    "Função",
@@ -980,10 +1127,10 @@
     "2.773,71"
    ],
    [
-    "Sócio-gerente (gestão, caixa e salão)",
+    "Sócio-administrador (gestão, caixa e salão)",
     "1",
     "Todo o horário aberto: terça a sábado, das 14h às 23h",
-    "Pró-labore (C08)"
+    "Pró-labore"
    ],
    [
     "Total da folha dos empregados",
@@ -992,68 +1139,150 @@
     "8.184,17"
    ]
   ],
-  "fonte": "elaborado pelo autor, com base no Novo CAGED e no modelo financeiro (Apêndices E e H).",
+  "fonte": "elaborado pelo autor, com base em Brasil (2026c) e no modelo financeiro (Apêndices E e H).",
   "nota": "o custo inclui adicionais da escala, encargos e provisões; a memória de cálculo está no Apêndice H."
  },
- "Quadro 11": {
-  "titulo": "Cronograma de implantação",
+ "Quadro 14": {
+  "titulo": "Cronograma de implantação, por mês",
   "colunas": [
    "Etapa",
    "Depende de",
-   "Mês",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
    "Seção"
   ],
   "linhas": [
    [
     "1. Validações: visita aos imóveis e curva de pico de Salvador",
     "–",
-    "1",
+    "■",
+    "",
+    "",
+    "",
+    "",
+    "",
     "10.4"
    ],
    [
     "2. Registro da empresa e consulta de viabilidade de localização",
     "1",
-    "1 e 2",
+    "■",
+    "■",
+    "",
+    "",
+    "",
+    "",
     "8.1 e 8.2"
    ],
    [
     "3. Contrato de locação",
     "2",
-    "2",
+    "",
+    "■",
+    "",
+    "",
+    "",
+    "",
     "8.3"
    ],
    [
     "4. Projeto, aprovação e reforma",
     "3",
-    "2 a 4",
+    "",
+    "■",
+    "■",
+    "■",
+    "",
+    "",
     "7.1 e 9.2"
    ],
    [
     "5. Compra de mobiliário, cozinha e bar, informática e acervo",
     "3",
-    "3 e 4",
+    "",
+    "",
+    "■",
+    "■",
+    "",
+    "",
     "7.6 e 9.2"
    ],
    [
     "6. Vistoria do Corpo de Bombeiros, licença sanitária e alvará",
     "4",
-    "5",
+    "",
+    "",
+    "",
+    "",
+    "■",
+    "",
     "8.2"
    ],
    [
     "7. Contratação e treinamento da equipe",
     "5",
-    "5",
+    "",
+    "",
+    "",
+    "",
+    "■",
+    "",
     "7.3"
    ],
    [
     "8. Abertura",
     "6 e 7",
-    "6",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "■",
     "9.3"
    ]
   ],
   "fonte": "elaborado pelo autor, com base nos capítulos 7 a 10.",
+  "nota": ""
+ },
+ "Quadro 15": {
+  "titulo": "Decisões jurídicas e tributárias",
+  "colunas": [
+   "Decisão",
+   "Evidência",
+   "Seção"
+  ],
+  "linhas": [
+   [
+    "Sociedade limitada, unipessoal enquanto houver um só sócio",
+    "Separa o patrimônio e limita a responsabilidade ao valor das quotas (Brasil, 2002, art. 1.052)",
+    "8.1"
+   ],
+   [
+    "Simples Nacional, como empresa de pequeno porte",
+    "Custa 37% menos que o Lucro Presumido: R$ 72,90 mil contra R$ 115,47 mil por ano (Tabela 4)",
+    "8.1"
+   ],
+   [
+    "CNAE principal 5611-2/03, com recreação, venda e locação de jogos e eventos como secundários",
+    "A CNAE não tem subclasse para luderia; a São Jogue faz a mesma escolha (CONCLA, 2026)",
+    "8.1"
+   ],
+   [
+    "Assinar o contrato de locação só depois da consulta de viabilidade",
+    "A zona do ponto condiciona o alvará",
+    "8.2"
+   ],
+   [
+    "Registrar a marca no INPI, classes 41 e 43, antes da fachada e das redes sociais",
+    "Só o registro garante a propriedade da marca (Brasil, 1996, art. 129)",
+    "8.3"
+   ]
+  ],
+  "fonte": "elaborado pelo autor, com base nas seções 8.1 a 8.3.",
   "nota": ""
  },
  "Tabela 4": {
@@ -1100,10 +1329,10 @@
     "14,11"
    ]
   ],
-  "fonte": "elaborado pelo autor, com base na LC n. 123/2006 (anexos I e III), Lei n. 9.249/1995 (arts. 15 e 20), Lei n. 9.718/1998 e Lei n. 8.212/1991 (art. 22); receita e folha do modelo financeiro (Apêndice E).",
-  "nota": "n.a.: tributo incluído no DAS do Simples Nacional. Receita e folha do ano maduro: A&B de R$ 606.213,04, taxa de entrada de R$ 201.344,00 e aluguel de jogos de R$ 10.800,00; folha de 13,33 remunerações mensais de R$ 5.710,69, com os adicionais da escala (12 meses, 13º salário e um terço de férias). Sem o adicional de 10% do IRPJ, porque a base presumida fica abaixo de R$ 240 mil por ano."
+  "fonte": "elaborado pelo autor, com base em Brasil (2006, anexos I e III; 1995, arts. 15 e 20; 1998b; 1991a, art. 22); receita e folha do modelo financeiro (Apêndice E).",
+  "nota": "n.a.: tributo incluído no DAS do Simples Nacional."
  },
- "Quadro 12": {
+ "Quadro 16": {
   "titulo": "Enquadramento das receitas no Simples Nacional",
   "colunas": [
    "Receita",
@@ -1127,10 +1356,10 @@
     "11,64%"
    ]
   ],
-  "fonte": "elaborado pelo autor, com base na Resolução CGSN n. 140/2018 (art. 25, § 1º, I, III, \"m\", e VI), na redação da Resolução CGSN n. 190/2026, em vigor a partir de 2027, e nas cargas da Tabela 4.",
+  "fonte": "elaborado pelo autor, com base em Brasil (2018a, art. 25, § 1º, I, III, \"m\", e VI; 2026a), na redação em vigor a partir de 2027, e nas cargas da Tabela 4.",
   "nota": ""
  },
- "Quadro 13": {
+ "Quadro 17": {
   "titulo": "Obrigações legais para abrir e operar a luderia em Salvador",
   "colunas": [
    "Obrigação",
@@ -1166,7 +1395,7 @@
    [
     "Requisitos de acessibilidade no alvará",
     "– Lei n. 13.146/2015, arts. 56, 57 e 69 · – ABNT NBR 9050:2020",
-    "– Garante o acesso e a usabilidade do espaço por pessoas com deficiência, por meio de rota e de espaços de atendimento/refeição dimensionados conforme a norma. · – Disponibilização, mediante solicitação, de formato acessível de comunicação (menu e regras da casa) a consumidor com deficiência visual (LBI, art. 69, § 2º)."
+    "– Garante o acesso e a usabilidade do espaço por pessoas com deficiência, por meio de rota e de espaços de atendimento/refeição dimensionados conforme a norma. · – Disponibilização, mediante solicitação, de formato acessível de comunicação (menu e regras da casa) a consumidor com deficiência visual (Brasil, 2015b, art. 69, § 2º)."
    ],
    [
     "Licença para som ambiente",
@@ -1211,7 +1440,7 @@
    [
     "Jornada e remuneração",
     "– CLT, arts. 71, 73, 386 e 457, § 2º · – Lei n. 605/1949 · – Portaria MTP n. 671/2021 · – Convenção coletiva SHRBS e Sindbares 2024/2026",
-    "– Carga horária de 40 horas semanais para todos os funcionários, dividida em cinco turnos de 9 horas (8 horas de trabalho e 1 hora de intervalo, CLT, art. 71) de terça a sábado; domingo de 6 horas na etapa de equipe (escala na seção 7.3) · – Adicional noturno de 35% sobre as horas a partir das 22h e piso de R$ 1.543,00 (CONVENÇÃO..., 2025) · – Folga aos domingos: quinzenal para as mulheres (CLT, art. 386) e a cada três semanas para os homens (Portaria MTP n. 671/2021, art. 58, § 3º); domingo e feriado trabalhados sem folga pagos em dobro · – Refeição no local sem natureza salarial (CLT, art. 457, § 2º)"
+    "– Carga horária de 40 horas semanais para todos os funcionários, dividida em cinco turnos de 9 horas (8 horas de trabalho e 1 hora de intervalo; Brasil, 1943, art. 71) de terça a sábado; domingo de 6 horas na etapa de equipe (escala na seção 7.3) · – Adicional noturno de 35% sobre as horas a partir das 22h e piso de R$ 1.543,00 (CONVENÇÃO..., 2025) · – Folga aos domingos: quinzenal para as mulheres (Brasil, 1943, art. 386) e a cada três semanas para os homens (Brasil, 2021, art. 58, § 3º); domingo e feriado trabalhados sem folga pagos em dobro · – Refeição no local sem natureza salarial (Brasil, 1943, art. 457, § 2º)"
    ],
    [
     "Saúde e segurança do trabalho",
@@ -1255,14 +1484,51 @@
    ],
    [
     "Venda de bebida alcoólica",
-    "Lei n. 8.069/1990, art. 243 (Lei n. 13.106/2015)",
+    "Lei n. 8.069/1990, art. 243 (Brasil, 2015a)",
     "Proibida a menores de 18 anos; conferência de idade no caixa"
    ]
   ],
   "fonte": "elaborado pelo autor.",
   "nota": ""
  },
- "Quadro 14": {
+ "Quadro 18": {
+  "titulo": "Decisões da análise financeira",
+  "colunas": [
+   "Decisão",
+   "Evidência",
+   "Seção"
+  ],
+  "linhas": [
+   [
+    "Investimento inicial de R$ 390,60 mil, só com capital próprio",
+    "Reforma (28%), gastos pré-operacionais (16%) e capital de giro (15%) pesam mais (Tabela 5)",
+    "9.2"
+   ],
+   [
+    "TMA real de 13,25%, com 12,25% no otimista e 14,25% no pessimista",
+    "CAPM: Tesouro IPCA+ de 5,55% (média de 10 anos), beta de restaurantes e prêmio de liquidez de 4 pontos (N6)",
+    "9.1"
+   ],
+   [
+    "Negócio viável no provável: VPL de R$ 817,56 mil, TIR de 51,72% e payback de 3,51 anos",
+    "VPL de R$ 200,80 mil mesmo sem o valor residual (Tabela 13)",
+    "9.4"
+   ],
+   [
+    "Risco declarado: VPL positivo em 78,91% dos sorteios",
+    "10 mil sorteios do Monte Carlo (Tabela G1)",
+    "9.4"
+   ],
+   [
+    "Tratar o fluxo no pico e o ticket médio como premissas críticas",
+    "Rupturas 22% e 24% abaixo do provável (Tabela 14)",
+    "9.5"
+   ]
+  ],
+  "fonte": "elaborado pelo autor, com base nas seções 9.1 a 9.6.",
+  "nota": ""
+ },
+ "Quadro 19": {
   "titulo": "Premissas de maior impacto no VPL",
   "colunas": [
    "ID",
@@ -1276,20 +1542,20 @@
   "linhas": [
    [
     "R01",
-    "Circulação no pico de fim de semana (pessoas por hora)",
-    "3,89",
+    "Fluxo no pico (pessoas por hora)",
+    "4,03",
     "6,40",
     "11,43",
-    "3.701,38",
+    "4.157,42",
     "N5"
    ],
    [
     "R04",
-    "Gasto por pessoa (R$)",
+    "Ticket médio (R$)",
     "37,50",
     "80,67",
     "112,74",
-    "2.442,07",
+    "2.751,65",
     "N3"
    ],
    [
@@ -1298,17 +1564,8 @@
     "91,69",
     "68,45",
     "48,30",
-    "560,39",
+    "630,36",
     "N3"
-   ],
-   [
-    "M01",
-    "Taxa mínima de atratividade real (% ao ano)",
-    "18,00%",
-    "15,00%",
-    "12,00%",
-    "459,74",
-    "N2 + N6"
    ],
    [
     "C01",
@@ -1316,17 +1573,26 @@
     "35,00%",
     "30,00%",
     "26,00%",
-    "353,05",
+    "400,93",
     "N2"
    ],
    [
     "R03",
-    "Horas de pico equivalentes por dia útil (h)",
+    "Horas de pico equivalentes por dia comum (h)",
     "4,37",
     "4,90",
     "4,90",
-    "168,30",
+    "191,07",
     "N3"
+   ],
+   [
+    "M01",
+    "Taxa mínima de atratividade real (% ao ano)",
+    "14,25%",
+    "13,25%",
+    "12,25%",
+    "189,40",
+    "N2 + N6"
    ],
    [
     "C09",
@@ -1334,7 +1600,7 @@
     "4.174,94",
     "3.339,95",
     "2.838,96",
-    "109,55",
+    "123,67",
     "N2 + N6"
    ],
    [
@@ -1343,7 +1609,7 @@
     "10,00",
     "30,00",
     "60,00",
-    "95,94",
+    "108,92",
     "N6"
    ],
    [
@@ -1352,7 +1618,7 @@
     "11,38%",
     "0,00%",
     "0,00%",
-    "76,37",
+    "86,21",
     "N2 + N6"
    ],
    [
@@ -1361,12 +1627,12 @@
     "90.058,92",
     "39.577,01",
     "32.883,42",
-    "76,13",
+    "80,34",
     "N3 + N6"
    ]
   ],
-  "fonte": "elaborado pelo autor, com base no modelo financeiro (Apêndice E) e nos Blocos B1 a B5 (outubro e novembro de 2026).",
-  "nota": "ID é o código da premissa no registro (Apêndice E); a letra indica o grupo – O, operação; R, receita; C, custos; I, investimento; M, parâmetros do modelo."
+  "fonte": "elaborado pelo autor, com base no modelo financeiro e nos Blocos B1 a B5 (outubro e novembro de 2026).",
+  "nota": "ID é o código da premissa no registro do Apêndice E."
  },
  "Tabela 5": {
   "titulo": "Investimento inicial por cenário (R$)",
@@ -1438,7 +1704,7 @@
     "296.738,95"
    ]
   ],
-  "fonte": "elaborado pelo autor, com base no modelo financeiro (Apêndice E) e no Bloco B5 (SINAPI de setembro de 2026; anúncios de 3 de novembro de 2026; anúncios de aluguel de 3, 12 e 13 de novembro de 2026).",
+  "fonte": "elaborado pelo autor, com base no modelo financeiro e no Bloco B5 (SINAPI de setembro de 2026; anúncios de 3 de novembro de 2026; anúncios de aluguel de 3, 12 e 13 de novembro de 2026).",
   "nota": ""
  },
  "Tabela 6": {
@@ -1487,10 +1753,62 @@
     "328.815,94"
    ]
   ],
-  "fonte": "elaborado pelo autor, com base no modelo financeiro (Apêndice E).",
+  "fonte": "elaborado pelo autor, com base no modelo financeiro.",
   "nota": ""
  },
  "Tabela 7": {
+  "titulo": "Margem de contribuição por pessoa, cenário provável (R$)",
+  "colunas": [
+   "Conta",
+   "Valor por pessoa",
+   "Participação no ticket médio (%)"
+  ],
+  "linhas": [
+   [
+    "Ticket médio",
+    "80,67",
+    "100,00"
+   ],
+   [
+    "Taxa de entrada",
+    "20,11",
+    "24,93"
+   ],
+   [
+    "Alimentos e bebidas",
+    "60,56",
+    "75,07"
+   ],
+   [
+    "Custos variáveis (-)",
+    "(27,74)",
+    "34,39"
+   ],
+   [
+    "Simples Nacional (-)",
+    "(7,15)",
+    "8,87"
+   ],
+   [
+    "CMV de A&B (-)",
+    "(18,17)",
+    "22,52"
+   ],
+   [
+    "Taxa de cartão (-)",
+    "(2,42)",
+    "3,00"
+   ],
+   [
+    "Margem de contribuição por pessoa",
+    "52,93",
+    "65,61"
+   ]
+  ],
+  "fonte": "elaborado pelo autor, com base no modelo financeiro.",
+  "nota": "valores por pessoa do ano 5, arredondados de modo que as parcelas somem o subtotal; o aluguel de jogos fica fora, porque quem aluga não é quem joga no salão."
+ },
+ "Tabela 8": {
   "titulo": "Receita e custos do mês maduro, cenário provável (R$)",
   "colunas": [
    "Conta",
@@ -1498,6 +1816,11 @@
    "Participação na receita bruta (%)"
   ],
   "linhas": [
+   [
+    "Receita bruta",
+    "68.196,42",
+    "100,00"
+   ],
    [
     "Taxa de entrada",
     "16.778,67",
@@ -1514,29 +1837,24 @@
     "1,32"
    ],
    [
-    "Receita bruta",
-    "68.196,42",
-    "100,00"
+    "Custos variáveis",
+    "(23.276,35)",
+    "34,13"
    ],
    [
     "Simples Nacional",
-    "6.075,13",
+    "(6.075,13)",
     "8,91"
    ],
    [
     "CMV de A&B",
-    "15.155,33",
+    "(15.155,33)",
     "22,22"
    ],
    [
     "Taxa de cartão",
-    "2.045,89",
+    "(2.045,89)",
     "3,00"
-   ],
-   [
-    "Subtotal: custos variáveis (as três linhas anteriores)",
-    "23.276,35",
-    "34,13"
    ],
    [
     "Margem de contribuição",
@@ -1544,41 +1862,112 @@
     "65,87"
    ],
    [
-    "Pessoal com encargos (3 empregados)",
-    "8.184,17",
+    "Custos fixos",
+    "(29.469,67)",
+    "43,21"
+   ],
+   [
+    "Salários com encargos",
+    "(8.184,17)",
     "12,00"
    ],
    [
     "Refeição da equipe",
-    "782,40",
+    "(782,40)",
     "1,15"
    ],
    [
     "Aluguel, condomínio e IPTU",
-    "10.446,65",
+    "(10.446,65)",
     "15,32"
    ],
    [
     "Pró-labore e despesas gerais",
-    "10.056,45",
+    "(10.056,45)",
     "14,75"
    ],
    [
-    "Subtotal: custos fixos (as quatro linhas anteriores)",
-    "29.469,67",
-    "43,21"
-   ],
-   [
-    "Resultado operacional (EBITDA)",
+    "Resultado operacional (LAJIDA)",
     "15.450,41",
     "22,66"
    ]
   ],
-  "fonte": "elaborado pelo autor, com base no modelo financeiro (Apêndice E).",
+  "fonte": "elaborado pelo autor, com base no modelo financeiro.",
   "nota": ""
  },
- "Tabela 8": {
-  "titulo": "Demonstração do resultado do exercício projetada, cenário provável (R$)",
+ "Tabela 9": {
+  "titulo": "Depreciação, amortização e reinvestimento por grupo de bens, cenário provável (R$)",
+  "colunas": [
+   "Grupo de bens",
+   "Valor",
+   "Prazo contábil (anos)",
+   "Depreciação ou amortização anual",
+   "Vida física (anos)",
+   "Reinvestimento anual"
+  ],
+  "linhas": [
+   [
+    "Reforma e instalações",
+    "109.149,60",
+    "5",
+    "21.829,92",
+    "10",
+    "10.914,96"
+   ],
+   [
+    "Mobiliário",
+    "18.993,28",
+    "10",
+    "1.899,33",
+    "10",
+    "1.899,33"
+   ],
+   [
+    "Cozinha e bar",
+    "39.577,01",
+    "10",
+    "3.957,70",
+    "10",
+    "3.957,70"
+   ],
+   [
+    "Caixa e informática",
+    "7.762,90",
+    "5",
+    "1.552,58",
+    "5",
+    "1.552,58"
+   ],
+   [
+    "Acervo inicial de jogos",
+    "49.979,59",
+    "5",
+    "9.995,92",
+    "5",
+    "n.a."
+   ],
+   [
+    "Itens sem cotação",
+    "17.000,00",
+    "5",
+    "3.400,00",
+    "5",
+    "3.400,00"
+   ],
+   [
+    "Total",
+    "242.462,38",
+    "n.a.",
+    "42.635,45",
+    "n.a.",
+    "21.724,57"
+   ]
+  ],
+  "fonte": "elaborado pelo autor, com base no modelo financeiro e em Brasil (2017c).",
+  "nota": "prazo contábil da reforma igual ao do contrato de aluguel; dos demais bens, o do Anexo III da Instrução Normativa RFB nº 1.700/2017, de 10 anos para móveis e aparelhos de cozinha e de 5 para computadores, com 5 anos estimados pelo autor para o acervo, que o anexo não lista, e para os itens sem cotação, verba que reúne bens de prazos diferentes. Vida física da reforma de 10 anos, o prazo das instalações no mesmo anexo, porque o negócio que continua renova o contrato. Acervo sem reinvestimento, porque a reposição de 10% ao ano (C13) já está nos custos fixos. n.a.: não se aplica."
+ },
+ "Tabela 10": {
+  "titulo": "Resultado do exercício projetado no cenário provável (R$)",
   "colunas": [
    "Conta",
    "Ano 0",
@@ -1635,7 +2024,7 @@
     "-353.636"
    ],
    [
-    "EBITDA",
+    "LAJIDA",
     "0",
     "68.631",
     "185.405",
@@ -1671,11 +2060,11 @@
     "142.770"
    ]
   ],
-  "fonte": "elaborado pelo autor, com base no modelo financeiro (Apêndice E).",
+  "fonte": "elaborado pelo autor, com base no modelo financeiro.",
   "nota": "no Simples Nacional, o IRPJ e a CSLL estão no DAS; não há imposto sobre o lucro à parte."
  },
- "Tabela 9": {
-  "titulo": "Demonstração dos fluxos de caixa projetada, cenário provável (R$)",
+ "Tabela 11": {
+  "titulo": "Fluxo de caixa projetado no cenário provável (R$)",
   "colunas": [
    "Conta",
    "Ano 0",
@@ -1720,7 +2109,7 @@
     "0",
     "0",
     "0",
-    "1.091.202"
+    "1.235.323"
    ],
    [
     "Fluxo de caixa",
@@ -1729,32 +2118,23 @@
     "185.405",
     "185.405",
     "185.405",
-    "1.276.607"
+    "1.420.728"
    ],
    [
-    "Fluxo descontado a 15%",
+    "Fluxo descontado a 13,25%",
     "-390.601",
-    "59.679",
-    "140.193",
-    "121.907",
-    "106.006",
-    "634.699"
-   ],
-   [
-    "Descontado acumulado",
-    "-390.601",
-    "-330.922",
-    "-190.729",
-    "-68.823",
-    "37.183",
-    "671.883"
+    "60.602",
+    "144.559",
+    "127.646",
+    "112.712",
+    "762.640"
    ]
   ],
-  "fonte": "elaborado pelo autor, com base no modelo financeiro (Apêndice E).",
+  "fonte": "elaborado pelo autor, com base no modelo financeiro.",
   "nota": ""
  },
- "Tabela 10": {
-  "titulo": "Porte e resultado operacional: provável e faixa do Monte Carlo (R$ mil)",
+ "Tabela 12": {
+  "titulo": "Porte e resultado operacional, provável e Monte Carlo (R$ mil)",
   "colunas": [
    "Medida",
    "Provável",
@@ -1766,37 +2146,37 @@
    [
     "Investimento inicial",
     "390,60",
-    "376,66",
-    "398,80",
-    "422,94"
+    "376,51",
+    "398,74",
+    "422,96"
    ],
    [
     "Receita bruta mensal madura",
     "68,20",
-    "46,98",
-    "68,21",
-    "96,06"
+    "47,59",
+    "68,56",
+    "95,96"
    ],
    [
     "Ponto de equilíbrio mensal",
-    "44,74",
-    "41,73",
-    "44,92",
-    "48,32"
+    "44,65",
+    "41,67",
+    "44,85",
+    "48,22"
    ],
    [
-    "EBITDA do ano 5",
+    "LAJIDA do ano 5",
     "185,41",
-    "29,57",
-    "182,64",
-    "384,03"
+    "31,81",
+    "184,62",
+    "383,15"
    ]
   ],
-  "fonte": "elaborado pelo autor, com base no modelo financeiro (Apêndice E), com 10 mil sorteios.",
+  "fonte": "elaborado pelo autor, com base no modelo financeiro, com 10 mil sorteios.",
   "nota": ""
  },
- "Tabela 11": {
-  "titulo": "Indicadores de viabilidade: provável e faixa do Monte Carlo",
+ "Tabela 13": {
+  "titulo": "Indicadores de viabilidade, provável e Monte Carlo",
   "colunas": [
    "Indicador",
    "Provável",
@@ -1806,59 +2186,66 @@
   ],
   "linhas": [
    [
-    "VPL a 15% real (R$ mil)",
-    "671,88",
-    "-357,95",
-    "547,75",
-    "1.769,06"
+    "VPL a 13,25% real (R$ mil)",
+    "817,56",
+    "-339,48",
+    "681,97",
+    "2.035,09"
    ],
    [
     "VPL sem valor residual (R$ mil)",
-    "172,30",
-    "-343,32",
-    "156,34",
-    "793,92"
+    "200,80",
+    "-325,66",
+    "190,20",
+    "842,35"
    ],
    [
     "TIR real (%)",
-    "49,70",
-    "-22,09",
-    "45,22",
-    "91,85"
+    "51,72",
+    "-20,54",
+    "47,63",
+    "93,36"
    ],
    [
     "TIR real sem valor residual (%)",
     "29,37",
-    "-18,86",
-    "27,87",
-    "74,60"
+    "-17,50",
+    "28,37",
+    "74,07"
+   ],
+   [
+    "Payback simples (anos)",
+    "2,74",
+    "1,45",
+    "2,79",
+    "mais de 5"
    ],
    [
     "Payback descontado (anos)",
-    "3,65",
-    "1,70",
-    "3,78",
+    "3,51",
+    "1,67",
+    "3,60",
     "mais de 5"
    ],
    [
     "Pró-labore do sócio a valor presente (R$ mil)",
-    "252,00",
-    "252,00",
-    "252,00",
-    "252,00"
+    "285,28",
+    "285,28",
+    "285,28",
+    "285,28"
    ],
    [
     "Ganho total do sócio (R$ mil)",
-    "923,88",
-    "-105,95",
-    "799,75",
-    "2.021,06"
+    "1.102,84",
+    "-54,19",
+    "967,25",
+    "2.320,38"
    ]
   ],
-  "fonte": "elaborado pelo autor, com base no modelo financeiro (Apêndice E), com 10 mil sorteios.",
-  "nota": "pró-labore a valor presente = R$ 3.150 × 12 ÷ 0,15, o mesmo em todos os sorteios, porque é decisão e não premissa; ganho total do sócio = VPL + pró-labore a valor presente."
+  "fonte": "elaborado pelo autor, com base no modelo financeiro, com 10 mil sorteios.",
+  "nota": "pró-labore a valor presente = R$ 3.150 × 12 ÷ 0,1325, o mesmo em todos os sorteios, porque é decisão e não premissa; ganho total do sócio = VPL + pró-labore a valor presente; payback simples e descontado = anos até o fluxo acumulado, sem e com desconto, ficar positivo (Tabela 11)."
  },
- "Tabela 12": {
+ "Tabela 14": {
   "titulo": "Ponto de ruptura das premissas críticas (VPL = 0)",
   "colunas": [
    "ID",
@@ -1871,17 +2258,17 @@
   "linhas": [
    [
     "R01",
-    "Circulação no pico de fim de semana (pessoas por hora)",
+    "Fluxo no pico (pessoas por hora)",
     "6,40",
-    "5,10",
-    "3,89 a 11,43",
+    "5,00",
+    "4,03 a 11,43",
     "4,03 a 11,43 por visita, mediana de 5,08 (B3)"
    ],
    [
     "R04",
-    "Gasto por pessoa (R$)",
+    "Ticket médio (R$)",
     "80,67",
-    "62,35",
+    "61,05",
     "37,50 a 112,74",
     "37,50 a 112,74 entre 21 concorrentes, mediana de 80,67 (B2)"
    ],
@@ -1889,32 +2276,32 @@
     "C04",
     "Aluguel comercial (R$ por m² ao mês)",
     "68,45",
-    "120,47",
+    "124,73",
     "91,69 a 48,30",
     "R$ 48,30 a R$ 91,69 por m² do 1º ao 3º quartil, 26 anúncios de 100 a 150 m² em dez bairros (B5)"
-   ],
-   [
-    "M01",
-    "Taxa mínima de atratividade real (% ao ano)",
-    "15,00%",
-    "38,11%",
-    "18,00% a 12,00%",
-    "juro real de 8,44% (BCB)"
    ],
    [
     "C01",
     "CMV de alimentos e bebidas (% do A&B)",
     "30,00%",
-    "47,13%",
+    "48,35%",
     "35,00% a 26,00%",
-    "29,57% (IBGE, PAS 2023)"
+    "29,57% (IBGE, 2026b)"
+   ],
+   [
+    "R03",
+    "Horas de pico equivalentes por dia comum",
+    "4,90",
+    "2,66",
+    "4,37 a 4,90",
+    "4,37 a 4,90 nas curvas mediana e média de horários de pico de 56 concorrentes (B1)"
    ]
   ],
-  "fonte": "elaborado pelo autor, com base no modelo financeiro (Apêndice E) e nos Blocos B1 a B5 (10 de outubro a 16 de novembro de 2026).",
+  "fonte": "elaborado pelo autor, com base no modelo financeiro e nos Blocos B1 a B5 (10 de outubro a 16 de novembro de 2026).",
   "nota": ""
  },
- "Tabela 13": {
-  "titulo": "Escada da demanda, do piso de clientes à capacidade do salão",
+ "Tabela 15": {
+  "titulo": "Escada da demanda até a capacidade do salão",
   "colunas": [
    "Degrau",
    "Pessoas por dia aberto",
@@ -1922,24 +2309,14 @@
   ],
   "linhas": [
    [
-    "NFC-e por dia da São Jogue Paralela",
-    "16,08",
-    "Bloco B3"
-   ],
-   [
-    "Equilíbrio operacional (EBITDA = 0)",
-    "25,26",
+    "Equilíbrio operacional (LAJIDA = 0)",
+    "25,03",
     "Equação 5 (seção 9.3)"
-   ],
-   [
-    "NFC-e por dia da São Jogue Bela Vista",
-    "30,50",
-    "Bloco B3"
    ],
    [
     "Equilíbrio econômico (VPL = 0)",
     "30,66",
-    "Ruptura da circulação no pico, demais premissas no provável (Tabela 12)"
+    "Ruptura do fluxo no pico, demais premissas no provável (Tabela 14)"
    ],
    [
     "Cenário provável",
@@ -1952,7 +2329,7 @@
     "Seção 7.2"
    ]
   ],
-  "fonte": "elaborado pelo autor, com base no modelo financeiro (Apêndice E) e no Bloco B3 (10 a 30 de outubro de 2026).",
+  "fonte": "elaborado pelo autor, com base no modelo financeiro e no Bloco B3 (10 a 30 de outubro de 2026).",
   "nota": ""
  }
 }
