@@ -3,6 +3,7 @@ import {
 } from "recharts";
 import D from "../conteudo/b2-temas.json";
 import c from "../conteudo/s11-b2-conteudo.json";
+import { SobreEstesDados, Explicacao } from "../components/Explicacao";
 import { TituloSecao, Reveal, Nota, Sanfona } from "../components/ui";
 import { CartaoGrafico, Dica, Kpi, Tabela } from "../components/graficos";
 import { ElogiosCriticas, TemasCriticas } from "../components/graficosV3";
@@ -62,7 +63,7 @@ export default function S11Conteudo() {
     <>
       <TituloSecao id="conteudo" />
       <Reveal>
-        <p className="mb-6 max-w-3xl text-sm leading-relaxed text-azul-800 sm:text-base">{c.intro}</p>
+        <SobreEstesDados texto={c.intro} />
       </Reveal>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -125,8 +126,10 @@ export default function S11Conteudo() {
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-2xl font-bold text-azul-950">{c.achados.titulo}</h2>
-        <p className="mt-1 mb-5 max-w-3xl text-sm text-azul-700">{c.achados.descricao}</p>
+        <h2 className="mt-12 font-display text-2xl font-bold text-azul-950 mb-5">
+          {c.achados.titulo}
+          <Explicacao texto={c.achados.descricao} titulo="Como ler" rotuloAcessivel="Como ler os achados" className="ml-2 -my-1 align-middle" />
+        </h2>
       </Reveal>
       <div className="space-y-3">
         {achados.map((a, i) => (
@@ -143,8 +146,10 @@ export default function S11Conteudo() {
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-2xl font-bold text-azul-950">{c.estabelecimentos.titulo}</h2>
-        <p className="mt-1 mb-5 max-w-3xl text-sm text-azul-700">{c.estabelecimentos.descricao}</p>
+        <h2 className="mt-12 font-display text-2xl font-bold text-azul-950 mb-5">
+          {c.estabelecimentos.titulo}
+          <Explicacao texto={c.estabelecimentos.descricao} titulo="Como ler" rotuloAcessivel="Como ler esta tabela" className="ml-2 -my-1 align-middle" />
+        </h2>
       </Reveal>
       <Sanfona titulo="Tabela" contagem={estab.length}>
         <div className="p-3 sm:p-4">
@@ -161,7 +166,7 @@ export default function S11Conteudo() {
         </div>
       </Sanfona>
 
-      <Nota>{c.nota}</Nota>
+      <Nota rotulo="Nota e fonte">{c.nota}</Nota>
     </>
   );
 }

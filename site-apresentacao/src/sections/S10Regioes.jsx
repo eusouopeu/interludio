@@ -5,6 +5,7 @@ import {
 import D from "../conteudo/b1-estatisticas.json";
 import c from "../conteudo/s8-b1-resultados.json";
 import { achadosRegioes } from "../conteudo/b1-achados";
+import { SobreEstesDados, Explicacao } from "../components/Explicacao";
 import { TituloSecao, Reveal, Nota } from "../components/ui";
 import { Achados, CartaoGrafico, Dica, Tabela } from "../components/graficos";
 import { ParticipacaoRegioes, NotaPorRegiao } from "../components/graficosV3";
@@ -28,7 +29,7 @@ export default function S10Regioes() {
     <>
       <TituloSecao id="regioes" />
       <Reveal>
-        <p className="mb-6 max-w-3xl text-sm leading-relaxed text-azul-800/85 sm:text-base">{T.intro}</p>
+        <SobreEstesDados texto={T.intro} />
       </Reveal>
 
       <Achados titulo={T.achados} itens={achadosRegioes()} />
@@ -84,8 +85,10 @@ export default function S10Regioes() {
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-2xl font-bold text-azul-800">{T.tabela.titulo}</h2>
-        <p className="mt-1 mb-5 max-w-3xl text-sm text-azul-700/80">{T.tabela.descricao}</p>
+        <h2 className="mt-12 font-display text-2xl font-bold text-azul-800 mb-5">
+          {T.tabela.titulo}
+          <Explicacao texto={T.tabela.descricao} titulo="Como ler" rotuloAcessivel="Como ler esta tabela" className="ml-2 -my-1 align-middle" />
+        </h2>
       </Reveal>
       <Tabela
         linhas={R}
@@ -108,7 +111,7 @@ export default function S10Regioes() {
           { rotulo: "avaliações B2", valor: (r) => num(r.avaliacoes_b2) },
         ]}
       />
-      <Nota>{c.fonte}</Nota>
+      <Nota rotulo="Nota e fonte">{c.fonte}</Nota>
     </>
   );
 }

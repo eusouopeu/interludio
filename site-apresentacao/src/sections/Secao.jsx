@@ -1,5 +1,6 @@
 import { TituloSecao } from "../components/ui";
 import { Bloco, semNumero } from "../components/blocos";
+import { Explicacao } from "../components/Explicacao";
 
 /* Aba do plano: mostra uma seção por vez (conteudo/abas/<aba>/<simples|completo>/<seção>.yaml). As seções aparecem
    como abas sublinhadas, sem a numeração do trabalho, que fica na linha de fonte. As tabelas vêm de tabelas.json. */
@@ -35,8 +36,14 @@ export default function Secao({ aba, secoes, atual, irPara }) {
       <section key={s.arquivo}>
         {(!repete || descricao) && (
           <div className="mb-6">
-            {!repete && <h2 id="secao-atual" data-indice={titulo} className="scroll-mt-24 font-display text-2xl font-bold text-azul-950 sm:text-[1.75rem]">{titulo}</h2>}
-            {descricao && <p className="mt-2 max-w-3xl text-sm text-azul-700">{descricao}</p>}
+            {!repete ? (
+              <h2 id="secao-atual" data-indice={titulo} className="scroll-mt-24 font-display text-2xl font-bold text-azul-950 sm:text-[1.75rem]">
+                {titulo}
+                {descricao && <Explicacao texto={descricao} titulo="Sobre esta seção" rotuloAcessivel={`Sobre: ${titulo}`} className="ml-2 -my-1 align-middle" />}
+              </h2>
+            ) : (
+              <Explicacao texto={descricao} titulo="Sobre esta seção" rotulo="Sobre esta seção" />
+            )}
           </div>
         )}
         <div className="space-y-6">
