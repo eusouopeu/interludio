@@ -8,6 +8,7 @@ import c from "../conteudo/s8-b1-resultados.json";
 import { achadosGerais } from "../conteudo/b1-achados";
 import { TituloSecao, Reveal, Nota, Sanfona } from "../components/ui";
 import { Achados, CartaoGrafico, Dica, Kpi, Pilulas, Tabela } from "../components/graficos";
+import { MapaCalor, DiasFuncionamento, Seguidores } from "../components/graficosV3";
 import { COR, eixo, milhar, num, pct, porUnidade, reais } from "../formato";
 
 const T = c.panorama;
@@ -30,7 +31,7 @@ const nomeMedida = { media: "média", mediana: "mediana" };
 function TabelaGrupo({ linhas }) {
   const [modo, setModo] = useState("simples");
   const f = (campo) => (l) => porUnidade(l[campo], l.unidade);
-  const cv = { rotulo: "CV", valor: (l) => (l.cv == null ? "—" : num(l.cv, 2)) };
+  const cv = { rotulo: "CV", valor: (l) => (l.cv == null ? "–" : num(l.cv, 2)) };
   const base = [
     { rotulo: "variável", valor: (l) => <span className="font-normal">{l.rotulo}</span> },
     { rotulo: "n", valor: (l) => l.n },
@@ -63,7 +64,7 @@ export default function S8Panorama() {
       </Reveal>
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-semibold tracking-wide text-azul-700/70 uppercase">Resumo das 54 casas</p>
+        <p className="text-xs font-semibold tracking-wide text-azul-700/70 uppercase">Resumo das {D.total_casas} casas</p>
         <Pilulas opcoes={MEDIDAS} valor={medida} aoMudar={setMedida} rotulo="Medida dos cartões" />
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -83,6 +84,7 @@ export default function S8Panorama() {
       </div>
 
       {/* Daqui para baixo, só no modo completo. */}
+      <div className="space-y-6"><MapaCalor /><div className="grid gap-6 lg:grid-cols-2"><DiasFuncionamento /><Seguidores /></div></div>
       <span data-detalhe hidden />
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <CartaoGrafico titulo={T.dias.titulo} descricao={T.dias.descricao} className="md:col-span-2">

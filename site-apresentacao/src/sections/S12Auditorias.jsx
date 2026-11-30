@@ -5,10 +5,11 @@ import D from "../conteudo/auditorias.json";
 import c from "../conteudo/s12-auditorias.json";
 import { TituloSecao, Reveal, Nota, Sanfona, Cartao } from "../components/ui";
 import { CartaoGrafico, Dica, Kpi, Tabela } from "../components/graficos";
+import { AmostrasAuditoria } from "../components/graficosV3";
 import { COR, eixo, num } from "../formato";
 
 const A = D.amostras;
-const p1 = (v) => (v == null ? "—" : `${num(v, 1)}%`);
+const p1 = (v) => (v == null ? "–" : `${num(v, 1)}%`);
 const EXAUSTIVAS = new Set(["instagram_perfis", "completude", "bases"]);
 
 // Uma linha por amostra na tabela (o entorno e o Instagram têm duas).
@@ -47,6 +48,7 @@ export default function S12Auditorias() {
       </div>
 
       {/* Daqui para baixo, só no modo completo. */}
+      <AmostrasAuditoria />
       <span data-detalhe hidden />
       <Reveal>
         <h2 className="mt-12 font-display text-2xl font-bold text-azul-800">{c.regras.titulo}</h2>
@@ -109,7 +111,7 @@ export default function S12Auditorias() {
           { rotulo: "população", valor: (l) => num(l.populacao) },
           { rotulo: "amostra", valor: (l) => num(l.n) },
           { rotulo: "% da população", valor: (l) => p1(l.pct_populacao) },
-          { rotulo: "estratos", valor: (l) => (l.alocacao ? `${l.alocacao.estratos} (${l.alocacao.min} a ${l.alocacao.max})` : "—") },
+          { rotulo: "estratos", valor: (l) => (l.alocacao ? `${l.alocacao.estratos} (${l.alocacao.min} a ${l.alocacao.max})` : "–") },
           { rotulo: "limite com zero erros", valor: (l) => p1(l.wilson_zero) },
           { rotulo: "cumpre 5%?", valor: cumpre },
         ]}

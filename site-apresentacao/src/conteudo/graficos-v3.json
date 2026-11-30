@@ -1,0 +1,1298 @@
+{
+ "_fonte": "Séries dos gráficos das telas site v3 (Figma). Origem: dados-agregados do TCC (B1, B2, B3, B5 e registros de auditoria); ver a linha de fonte de cada gráfico.",
+ "calor": {
+  "seg": [
+   3,
+   7,
+   11,
+   11,
+   12,
+   12,
+   12,
+   12,
+   16,
+   14,
+   10,
+   9,
+   5,
+   3,
+   0
+  ],
+  "ter": [
+   4,
+   9,
+   15,
+   15,
+   21,
+   24,
+   25,
+   29,
+   37,
+   37,
+   33,
+   29,
+   23,
+   8,
+   1
+  ],
+  "qua": [
+   4,
+   10,
+   17,
+   18,
+   24,
+   29,
+   34,
+   43,
+   56,
+   55,
+   49,
+   44,
+   36,
+   15,
+   1
+  ],
+  "qui": [
+   4,
+   10,
+   17,
+   18,
+   24,
+   29,
+   34,
+   45,
+   61,
+   60,
+   56,
+   51,
+   40,
+   17,
+   1
+  ],
+  "sex": [
+   4,
+   10,
+   17,
+   18,
+   24,
+   29,
+   35,
+   45,
+   61,
+   61,
+   59,
+   55,
+   45,
+   29,
+   10
+  ],
+  "sab": [
+   5,
+   11,
+   20,
+   30,
+   44,
+   48,
+   53,
+   55,
+   57,
+   55,
+   49,
+   47,
+   36,
+   24,
+   9
+  ],
+  "dom": [
+   3,
+   6,
+   11,
+   21,
+   33,
+   40,
+   43,
+   45,
+   45,
+   43,
+   38,
+   29,
+   11,
+   6,
+   0
+  ]
+ },
+ "horasCalor": [
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24
+ ],
+ "dias": [
+  {
+   "dia": "Seg",
+   "casas": 17
+  },
+  {
+   "dia": "Ter",
+   "casas": 39
+  },
+  {
+   "dia": "Qua",
+   "casas": 57
+  },
+  {
+   "dia": "Qui",
+   "casas": 62
+  },
+  {
+   "dia": "Sex",
+   "casas": 63
+  },
+  {
+   "dia": "Sáb",
+   "casas": 62
+  },
+  {
+   "dia": "Dom",
+   "casas": 49
+  }
+ ],
+ "seguidores": [
+  {
+   "faixa": "0–5",
+   "casas": 7
+  },
+  {
+   "faixa": "5–10",
+   "casas": 11
+  },
+  {
+   "faixa": "10–15",
+   "casas": 13
+  },
+  {
+   "faixa": "15–20",
+   "casas": 6
+  },
+  {
+   "faixa": "20–25",
+   "casas": 8
+  },
+  {
+   "faixa": "25–30",
+   "casas": 3
+  },
+  {
+   "faixa": "30–35",
+   "casas": 4
+  },
+  {
+   "faixa": "35–40",
+   "casas": 1
+  },
+  {
+   "faixa": "40–45",
+   "casas": 1
+  },
+  {
+   "faixa": "45–50",
+   "casas": 1
+  },
+  {
+   "faixa": "50+",
+   "casas": 6
+  }
+ ],
+ "metropoles": [
+  {
+   "metropole": "São Paulo",
+   "regiao": "Sudeste",
+   "casas": 23
+  },
+  {
+   "metropole": "Rio de Janeiro",
+   "regiao": "Sudeste",
+   "casas": 7
+  },
+  {
+   "metropole": "Brasília",
+   "regiao": "Centro-Oeste",
+   "casas": 6
+  },
+  {
+   "metropole": "Belo Horizonte",
+   "regiao": "Sudeste",
+   "casas": 6
+  },
+  {
+   "metropole": "Curitiba",
+   "regiao": "Sul",
+   "casas": 6
+  },
+  {
+   "metropole": "Campinas",
+   "regiao": "Sudeste",
+   "casas": 3
+  },
+  {
+   "metropole": "Florianópolis",
+   "regiao": "Sul",
+   "casas": 3
+  },
+  {
+   "metropole": "Fortaleza",
+   "regiao": "Nordeste",
+   "casas": 2
+  },
+  {
+   "metropole": "Porto Alegre",
+   "regiao": "Sul",
+   "casas": 2
+  },
+  {
+   "metropole": "Goiânia",
+   "regiao": "Centro-Oeste",
+   "casas": 1
+  },
+  {
+   "metropole": "Recife",
+   "regiao": "Nordeste",
+   "casas": 1
+  },
+  {
+   "metropole": "Salvador",
+   "regiao": "Nordeste",
+   "casas": 1
+  },
+  {
+   "metropole": "Belém",
+   "regiao": "Norte",
+   "casas": 1
+  },
+  {
+   "metropole": "Vitória",
+   "regiao": "Sudeste",
+   "casas": 1
+  }
+ ],
+ "densidade": [
+  {
+   "metropole": "Manaus",
+   "densidade": 0.0
+  },
+  {
+   "metropole": "Recife",
+   "densidade": 0.025
+  },
+  {
+   "metropole": "Salvador",
+   "densidade": 0.028
+  },
+  {
+   "metropole": "Goiânia",
+   "densidade": 0.036
+  },
+  {
+   "metropole": "Belém",
+   "densidade": 0.039
+  },
+  {
+   "metropole": "Fortaleza",
+   "densidade": 0.048
+  },
+  {
+   "metropole": "Porto Alegre",
+   "densidade": 0.048
+  },
+  {
+   "metropole": "Vitória",
+   "densidade": 0.049
+  },
+  {
+   "metropole": "Rio de Janeiro",
+   "densidade": 0.054
+  },
+  {
+   "metropole": "Campinas",
+   "densidade": 0.09
+  },
+  {
+   "metropole": "São Paulo",
+   "densidade": 0.107
+  },
+  {
+   "metropole": "Belo Horizonte",
+   "densidade": 0.111
+  },
+  {
+   "metropole": "Brasília",
+   "densidade": 0.125
+  },
+  {
+   "metropole": "Curitiba",
+   "densidade": 0.16
+  },
+  {
+   "metropole": "Florianópolis",
+   "densidade": 0.197
+  }
+ ],
+ "regioes": [
+  {
+   "regiao": "Sudeste",
+   "casas": 40
+  },
+  {
+   "regiao": "Sul",
+   "casas": 11
+  },
+  {
+   "regiao": "Centro-Oeste",
+   "casas": 7
+  },
+  {
+   "regiao": "Nordeste",
+   "casas": 4
+  },
+  {
+   "regiao": "Norte",
+   "casas": 1
+  }
+ ],
+ "notas": {
+  "Centro-Oeste": {
+   "n": 7,
+   "mediana": 4.7,
+   "notas": [
+    4.6,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.8,
+    4.8
+   ]
+  },
+  "Nordeste": {
+   "n": 4,
+   "mediana": 4.8,
+   "notas": [
+    4.6,
+    4.8,
+    4.8,
+    4.9
+   ]
+  },
+  "Norte": {
+   "n": 1,
+   "mediana": 4.8,
+   "notas": [
+    4.8
+   ]
+  },
+  "Sudeste": {
+   "n": 40,
+   "mediana": 4.7,
+   "notas": [
+    4.4,
+    4.4,
+    4.5,
+    4.5,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.6,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.8,
+    4.8,
+    4.8,
+    4.8,
+    4.8,
+    4.8,
+    4.8,
+    4.8,
+    4.9,
+    4.9,
+    4.9,
+    4.9,
+    4.9,
+    5.0,
+    5.0,
+    5.0
+   ]
+  },
+  "Sul": {
+   "n": 11,
+   "mediana": 4.8,
+   "notas": [
+    4.2,
+    4.5,
+    4.6,
+    4.7,
+    4.8,
+    4.8,
+    4.8,
+    4.8,
+    4.8,
+    4.9,
+    5.0
+   ]
+  }
+ },
+ "temas": [
+  {
+   "tema": "atendimento presencial",
+   "elogios": 822,
+   "criticas": 92
+  },
+  {
+   "tema": "comida",
+   "elogios": 503,
+   "criticas": 67
+  },
+  {
+   "tema": "ambiente e decoração",
+   "elogios": 422,
+   "criticas": 6
+  },
+  {
+   "tema": "variedade do acervo",
+   "elogios": 316,
+   "criticas": 13
+  },
+  {
+   "tema": "explicação de jogos",
+   "elogios": 212,
+   "criticas": 21
+  },
+  {
+   "tema": "curadoria e conservação do acervo",
+   "elogios": 136,
+   "criticas": 13
+  },
+  {
+   "tema": "espaço e lotação",
+   "elogios": 73,
+   "criticas": 35
+  },
+  {
+   "tema": "bebidas",
+   "elogios": 89,
+   "criticas": 9
+  },
+  {
+   "tema": "eventos e comunidade",
+   "elogios": 89,
+   "criticas": 5
+  },
+  {
+   "tema": "preço de outros itens",
+   "elogios": 68,
+   "criticas": 17
+  },
+  {
+   "tema": "conforto e barulho",
+   "elogios": 46,
+   "criticas": 38
+  },
+  {
+   "tema": "preço do cardápio",
+   "elogios": 27,
+   "criticas": 48
+  },
+  {
+   "tema": "regras da casa",
+   "elogios": 17,
+   "criticas": 53
+  },
+  {
+   "tema": "rapidez do serviço",
+   "elogios": 27,
+   "criticas": 42
+  },
+  {
+   "tema": "variedade do cardápio",
+   "elogios": 42,
+   "criticas": 24
+  },
+  {
+   "tema": "indicações de jogos",
+   "elogios": 55,
+   "criticas": 4
+  },
+  {
+   "tema": "comemorações e grupos",
+   "elogios": 45,
+   "criticas": 6
+  },
+  {
+   "tema": "preço da entrada",
+   "elogios": 21,
+   "criticas": 25
+  },
+  {
+   "tema": "porções",
+   "elogios": 26,
+   "criticas": 15
+  },
+  {
+   "tema": "limpeza",
+   "elogios": 20,
+   "criticas": 14
+  },
+  {
+   "tema": "atendimento online",
+   "elogios": 22,
+   "criticas": 13
+  },
+  {
+   "tema": "localização e acesso",
+   "elogios": 15,
+   "criticas": 8
+  }
+ ],
+ "auditoria": [
+  {
+   "conjunto": "B1 · Acervos de jogos",
+   "conferidos": 200,
+   "total": 18837,
+   "limite": 1.9
+  },
+  {
+   "conjunto": "B1 · Cardápios",
+   "conferidos": 200,
+   "total": 2828,
+   "limite": 1.9
+  },
+  {
+   "conjunto": "B1 · Posts do Instagram",
+   "conferidos": 200,
+   "total": 3919,
+   "limite": 1.9
+  },
+  {
+   "conjunto": "B2 · Avaliações",
+   "conferidos": 200,
+   "total": 1958,
+   "limite": 1.9
+  },
+  {
+   "conjunto": "B1 · Entorno (itens)",
+   "conferidos": 344,
+   "total": 344,
+   "limite": 1.1
+  },
+  {
+   "conjunto": "B1 · Perfis do Instagram",
+   "conferidos": 61,
+   "total": 61,
+   "limite": 5.9
+  },
+  {
+   "conjunto": "B2 · Completude por casa",
+   "conferidos": 62,
+   "total": 62,
+   "limite": 5.8
+  },
+  {
+   "conjunto": "B1 · Estabelecimentos",
+   "conferidos": 13,
+   "total": 63,
+   "limite": 22.8
+  },
+  {
+   "conjunto": "B1 · Entorno (casas)",
+   "conferidos": 13,
+   "total": 63,
+   "limite": 22.8
+  }
+ ],
+ "entrada": [
+  {
+   "casa": "Ludus Luderia",
+   "metropole": "São Paulo",
+   "util": [
+    38.0,
+    38.0
+   ],
+   "fds": [
+    42.0,
+    48.0
+   ]
+  },
+  {
+   "casa": "Encounter",
+   "metropole": "São Paulo",
+   "util": [
+    35.0,
+    35.0
+   ],
+   "fds": [
+    40.0,
+    45.0
+   ]
+  },
+  {
+   "casa": "Bodogami",
+   "metropole": "São Paulo",
+   "util": [
+    28.0,
+    28.0
+   ],
+   "fds": [
+    38.0,
+    38.0
+   ]
+  },
+  {
+   "casa": "LudoCafé",
+   "metropole": "Belo Horizonte",
+   "util": [
+    10.0,
+    25.0
+   ],
+   "fds": [
+    20.0,
+    35.0
+   ]
+  },
+  {
+   "casa": "Balboa's Hobby Games",
+   "metropole": "Fortaleza",
+   "util": [
+    20.0,
+    30.0
+   ],
+   "fds": [
+    20.0,
+    30.0
+   ]
+  },
+  {
+   "casa": "Shelf Bar e Jogos",
+   "metropole": "Belo Horizonte",
+   "util": [
+    15.0,
+    20.0
+   ],
+   "fds": [
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "casa": "Tubaleria",
+   "metropole": "São Paulo",
+   "util": [
+    28.0,
+    28.0
+   ],
+   "fds": [
+    28.0,
+    28.0
+   ]
+  },
+  {
+   "casa": "Ludoteca Sidequest",
+   "metropole": "Belém",
+   "util": [
+    23.0,
+    23.0
+   ],
+   "fds": [
+    28.0,
+    28.0
+   ]
+  },
+  {
+   "casa": "São Jogue (turno de 3 h)",
+   "metropole": "Salvador",
+   "util": [
+    22.0,
+    22.0
+   ],
+   "fds": [
+    28.0,
+    28.0
+   ]
+  },
+  {
+   "casa": "Place Games",
+   "metropole": "São Paulo",
+   "util": [
+    0.0,
+    25.0
+   ],
+   "fds": [
+    25.0,
+    25.0
+   ]
+  },
+  {
+   "casa": "Nala Land",
+   "metropole": "Recife",
+   "util": [
+    20.0,
+    20.0
+   ],
+   "fds": [
+    20.0,
+    25.0
+   ]
+  },
+  {
+   "casa": "TabuClub",
+   "metropole": "Rio de Janeiro",
+   "util": [
+    20.0,
+    20.0
+   ],
+   "fds": [
+    20.0,
+    25.0
+   ]
+  },
+  {
+   "casa": "Metropoly Bar",
+   "metropole": "Campinas",
+   "util": [
+    20.0,
+    20.0
+   ],
+   "fds": [
+    25.0,
+    25.0
+   ]
+  },
+  {
+   "casa": "Bardo Mago",
+   "metropole": "Belo Horizonte",
+   "util": [
+    15.0,
+    15.0
+   ],
+   "fds": [
+    25.0,
+    25.0
+   ]
+  },
+  {
+   "casa": "Game Of Boards",
+   "metropole": "Rio de Janeiro",
+   "util": [
+    20.0,
+    20.0
+   ],
+   "fds": [
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "casa": "Loja de Jogos - Asgard",
+   "metropole": "Brasília",
+   "util": [
+    10.0,
+    10.0
+   ],
+   "fds": [
+    25.0,
+    25.0
+   ]
+  },
+  {
+   "casa": "Arena BG",
+   "metropole": "São Paulo",
+   "util": [
+    0.0,
+    0.0
+   ],
+   "fds": [
+    12.5,
+    25.0
+   ]
+  },
+  {
+   "casa": "Fan Hour",
+   "metropole": "São Paulo",
+   "util": [
+    20.0,
+    20.0
+   ],
+   "fds": [
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "casa": "Luderia Carioca",
+   "metropole": "Rio de Janeiro",
+   "util": [
+    20.0,
+    20.0
+   ],
+   "fds": [
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "casa": "Comdado Bar e Jogos",
+   "metropole": "Belo Horizonte",
+   "util": [
+    15.0,
+    15.0
+   ],
+   "fds": [
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "casa": "Fortalúdica",
+   "metropole": "Brasília",
+   "util": [
+    15.0,
+    15.0
+   ],
+   "fds": [
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "casa": "Covil Game Bar",
+   "metropole": "São Paulo",
+   "util": [
+    15.0,
+    15.0
+   ],
+   "fds": [
+    15.0,
+    20.0
+   ]
+  },
+  {
+   "casa": "Covil Game Bar SBC",
+   "metropole": "São Paulo",
+   "util": [
+    15.0,
+    15.0
+   ],
+   "fds": [
+    15.0,
+    20.0
+   ]
+  },
+  {
+   "casa": "La Tabuleria",
+   "metropole": "Belo Horizonte",
+   "util": [
+    10.0,
+    10.0
+   ],
+   "fds": [
+    15.0,
+    20.0
+   ]
+  },
+  {
+   "casa": "Arcadea Gaming Pub",
+   "metropole": "Porto Alegre",
+   "util": [
+    15.0,
+    15.0
+   ],
+   "fds": [
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "casa": "Cartola Luderia Bar",
+   "metropole": "São Paulo",
+   "util": [
+    15.0,
+    15.0
+   ],
+   "fds": [
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "casa": "Café Geek",
+   "metropole": "Vitória",
+   "util": [
+    0.0,
+    15.0
+   ],
+   "fds": [
+    0.0,
+    15.0
+   ]
+  },
+  {
+   "casa": "BoardZ Game Pub",
+   "metropole": "Curitiba",
+   "util": [
+    10.0,
+    10.0
+   ],
+   "fds": [
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "casa": "Joyjoy Café",
+   "metropole": "Curitiba",
+   "util": [
+    10.0,
+    10.0
+   ],
+   "fds": [
+    10.0,
+    15.0
+   ]
+  },
+  {
+   "casa": "Garagem do Nerd",
+   "metropole": "Belo Horizonte",
+   "util": [
+    10.0,
+    10.0
+   ],
+   "fds": [
+    10.0,
+    10.0
+   ]
+  },
+  {
+   "casa": "Vila Celta",
+   "metropole": "Curitiba",
+   "util": [
+    0.0,
+    5.0
+   ],
+   "fds": [
+    10.0,
+    10.0
+   ]
+  },
+  {
+   "casa": "Toca do Rato",
+   "metropole": "Porto Alegre",
+   "util": [
+    5.0,
+    5.0
+   ],
+   "fds": [
+    5.0,
+    5.0
+   ]
+  },
+  {
+   "casa": "Castelos Bar & Boardgames",
+   "metropole": "São Paulo",
+   "util": [
+    0.0,
+    0.0
+   ],
+   "fds": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "casa": "Chef on Play",
+   "metropole": "Florianópolis",
+   "util": [
+    0.0,
+    0.0
+   ],
+   "fds": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "aluguel": [
+  {
+   "bairro": "Itaigara",
+   "anuncios": 31,
+   "p25": 45.66,
+   "mediana": 75.53,
+   "p75": 100.22
+  },
+  {
+   "bairro": "Caminho das Árvores",
+   "anuncios": 47,
+   "p25": 56.82,
+   "mediana": 73.53,
+   "p75": 103.94
+  },
+  {
+   "bairro": "Federação",
+   "anuncios": 5,
+   "p25": 65.22,
+   "mediana": 66.67,
+   "p75": 89.29
+  },
+  {
+   "bairro": "Itapuã",
+   "anuncios": 8,
+   "p25": 41.78,
+   "mediana": 66.15,
+   "p75": 82.32
+  },
+  {
+   "bairro": "Pituba",
+   "anuncios": 80,
+   "p25": 49.57,
+   "mediana": 61.28,
+   "p75": 86.33
+  },
+  {
+   "bairro": "Barra",
+   "anuncios": 22,
+   "p25": 33.2,
+   "mediana": 59.07,
+   "p75": 101.0
+  },
+  {
+   "bairro": "Ondina",
+   "anuncios": 8,
+   "p25": 31.21,
+   "mediana": 52.53,
+   "p75": 69.14
+  },
+  {
+   "bairro": "Rio Vermelho",
+   "anuncios": 33,
+   "p25": 37.42,
+   "mediana": 50.0,
+   "p75": 58.63
+  },
+  {
+   "bairro": "Graça",
+   "anuncios": 6,
+   "p25": 34.61,
+   "mediana": 40.97,
+   "p75": 48.37
+  },
+  {
+   "bairro": "Stella Maris",
+   "anuncios": 6,
+   "p25": 33.81,
+   "mediana": 38.74,
+   "p75": 63.37
+  },
+  {
+   "bairro": "Boca do Rio",
+   "anuncios": 5,
+   "p25": 8.33,
+   "mediana": 37.5,
+   "p75": 41.67
+  },
+  {
+   "bairro": "São Cristóvão",
+   "anuncios": 5,
+   "p25": 30.77,
+   "mediana": 37.5,
+   "p75": 43.48
+  },
+  {
+   "bairro": "Canela",
+   "anuncios": 5,
+   "p25": 22.22,
+   "mediana": 35.0,
+   "p75": 40.0
+  },
+  {
+   "bairro": "STIEP",
+   "anuncios": 7,
+   "p25": 31.66,
+   "mediana": 34.24,
+   "p75": 39.38
+  }
+ ],
+ "curva": {
+  "segunda": {
+   "10": 18.0,
+   "11": 21.0,
+   "12": 29.0,
+   "13": 33.5,
+   "14": 33.5,
+   "15": 38.5,
+   "16": 40.5,
+   "17": 45.5,
+   "18": 38.5,
+   "19": 32.0,
+   "20": 35.0,
+   "21": 35.5,
+   "22": 32.0,
+   "23": 19.0
+  },
+  "terca": {
+   "10": 15.5,
+   "11": 16.0,
+   "12": 22.5,
+   "13": 29.0,
+   "14": 30.5,
+   "15": 31.0,
+   "16": 34.0,
+   "17": 37.0,
+   "18": 40.0,
+   "19": 40.0,
+   "20": 44.0,
+   "21": 40.0,
+   "22": 30.0,
+   "23": 19.5
+  },
+  "quarta": {
+   "10": 18.0,
+   "11": 20.5,
+   "12": 25.0,
+   "13": 32.0,
+   "14": 29.0,
+   "15": 34.0,
+   "16": 32.0,
+   "17": 40.0,
+   "18": 42.0,
+   "19": 42.0,
+   "20": 45.5,
+   "21": 41.0,
+   "22": 30.5,
+   "23": 18.0
+  },
+  "quinta": {
+   "10": 19.5,
+   "11": 21.0,
+   "12": 23.0,
+   "13": 29.0,
+   "14": 30.0,
+   "15": 31.0,
+   "16": 36.0,
+   "17": 39.0,
+   "18": 35.0,
+   "19": 40.0,
+   "20": 44.5,
+   "21": 43.0,
+   "22": 34.0,
+   "23": 24.0
+  },
+  "sexta": {
+   "10": 17.5,
+   "11": 19.5,
+   "12": 23.0,
+   "13": 31.0,
+   "14": 32.5,
+   "15": 37.0,
+   "16": 40.5,
+   "17": 46.0,
+   "18": 48.0,
+   "19": 61.0,
+   "20": 67.0,
+   "21": 72.0,
+   "22": 65.0,
+   "23": 52.5
+  },
+  "sabado": {
+   "8": 26.0,
+   "9": 44.0,
+   "10": 49.0,
+   "11": 49.0,
+   "12": 42.5,
+   "13": 54.0,
+   "14": 58.0,
+   "15": 62.0,
+   "16": 68.5,
+   "17": 73.0,
+   "18": 72.0,
+   "19": 77.0,
+   "20": 90.0,
+   "21": 87.5,
+   "22": 81.5,
+   "23": 70.0
+  },
+  "domingo": {
+   "8": 35.0,
+   "9": 58.0,
+   "10": 22.0,
+   "11": 25.0,
+   "12": 26.0,
+   "13": 37.0,
+   "14": 41.5,
+   "15": 45.0,
+   "16": 51.0,
+   "17": 54.0,
+   "18": 53.0,
+   "19": 49.0,
+   "20": 42.0,
+   "21": 37.5,
+   "22": 30.0,
+   "23": 23.0
+  }
+ },
+ "b3": [
+  {
+   "visita": "10/10 · sábado",
+   "unidade": "Bela Vista",
+   "pessoasHora": 11.43,
+   "ocupacao": 48.5,
+   "pico": 60.0,
+   "permanencia": 121.0
+  },
+  {
+   "visita": "16/10 · sexta",
+   "unidade": "Bela Vista",
+   "pessoasHora": 4.03,
+   "ocupacao": 39.2,
+   "pico": 50.0,
+   "permanencia": 95.0
+  },
+  {
+   "visita": "17/10 · sábado",
+   "unidade": "Paralela",
+   "pessoasHora": 5.26,
+   "ocupacao": 29.9,
+   "pico": 44.4,
+   "permanencia": 91.5
+  },
+  {
+   "visita": "30/10 · sexta",
+   "unidade": "Paralela",
+   "pessoasHora": 4.9,
+   "ocupacao": 66.9,
+   "pico": 77.8,
+   "permanencia": 144.0
+  }
+ ]
+}

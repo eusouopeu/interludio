@@ -2,21 +2,21 @@
 /* Formatação pt-BR usada nas abas de resultados do B1. */
 export const num = (v, dec = 0) =>
   v == null
-    ? "—"
+    ? "–"
     : Number(v).toLocaleString("pt-BR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
-export const reais = (v) => (v == null ? "—" : `R$ ${num(v, 2)}`);
-export const pct = (v, dec = 0) => (v == null ? "—" : `${num(v * 100, dec)}%`);
+export const reais = (v) => (v == null ? "–" : `R$ ${num(v, 2)}`);
+export const pct = (v, dec = 0) => (v == null ? "–" : `${num(v * 100, dec)}%`);
 export const hora = (v) => {
-  if (v == null) return "—";
+  if (v == null) return "–";
   const h = Math.floor(v) % 24;
   const m = Math.round((v % 1) * 60);
   return m ? `${h}h${String(m).padStart(2, "0")}` : `${h}h`;
 };
-export const milhar = (v) => (v == null ? "—" : v >= 10000 ? `${num(v / 1000, 1)} mil` : num(v));
+export const milhar = (v) => (v == null ? "–" : v >= 10000 ? `${num(v / 1000, 1)} mil` : num(v));
 
 /* Formata um valor conforme a unidade da variável no JSON gerado pelo script. */
 export function porUnidade(v, unidade) {
-  if (v == null) return "—";
+  if (v == null) return "–";
   if (unidade === "R$") return reais(v);
   if (unidade === "%") return pct(v, 2);
   if (unidade === "hora do dia") return hora(v);
@@ -36,4 +36,4 @@ export const COR = {
   texto: "var(--ink-3)",
 };
 
-export const eixo = { fontSize: 11, fill: COR.texto, fontFamily: "Montserrat, sans-serif" };
+export const eixo = { fontSize: 12, fill: COR.texto, fontFamily: "Inter, sans-serif" };

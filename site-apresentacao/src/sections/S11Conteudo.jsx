@@ -5,6 +5,7 @@ import D from "../conteudo/b2-temas.json";
 import c from "../conteudo/s11-b2-conteudo.json";
 import { TituloSecao, Reveal, Nota, Sanfona } from "../components/ui";
 import { CartaoGrafico, Dica, Kpi, Tabela } from "../components/graficos";
+import { ElogiosCriticas, TemasCriticas } from "../components/graficosV3";
 import { COR, eixo, num } from "../formato";
 
 const p1 = (v) => `${num(v, 1)}%`;
@@ -72,6 +73,7 @@ export default function S11Conteudo() {
       </div>
 
       {/* Daqui para baixo, só no modo completo. */}
+      <div className="space-y-6"><ElogiosCriticas /><TemasCriticas /></div>
       <span data-detalhe hidden />
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <CartaoGrafico titulo={c.temas.titulo} descricao={c.temas.descricao} className="md:col-span-2">

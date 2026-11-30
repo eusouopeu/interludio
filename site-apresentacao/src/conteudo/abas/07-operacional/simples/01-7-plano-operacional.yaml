@@ -16,4 +16,8 @@ blocos:
   - rotulo: Equipe
     valor: 3 + 1
     detalhe: 2 atendentes e instrutores e 1 cozinheiro-chefe; o sócio na gestão, nas compras e nos imprevistos
+- tipo: grafico
+  id: movimento
+- tipo: grafico
+  id: contagem
 fonte: capítulo 7; Figura 3; Quadro 10

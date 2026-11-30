@@ -1,6 +1,7 @@
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { ABAS as SECOES, META, BARRA, RODAPE, secoesDe } from "./conteudo";
-import { ModoContexto } from "./components/ui";
+import { ModoContexto, BotaoModo, partesCabecalho } from "./components/ui";
+import { Icone as Heroicone, ICONE_ABA } from "./icones";
 import Secao from "./sections/Secao";
 import S8Panorama from "./sections/S8Panorama";
 import S9Metropoles from "./sections/S9Metropoles";
@@ -89,7 +90,6 @@ export default function App() {
   const [pos, setPos] = useState(() => lerHash(modo));
   const { id: ativa, sec } = pos;
   const [escuro, alternarTema] = useTema();
-  const faixa = useRef(null);
 
   const indice = SECOES.findIndex((s) => s.id === ativa);
   const Especial = ESPECIAIS[ativa];
@@ -122,7 +122,6 @@ export default function App() {
   }, [ativa, setModo]);
 
   // Setas do teclado passam as seções; na primeira ou na última, passam para a aba vizinha.
-  // A aba ativa fica à vista na faixa do celular.
   useEffect(() => {
     const aoTeclar = (e) => {
       if (e.target?.matches?.("input, textarea") || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -139,143 +138,180 @@ export default function App() {
     return () => window.removeEventListener("keydown", aoTeclar);
   }, [indice, ir, ativa, sec, totalSec]);
 
-  useEffect(() => {
-    faixa.current?.querySelector("[aria-current='page']")?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-  }, [ativa]);
+  const [gaveta, setGaveta] = useState(false);
+  const anterior = SECOES[indice - 1];
+  const proxima = SECOES[indice + 1];
+
+  const itemAba = (s, aoClicar) => {
+    const ativo = s.id === ativa;
+    return (
+      <li key={s.id}>
+        <button
+          onClick={() => { ir(s.id); aoClicar?.(); }}
+          aria-current={ativo ? "page" : undefined}
+          className={`relative flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors ${ativo ? "bg-lavanda-100" : "hover:bg-papel-200/60"}`}
+        >
+          {ativo && <span className="absolute inset-y-1.5 left-0 w-[3px] rounded-full bg-roxo-600" />}
+          <Heroicone nome={ICONE_ABA[s.rotulo] ?? "BookOpen"} className={`h-5 w-5 shrink-0 ${ativo ? "text-roxo-600" : "text-azul-700"}`} />
+          <span className={`min-w-0 flex-1 truncate text-sm ${ativo ? "font-semibold text-roxo-700" : "font-medium text-azul-900"}`}>{s.titulo}</span>
+        </button>
+      </li>
+    );
+  };
+
+  const navegacao = (aoClicar) => GRUPOS.map((g, gi) => (
+    <div key={g} className={gi > 0 ? "mt-6" : ""}>
+      <p className="px-3 pt-2 pb-1 text-xs font-semibold tracking-[0.08em] text-azul-700 uppercase">{g}</p>
+      <ul className="space-y-0.5">{SECOES.filter((s) => s.grupo === g).map((s) => itemAba(s, aoClicar))}</ul>
+    </div>
+  ));
+
+  const autor = (
+    <div className="flex items-center justify-between gap-2 border-t border-papel-200 px-5 py-4">
+      <p className="min-w-0 truncate text-sm font-semibold">{META.autor}</p>
+      <div className="flex shrink-0 gap-2">
+        <BotaoModo />
+        <BotaoTema escuro={escuro} alternar={alternarTema} />
+      </div>
+    </div>
+  );
 
   return (
+    <ModoContexto.Provider value={{ modo, alternar: alternarModo }}>
     <div className="flex min-h-screen bg-papel-50 font-sans text-azul-950">
       <a href="#conteudo-principal" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-roxo-600 focus:px-3 focus:py-2 focus:text-on-ink">
         Pular para o conteúdo
       </a>
 
       {/* ─────────── Barra lateral (telas grandes) ─────────── */}
-      <aside className="no-print fixed inset-y-0 left-0 z-40 hidden w-64 shrink-0 flex-col border-r border-papel-200 bg-papel-100 lg:flex xl:w-72">
-        <div className="px-5 pt-6 pb-4 xl:px-6 xl:pt-8">
-          <h1 className="font-display text-[2rem] leading-[1] font-black xl:text-4xl">{META.titulo}</h1>
-          <p className="mt-3 text-xs leading-relaxed font-bold text-roxo-700">{META.subtitulo.split(",")[0]}</p>
+      <aside className="no-print fixed inset-y-0 left-0 z-40 hidden w-64 shrink-0 flex-col border-r border-papel-200 bg-papel-50 lg:flex">
+        <div className="px-5 pt-6 pb-4">
+          <p className="font-display text-2xl font-bold">{META.titulo}</p>
+          <p className="mt-1 text-xs text-azul-700">{META.subtitulo.split(",")[0]}</p>
         </div>
-
-        <nav className="flex flex-1 flex-col overflow-y-auto px-3 pb-4" aria-label={BARRA.rotuloNavegacao}>
-          {GRUPOS.map((g, gi) => (
-            <div key={g} className={gi > 0 ? "mt-auto pt-6" : "mb-3"}>
-              <p className="px-3 pt-2 pb-1 text-[10px] font-semibold tracking-[0.16em] text-azul-700/80 uppercase">{g}</p>
-              <ul>
-                {SECOES.filter((s) => s.grupo === g).map((s) => {
-                  const ativo = s.id === ativa;
-                  return (
-                    <li key={s.id}>
-                      <button
-                        onClick={() => ir(s.id)}
-                        aria-current={ativo ? "page" : undefined}
-                        className={`group relative flex w-full cursor-pointer items-start gap-3 rounded-lg px-3 py-2 text-left transition-colors ${
-                          ativo ? "bg-lavanda-100" : "hover:bg-papel-200/60"
-                        }`}
-                      >
-                        <span className={`mt-[2px] w-5 shrink-0 text-[11px] font-bold tabular-nums ${ativo ? "text-roxo-600" : "text-azul-700/60"}`}>
-                          {s.rotulo}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className={`block text-[13px] leading-snug font-semibold ${ativo ? "text-roxo-700" : "text-azul-900"}`}>{s.titulo}</span>
-                          {ativo && <span className="mt-0.5 block text-[11px] leading-snug text-azul-700">{s.subtitulo}</span>}
-                        </span>
-                        {s.tempo && s.grupo === "Plano" && (
-                          <span className="mt-[2px] shrink-0 text-[10px] text-azul-700/70 tabular-nums">{s.tempo}</span>
-                        )}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </nav>
-
-        <div className="space-y-3 border-t border-papel-200 px-5 py-4 xl:px-6">
-          <div className="flex items-center justify-between gap-2">
-            <div className="min-w-0">
-              <p className="text-xs font-semibold">{META.autor}</p>
-              <p className="mt-0.5 text-[11px] leading-snug text-azul-700">{META.curso}</p>
-              {META.orientador && (
-                <p className="mt-0.5 text-[11px] leading-snug text-azul-700">
-                  <strong className="font-semibold text-azul-900">{META.orientador.split(": ")[0]}:</strong> {META.orientador.split(": ").slice(1).join(": ")}
-                </p>
-              )}
-            </div>
-          </div>
-        </div>
+        <nav className="flex-1 overflow-y-auto px-3 pb-4" aria-label={BARRA.rotuloNavegacao}>{navegacao()}</nav>
+        {autor}
       </aside>
 
+      {/* ─────────── Gaveta (telas pequenas e médias) ─────────── */}
+      {gaveta && (
+        <div className="no-print fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={BARRA.rotuloNavegacao}>
+          <button className="absolute inset-0 cursor-default bg-azul-950/40" aria-label="Fechar o menu" onClick={() => setGaveta(false)} />
+          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-papel-50">
+            <div className="flex items-center justify-between px-5 pt-5 pb-3">
+              <p className="font-display text-xl font-bold">{META.titulo}</p>
+              <button onClick={() => setGaveta(false)} aria-label="Fechar o menu" className="cursor-pointer rounded-lg p-2 text-azul-700 hover:text-azul-950">
+                <Heroicone nome="XMark" />
+              </button>
+            </div>
+            <nav className="flex-1 overflow-y-auto px-3 pb-4">{navegacao(() => setGaveta(false))}</nav>
+            {autor}
+          </aside>
+        </div>
+      )}
+
       {/* ─────────── Conteúdo ─────────── */}
-      <div className="papel-milimetrado flex min-w-0 flex-1 flex-col pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-0 lg:pl-64 xl:pl-72">
+      <div className="papel-milimetrado flex min-w-0 flex-1 flex-col lg:pl-64">
         <header className="no-print sticky top-0 z-20 flex items-center gap-3 border-b border-papel-200 bg-papel-50/95 px-4 py-3 backdrop-blur lg:hidden">
-          <span className="shrink-0 text-sm font-bold text-roxo-600 tabular-nums">{SECOES[indice].rotulo}</span>
-          <span className="min-w-0 flex-1 truncate font-display text-lg font-bold">{SECOES[indice].titulo}</span>
-          <BotaoTema escuro={escuro} alternar={alternarTema} />
+          <button onClick={() => setGaveta(true)} aria-label="Abrir o menu" className="cursor-pointer rounded-lg p-1.5 text-azul-900">
+            <Heroicone nome="Bars3" className="h-6 w-6" />
+          </button>
+          <span className="shrink-0 text-sm font-bold text-roxo-600 tabular-nums">{SECOES[indice].rotulo !== "--" ? SECOES[indice].rotulo : ""}</span>
+          <span className="min-w-0 flex-1 truncate font-display text-base font-bold">{SECOES[indice].titulo}</span>
         </header>
 
-        <div className="no-print h-1 w-full bg-papel-200" role="progressbar" aria-valuemin={1} aria-valuemax={SECOES.length} aria-valuenow={indice + 1} aria-label="Progresso da apresentação">
+        <div className="no-print sticky top-0 z-10 hidden h-[3px] w-full bg-papel-200 lg:block" role="progressbar" aria-valuemin={1} aria-valuemax={SECOES.length} aria-valuenow={indice + 1} aria-label="Progresso da apresentação">
           <div className="h-full bg-roxo-600 transition-all duration-500" style={{ width: `${((indice + 1) / SECOES.length) * 100}%` }} />
         </div>
 
-        <main id="conteudo-principal" className="relative mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 md:px-8 md:py-10 lg:py-14">
-          <BotaoTema escuro={escuro} alternar={alternarTema} className="no-print absolute top-3 right-4 hidden sm:right-6 md:right-8 lg:block" />
-          <ModoContexto.Provider value={{ modo, alternar: alternarModo }}>
+        <div className="mx-auto flex w-full max-w-[76rem] flex-1 gap-8 px-4 sm:px-6 md:px-8 xl:px-14">
+          <main id="conteudo-principal" className="min-w-0 flex-1 py-8 md:py-10 lg:py-14">
             {Especial ? (
               <div className={modo === "simples" ? "so-resumo" : undefined}><Especial key={ativa} /></div>
             ) : (
               <Secao key={ativa} aba={aba} secoes={secoes} atual={sec} irPara={irSecao} />
             )}
-          </ModoContexto.Provider>
-        </main>
+          </main>
+          <NestaPagina chave={`${ativa}/${sec}/${modo}`} />
+        </div>
 
-        <footer className="no-print border-t border-papel-200 bg-papel-50/90 backdrop-blur">
-          <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5 md:px-8">
-            <button
-              onClick={() => indice > 0 && ir(SECOES[indice - 1].id)}
-              disabled={indice === 0}
-              className="min-w-0 cursor-pointer truncate rounded-lg border border-papel-200 bg-white px-3 py-2.5 text-xs font-semibold text-azul-900 transition-colors hover:border-roxo-600 disabled:cursor-default disabled:opacity-30 sm:px-4 sm:text-sm"
-            >
-              ← {indice > 0 ? SECOES[indice - 1].titulo : RODAPE.inicio}
-            </button>
-            <span className="shrink-0 text-xs text-azul-700 tabular-nums">{indice + 1} / {SECOES.length}</span>
-            <button
-              onClick={() => indice < SECOES.length - 1 && ir(SECOES[indice + 1].id)}
-              disabled={indice === SECOES.length - 1}
-              className="min-w-0 cursor-pointer truncate rounded-lg bg-roxo-600 px-3 py-2.5 text-xs font-semibold text-on-ink transition-colors hover:bg-roxo-700 disabled:cursor-default disabled:opacity-30 sm:px-4 sm:text-sm"
-            >
-              {indice < SECOES.length - 1 ? SECOES[indice + 1].titulo : RODAPE.fim} →
-            </button>
+        <footer className="no-print border-t border-papel-200">
+          <div className="mx-auto flex w-full max-w-[76rem] flex-col gap-4 px-4 py-6 sm:flex-row sm:px-6 md:px-8 xl:px-14">
+            <CartaoNav alvo={anterior} lado="anterior" ir={ir} />
+            <CartaoNav alvo={proxima} lado="proxima" ir={ir} />
           </div>
+          {!proxima && <p className="pb-6 text-center text-xs text-azul-700">{RODAPE.fim}</p>}
         </footer>
       </div>
-
-      {/* ─────────── Faixa inferior (telas pequenas e médias) ─────────── */}
-      <nav
-        className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-papel-200 bg-papel-100/95 backdrop-blur lg:hidden"
-        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-        aria-label={BARRA.rotuloNavegacao}
-      >
-        <ul ref={faixa} className="flex items-stretch gap-1 overflow-x-auto px-2 py-2">
-          {SECOES.map((s) => {
-            const ativo = s.id === ativa;
-            return (
-              <li key={s.id} className="shrink-0">
-                <button
-                  onClick={() => ir(s.id)}
-                  aria-label={`${s.n}. ${s.titulo}`}
-                  aria-current={ativo ? "page" : undefined}
-                  className={`flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-bold tabular-nums transition-colors ${
-                    ativo ? "bg-roxo-600 text-on-ink" : "text-azul-700 hover:text-azul-950"
-                  }`}
-                >
-                  {s.rotulo}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
     </div>
+    </ModoContexto.Provider>
+  );
+}
+
+function CartaoNav({ alvo, lado, ir }) {
+  if (!alvo) return <span className="hidden flex-1 sm:block" />;
+  const { sub } = partesCabecalho(alvo);
+  return (
+    <button
+      onClick={() => ir(alvo.id)}
+      className={`flex min-w-0 flex-1 cursor-pointer items-center gap-4 rounded-xl border border-papel-200 bg-white p-4 transition-colors hover:border-roxo-600 ${lado === "proxima" ? "flex-row-reverse text-right" : "text-left"}`}
+    >
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-lavanda-100 text-roxo-600">
+        <Heroicone nome={ICONE_ABA[alvo.rotulo] ?? "BookOpen"} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-xs text-azul-700">{lado === "proxima" ? "Próximo" : "Anterior"}</span>
+        <span className="block truncate text-base font-semibold text-azul-950">{alvo.titulo}</span>
+        {sub && <span className="hidden truncate text-xs text-azul-700 sm:block">{sub}</span>}
+      </span>
+      <Heroicone nome={lado === "proxima" ? "ArrowRight" : "ArrowLeft"} className="h-5 w-5 shrink-0 text-azul-700" />
+    </button>
+  );
+}
+
+
+/* Coluna "Nesta página" (telas muito largas): títulos dos gráficos e das seções da tela, com a posição atual em roxo. */
+function NestaPagina({ chave }) {
+  const [itens, setItens] = useState([]);
+  const [atual, setAtual] = useState(null);
+  useEffect(() => {
+    const main = document.getElementById("conteudo-principal");
+    if (!main) return;
+    let obs;
+    const ler = () => {
+      const els = [...main.querySelectorAll("[data-indice]")].filter((e) => e.offsetParent !== null);
+      setItens(els.map((e) => ({ id: e.id, texto: e.dataset.indice })));
+      obs?.disconnect();
+      obs = new IntersectionObserver((ents) => {
+        const v = ents.filter((x) => x.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (v) setAtual(v.target.id);
+      }, { rootMargin: "-10% 0px -70% 0px" });
+      els.forEach((e) => obs.observe(e));
+    };
+    const t = setTimeout(ler, 50);
+    const mo = new MutationObserver(() => { clearTimeout(mo.t); mo.t = setTimeout(ler, 120); });
+    mo.observe(main, { childList: true, subtree: true });
+    return () => { clearTimeout(t); mo.disconnect(); obs?.disconnect(); };
+  }, [chave]);
+  if (itens.length < 2) return <div className="hidden w-46 shrink-0 xl:block" />;
+  return (
+    <nav aria-label="Nesta página" className="no-print hidden w-46 shrink-0 xl:block">
+      <div className="sticky top-14 max-h-[calc(100vh-7rem)] overflow-y-auto py-14">
+        <p className="mb-3 text-xs font-semibold tracking-[0.08em] text-azul-700 uppercase">Nesta página</p>
+        <ul className="space-y-2 border-l border-papel-200">
+          {itens.map((x) => (
+            <li key={x.id}>
+              <a
+                href={`#${x.id}`}
+                onClick={(e) => { e.preventDefault(); document.getElementById(x.id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+                className={`-ml-px block border-l-2 pl-3 text-xs ${atual === x.id ? "border-roxo-600 font-semibold text-roxo-700" : "border-transparent text-azul-700 hover:text-azul-950"}`}
+              >
+                {x.texto}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
   );
 }

@@ -1,12 +1,13 @@
 // Renderizador dos blocos de conteúdo das abas do plano (src/conteudo/abas/).
-// Tipos: acompanhe, kpis, titulo, downloads, texto, lista, cartoes, passos, chamada, tabela, barras, abas, sanfona, grade.
+// Tipos: grafico, faixa-vpl, acompanhe, kpis, titulo, downloads, texto, lista, cartoes, passos, chamada, tabela, barras, abas, sanfona, grade.
 // As tabelas e os quadros não são digitados: vêm de src/conteudo/tabelas.json, gerado do TMin por
 // scripts/sincronizar_tabelas.py, e o bloco só aponta o número ("Tabela 9.4").
 import { useState } from "react";
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts";
 import tabelas from "../conteudo/tabelas.json";
 import { Cartao, Reveal, Nota, Sanfona } from "./ui";
-import { Kpi, Pilulas, Dica } from "./graficos";
+import { Kpi, Pilulas, Dica, gradeCartoes } from "./graficos";
+import { GRAFICOS, FaixaVpl } from "./graficosV3";
 import { QRCodeSVG } from "qrcode.react";
 import downloads from "../conteudo/downloads.json";
 import { META, QRCODE } from "../conteudo";
@@ -22,11 +23,21 @@ function Rico({ children }) {
 
 const ehNumero = (s) => /^[-−+]?\d[\d.]*(,\d+)?\s?(%|min|m²|R\$)?$/.test((s ?? "").trim());
 
-function Titulo({ titulo, descricao }) {
-  if (!titulo) return null;
+/* Títulos de seção sem a numeração do trabalho ("5.4 Concorrência e 6.3 Preço" vira "Concorrência e preço");
+   a numeração fica na linha de fonte. */
+export function semNumero(t) {
+  if (!t) return t;
+  let s = t.replace(/^(Apêndice [A-Z]|Quadro \d+):\s*/, "").replace(/\d+(?:\.\d+)+(?: a \d+(?:\.\d+)+)?\s+/g, "").replace(/^\d+\s+/, "").replace(/\s+/g, " ").trim();
+  s = s.replace(/ e ([A-ZÁÉÍÓÚ])(?=[a-záéíóúãõç])/g, (m, c) => " e " + c.toLowerCase());
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function Titulo({ titulo: bruto, descricao }) {
+  if (!bruto) return null;
+  const titulo = semNumero(bruto);
   return (
-    <div id={slug(titulo)} className="mb-4 scroll-mt-24">
-      <h2 className="font-display text-2xl font-bold text-azul-950 sm:text-[1.7rem]">{titulo}</h2>
+    <div id={slug(titulo)} data-indice={titulo} className="mb-4 scroll-mt-24">
+      <h2 className="font-display text-2xl font-bold text-azul-950 sm:text-[1.75rem]">{titulo}</h2>
       {descricao && <p className="mt-1 max-w-3xl text-sm leading-relaxed text-azul-700">{descricao}</p>}
     </div>
   );
@@ -51,7 +62,7 @@ function Notas({ nota, fonte }) {
   if (!itens.length) return null;
   return (
     <div className="no-print relative mt-2 flex flex-wrap items-center gap-1.5" onMouseLeave={() => setAberta(null)}>
-      <span className="mr-0.5 text-[11px] font-semibold tracking-wide text-azul-700 uppercase">Notas</span>
+      <span className="mr-0.5 text-xs font-semibold tracking-wide text-azul-700 uppercase">Notas</span>
       {itens.map((n, i) => (
         <span key={i}>
           <button
@@ -62,7 +73,7 @@ function Notas({ nota, fonte }) {
             onFocus={() => setAberta(i)}
             onBlur={() => setAberta(null)}
             onClick={() => setAberta(aberta === i ? null : i)}
-            className={`flex max-w-[11rem] cursor-pointer items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition-colors ${
+            className={`flex max-w-[11rem] cursor-pointer items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors ${
               aberta === i ? "border-roxo-600 bg-lavanda-100 text-roxo-700" : "border-papel-200 bg-white text-azul-700 hover:border-roxo-600"
             }`}
           >
@@ -77,7 +88,7 @@ function Notas({ nota, fonte }) {
               id={`nota-${i}`}
               className="absolute bottom-full left-0 z-30 mb-2 block w-80 max-w-full rounded-lg border border-papel-200 bg-white p-3 text-xs leading-relaxed font-normal text-azul-900 normal-case"
             >
-              <span className="mb-1 block text-[10px] font-bold tracking-[0.14em] text-roxo-600 uppercase">{n.tipo}</span>
+              <span className="mb-1 block text-xs font-bold tracking-[0.08em] text-roxo-600 uppercase">{n.tipo}</span>
               {n.texto}
             </span>
           )}
@@ -107,8 +118,8 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate }) {
             <span className="text-roxo-600">{id}</span> · {titulo ?? t.titulo}
           </figcaption>
         )}
-        <div className="overflow-x-auto rounded-lg border border-papel-200 bg-white">
-          <table className="w-full text-left text-xs sm:text-[13px]">
+        <div className="overflow-x-auto rounded-xl border border-papel-200 bg-white">
+          <table className="w-full text-left text-xs sm:text-sm">
             <thead className="bg-papel-100 text-azul-900">
               <tr>
                 {t.colunas.map((c, j) => (
@@ -164,7 +175,7 @@ function Barras({ b }) {
   const altura = dados.length * 34 + 16;
   return (
     <Reveal>
-      <Cartao className="p-4 sm:p-5">
+      <Cartao className="p-6">
         {b.titulo && <h3 className="font-display text-lg font-bold text-azul-950">{b.titulo}</h3>}
         {b.descricao && !b.secao && <p className="mt-1 text-xs leading-relaxed text-azul-700 sm:text-sm">{b.descricao}</p>}
         <div className="mt-3" style={{ height: altura }} role="img" aria-label={b.titulo}>
@@ -191,7 +202,7 @@ function Barras({ b }) {
             </BarChart>
           </ResponsiveContainer>
         </div>
-        {b.fonte && <p className="mt-2 text-[11px] leading-snug text-azul-700/80">{b.fonte}</p>}
+        {b.fonte && <p className="mt-2 text-xs leading-snug text-azul-700/80">{b.fonte}</p>}
       </Cartao>
     </Reveal>
   );
@@ -220,8 +231,8 @@ function QrCode() {
 function Lista({ b }) {
   return (
     <Reveal>
-      <Cartao tom="areia" className="p-5 sm:p-6">
-        {b.titulo && <p className="text-xs font-semibold tracking-[0.14em] text-roxo-600 uppercase">{b.titulo}</p>}
+      <Cartao tom="areia" className="p-6">
+        {b.titulo && <p className="text-xs font-semibold tracking-[0.08em] text-roxo-600 uppercase">{b.titulo}</p>}
         <ul className="mt-3 space-y-2.5">
           {b.itens.map((t) => (
             <li key={t} className="flex items-start gap-3 text-sm leading-relaxed text-azul-900">
@@ -240,38 +251,38 @@ function Cartoes({ b }) {
   const grade = { 1: "", 2: "sm:grid-cols-2", 3: "sm:grid-cols-2 lg:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4", 5: "sm:grid-cols-2 lg:grid-cols-5" }[cols];
   const centro = b.centralizar ? "text-center" : "";
   return (
-    <div className={`grid gap-3 ${grade}`}>
+    <div className={`grid gap-4 ${grade}`}>
       {b.itens.map((c, i) => (
         <Reveal key={c.titulo ?? c.rotulo ?? i} delay={i * 50}>
           {c.selo ? (
             /* Cartão com selo: quadrado roxo à esquerda (B1, (i)...), título, linha de fontes,
                texto e etiqueta opcional no canto. */
-            <Cartao className="flex h-full items-stretch gap-4 p-4 sm:p-5">
+            <Cartao className="flex h-full items-stretch gap-4 p-6">
               <span className="flex min-h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-roxo-600 px-1 text-center text-sm font-bold text-on-ink sm:w-24">{c.selo}</span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="font-display text-base leading-snug font-bold text-azul-950 sm:text-lg">{c.titulo}</h3>
                   {c.etiqueta && <span className="shrink-0 text-xs font-semibold text-roxo-700">{c.etiqueta}</span>}
                 </div>
-                {c.subtitulo && <p className="text-[13px] text-azul-700">{c.subtitulo}</p>}
-                {c.texto && <p className="mt-2 text-[13px] leading-relaxed text-azul-900"><Rico>{c.texto}</Rico></p>}
+                {c.subtitulo && <p className="text-sm text-azul-700">{c.subtitulo}</p>}
+                {c.texto && <p className="mt-2 text-sm leading-relaxed text-azul-900"><Rico>{c.texto}</Rico></p>}
               </div>
             </Cartao>
           ) : (
-          <Cartao className={`h-full p-4 sm:p-5 ${centro}`}>
-            {c.rotulo && <span className="rounded bg-lavanda-100 px-2 py-0.5 text-[11px] font-bold tracking-wide text-roxo-700">{c.rotulo}</span>}
+          <Cartao className={`h-full p-6 ${centro}`}>
+            {c.rotulo && <span className="rounded bg-lavanda-100 px-2 py-0.5 text-xs font-bold tracking-wide text-roxo-700">{c.rotulo}</span>}
             {c.titulo && (
               <h3 className={`mt-2 font-display leading-snug font-bold text-azul-950 ${b.centralizar ? "text-3xl sm:text-4xl" : "text-base sm:text-lg"}`}>{c.titulo}</h3>
             )}
-            {c.texto && <p className={`text-azul-800 ${c.titulo || c.rotulo ? `mt-1.5 leading-relaxed ${b.centralizar ? "text-sm" : "text-[13px]"}` : "text-[15px] leading-relaxed sm:text-base"}`}><Rico>{c.texto}</Rico></p>}
-            {c.nota && <p className="mt-1 text-[11px] text-azul-700">{c.nota}</p>}
+            {c.texto && <p className={`text-azul-800 ${c.titulo || c.rotulo ? `mt-1.5 leading-relaxed ${b.centralizar ? "text-sm" : "text-sm"}` : "text-base leading-relaxed sm:text-base"}`}><Rico>{c.texto}</Rico></p>}
+            {c.nota && <p className="mt-1 text-xs text-azul-700">{c.nota}</p>}
             {c.lista && (
               <ul className="mt-3 space-y-2">
                 {c.lista.map((t) => {
                   // Item que começa por "(i)", "(ii)"... usa o próprio numeral como marcador.
                   const m = t.match(/^(\([ivxlc]+\))\s*(.*)$/);
                   return (
-                    <li key={t} className="flex items-start gap-2.5 text-[13px] leading-relaxed text-azul-900">
+                    <li key={t} className="flex items-start gap-2.5 text-sm leading-relaxed text-azul-900">
                       {m ? <span className="shrink-0 font-bold text-roxo-600">{m[1]}</span> : <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-roxo-600" />}
                       <span>{m ? m[2] : t}</span>
                     </li>
@@ -293,13 +304,13 @@ function Passos({ b }) {
     <ol className="space-y-2">
       {b.itens.map((p, i) => (
         <Reveal key={p.titulo} delay={i * 60}>
-          <li className="flex gap-4 rounded-lg border border-papel-200 bg-white p-4">
+          <li className="flex gap-4 rounded-xl border border-papel-200 bg-white p-6">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-roxo-600 text-sm font-bold text-white">
               {i + 1}
             </span>
             <div className="min-w-0">
               <h3 className="font-display text-base font-bold text-azul-950">{p.titulo}</h3>
-              <p className="mt-0.5 text-[13px] leading-relaxed text-azul-800">{p.texto}</p>
+              <p className="mt-0.5 text-sm leading-relaxed text-azul-800">{p.texto}</p>
             </div>
           </li>
         </Reveal>
@@ -336,12 +347,12 @@ function IconeBaixar() {
 }
 
 function BotaoBaixar({ d, destaque }) {
-  const base = "flex h-full items-center gap-2.5 rounded-lg border-[1.5px] px-3 py-2 text-left transition-colors";
+  const base = "flex h-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition-colors";
   const conteudo = (
     <>
       <span className="min-w-0 flex-1">
-        <span className="block text-[13px] leading-snug font-semibold">{d.rotulo}</span>
-        <span className={`block text-[11px] leading-snug ${destaque ? "text-on-ink/80" : "text-azul-700"}`}>
+        <span className="block text-sm leading-snug font-semibold">{d.rotulo}</span>
+        <span className={`block text-xs leading-snug ${destaque ? "text-on-ink/80" : "text-azul-700"}`}>
           {d.arquivo ? `${d.detalhe} · ${d.formato} · ${tamanho(d.tamanho)}` : "Indisponível nesta versão do site"}
         </span>
       </span>
@@ -376,16 +387,16 @@ function Downloads() {
 /* QR code e arquivos para baixar num cartão só (seção Agenda). O QR aparece só em telas grandes;
    no celular o próprio site já está aberto. */
 function ItemBaixar({ d }) {
-  const base = "flex items-center gap-3 rounded-lg border-[1.5px] px-3.5 py-2.5 text-left transition-colors";
+  const base = "flex items-center gap-3 rounded-lg border px-3.5 py-2.5 text-left transition-colors";
   const conteudo = (
     <>
       <span className="min-w-0 flex-1">
-        <span className="block text-[13px] leading-snug font-semibold text-azul-950">{d.rotulo}</span>
-        <span className="block text-[11px] leading-snug text-azul-700">
+        <span className="block text-sm leading-snug font-semibold text-azul-950">{d.rotulo}</span>
+        <span className="block text-xs leading-snug text-azul-700">
           {d.arquivo ? `.${d.formato.toLowerCase()} · ${tamanho(d.tamanho)}` : "Indisponível nesta versão"}
         </span>
       </span>
-      {d.arquivo && <span className="shrink-0 rounded bg-lavanda-100 px-2 py-0.5 text-[11px] font-semibold text-roxo-700">Baixar</span>}
+      {d.arquivo && <span className="shrink-0 rounded bg-lavanda-100 px-2 py-0.5 text-xs font-semibold text-roxo-700">Baixar</span>}
     </>
   );
   if (!d.arquivo) return <span aria-disabled="true" className={`${base} cursor-not-allowed border-papel-200 bg-papel-100 opacity-60`}>{conteudo}</span>;
@@ -399,7 +410,7 @@ function ItemBaixar({ d }) {
 function Acompanhe() {
   return (
     <Reveal>
-      <Cartao className="flex items-center gap-8 p-5 sm:p-6">
+      <Cartao className="flex items-center gap-8 p-6">
         <div className="hidden shrink-0 flex-col items-center gap-3 lg:flex">
           <div className="rounded-lg border-2 border-azul-950 bg-white p-2.5">
             <QRCodeSVG value={META.url} size={104} bgColor="#ffffff" fgColor="#1e1b26" level="M" title="QR code do site da apresentação" />
@@ -424,19 +435,25 @@ export function Bloco({ b }) {
       return <Acompanhe />;
     case "kpis":
       return (
-        <div className={`grid gap-3 ${b.itens.length > 4 || b.itens.length === 3 ? "grid-cols-2 lg:grid-cols-3" : "grid-cols-2 lg:grid-cols-4"}`}>
+        <div className={`grid auto-rows-fr gap-4 ${gradeCartoes(b.itens.length)}`}>
           {b.itens.map((k, i) => (
-            <Reveal key={k.rotulo} delay={i * 40}><Kpi {...k} centralizar={b.centralizar} /></Reveal>
+            <Reveal key={k.rotulo} delay={i * 40} className="h-full"><Kpi {...k} centralizar={b.centralizar} /></Reveal>
           ))}
         </div>
       );
+    case "grafico": {
+      const G = GRAFICOS[b.id];
+      return G ? <G /> : <p className="text-sm text-erro">Gráfico {b.id} não encontrado.</p>;
+    }
+    case "faixa-vpl":
+      return <FaixaVpl b={b} />;
     case "texto":
       return (
         <section>
           <Titulo titulo={b.titulo} descricao={b.descricao} />
           <div className="max-w-3xl space-y-3">
             {b.paragrafos.map((p) => (
-              <p key={p} className="text-[15px] leading-relaxed text-azul-900"><Rico>{p}</Rico></p>
+              <p key={p} className="text-base leading-relaxed text-azul-900"><Rico>{p}</Rico></p>
             ))}
           </div>
           {b.nota && <Nota>{b.nota}</Nota>}
@@ -455,8 +472,8 @@ export function Bloco({ b }) {
         );
       return (
         <Reveal>
-          <div className="rounded-xl border border-lavanda-400 bg-lavanda-100 p-5 sm:p-6">
-            {b.rotulo && <p className="mb-2 text-xs font-semibold tracking-[0.18em] text-roxo-600 uppercase">{b.rotulo}</p>}
+          <div className="rounded-xl border border-lavanda-400 bg-lavanda-100 p-6">
+            {b.rotulo && <p className="mb-2 text-xs font-semibold tracking-[0.08em] text-roxo-600 uppercase">{b.rotulo}</p>}
             <p className="text-base leading-relaxed font-semibold text-roxo-700 sm:text-lg">{b.texto}</p>
           </div>
         </Reveal>
@@ -486,7 +503,7 @@ export function Bloco({ b }) {
           <div className="space-y-2">
             {b.itens.map((s, i) => (
               <Sanfona key={s.titulo} titulo={s.titulo} subtitulo={s.subtitulo} aberto={i === 0 && b.abrirPrimeiro}>
-                <div className="space-y-4 p-4 sm:p-5">{s.blocos.map((x, k) => <Bloco key={k} b={x} />)}</div>
+                <div className="space-y-4 p-6">{s.blocos.map((x, k) => <Bloco key={k} b={x} />)}</div>
               </Sanfona>
             ))}
           </div>

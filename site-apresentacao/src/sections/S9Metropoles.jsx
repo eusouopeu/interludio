@@ -4,6 +4,7 @@ import c from "../conteudo/s8-b1-resultados.json";
 import { achadosMetropoles } from "../conteudo/b1-achados";
 import { TituloSecao, Reveal, Nota } from "../components/ui";
 import { Achados, CartaoGrafico, Dica, Tabela } from "../components/graficos";
+import { CasasPorMetropole, Densidade } from "../components/graficosV3";
 import { COR, eixo, hora, milhar, num, pct, reais } from "../formato";
 
 const T = c.metropoles;
@@ -47,6 +48,7 @@ export default function S9Metropoles() {
       <Achados titulo={T.achados} itens={achadosMetropoles()} />
 
       {/* Daqui para baixo, só no modo completo. */}
+      <div className="space-y-6"><CasasPorMetropole /><Densidade /></div>
       <span data-detalhe hidden />
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <CartaoGrafico titulo={T.casas.titulo} descricao={T.casas.descricao} className="md:col-span-2">

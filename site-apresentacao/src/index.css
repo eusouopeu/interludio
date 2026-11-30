@@ -5,18 +5,19 @@
    variáveis; o resto do site só usa os nomes de token do @theme abaixo. */
 :root,
 :root[data-tema="claro"] {
-  --paper: #f5f5f8;
-  --paper-2: #ecebf2;
+  --paper: #f9fafb;
+  --paper-2: #faf5ff;
+  --fundo: #f3f4f6;
   --card: #ffffff;
-  --ink: #1e1b26;
-  --ink-2: #2d2938;
-  --ink-3: #423e50;
-  --sub: #5b6472;
-  --line: #e3e2e8;
-  --line-strong: #cfcdd8;
-  --caneta: #6d28d9;
-  --caneta-forte: #5b21b6;
-  --caneta-soft: #f0e9fc;
+  --ink: #111018;
+  --ink-2: #27242f;
+  --ink-3: #3f3a4a;
+  --sub: #4b5563;
+  --line: #e5e7eb;
+  --line-strong: #d1d5db;
+  --caneta: #7e22ce;
+  --caneta-forte: #581c87;
+  --caneta-soft: #f3e8ff;
   --ok: #157a45;
   --ok-soft: #e4f2ea;
   --erro: #b23a2f;
@@ -30,34 +31,32 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="claro"]) {
-    --paper: #14181c;
-    --paper-2: #1a1f24;
-    --card: #1d2226;
-    --ink: #e9eae5;
-    --ink-2: #d3d5d0;
-    --ink-3: #b6b9b4;
-    --sub: #98a0a6;
-    --line: #33383d;
-    --line-strong: #454b52;
-    --caneta: #a78bfa;
-    --caneta-forte: #c4b5fd;
-    --caneta-soft: #2a2145;
+    --paper: #110c1a;
+    --paper-2: #170f24;
+    --fundo: #0d0915;
+    --card: #1c1429;
+    --ink: #f5f3f7;
+    --ink-2: #e4e0ea;
+    --ink-3: #c9c3d3;
+    --sub: #9c94aa;
+    --line: #2a2238;
+    --line-strong: #3b3150;
+    --caneta: #c084fc;
+    --caneta-forte: #d8b4fe;
+    --caneta-soft: #3b0764;
     --ok: #4fae7c;
     --ok-soft: #163524;
     --erro: #e2776a;
     --erro-soft: #3a211d;
-    --heat-1: #581c87;
-    --heat-2: #7e22ce;
+    --heat-1: #3b0764;
+    --heat-2: #6b21a8;
     --heat-3: #a855f7;
     --heat-4: #d8b4fe;
-    --on-ink: #14181c;
+    --on-ink: #110c1a;
   }
 }
 :root[data-tema="escuro"] {
-  --paper: #14181c; --paper-2: #1a1f24; --card: #1d2226; --ink: #e9eae5; --ink-2: #d3d5d0; --ink-3: #b6b9b4;
-  --sub: #98a0a6; --line: #33383d; --line-strong: #454b52; --caneta: #a78bfa; --caneta-forte: #c4b5fd;
-  --caneta-soft: #2a2145; --ok: #4fae7c; --ok-soft: #163524; --erro: #e2776a; --erro-soft: #3a211d;
-  --heat-1: #581c87; --heat-2: #7e22ce; --heat-3: #a855f7; --heat-4: #d8b4fe; --on-ink: #14181c;
+  --paper: #110c1a; --paper-2: #170f24; --fundo: #0d0915; --card: #1c1429; --ink: #f5f3f7; --ink-2: #e4e0ea; --ink-3: #c9c3d3; --sub: #9c94aa; --line: #2a2238; --line-strong: #3b3150; --caneta: #c084fc; --caneta-forte: #d8b4fe; --caneta-soft: #3b0764; --ok: #4fae7c; --ok-soft: #163524; --erro: #e2776a; --erro-soft: #3a211d; --heat-1: #3b0764; --heat-2: #6b21a8; --heat-3: #a855f7; --heat-4: #d8b4fe; --on-ink: #110c1a;
 }
 :root { color-scheme: light dark; }
 :root[data-tema="claro"] { color-scheme: light; }
@@ -94,20 +93,21 @@
   --color-erro: var(--erro);
   --color-erro-soft: var(--erro-soft);
   --color-white: var(--card);
+  --color-fundo: var(--fundo);
   --color-on-ink: var(--on-ink);
 
-  /* Lato para títulos e Montserrat para o resto, ambas locais (public/fonts). */
-  --font-display: "Lato", system-ui, -apple-system, sans-serif;
-  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
-  --font-mono: "Montserrat", system-ui, -apple-system, sans-serif;
+  /* Inter em tudo, local (public/fonts), como no white paper e nas telas do Figma (site v3). */
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Inter", system-ui, -apple-system, sans-serif;
 
   --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("/fonts/Montserrat-Variable.woff2") format("woff2"); }
-@font-face { font-family: "Lato"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/Lato-400.woff2") format("woff2"); }
-@font-face { font-family: "Lato"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/Lato-700.woff2") format("woff2"); }
-@font-face { font-family: "Lato"; font-style: normal; font-weight: 900; font-display: swap; src: url("/fonts/Lato-900.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/Inter-400.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/Inter-500.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/Inter-600.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/Inter-700.woff2") format("woff2"); }
 
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(14px); }
@@ -116,11 +116,14 @@
 
 html { scroll-behavior: smooth; }
 
-.font-display { letter-spacing: -0.01em; }
-.font-display.font-semibold { font-weight: 700; }
+.font-display { letter-spacing: -0.02em; }
 
-/* Números alinhados como em tabela (Montserrat tem algarismos tabulares). */
-.tabular-nums { font-variant-numeric: tabular-nums; }
+/* Entrelinha: 1,5 no corpo e 1,15 nos títulos. */
+body { line-height: 1.5; }
+h1, h2, h3, .font-display { line-height: 1.15; }
+
+/* Algarismos tabulares em todo número (o Figma não grava a opção; vale aqui). */
+body { font-variant-numeric: tabular-nums; }
 
 body {
   background-color: var(--paper);
@@ -128,23 +131,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Borda de 1,5 px e nenhuma sombra: elevação só pela borda (padrão dos apps). */
-.border, .border-t, .border-b, .border-l, .border-r { border-width: 1.5px; }
-.border-t { border-width: 1.5px 0 0; }
-.border-b { border-width: 0 0 1.5px; }
-.border-l { border-width: 0 0 0 1.5px; }
-.border-r { border-width: 0 1.5px 0 0; }
+/* Cartões com borda de 1 px e nenhuma sombra: elevação só pela borda e pelo fundo cinza. */
 [class*="shadow"] { box-shadow: none !important; }
 
-/* Papel milimetrado: grade de pontos quase invisível no fundo da área de conteúdo. */
-.papel-milimetrado {
-  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 0);
-  background-size: 22px 22px;
-}
+/* Área de conteúdo em cinza claro, para os cartões brancos se destacarem. */
+.papel-milimetrado { background-color: var(--fundo); }
 
 ::selection { background: var(--heat-1); color: var(--ink); }
 
-:focus-visible { outline: 2px solid var(--caneta); outline-offset: 2px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--caneta); outline-offset: 2px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--caneta) 25%, transparent) !important; }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--paper-2); }

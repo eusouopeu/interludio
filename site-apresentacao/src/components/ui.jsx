@@ -47,8 +47,8 @@ const ICONE_MODO = {
   completo: "M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z",
 };
 
-/* Botão discreto do cabeçalho: alterna entre o modo simples e o completo em todas as abas. */
-function BotaoModo() {
+/* Botão do modo de leitura, no rodapé da barra lateral, ao lado do botão de tema. */
+export function BotaoModo({ className = "" }) {
   const { modo, alternar } = useModo();
   const dica = modo === "simples" ? "Modo simples (slides). Clique para o modo completo" : "Modo completo. Clique para o modo simples (slides)";
   return (
@@ -57,7 +57,7 @@ function BotaoModo() {
       title={dica}
       aria-label={dica}
       aria-pressed={modo === "completo"}
-      className="no-print cursor-pointer rounded-md p-1 text-azul-700/60 transition-colors hover:bg-papel-100 hover:text-roxo-600"
+      className={`no-print cursor-pointer rounded-lg border border-papel-200 bg-white p-2 text-azul-700 transition-colors hover:border-roxo-600 hover:text-roxo-600 ${className}`}
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
         <path d={ICONE_MODO[modo]} />
@@ -66,26 +66,54 @@ function BotaoModo() {
   );
 }
 
-/* Cabeçalho da aba. Número, título e subtítulo vêm de conteudo/abas/<aba>/_aba.yaml (ou de site.json). */
+/* Selo redondo do cabeçalho: o objetivo em roxo; bloco de dados e tempo de leitura em cinza. */
+export function Selo({ children, forte = false }) {
+  return (
+    <span
+      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs whitespace-nowrap ${
+        forte ? "bg-lavanda-100 font-semibold text-roxo-700" : "border border-papel-200 bg-white font-medium text-azul-700"
+      }`}
+    >
+      {children}
+    </span>
+  );
+}
+
+/* Separa o cabeçalho da aba em selo e subtítulo: "Objetivo (iv): salão..." vira o selo "Objetivo (iv)"
+   e o subtítulo "Salão..."; "B1: estatística..." vira o selo "B1". */
+export function partesCabecalho(s) {
+  const cab = s.subtituloLongo ?? s.subtitulo ?? "";
+  const m = cab.match(/^((?:Objetivos?) \([ivx]+\)(?: e \([ivx]+\))?|B\d(?: e B\d)?):\s*(.*)$/);
+  const selos = [];
+  let sub = cab;
+  if (m) {
+    selos.push({ texto: m[1], forte: true });
+    sub = m[2].charAt(0).toUpperCase() + m[2].slice(1);
+  } else if (s.grupo !== "Plano" && s.capitulo) {
+    selos.push({ texto: s.capitulo.replace(/^Dados dos blocos /, "Blocos ").replace(/^Auditoria dos blocos /, "Auditoria · "), forte: true });
+  }
+  if (s.tempo && s.tempo !== "apoio") selos.push({ texto: `Leitura de ${s.tempo}`, forte: false });
+  return { selos, sub };
+}
+
+/* Cabeçalho da aba: selos, título com o número em roxo e subtítulo. Vem de conteudo/abas/<aba>/_aba.yaml
+   (ou de site.json). */
 export function TituloSecao({ id }) {
   const s = ABAS.find((x) => x.id === id);
   if (!s) return null;
-  const total = ABAS.length;
+  const { selos, sub } = partesCabecalho(s);
   return (
-    <header className="mb-8 sm:mb-10">
-      <div className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.14em] text-azul-700 uppercase">
-        <span className="text-roxo-600">
-          {String(s.n).padStart(2, "0")}
-          <span className="text-azul-700/50"> / {String(total).padStart(2, "0")}</span>
-        </span>
-        <span className="h-px flex-1 bg-papel-200" />
-        <BotaoModo />
-        <span>{s.grupo}</span>
-        {s.tempo && <span className="rounded bg-lavanda-100 px-2 py-0.5 text-roxo-700">{s.tempo}</span>}
-      </div>
-      <h1 className="mt-4 font-display text-4xl leading-[1.05] font-bold text-azul-950 sm:text-5xl">{s.titulo}</h1>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-azul-700 sm:text-base">{s.subtituloLongo ?? s.subtitulo}</p>
-      {s.capitulo && <p className="mt-2 text-xs font-medium text-azul-700/80">{s.capitulo}</p>}
+    <header className="mb-12">
+      {selos.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2">
+          {selos.map((x) => <Selo key={x.texto} forte={x.forte}>{x.texto}</Selo>)}
+        </div>
+      )}
+      <h1 className="mt-2 font-display text-[2rem] font-bold text-azul-950 sm:text-4xl">
+        {s.rotulo !== "--" && <span className="text-roxo-600">{s.rotulo}&nbsp;&nbsp;</span>}
+        {s.titulo}
+      </h1>
+      {sub && <p className="mt-2 max-w-3xl text-base text-azul-700">{sub}</p>}
     </header>
   );
 }
@@ -98,7 +126,7 @@ export function Cartao({ children, className = "", tom = "claro" }) {
     brasa: "bg-roxo-600 border-roxo-700 text-on-ink",
   };
   return (
-    <div className={`rounded-lg border ${tons[tom]} ${className}`}>
+    <div className={`rounded-xl border ${tons[tom]} ${className}`}>
       {children}
     </div>
   );
@@ -166,7 +194,7 @@ export function Sanfona({ titulo, subtitulo, children, aberto = false, cor, corT
   const tinta = cor ? corTexto : "var(--color-azul-950)";
 
   return (
-    <div className="overflow-hidden rounded-lg border border-papel-200 bg-white">
+    <div className="overflow-hidden rounded-xl border border-papel-200 bg-white">
       <button
         onClick={() => setAtivo((v) => !v)}
         aria-expanded={ativo}
@@ -174,7 +202,7 @@ export function Sanfona({ titulo, subtitulo, children, aberto = false, cor, corT
         style={{ backgroundColor: fundo }}
       >
         <span className="min-w-0">
-          <span className="block font-display text-xl leading-tight font-semibold" style={{ color: tinta }}>
+          <span className="block font-display text-lg font-semibold" style={{ color: tinta }}>
             {titulo}
           </span>
           {subtitulo && (

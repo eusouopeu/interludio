@@ -1,0 +1,619 @@
+// Gráficos das telas "site v3" do Figma: barras e pontos em HTML e CSS, com controle e dica ao passar o mouse.
+// As séries vêm de src/conteudo/graficos-v3.json; cada gráfico traz a fonte na última linha.
+import { useRef, useState } from "react";
+import G from "../conteudo/graficos-v3.json";
+import { CartaoGrafico, CaixaDica, Pilulas, ValorGrande } from "./graficos";
+import { Reveal } from "./ui";
+import { Icone } from "../icones";
+
+const fmt = (v, d = 0) => Number(v).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+const C = {
+  caneta: "var(--caneta)", forte: "var(--caneta-forte)", soft: "var(--caneta-soft)", linha: "var(--line)", forteLinha: "var(--line-strong)",
+  h1: "var(--heat-1)", h2: "var(--heat-2)", h3: "var(--heat-3)", h4: "var(--heat-4)", ok: "var(--ok)", erro: "var(--erro)", sub: "var(--sub)",
+};
+const COR_REGIAO = { Sudeste: C.h3, Sul: C.h2, "Centro-Oeste": C.h1, Nordeste: C.forte, Norte: C.forteLinha };
+
+/* Dica que segue o elemento sob o mouse (ou o foco), dentro do cartão. */
+function useDica() {
+  const caixa = useRef(null);
+  const [dica, setDica] = useState(null);
+  const mostrar = (linhas) => ({
+    onMouseEnter: (e) => abrir(e.currentTarget, linhas),
+    onFocus: (e) => abrir(e.currentTarget, linhas),
+    onMouseLeave: () => setDica(null),
+    onBlur: () => setDica(null),
+    tabIndex: 0,
+  });
+  const abrir = (el, linhas) => {
+    const a = el.getBoundingClientRect();
+    const b = caixa.current.getBoundingClientRect();
+    setDica({ x: Math.max(90, Math.min(a.left - b.left + a.width / 2, b.width - 90)), y: a.top - b.top, linhas });
+  };
+  const camada = dica && (
+    <CaixaDica
+      linhas={dica.linhas}
+      className="absolute w-max max-w-64 -translate-x-1/2 -translate-y-full"
+      style={{ left: dica.x, top: dica.y - 6 }}
+    />
+  );
+  return { caixa, mostrar, camada };
+}
+
+const Area = ({ dica, children, className = "" }) => (
+  <div ref={dica.caixa} className={`relative ${className}`}>
+    {children}
+    {dica.camada}
+  </div>
+);
+
+/* ── A1 ─────────────────────────────────────────────── */
+
+const DIAS = [["seg", "Seg", "segunda"], ["ter", "Ter", "terca"], ["qua", "Qua", "quarta"], ["qui", "Qui", "quinta"], ["sex", "Sex", "sexta"], ["sab", "Sáb", "sabado"], ["dom", "Dom", "domingo"]];
+const NOME_DIA = { seg: "Segunda", ter: "Terça", qua: "Quarta", qui: "Quinta", sex: "Sexta", sab: "Sábado", dom: "Domingo" };
+
+export function MapaCalor() {
+  const [modo, setModo] = useState("casas");
+  const d = useDica();
+  const horas = G.horasCalor;
+  const corCasas = (n) => (n === 0 ? C.linha : n <= 15 ? C.h1 : n <= 30 ? C.h2 : n <= 45 ? C.h3 : C.h4);
+  const corMov = (v) => (v == null ? C.linha : v < 25 ? C.h1 : v < 50 ? C.h2 : v < 75 ? C.h3 : C.h4);
+  const legenda = modo === "casas"
+    ? [[C.linha, "nenhuma"], [C.h1, "1 a 15 casas"], [C.h2, "16 a 30"], [C.h3, "31 a 45"], [C.h4, "46 a 63"]]
+    : [[C.linha, "sem dado"], [C.h1, "índice abaixo de 25"], [C.h2, "25 a 49"], [C.h3, "50 a 74"], [C.h4, "75 a 100"]];
+  return (
+    <CartaoGrafico
+      titulo="Às 18h de quinta e sexta, 61 das 63 casas estão abertas"
+      descricao={modo === "casas" ? "Casas abertas em cada dia e hora, das 10h à meia-noite, entre as 63 casas" : "Índice de movimento do Google (0 a 100), mediana dos concorrentes, em cada dia e hora"}
+      controle={<Pilulas opcoes={[{ id: "casas", rotulo: "Casas abertas" }, { id: "mov", rotulo: "Movimento no Google" }]} valor={modo} aoMudar={setModo} rotulo="Medida do mapa de calor" />}
+      legenda={legenda}
+      fonte={modo === "casas" ? "Fonte: Bloco B1 (horários de funcionamento no Google Maps, 63 casas); B1_abertos_por_hora.csv." : "Fonte: Bloco B1 (horários de pico do Google Maps); B1_curva_pico_concorrentes.csv."}
+    >
+      <Area dica={d} className="overflow-x-auto">
+        <div className="grid min-w-[36rem] gap-1" style={{ gridTemplateColumns: `2.5rem repeat(${horas.length}, minmax(0, 1fr))` }}>
+          {DIAS.map(([k, rot, longo]) => (
+            <div key={k} className="contents">
+              <span className="self-center text-xs text-azul-700">{rot}</span>
+              {horas.map((h, i) => {
+                const casas = G.calor[k][i];
+                const mov = G.curva[longo]?.[h];
+                const hh = `${h % 24}h`;
+                const linhas = modo === "casas" ? [`${NOME_DIA[k]}, ${hh}`, `${casas} de 63 casas abertas`] : [`${NOME_DIA[k]}, ${hh}`, mov == null ? "sem dado de movimento" : `índice ${fmt(mov)}`];
+                return (
+                  <span key={h} {...d.mostrar(linhas)} className="h-7 rounded outline-offset-1 hover:outline-2 hover:outline-azul-950" style={{ background: modo === "casas" ? corCasas(casas) : corMov(mov) }} aria-label={linhas.join(": ")} />
+                );
+              })}
+            </div>
+          ))}
+          <span />
+          {horas.map((h) => <span key={h} className="text-center text-xs text-azul-700">{h % 24}h</span>)}
+        </div>
+      </Area>
+    </CartaoGrafico>
+  );
+}
+
+function Colunas({ dados, altura = 180, cor, rotulo, valor, abaixo, dica, marcar, linhas }) {
+  const max = Math.max(...dados.map(valor));
+  return (
+    <Area dica={dica}>
+      <div className="flex items-end gap-2" style={{ height: altura + 24 }}>
+        {dados.map((x) => (
+          <div key={rotulo(x)} className="flex min-w-0 flex-1 flex-col items-center justify-end gap-1">
+            <span className={`text-xs tabular-nums ${marcar?.(x) ? "font-semibold text-azul-950" : "text-azul-700"}`}>{fmt(valor(x))}</span>
+            <span {...dica.mostrar(linhas(x))} className="w-full rounded-t-md" style={{ height: Math.max(2, (valor(x) / max) * altura), background: cor(x) }} aria-label={linhas(x).join(": ")} />
+          </div>
+        ))}
+      </div>
+      <div className="mt-2 flex gap-2">
+        {dados.map((x) => (
+          <div key={rotulo(x)} className="min-w-0 flex-1 text-center">
+            <p className="text-xs leading-tight text-azul-700">{rotulo(x)}</p>
+            {abaixo && <p className="text-xs text-azul-700/80">{abaixo(x)}</p>}
+          </div>
+        ))}
+      </div>
+    </Area>
+  );
+}
+
+export function DiasFuncionamento() {
+  const d = useDica();
+  const linhas = (x) => [x.dia, `${x.casas} de 63 casas abertas (${fmt((x.casas / 63) * 100, 1)}%)`];
+  const plano = new Set(["Ter", "Qua", "Qui", "Sex", "Sáb"]);
+  return (
+    <CartaoGrafico
+      titulo="Sexta é o único dia em que todas as 63 abrem; segunda, só 17"
+      descricao="Casas abertas em cada dia da semana, entre 63; em roxo, os dias do plano (terça a sábado)"
+      fonte="Fonte: Bloco B1 (horários do Google Maps); B1_dias_abertos.csv."
+    >
+      <Colunas linhas={linhas} dados={G.dias} dica={d} rotulo={(x) => x.dia} valor={(x) => x.casas} cor={(x) => (plano.has(x.dia) ? C.caneta : C.h1)} abaixo={(x) => `${fmt((x.casas / 63) * 100, 1)}%`} />
+    </CartaoGrafico>
+  );
+}
+
+export function Seguidores() {
+  const d = useDica();
+  const linhas = (x) => [`${x.faixa} mil seguidores`, `${x.casas} casas`];
+  const max = Math.max(...G.seguidores.map((x) => x.casas));
+  return (
+    <CartaoGrafico
+      titulo="Metade das casas tem até 15 mil seguidores"
+      descricao="Seguidores no Instagram por luderia (número de casas por faixa, em mil)"
+      fonte="Fonte: B1 (Instagram), 61 perfis com seguidores coletados; B1_seguidores_histograma.csv."
+    >
+      <Colunas linhas={linhas} dados={G.seguidores} dica={d} altura={140} rotulo={(x) => x.faixa} valor={(x) => x.casas} cor={(x) => (x.casas === max ? C.caneta : C.h2)} />
+    </CartaoGrafico>
+  );
+}
+
+/* ── Barras horizontais genéricas ─────────────────── */
+
+function Linhas({ itens, dica, max, largura = "9rem", direita }) {
+  return (
+    <Area dica={dica}>
+      <div className="space-y-1.5">
+        {itens.map((x) => (
+          <div key={x.rotulo} className={`flex items-center gap-3 rounded-md ${x.destaque ? "bg-lavanda-100" : ""}`}>
+            <span className={`w-24 shrink-0 truncate px-1 text-xs sm:w-(--l) ${x.destaque ? "font-semibold text-roxo-700" : "text-azul-900"}`} style={{ "--l": largura }}>{x.rotulo}</span>
+            <span className="relative h-4 flex-1">
+              <span {...dica.mostrar(x.dica)} className="absolute inset-y-0 left-0 rounded" style={{ width: `${Math.max(0.5, (x.valor / max) * 100)}%`, background: x.cor }} aria-label={x.dica.join(": ")} />
+            </span>
+            <span className="shrink-0 text-right text-xs whitespace-nowrap text-azul-700 tabular-nums sm:w-24">{direita(x)}</span>
+          </div>
+        ))}
+      </div>
+    </Area>
+  );
+}
+
+/* ── A2 ─────────────────────────────────────────────── */
+
+export function CasasPorMetropole() {
+  const [modo, setModo] = useState("casas");
+  const d = useDica();
+  const itens = G.metropoles.map((m) => ({
+    rotulo: m.metropole, valor: m.casas, cor: COR_REGIAO[m.regiao], destaque: m.metropole === "Salvador",
+    dica: [m.metropole, `${m.casas} ${m.casas === 1 ? "casa" : "casas"} · ${fmt((m.casas / 63) * 100, 1)}% · ${m.regiao}`],
+  }));
+  return (
+    <CartaoGrafico
+      titulo="São Paulo tem 23 das 63 casas; Salvador, uma"
+      descricao="Luderias por metrópole, na cor da região"
+      controle={<Pilulas opcoes={[{ id: "casas", rotulo: "Casas" }, { id: "pct", rotulo: "% do total" }]} valor={modo} aoMudar={setModo} rotulo="Unidade" />}
+      legenda={Object.entries(COR_REGIAO).map(([r, c]) => [c, r])}
+      fonte="Fonte: Bloco B1 (endereço no Google Maps); B1_casas_metro.csv."
+    >
+      <Linhas itens={itens} dica={d} max={23} direita={(x) => (modo === "casas" ? fmt(x.valor) : `${fmt((x.valor / 63) * 100, 1)}%`)} />
+    </CartaoGrafico>
+  );
+}
+
+export function Densidade() {
+  const d = useDica();
+  const itens = [...G.densidade].reverse().map((m) => ({
+    rotulo: m.metropole, valor: m.densidade, cor: m.metropole === "Salvador" ? C.caneta : C.h1, destaque: m.metropole === "Salvador",
+    dica: [m.metropole, `${fmt(m.densidade, 3)} casa por 100 mil habitantes`],
+  }));
+  return (
+    <CartaoGrafico
+      titulo="Salvador tem a terceira menor densidade: 0,028 casa por 100 mil habitantes"
+      descricao="Luderias por 100 mil habitantes da região metropolitana; Salvador em destaque"
+      fonte="Fonte: Bloco B1; população: IBGE, estimativa de 2026 por região metropolitana (B1_densidade_rm.csv)."
+    >
+      <Linhas itens={itens} dica={d} max={0.2} direita={(x) => fmt(x.valor, 3)} />
+    </CartaoGrafico>
+  );
+}
+
+/* ── A3 ─────────────────────────────────────────────── */
+
+export function ParticipacaoRegioes() {
+  const d = useDica();
+  const total = G.regioes.reduce((s, r) => s + r.casas, 0);
+  return (
+    <CartaoGrafico
+      titulo="O Sudeste reúne 63,5% das casas; o Nordeste, 6,3%"
+      descricao="Participação de cada região no total de luderias"
+      legenda={G.regioes.map((r) => [COR_REGIAO[r.regiao], `${r.regiao} · ${r.casas} (${fmt((r.casas / total) * 100, 1)}%)`])}
+      fonte="Fonte: Bloco B1 (região da capital da metrópole, IBGE); B1_casas_metro.csv."
+    >
+      <Area dica={d}>
+        <div className="flex h-12 overflow-hidden rounded-lg">
+          {G.regioes.map((r) => {
+            const p = (r.casas / total) * 100;
+            const linhas = [r.regiao, `${r.casas} ${r.casas === 1 ? "casa" : "casas"} · ${fmt(p, 1)}%${r.regiao === "Nordeste" ? " · entre elas a São Jogue" : ""}`];
+            return (
+              <span key={r.regiao} {...d.mostrar(linhas)} className="flex items-center justify-center border-r-2 border-white text-xs font-semibold last:border-r-0" style={{ width: `${p}%`, background: COR_REGIAO[r.regiao], color: ["Nordeste", "Sudeste"].includes(r.regiao) ? "var(--on-ink)" : "var(--ink)" }} aria-label={linhas.join(": ")}>
+                {p >= 6 ? `${fmt(p, 1)}%` : ""}
+              </span>
+            );
+          })}
+        </div>
+      </Area>
+    </CartaoGrafico>
+  );
+}
+
+export function NotaPorRegiao() {
+  const d = useDica();
+  const x = (v) => `${((v - 4) / 1) * 100}%`;
+  return (
+    <CartaoGrafico
+      titulo="A nota mediana fica entre 4,7 e 4,8 em todas as regiões"
+      descricao="Cada ponto é uma casa; o traço escuro marca a mediana da região"
+      fonte="Fonte: Bloco B1 (nota média no Google Maps, 63 casas); B1_nota_regiao.csv."
+    >
+      <Area dica={d}>
+        <div className="space-y-3">
+          {Object.entries(G.notas).sort((a, b) => b[1].n - a[1].n).map(([reg, v]) => (
+            <div key={reg} className="flex items-center gap-3">
+              <span className="w-24 shrink-0 text-xs text-azul-900">{reg}</span>
+              <span className="relative h-6 flex-1 rounded bg-papel-50">
+                {v.notas.map((n, i) => {
+                  const iguais = v.notas.slice(0, i).filter((m) => m === n).length;
+                  return <span key={i} className="absolute h-2.5 w-2.5 -translate-x-1/2 rounded-full opacity-80" style={{ left: x(n), top: 2 + (iguais % 3) * 6, background: COR_REGIAO[reg] }} />;
+                })}
+                <span {...d.mostrar([reg, `mediana ${fmt(v.mediana, 1)} · ${v.n} ${v.n === 1 ? "casa" : "casas"}`])} className="absolute -top-1 h-8 w-1 -translate-x-1/2 rounded bg-azul-950" style={{ left: x(v.mediana) }} aria-label={`${reg}: mediana ${fmt(v.mediana, 1)}`} />
+              </span>
+              <span className="w-16 shrink-0 text-right text-xs text-azul-700 tabular-nums">{v.n} {v.n === 1 ? "casa" : "casas"}</span>
+            </div>
+          ))}
+          <div className="flex gap-3">
+            <span className="w-24 shrink-0" />
+            <span className="flex flex-1 justify-between text-xs text-azul-700">{[4, 4.2, 4.4, 4.6, 4.8, 5].map((t) => <span key={t}>{fmt(t, 1)}</span>)}</span>
+            <span className="w-16 shrink-0" />
+          </div>
+        </div>
+      </Area>
+    </CartaoGrafico>
+  );
+}
+
+/* ── A4 ─────────────────────────────────────────────── */
+
+export function ElogiosCriticas() {
+  const [modo, setModo] = useState("todos");
+  const d = useDica();
+  const ordem = { todos: (t) => t.elogios + t.criticas, elogios: (t) => t.elogios, criticas: (t) => t.criticas }[modo];
+  const temas = [...G.temas].sort((a, b) => ordem(b) - ordem(a)).slice(0, 12);
+  const max = Math.max(...G.temas.map((t) => Math.max(t.elogios, t.criticas)));
+  const linhas = (t) => [cap(t.tema), `${fmt(t.elogios)} elogios · ${fmt(t.criticas)} críticas`, `${fmt(((t.elogios + t.criticas) / 1628) * 100, 1)}% dos comentários`];
+  return (
+    <CartaoGrafico
+      titulo="Atendimento aparece em 55,6% dos comentários, quase sempre como elogio"
+      descricao="Comentários com cada tema, entre 1.628; à esquerda as críticas, à direita os elogios"
+      controle={<Pilulas opcoes={[{ id: "todos", rotulo: "Todos" }, { id: "elogios", rotulo: "Elogios" }, { id: "criticas", rotulo: "Críticas" }]} valor={modo} aoMudar={setModo} rotulo="Ordem dos temas" />}
+      legenda={[[C.erro, "Críticas"], [C.caneta, "Elogios"]]}
+      fonte="Fonte: Bloco B2 (1.628 avaliações com texto, análise de conteúdo de Bardin); B2_temas_frequencia.csv. Doze temas mais citados de 22."
+    >
+      <Area dica={d} className="overflow-x-auto">
+        <div className="min-w-[34rem] space-y-1.5">
+          {temas.map((t) => (
+            <div key={t.tema} {...d.mostrar(linhas(t))} className="grid items-center gap-2 rounded-md hover:bg-papel-50" style={{ gridTemplateColumns: "11rem 1fr 1fr" }}>
+              <span className="truncate text-xs text-azul-900">{cap(t.tema)}</span>
+              <span className="flex items-center justify-end gap-1.5">
+                <span className="text-xs text-azul-700 tabular-nums">{fmt(t.criticas)}</span>
+                <span className="h-4 rounded-l" style={{ width: `${(t.criticas / max) * 100}%`, background: C.erro, opacity: modo === "elogios" ? 0.35 : 1 }} />
+              </span>
+              <span className="flex items-center gap-1.5 border-l border-azul-950/40">
+                <span className="h-4 rounded-r" style={{ width: `${(t.elogios / max) * 100}%`, background: C.caneta, opacity: modo === "criticas" ? 0.35 : 1 }} />
+                <span className="text-xs text-azul-700 tabular-nums">{fmt(t.elogios)}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </Area>
+    </CartaoGrafico>
+  );
+}
+
+export function TemasCriticas() {
+  const d = useDica();
+  const temas = G.temas.filter((t) => t.criticas > t.elogios).sort((a, b) => b.criticas - a.criticas);
+  const max = Math.max(...temas.map((t) => t.criticas));
+  return (
+    <CartaoGrafico
+      titulo="Regras da casa e preço do cardápio recebem mais críticas que elogios"
+      descricao="Temas em que há mais comentários negativos que positivos"
+      legenda={[[C.erro, "Críticas"], [C.h2, "Elogios"]]}
+      fonte="Fonte: Bloco B2; B2_temas_frequencia.csv."
+    >
+      <Area dica={d}>
+        <div className="space-y-3">
+          {temas.map((t) => (
+            <div key={t.tema} {...d.mostrar([cap(t.tema), `${t.criticas} críticas · ${t.elogios} elogios`])}>
+              <p className="mb-1 text-xs font-semibold text-azul-900">{cap(t.tema)}</p>
+              {[["criticas", C.erro, "críticas"], ["elogios", C.h2, "elogios"]].map(([k, cor, nome]) => (
+                <div key={k} className="mb-1 flex items-center gap-2">
+                  <span className="h-3 rounded" style={{ width: `${(t[k] / max) * 80}%`, background: cor }} />
+                  <span className="text-xs text-azul-700 tabular-nums">{t[k]} {nome}</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </Area>
+    </CartaoGrafico>
+  );
+}
+
+/* ── A5 ─────────────────────────────────────────────── */
+
+export function AmostrasAuditoria() {
+  const [modo, setModo] = useState("limite");
+  const d = useDica();
+  const cumpre = G.auditoria.filter((a) => a.limite <= 5).length;
+  const maxN = Math.max(...G.auditoria.map((a) => a.conferidos));
+  return (
+    <CartaoGrafico
+      titulo={`${cumpre === 5 ? "Cinco" : fmt(cumpre)} conjuntos cumprem o limite de 5%; ${G.auditoria.length - cumpre === 4 ? "quatro" : fmt(G.auditoria.length - cumpre)} precisam de amostra maior`}
+      descricao="Itens conferidos e limite superior de erro (Wilson, 95%) com zero erros encontrados"
+      controle={<Pilulas opcoes={[{ id: "itens", rotulo: "Itens conferidos" }, { id: "limite", rotulo: "Limite de erro" }]} valor={modo} aoMudar={setModo} rotulo="Medida" />}
+      legenda={[[C.caneta, "limite até 5%: cumpre o critério"], [C.erro, "acima de 5%: amostra pequena demais para o critério"]]}
+      fonte="Fonte: registros de auditoria dos scripts (auditoria_registro.csv de cada bloco, versões de 15 a 18/11/2026)."
+    >
+      <Area dica={d}>
+        <div className="space-y-1.5">
+          {G.auditoria.map((a) => {
+            const ok = a.limite <= 5;
+            const linhas = [a.conjunto, `${fmt(a.conferidos)} de ${fmt(a.total)} conferidos`, `com zero erros, o erro pode chegar a ${fmt(a.limite, 1)}%`];
+            const w = modo === "limite" ? (a.limite / 25) * 100 : (a.conferidos / maxN) * 100;
+            return (
+              <div key={a.conjunto} className="flex items-center gap-3">
+                <span className="w-24 shrink-0 sm:w-44 truncate text-xs text-azul-900">{a.conjunto}</span>
+                <span className="relative h-4 flex-1">
+                  {modo === "limite" && <span className="absolute -inset-y-1 w-px bg-azul-950/60" style={{ left: "20%" }} />}
+                  <span {...d.mostrar(linhas)} className="absolute inset-y-0 left-0 rounded" style={{ width: `${w}%`, background: ok ? C.caneta : C.erro }} aria-label={linhas.join(": ")} />
+                </span>
+                <span className="w-20 shrink-0 text-right text-xs text-azul-700 tabular-nums sm:w-28">{modo === "limite" ? `≤ ${fmt(a.limite, 1)}%` : `${fmt(a.conferidos)} de ${fmt(a.total)}`}</span>
+              </div>
+            );
+          })}
+          {modo === "limite" && (
+            <div className="flex gap-3"><span className="w-24 shrink-0 sm:w-44" /><span className="relative h-4 flex-1 text-xs text-azul-700"><span className="absolute -translate-x-1/2" style={{ left: "20%" }}>5%</span></span><span className="w-20 shrink-0 sm:w-28" /></div>
+          )}
+        </div>
+      </Area>
+    </CartaoGrafico>
+  );
+}
+
+/* ── 05 ─────────────────────────────────────────────── */
+
+function VerTodos({ aberto, alternar, rotulo }) {
+  return (
+    <button onClick={alternar} aria-expanded={aberto} className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-lavanda-100 px-3 py-2 text-xs font-semibold text-roxo-700 hover:bg-lavanda-200">
+      {aberto ? "Mostrar só os 10 primeiros" : rotulo}
+      <Icone nome="ChevronDown" className={`h-3.5 w-3.5 transition-transform ${aberto ? "rotate-180" : ""}`} />
+    </button>
+  );
+}
+
+function Eixo({ ticks, fmtTick, direita = "sm:w-28" }) {
+  const max = ticks[ticks.length - 1];
+  return (
+    <div className="mt-2 flex gap-3">
+      <span className="w-24 shrink-0 sm:w-40" />
+      <span className="relative h-4 flex-1 text-xs text-azul-700">
+        {ticks.map((t) => <span key={t} className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${(t / max) * 100}%` }}>{fmtTick(t)}</span>)}
+      </span>
+      <span className={`hidden shrink-0 sm:block ${direita}`} />
+    </div>
+  );
+}
+
+export function TaxaEntrada() {
+  const [modo, setModo] = useState("ambos");
+  const [todos, setTodos] = useState(false);
+  const d = useDica();
+  const lista = todos ? G.entrada : G.entrada.slice(0, 10);
+  const pos = (v) => `${(v / 50) * 100}%`;
+  const reais = (r) => (r[0] === r[1] ? `R$ ${fmt(r[0], 2)}` : `R$ ${fmt(r[0], 2)} a R$ ${fmt(r[1], 2)}`);
+  const Faixa = ({ r, cor, y }) => (
+    <>
+      {r[0] !== r[1] && <span className="absolute h-1 -translate-y-1/2 rounded" style={{ left: pos(r[0]), width: `${((r[1] - r[0]) / 50) * 100}%`, top: y, background: cor }} />}
+      {[...new Set(r)].map((v) => <span key={v} className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ left: pos(v), top: y, background: cor }} />)}
+    </>
+  );
+  return (
+    <CartaoGrafico
+      titulo="A São Jogue cobra R$ 22,00 no dia útil e R$ 28,00 no fim de semana"
+      descricao="Taxa por pessoa em dia útil e no fim de semana, em R$; faixa quando o valor varia"
+      controle={<Pilulas opcoes={[{ id: "ambos", rotulo: "Os dois" }, { id: "util", rotulo: "Dia útil" }, { id: "fds", rotulo: "Fim de semana" }]} valor={modo} aoMudar={setModo} rotulo="Dias" />}
+      legenda={[[C.h2, "Dia útil"], [C.forte, "Fim de semana"]]}
+      fonte="Fonte: Bloco B1 (cardápio, rede social, site ou imprensa); B1_taxa_entrada_concorrentes.csv. 34 registros; duas casas não cobram."
+    >
+      <Area dica={d}>
+        <div className="space-y-1">
+          {lista.map((x) => {
+            const sj = x.casa.startsWith("São Jogue");
+            const linhas = [x.casa, `${reais(x.util)} no dia útil · ${reais(x.fds)} no fim de semana`];
+            return (
+              <div key={x.casa} {...d.mostrar(linhas)} className={`flex items-center gap-3 rounded-md ${sj ? "bg-lavanda-100" : "hover:bg-papel-50"}`}>
+                <span className={`w-24 shrink-0 truncate px-1 sm:w-40 text-xs ${sj ? "font-semibold text-roxo-700" : "text-azul-900"}`}>{x.casa}</span>
+                <span className="relative h-5 flex-1 border-b border-dotted border-papel-200">
+                  {modo !== "fds" && <Faixa r={x.util} cor={C.h2} y="50%" />}
+                  {modo !== "util" && <Faixa r={x.fds} cor={C.forte} y="50%" />}
+                </span>
+                <span className="hidden w-28 shrink-0 truncate text-xs text-azul-700 sm:block">{x.metropole}</span>
+              </div>
+            );
+          })}
+        </div>
+      </Area>
+      <VerTodos aberto={todos} alternar={() => setTodos((v) => !v)} rotulo={`Ver os ${G.entrada.length} concorrentes`} />
+      <Eixo ticks={[0, 10, 20, 30, 40, 50]} fmtTick={(t) => `R$ ${t}`} />
+    </CartaoGrafico>
+  );
+}
+
+export function AluguelBairro() {
+  const [todos, setTodos] = useState(false);
+  const d = useDica();
+  const lista = todos ? G.aluguel : G.aluguel.slice(0, 10);
+  const pos = (v) => (v / 110) * 100;
+  return (
+    <CartaoGrafico
+      titulo="Itaigara e Caminho das Árvores têm o m² mais caro, acima de R$ 73"
+      descricao="Aluguel pedido de lojas e pontos em Salvador, R$ por m² ao mês: mediana (ponto) e faixa entre o 1º e o 3º quartil"
+      fonte="Fonte: Bloco B5 (anúncios na OLX, no ZAP e no Viva Real, novembro de 2026), bairros com amostra suficiente."
+    >
+      <Area dica={d}>
+        <div className="space-y-1">
+          {lista.map((x) => {
+            const linhas = [`${x.bairro} · ${x.anuncios} anúncios`, `mediana de R$ ${fmt(x.mediana, 2)}/m²`, `metade entre R$ ${fmt(x.p25, 2)} e R$ ${fmt(x.p75, 2)}`];
+            return (
+              <div key={x.bairro} {...d.mostrar(linhas)} className="flex items-center gap-3 rounded-md hover:bg-papel-50">
+                <span className="w-24 shrink-0 truncate px-1 sm:w-40 text-xs text-azul-900">{x.bairro}</span>
+                <span className="relative h-5 flex-1">
+                  <span className="absolute top-1/2 h-2 -translate-y-1/2 rounded bg-lavanda-200" style={{ left: `${pos(x.p25)}%`, width: `${pos(x.p75) - pos(x.p25)}%` }} />
+                  <span className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-roxo-600" style={{ left: `${pos(x.mediana)}%` }} />
+                </span>
+                <span className="hidden w-36 shrink-0 text-xs text-azul-700 tabular-nums sm:block">R$ {fmt(x.mediana, 2)} · {x.anuncios} anúncios</span>
+              </div>
+            );
+          })}
+        </div>
+      </Area>
+      <VerTodos aberto={todos} alternar={() => setTodos((v) => !v)} rotulo={`Ver os ${G.aluguel.length} bairros`} />
+      <Eixo ticks={[0, 20, 40, 60, 80, 100]} fmtTick={(t) => `R$ ${t}`} direita="sm:w-36" />
+    </CartaoGrafico>
+  );
+}
+
+/* ── 07 ─────────────────────────────────────────────── */
+
+export function MovimentoHora() {
+  const [dia, setDia] = useState("sabado");
+  const d = useDica();
+  const nomes = { terca: "Ter", quarta: "Qua", quinta: "Qui", sexta: "Sex", sabado: "Sáb", domingo: "Dom" };
+  const longos = { terca: "Terça", quarta: "Quarta", quinta: "Quinta", sexta: "Sexta", sabado: "Sábado", domingo: "Domingo" };
+  const dados = Array.from({ length: 14 }, (_, i) => i + 10).map((h) => ({ h, v: G.curva[dia][h] ?? 0 }));
+  const pico = dados.reduce((a, b) => (b.v > a.v ? b : a));
+  const linhas = (x) => [`${longos[dia]}, ${x.h}h`, `índice ${fmt(x.v)}${x === pico ? ", o pico do dia" : ""}`];
+  return (
+    <CartaoGrafico
+      titulo={`${dia === "sabado" ? "No sábado" : `Na ${longos[dia].toLowerCase()}`.replace("Na sábado", "No sábado").replace("Na domingo", "No domingo")}, o pico dos concorrentes é às ${pico.h}h${pico.h >= 14 && pico.h <= 22 ? ", dentro do horário do plano" : ""}`}
+      descricao="Índice de movimento do Google (0 a 100), mediana dos concorrentes; em roxo, as horas do plano (14h às 23h)"
+      controle={<Pilulas opcoes={Object.entries(nomes).map(([id, rotulo]) => ({ id, rotulo }))} valor={dia} aoMudar={setDia} rotulo="Dia da semana" />}
+      legenda={[[C.caneta, "Horas do plano"], [C.h1, "Fora do horário do plano"]]}
+      fonte="Fonte: Bloco B1 (horários de pico do Google Maps); B1_curva_pico_concorrentes.csv."
+    >
+      <Colunas linhas={linhas} dados={dados} dica={d} altura={160} rotulo={(x) => `${x.h}h`} valor={(x) => x.v} cor={(x) => (x.h >= 14 && x.h <= 22 ? C.caneta : C.h1)} marcar={(x) => x === pico} />
+    </CartaoGrafico>
+  );
+}
+
+export function ContagemSaoJogue() {
+  const [modo, setModo] = useState("ocupacao");
+  const d = useDica();
+  const min = Math.min(...G.b3.map((v) => v.ocupacao));
+  const max = Math.max(...G.b3.map((v) => v.ocupacao));
+  return (
+    <CartaoGrafico
+      titulo={`A ocupação média variou de ${fmt(min, 1)}% a ${fmt(max, 1)}% das mesas`}
+      descricao="Quatro visitas às duas unidades da São Jogue: ocupação das mesas (média e pico), pessoas por hora e permanência mediana"
+      controle={<Pilulas opcoes={[{ id: "ocupacao", rotulo: "Ocupação" }, { id: "fluxo", rotulo: "Pessoas por hora" }]} valor={modo} aoMudar={setModo} rotulo="Medida" />}
+      legenda={modo === "ocupacao" ? [[C.caneta, "Ocupação média das mesas"], ["var(--ink)", "Pico"]] : [[C.caneta, "Pessoas por hora"]]}
+      fonte="Fonte: Bloco B3 (contagem direta, outubro de 2026); contagem_resumo_visitas.csv."
+    >
+      <Area dica={d}>
+        <div className="space-y-4">
+          {G.b3.map((v) => {
+            const w = modo === "ocupacao" ? v.ocupacao : (v.pessoasHora / 12) * 100;
+            const linhas = modo === "ocupacao" ? [`${v.visita} · ${v.unidade}`, `média de ${fmt(v.ocupacao, 1)}% · pico de ${fmt(v.pico, 1)}% das mesas ocupadas`] : [`${v.visita} · ${v.unidade}`, `${fmt(v.pessoasHora, 2)} pessoas por hora`];
+            return (
+              <div key={v.visita} className="grid items-center gap-x-4 gap-y-1 sm:grid-cols-[8rem_1fr_9rem]">
+                <div>
+                  <p className="text-sm font-semibold text-azul-950">{v.visita}</p>
+                  <p className="text-xs text-azul-700">{v.unidade}</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span {...d.mostrar(linhas)} className="relative h-2 flex-1 rounded-full bg-papel-200">
+                    <span className="absolute inset-y-0 left-0 rounded-full bg-roxo-600" style={{ width: `${w}%` }} />
+                    {modo === "ocupacao" && <span className="absolute -top-1.5 h-5 w-[3px] -translate-x-1/2 rounded bg-azul-950" style={{ left: `${v.pico}%` }} />}
+                  </span>
+                  <span className="w-32 shrink-0 text-xs text-azul-700 tabular-nums">{modo === "ocupacao" ? `${fmt(v.ocupacao, 1)}% · pico ${fmt(v.pico, 1)}%` : `${fmt(v.pessoasHora, 2)} pessoas/h`}</span>
+                </div>
+                <div className="sm:text-right">
+                  <p className="text-sm font-semibold text-azul-950 tabular-nums">{fmt(v.pessoasHora, 2)} pessoas/h</p>
+                  <p className="text-xs text-azul-700">{fmt(v.permanencia)} min na mesa</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </Area>
+    </CartaoGrafico>
+  );
+}
+
+/* ── 04 e 09 ────────────────────────────────────────── */
+
+const ESCADA = [
+  ["Equilíbrio operacional (LAJIDA = 0)", 25.03],
+  ["Equilíbrio econômico (VPL = 0)", 30.66],
+  ["Cenário provável", 38.5],
+  ["Capacidade do salão", 142.68],
+];
+export function EscadaDemanda() {
+  const d = useDica();
+  const itens = ESCADA.map(([r, v], i) => ({ rotulo: r, valor: v, cor: i === 2 ? C.caneta : i === 3 ? C.h1 : C.h2, dica: [r, `${fmt(v, 2)} pessoas por dia · ${fmt((v / 142.68) * 100, 1)}% do salão`] }));
+  return (
+    <CartaoGrafico
+      titulo="O equilíbrio pede 25,03 pessoas por dia; o provável, 38,50, ocupa 27% do salão"
+      descricao="Escada da demanda até a capacidade do salão (pessoas por dia aberto)"
+      fonte="Fonte: TCC_luderia_v50, capítulos 9 e 10 (modelo financeiro, TMA de 13,25% real)."
+    >
+      <Linhas itens={itens} dica={d} max={142.68} largura="15rem" direita={(x) => fmt(x.valor, 2)} />
+    </CartaoGrafico>
+  );
+}
+
+const INVESTIMENTO = [
+  ["Reforma e instalações", 109.15, 27.94], ["Gastos pré-operacionais", 61.79, 15.82], ["Capital de giro", 58.94, 15.09],
+  ["Acervo inicial de jogos", 49.98, 12.8], ["Cozinha e bar", 39.58, 10.13], ["Caução do aluguel", 27.41, 7.02],
+  ["Mobiliário", 18.99, 4.86], ["Itens sem cotação", 17.0, 4.35], ["Caixa e informática", 7.76, 1.99],
+];
+export function InvestimentoItem() {
+  const d = useDica();
+  const itens = INVESTIMENTO.map(([r, v, p], i) => ({ rotulo: r, valor: v, cor: i === 0 ? C.caneta : C.h2, dica: [r, `R$ ${fmt(v, 2)} mil · ${fmt(p, 2)}% do investimento`] }));
+  return (
+    <CartaoGrafico
+      titulo="Reforma e instalações levam 27,94% do investimento"
+      descricao="Investimento inicial por item, cenário provável (R$ mil)"
+      fonte="Fonte: TCC_luderia_v50, capítulo 9 (Tabela 5). Total de R$ 390,60 mil."
+    >
+      <Linhas itens={itens} dica={d} max={109.15} largura="12rem" direita={(x) => `${fmt(x.valor, 2)} (${fmt(INVESTIMENTO.find((y) => y[0] === x.rotulo)[2], 2)}%)`} />
+    </CartaoGrafico>
+  );
+}
+
+/* Faixa do VPL: o número principal grande e a parcela de simulações com VPL positivo ao lado. */
+export function FaixaVpl({ b }) {
+  return (
+    <Reveal>
+      <div className="grid gap-4 rounded-xl border border-papel-200 bg-white p-6 md:grid-cols-[1fr_15rem] md:items-center">
+        <div>
+          <p className="text-xs font-semibold tracking-[0.08em] text-roxo-600 uppercase">{b.rotulo}</p>
+          <p className="mt-2 font-display text-5xl font-bold text-azul-950 sm:text-[4.5rem]"><ValorGrande valor={b.valor} /></p>
+          {b.detalhe && <p className="mt-2 text-sm text-azul-700">{b.detalhe}</p>}
+        </div>
+        <div className="border-papel-200 md:border-l md:pl-6">
+          <p className="text-xs font-semibold tracking-[0.08em] text-roxo-600 uppercase">{b.rotulo2}</p>
+          <p className="mt-2 font-display text-[2.75rem] font-bold text-azul-950"><ValorGrande valor={b.valor2} /></p>
+          <span className="mt-2 block h-2 rounded-full bg-papel-200"><span className="block h-full rounded-full bg-roxo-600" style={{ width: b.valor2 }} /></span>
+          {b.detalhe2 && <p className="mt-2 text-xs text-azul-700">{b.detalhe2}</p>}
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+/* Gráficos que os blocos das abas do plano chamam pelo id (tipo: grafico). */
+export const GRAFICOS = {
+  entrada: TaxaEntrada, aluguel: AluguelBairro, movimento: MovimentoHora, contagem: ContagemSaoJogue,
+  escada: EscadaDemanda, investimento: InvestimentoItem,
+};
