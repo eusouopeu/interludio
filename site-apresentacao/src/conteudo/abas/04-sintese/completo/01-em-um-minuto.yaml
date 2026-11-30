@@ -4,24 +4,24 @@
 titulo: Em um minuto
 blocos:
 - tipo: chamada
-  texto: 'Uma luderia em Salvador é viável nas premissas prováveis: VPL de R$ 672 mil e 76,2% dos cenários com VPL positivo. O risco se concentra em duas premissas, a circulação no pico e o gasto por pessoa, e cada uma está ligada a um dado, a uma fonte e a um tipo de evidência.'
+  texto: 'Uma luderia em Salvador é viável nas premissas prováveis: VPL de R$ 817,56 mil e 78,91% dos cenários com VPL positivo. O risco se concentra em duas premissas, a circulação no pico e o gasto por pessoa, e cada uma está ligada a um dado, a uma fonte e a um tipo de evidência.'
 - tipo: kpis
   itens:
   - rotulo: Investimento inicial
-    valor: R$ 391 mil
-    detalhe: Equilíbrio em R$ 44,7 mil/mês (547 pessoas)
+    valor: R$ 390,60 mil
+    detalhe: Equilíbrio em R$ 44,65 mil/mês (542 pessoas)
   - rotulo: VPL
-    valor: R$ 672 mil
-    detalhe: R$ 172 mil sem o valor residual
+    valor: R$ 817,56 mil
+    detalhe: R$ 200,80 mil sem o valor residual
   - rotulo: TIR real
-    valor: 49,7%
-    detalhe: 29,4% sem o valor residual
+    valor: 51,72%
+    detalhe: 29,37% sem o valor residual
   - rotulo: Payback descontado
-    valor: 3,65 anos
+    valor: 3,51 anos
     detalhe: Horizonte de 5 anos
   - rotulo: VPL positivo
-    valor: 76,2%
+    valor: 78,91%
     detalhe: dos 10 mil cenários de Monte Carlo
   - rotulo: Receita madura
-    valor: R$ 68,2 mil/mês
-    detalhe: Modelo financeiro de 26/11/2026
+    valor: R$ 68,20 mil/mês
+    detalhe: 39 clientes por dia, ticket de R$ 80,67

@@ -207,152 +207,152 @@
  ],
  "amostras": {
   "estabelecimentos": {
-   "n": 11,
-   "populacao": 54,
-   "pct_populacao": 20.4,
-   "wilson_zero": 25.9,
+   "n": 13,
+   "populacao": 63,
+   "pct_populacao": 20.6,
+   "wilson_zero": 22.8,
    "max_erros": null,
    "wilson_max_erros": null,
    "unidade": "estabelecimento",
-   "gerado_em": "2026-10-15 12:13",
+   "gerado_em": "2026-11-15 19:09",
    "semente": "20261015",
    "desenho": "20% estratificado por capital e faixa de volume, maiores restos",
    "alocacao": {
-    "estratos": 9,
+    "estratos": 11,
     "min": 1,
     "max": 2
    }
   },
   "entorno_casas": {
-   "n": 11,
-   "populacao": 54,
-   "pct_populacao": 20.4,
-   "wilson_zero": 25.9,
+   "n": 13,
+   "populacao": 63,
+   "pct_populacao": 20.6,
+   "wilson_zero": 22.8,
    "max_erros": null,
    "wilson_max_erros": null,
    "unidade": "estabelecimento",
-   "gerado_em": "2026-10-15 12:00",
+   "gerado_em": "2026-11-15 19:08",
    "semente": "20261015",
    "desenho": "20% da fila, estratificado por capital, maiores restos",
    "alocacao": {
     "estratos": 8,
     "min": 1,
-    "max": 4
+    "max": 5
    }
   },
   "entorno_itens": {
+   "n": 344,
+   "populacao": 344,
+   "pct_populacao": 100.0,
+   "wilson_zero": 1.1,
+   "max_erros": 9,
+   "wilson_max_erros": 4.9,
+   "unidade": "item a até 1000 m",
+   "gerado_em": "2026-11-15 19:08",
+   "semente": "20261015",
+   "desenho": "todos os itens contados a até 1000 m nos estabelecimentos sorteados + estação mais próxima",
+   "alocacao": null
+  },
+  "instagram_perfis": {
    "n": 61,
    "populacao": 61,
    "pct_populacao": 100.0,
    "wilson_zero": 5.9,
    "max_erros": null,
    "wilson_max_erros": null,
-   "unidade": "item a até 1000 m",
-   "gerado_em": "2026-10-15 12:00",
-   "semente": "20261015",
-   "desenho": "todos os itens contados a até 1000 m nos estabelecimentos sorteados + estação mais próxima",
-   "alocacao": null
-  },
-  "instagram_perfis": {
-   "n": 47,
-   "populacao": 47,
-   "pct_populacao": 100.0,
-   "wilson_zero": 7.6,
-   "max_erros": null,
-   "wilson_max_erros": null,
    "unidade": "perfil",
-   "gerado_em": "2026-10-15 12:00",
+   "gerado_em": "2026-11-18 04:00",
    "semente": null,
    "desenho": "todos os perfis (exaustivo)",
    "alocacao": {
     "estratos": 1,
-    "min": 47,
-    "max": 47
+    "min": 61,
+    "max": 61
    }
   },
   "instagram_posts": {
    "n": 200,
-   "populacao": 60809,
-   "pct_populacao": 0.3,
+   "populacao": 3919,
+   "pct_populacao": 5.1,
    "wilson_zero": 1.9,
    "max_erros": 3,
    "wilson_max_erros": 4.3,
    "unidade": "post",
-   "gerado_em": "2026-10-15 12:00",
+   "gerado_em": "2026-11-18 04:00",
    "semente": "20261015",
    "desenho": "200 posts, estrato = perfil, mínimo 3, maiores restos",
    "alocacao": {
-    "estratos": 56,
+    "estratos": 61,
     "min": 3,
-    "max": 6
+    "max": 4
    }
   },
   "cardapios": {
    "n": 200,
-   "populacao": 1825,
-   "pct_populacao": 11.0,
+   "populacao": 2828,
+   "pct_populacao": 7.1,
    "wilson_zero": 1.9,
    "max_erros": 3,
    "wilson_max_erros": 4.3,
    "unidade": "item com preço",
-   "gerado_em": "2026-10-15 12:00",
+   "gerado_em": "2026-11-15 19:08",
    "semente": "20261015",
    "desenho": "200 itens com preço, estrato = casa, mínimo 3, maiores restos",
    "alocacao": {
-    "estratos": 26,
-    "min": 4,
-    "max": 14
+    "estratos": 69,
+    "min": 1,
+    "max": 5
    }
   },
   "acervos": {
    "n": 200,
-   "populacao": 8736,
-   "pct_populacao": 2.3,
+   "populacao": 18837,
+   "pct_populacao": 1.1,
    "wilson_zero": 1.9,
    "max_erros": 3,
    "wilson_max_erros": 4.3,
    "unidade": "jogo",
-   "gerado_em": "2026-10-15 12:00",
+   "gerado_em": "2026-11-15 19:08",
    "semente": "20261015",
    "desenho": "200 jogos, estrato = estabelecimento, mínimo 3, maiores restos",
    "alocacao": {
-    "estratos": 16,
-    "min": 6,
-    "max": 27
+    "estratos": 39,
+    "min": 3,
+    "max": 11
    }
   },
   "avaliacoes": {
    "n": 200,
-   "populacao": 1440,
-   "pct_populacao": 13.9,
+   "populacao": 1958,
+   "pct_populacao": 10.2,
    "wilson_zero": 1.9,
    "max_erros": 3,
    "wilson_max_erros": 4.3,
    "unidade": "avaliação com texto",
-   "gerado_em": "2026-10-15 12:00",
+   "gerado_em": "2026-11-16 10:23",
    "semente": "20261015",
    "desenho": "200 avaliações com texto do recorte, estrato = estabelecimento, mínimo 3, maiores restos",
    "alocacao": {
-    "estratos": 48,
+    "estratos": 62,
     "min": 1,
-    "max": 23
+    "max": 7
    }
   },
   "completude": {
-   "n": 49,
-   "populacao": 49,
+   "n": 62,
+   "populacao": 62,
    "pct_populacao": 100.0,
-   "wilson_zero": 7.3,
+   "wilson_zero": 5.8,
    "max_erros": null,
    "wilson_max_erros": null,
    "unidade": "estabelecimento",
-   "gerado_em": "2026-10-15 12:00",
+   "gerado_em": "2026-11-16 10:23",
    "semente": null,
    "desenho": "todos os estabelecimentos (exaustivo)",
    "alocacao": {
     "estratos": 1,
-    "min": 49,
-    "max": 49
+    "min": 62,
+    "max": 62
    }
   },
   "bases": {

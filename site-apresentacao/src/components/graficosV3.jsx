@@ -341,22 +341,26 @@ export function TemasCriticas() {
 
 /* ── A5 ─────────────────────────────────────────────── */
 
-export function AmostrasAuditoria() {
+const EXTENSO = ["zero", "uma", "duas", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"];
+const porExtenso = (n, cap = false) => { const t = EXTENSO[n] ?? fmt(n); return cap ? t.charAt(0).toUpperCase() + t.slice(1) : t; };
+
+/* Amostras de auditoria (aba A5). `amostras`: [{ conjunto, conferidos, total, limite }], de auditorias.json. */
+export function AmostrasAuditoria({ amostras, minimo }) {
   const [modo, setModo] = useState("limite");
   const d = useDica();
-  const cumpre = G.auditoria.filter((a) => a.limite <= 5).length;
-  const maxN = Math.max(...G.auditoria.map((a) => a.conferidos));
+  const cumpre = amostras.filter((a) => a.limite <= 5).length;
+  const maxN = Math.max(...amostras.map((a) => a.conferidos));
   return (
     <CartaoGrafico
-      titulo={`${cumpre === 5 ? "Cinco" : fmt(cumpre)} conjuntos cumprem o limite de 5%; ${G.auditoria.length - cumpre === 4 ? "quatro" : fmt(G.auditoria.length - cumpre)} precisam de amostra maior`}
+      titulo={`${porExtenso(cumpre, true)} amostras cumprem o limite de 5%; nas outras ${porExtenso(amostras.length - cumpre)}, a população é menor que as ${minimo} conferências do critério`}
       descricao="Itens conferidos e limite superior de erro (Wilson, 95%) com zero erros encontrados"
       controle={<Pilulas opcoes={[{ id: "itens", rotulo: "Itens conferidos" }, { id: "limite", rotulo: "Limite de erro" }]} valor={modo} aoMudar={setModo} rotulo="Medida" />}
-      legenda={[[C.caneta, "limite até 5%: cumpre o critério"], [C.erro, "acima de 5%: amostra pequena demais para o critério"]]}
-      fonte="Fonte: registros de auditoria dos scripts (auditoria_registro.csv de cada bloco, versões de 15 a 18/11/2026)."
+      legenda={[[C.caneta, "limite até 5%: cumpre o critério"], [C.erro, `acima de 5%: população menor que ${minimo} itens`]]}
+      fonte="Fonte: registros de auditoria dos scripts (auditoria_registro.csv de cada bloco, versões de 15 a 18/11/2026), resumidos em auditorias.json."
     >
       <Area dica={d}>
         <div className="space-y-1.5">
-          {G.auditoria.map((a) => {
+          {amostras.map((a) => {
             const ok = a.limite <= 5;
             const linhas = [a.conjunto, `${fmt(a.conferidos)} de ${fmt(a.total)} conferidos`, `com zero erros, o erro pode chegar a ${fmt(a.limite, 1)}%`];
             const w = modo === "limite" ? (a.limite / 25) * 100 : (a.conferidos / maxN) * 100;

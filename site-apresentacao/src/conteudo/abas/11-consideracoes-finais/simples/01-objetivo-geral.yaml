@@ -6,13 +6,13 @@ blocos:
 - tipo: kpis
   itens:
   - rotulo: VPL positivo
-    valor: 76,2%
+    valor: 78,91%
     detalhe: dos cenários
   - rotulo: P10
-    valor: −R$ 358 mil
+    valor: −R$ 339,48 mil
     detalhe: do VPL
   - rotulo: P90
-    valor: R$ 1,77 mi
+    valor: R$ 2.035,09 mil
     detalhe: do VPL
   centralizar: true
-fonte: simulação de Monte Carlo, 10 mil sorteios (Apêndice G; Tabela 11; Tabela G1)
+fonte: simulação de Monte Carlo, 10 mil sorteios, TMA de 13,25% real (TCC_luderia_v50, Tabela 13; Apêndice G)

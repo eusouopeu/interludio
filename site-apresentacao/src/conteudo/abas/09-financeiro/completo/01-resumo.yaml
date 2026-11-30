@@ -8,20 +8,20 @@ blocos:
 - tipo: kpis
   itens:
   - rotulo: VPL
-    valor: R$ 672 mil
-    detalhe: R$ 172 mil sem o valor residual
+    valor: R$ 817,56 mil
+    detalhe: R$ 200,80 mil sem o valor residual
   - rotulo: TIR real
-    valor: 49,7%
-    detalhe: 29,4% sem o valor residual
+    valor: 51,72%
+    detalhe: 29,37% sem o valor residual
   - rotulo: Payback descontado
-    valor: 3,65 anos
+    valor: 3,51 anos
     detalhe: Horizonte de 5 anos
   - rotulo: Investimento
-    valor: R$ 391 mil
+    valor: R$ 390,60 mil
     detalhe: Investimento inicial, cenário provável
   - rotulo: Receita madura
-    valor: R$ 68,2 mil/mês
+    valor: R$ 68,20 mil/mês
     detalhe: Mês maduro, cenário provável
   - rotulo: Equilíbrio
-    valor: R$ 44,7 mil/mês
-    detalhe: 547 pessoas por mês
+    valor: R$ 44,65 mil/mês
+    detalhe: 542 pessoas por mês, 25,03 por dia aberto

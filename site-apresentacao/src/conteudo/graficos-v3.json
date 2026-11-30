@@ -577,62 +577,6 @@
    "criticas": 8
   }
  ],
- "auditoria": [
-  {
-   "conjunto": "B1 · Acervos de jogos",
-   "conferidos": 200,
-   "total": 18837,
-   "limite": 1.9
-  },
-  {
-   "conjunto": "B1 · Cardápios",
-   "conferidos": 200,
-   "total": 2828,
-   "limite": 1.9
-  },
-  {
-   "conjunto": "B1 · Posts do Instagram",
-   "conferidos": 200,
-   "total": 3919,
-   "limite": 1.9
-  },
-  {
-   "conjunto": "B2 · Avaliações",
-   "conferidos": 200,
-   "total": 1958,
-   "limite": 1.9
-  },
-  {
-   "conjunto": "B1 · Entorno (itens)",
-   "conferidos": 344,
-   "total": 344,
-   "limite": 1.1
-  },
-  {
-   "conjunto": "B1 · Perfis do Instagram",
-   "conferidos": 61,
-   "total": 61,
-   "limite": 5.9
-  },
-  {
-   "conjunto": "B2 · Completude por casa",
-   "conferidos": 62,
-   "total": 62,
-   "limite": 5.8
-  },
-  {
-   "conjunto": "B1 · Estabelecimentos",
-   "conferidos": 13,
-   "total": 63,
-   "limite": 22.8
-  },
-  {
-   "conjunto": "B1 · Entorno (casas)",
-   "conferidos": 13,
-   "total": 63,
-   "limite": 22.8
-  }
- ],
  "entrada": [
   {
    "casa": "Ludus Luderia",

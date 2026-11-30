@@ -8,10 +8,10 @@ blocos:
 - tipo: kpis
   itens:
   - rotulo: Circulação no pico
-    valor: 5,10
-    detalhe: pessoas por hora na ruptura, ante 6,40 (−20%); logo acima da mediana das visitas (5,08)
+    valor: 5,00
+    detalhe: pessoas por hora na ruptura, ante 6,40 (−22%); logo abaixo da mediana das visitas (5,08)
   - rotulo: Gasto por pessoa
-    valor: R$ 62,35
-    detalhe: na ruptura, ante R$ 80,67 no provável (−23%)
+    valor: R$ 61,05
+    detalhe: na ruptura, ante R$ 80,67 no provável (−24%)
   centralizar: true
-fonte: modelo financeiro (Gráfico 6; Tabela 12; seções 9.5 e 10.3)
+fonte: TCC_luderia_v50, modelo financeiro com TMA de 13,25% real (Tabela 14; seções 9.5 e 10.3)

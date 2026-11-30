@@ -2,11 +2,11 @@
   "_leiaMe": "Abas 08 a 10: estatística descritiva do B1. Títulos, descrições e notas ficam aqui; os números vêm de b1-estatisticas.json e os achados de b1-achados.js.",
   "fonte": "Fontes: Google Places API (09/2026 e 15/10/2026), coletor de entorno no Google Maps (15/10/2026, distâncias em linha reta), Instagram (posts de 01/09 a 01/10/2026), cardápios publicados pelas casas e B2 (avaliações até \"3 meses atrás\"). Elaboração própria.",
   "panorama": {
-    "intro": "Estatística descritiva das 54 luderias ativas com mais de 100 avaliações no Google nas 14 metrópoles da REGIC (13 têm ao menos uma casa). Cada casa conta uma vez. Os valores são a referência de mercado das decisões do plano: a taxa de entrada, o horário de 51 horas por semana e o ponto a até 1.000 m do metrô.",
+    "intro": "Estatística descritiva das 63 luderias ativas com mais de 100 avaliações no Google nas 14 metrópoles da REGIC, todas com ao menos uma casa. Cada casa conta uma vez. Os valores são a referência de mercado das decisões do plano: a taxa de entrada, o horário de 51 horas por semana e o ponto a até 1.000 m do metrô.",
     "achados": "O que os dados mostram",
     "dias": {
       "titulo": "Casas abertas por dia da semana",
-      "descricao": "Proporção das 54 casas com expediente em cada dia."
+      "descricao": "Proporção das 63 casas com expediente em cada dia."
     },
     "abertura": {
       "titulo": "Horário de abertura mais cedo",
@@ -36,10 +36,10 @@
       "titulo": "Estatística descritiva por variável",
       "descricao": "n = casas com o dado. DP = desvio padrão amostral. CV = coeficiente de variação (DP ÷ média). Quartis pelo método inclusivo."
     },
-    "nota": "Cardápio com preço em 42 das 54 casas, consumo calculável em 27 (bebida e hambúrguer), acervo publicado em 30 e Instagram com seguidores em 47. Os quartis e medianas de grupos pequenos descrevem as casas do grupo, e não o mercado."
+    "nota": "Cardápio com preço em 47 das 63 casas, consumo calculável em 31 (bebida e hambúrguer), acervo publicado em 39 e Instagram com seguidores em 61. Os quartis e medianas de grupos pequenos descrevem as casas do grupo, e não o mercado."
   },
   "metropoles": {
-    "intro": "As mesmas variáveis, agrupadas pela metrópole do endereço de cada casa (capital da região metropolitana). A soma das casas por metrópole fecha com o total de 54.",
+    "intro": "As mesmas variáveis, agrupadas pela metrópole do endereço de cada casa (capital da região metropolitana). A soma das casas por metrópole fecha com o total de 63.",
     "achados": "O que muda entre metrópoles",
     "casas": {
       "titulo": "Casas por metrópole",
@@ -59,7 +59,7 @@
     }
   },
   "regioes": {
-    "intro": "As 13 metrópoles com casas agrupadas pela região do Brasil da sua capital (IBGE). A soma das casas por região fecha com o total de 54.",
+    "intro": "As 14 metrópoles agrupadas pela região do Brasil da sua capital (IBGE). A soma das casas por região fecha com o total de 63.",
     "achados": "O que muda entre regiões",
     "casas": {
       "titulo": "Casas por região",
