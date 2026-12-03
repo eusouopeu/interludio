@@ -160,7 +160,7 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
             const total = l.tipo === "total";
             const fundo = fundoLinha(l, i);
             return (
-              <tr key={i} className={`align-top ${total ? "border-t-2 border-borda-forte font-bold" : "border-t border-borda"} ${fundo}`}>
+              <tr key={i} className={`align-middle ${total ? "border-t-2 border-borda-forte font-bold" : "border-t border-borda"} ${fundo}`}>
                 {colunas.map((c, j) => (
                   <td
                     key={j}

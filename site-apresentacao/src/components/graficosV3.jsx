@@ -33,21 +33,25 @@ function useDica() {
   const abrir = (el, linhas) => {
     const a = el.getBoundingClientRect();
     const b = caixa.current.getBoundingClientRect();
-    setDica({ x: Math.max(90, Math.min(a.left - b.left + a.width / 2, b.width - 90)), y: a.top - b.top, linhas });
+    // Perto do topo da área, o balão abre para baixo do item, para não ser cortado pelo cartão.
+    const abaixo = a.top - b.top < 88;
+    setDica({ x: Math.max(90, Math.min(a.left - b.left + a.width / 2, b.width - 90)), y: abaixo ? a.bottom - b.top + 6 : a.top - b.top - 6, abaixo, linhas });
   };
   const camada = dica && (
     <CaixaDica
       linhas={dica.linhas}
-      className="absolute w-max max-w-64 -translate-x-1/2 -translate-y-full"
-      style={{ left: dica.x, top: dica.y - 6 }}
+      className={`absolute w-max max-w-64 -translate-x-1/2 ${dica.abaixo ? "" : "-translate-y-full"}`}
+      style={{ left: dica.x, top: dica.y }}
     />
   );
   return { caixa, mostrar, camada };
 }
 
+/* Área do gráfico com o balão. A rolagem lateral (className com overflow) fica num invólucro interno, e o
+   balão fica fora dele: dentro de um contêiner com overflow, o balão seria cortado. */
 const Area = ({ dica, children, className = "" }) => (
-  <div ref={dica.caixa} className={`relative ${className}`}>
-    {children}
+  <div ref={dica.caixa} className="relative">
+    <div className={className}>{children}</div>
     {dica.camada}
   </div>
 );
@@ -670,4 +674,8 @@ export function FaixaVpl({ b }) {
 export const GRAFICOS = {
   entrada: TaxaEntrada, aluguel: AluguelBairro, movimento: MovimentoHora, contagem: ContagemSaoJogue,
   escada: EscadaDemanda, investimento: InvestimentoItem,
+  // Gráficos das abas de apoio, levados às abas do plano no modo completo.
+  "casas-metropole": CasasPorMetropole, densidade: Densidade, "participacao-regioes": ParticipacaoRegioes,
+  "nota-regiao": NotaPorRegiao, "elogios-criticas": ElogiosCriticas, "temas-criticas": TemasCriticas,
+  seguidores: Seguidores, "mapa-calor": MapaCalor, "dias-funcionamento": DiasFuncionamento,
 };

@@ -556,9 +556,9 @@ export function Bloco({ b }) {
       return <Acompanhe />;
     case "kpis":
       return (
-        <div className={`grid gap-4 ${gradeCartoes(b.itens.length)}`}>
+        <div className={`grid gap-6 ${gradeCartoes(b.itens.length)}`}>
           {b.itens.map((k, i) => (
-            <Kpi key={k.rotulo} {...k} destaque={k.destaque ?? (!b.itens.some((x) => x.destaque != null) && b.itens.length >= 3 && i === 0)} />
+            <Kpi key={k.rotulo} {...k} destaque={k.destaque ?? (!b.itens.some((x) => x.destaque != null) && b.itens.length >= 3 && i === (b.itens.length >= 4 ? 2 : 1))} />
           ))}
         </div>
       );

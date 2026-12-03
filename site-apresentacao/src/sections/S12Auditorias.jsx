@@ -41,7 +41,7 @@ export default function S12Auditorias() {
         <SobreEstesDados texto={c.intro} />
       </Reveal>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
         <Kpi rotulo="Amostras auditadas" valor={LINHAS.length} detalhe="B1, B2 e B4" />
         <Kpi rotulo="Itens a conferir" valor={num(total)} detalhe="somando todas as amostras" />
         <Kpi rotulo="Critério" valor={`≤ ${num(D.criterio_pct)}%`} detalhe="limite superior de Wilson (95%)" />
@@ -52,7 +52,7 @@ export default function S12Auditorias() {
       <AmostrasAuditoria minimo={D.n_minimo_zero_erros} amostras={LINHAS.map((l) => ({ conjunto: l.conjunto, conferidos: l.n, total: l.populacao, limite: l.wilson_zero }))} />
       <span data-detalhe hidden />
       <Reveal>
-        <h2 className="mt-12 font-display text-titulo font-bold text-texto-2">{c.regras.titulo}</h2>
+        <h2 className="mt-6 font-display text-titulo font-bold text-texto-2">{c.regras.titulo}</h2>
       </Reveal>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         {c.regras.itens.map((r) => (
@@ -66,7 +66,7 @@ export default function S12Auditorias() {
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-titulo font-bold text-texto-2">{c.calculo.titulo}</h2>
+        <h2 className="mt-6 font-display text-titulo font-bold text-texto-2">{c.calculo.titulo}</h2>
       </Reveal>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         <Reveal>
@@ -100,7 +100,7 @@ export default function S12Auditorias() {
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-titulo font-bold text-texto-2 mb-6">
+        <h2 className="mt-6 font-display text-titulo font-bold text-texto-2">
           {c.tabela.titulo}
           <Explicacao texto={c.tabela.descricao} titulo="Como ler" rotuloAcessivel="Como ler esta tabela" className="ml-2 -my-1 align-middle" />
         </h2>
@@ -126,7 +126,7 @@ export default function S12Auditorias() {
       />
 
       <Reveal>
-        <h2 className="mt-12 font-display text-titulo font-bold text-texto-2">Cada auditoria</h2>
+        <h2 className="mt-6 font-display text-titulo font-bold text-texto-2">Cada auditoria</h2>
       </Reveal>
       <div className="mt-4 space-y-3">
         {c.conjuntos.map((x, i) => {

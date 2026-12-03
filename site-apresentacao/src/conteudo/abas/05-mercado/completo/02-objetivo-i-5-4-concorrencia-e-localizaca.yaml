@@ -16,3 +16,13 @@ blocos:
   - rotulo: Gasto
     titulo: R$ 80,67
     texto: Gasto declarado por pessoa, mediana das 21 casas.
+- tipo: titulo
+  titulo: Concorrentes nas metrópoles e regiões (Bloco B1)
+- tipo: grafico
+  id: casas-metropole
+- tipo: grafico
+  id: densidade
+- tipo: grafico
+  id: participacao-regioes
+- tipo: grafico
+  id: nota-regiao

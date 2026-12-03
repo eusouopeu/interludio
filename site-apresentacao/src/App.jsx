@@ -265,7 +265,7 @@ export default function App() {
         <div className="flex w-full flex-1 px-(--margem-tela)">
           <main id="conteudo-principal" className="mx-auto w-full max-w-(--largura-conteudo) min-w-0 flex-1 pt-(--topo-pagina) pb-(--fim-pagina)">
             {Especial ? (
-              <div className={modo === "simples" ? "so-resumo" : undefined}><Especial key={ativa} /></div>
+              <div className={`flex flex-col gap-6 ${modo === "simples" ? "so-resumo" : ""}`}><Especial key={ativa} /></div>
             ) : (
               <Secao key={ativa} aba={aba} secoes={secoes} atual={sec} irPara={irSecao} />
             )}

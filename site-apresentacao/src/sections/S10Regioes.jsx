@@ -44,7 +44,7 @@ export default function S10Regioes() {
       {/* Daqui para baixo, só no modo completo. */}
       <div className="space-y-6"><ParticipacaoRegioes /><NotaPorRegiao /></div>
       <span data-detalhe hidden />
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         <CartaoGrafico titulo={T.casas.titulo} descricao={T.casas.descricao}>
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={R} margin={{ top: 20, right: 8, left: -24, bottom: 0 }}>
@@ -62,14 +62,28 @@ export default function S10Regioes() {
 
         <CartaoGrafico titulo={T.cesta.titulo} descricao={T.cesta.descricao}>
           <ResponsiveContainer width="100%" height={240}>
-            <ComposedChart data={cesta} margin={{ top: 20, right: 8, left: -10, bottom: 0 }}>
+            <ComposedChart data={cesta} margin={{ top: 28, right: 8, left: -10, bottom: 0 }}>
               <CartesianGrid vertical={false} stroke={COR.grade} />
               <XAxis dataKey="grupo" tick={{ ...eixo, fontSize: eixo.fontSize }} interval={0} tickFormatter={curto} />
               <YAxis tick={eixo} tickFormatter={(v) => `R$ ${v}`} />
               <Tooltip content={<Dica formatar={(r) => [r.grupo, `mediana ${reais(r.ponto)}`, `de ${reais(r.faixa[0])} a ${reais(r.faixa[1])}`, `${r.com_cardapio} casas com cardápio`]} />} />
-              <Bar dataKey="faixa" fill={COR.clara} radius={4} barSize={28} />
+              {/* A mediana vai escrita acima da barra (o topo da faixa), não ao lado do ponto. */}
+              <Bar dataKey="faixa" fill={COR.clara} radius={4} barSize={28}>
+                <LabelList
+                  dataKey="ponto"
+                  content={({ x, y, width, value }) => (value == null ? null : (
+                    <text x={x + width / 2} y={y - 8} textAnchor="middle" fontSize={eixo.fontSize} fontFamily={eixo.fontFamily} fill={COR.texto}>{reais(value)}</text>
+                  ))}
+                />
+              </Bar>
+              {/* Região com uma casa só (faixa sem altura): o valor vai acima do ponto. */}
               <Scatter dataKey="ponto" fill={COR.texto}>
-                <LabelList dataKey="ponto" position="right" formatter={(v) => reais(v)} style={{ fontSize: eixo.fontSize, fill: COR.texto }} />
+                <LabelList
+                  dataKey="ponto"
+                  content={({ x, y, width, value, index }) => (value == null || cesta[index]?.faixa[0] !== cesta[index]?.faixa[1] ? null : (
+                    <text x={x + (width ?? 0) / 2} y={y - 8} textAnchor="middle" fontSize={eixo.fontSize} fontFamily={eixo.fontFamily} fill={COR.texto}>{reais(value)}</text>
+                  ))}
+                />
               </Scatter>
             </ComposedChart>
           </ResponsiveContainer>
@@ -92,7 +106,7 @@ export default function S10Regioes() {
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-titulo font-bold text-texto-2 mb-6">
+        <h2 className="mt-6 font-display text-titulo font-bold text-texto-2">
           {T.tabela.titulo}
           <Explicacao texto={T.tabela.descricao} titulo="Como ler" rotuloAcessivel="Como ler esta tabela" className="ml-2 -my-1 align-middle" />
         </h2>

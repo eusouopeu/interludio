@@ -16,3 +16,9 @@ blocos:
   - rotulo: Equipe
     valor: 3 + 1
     detalhe: 2 atendentes e instrutores e 1 cozinheiro-chefe; o sócio na gestão, nas compras e nos imprevistos
+- tipo: titulo
+  titulo: Horários dos concorrentes (Bloco B1)
+- tipo: grafico
+  id: dias-funcionamento
+- tipo: grafico
+  id: mapa-calor

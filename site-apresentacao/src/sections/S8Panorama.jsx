@@ -77,7 +77,7 @@ export default function S8Panorama() {
         <p className="text-apoio font-semibold tracking-wide text-texto-sub/70 uppercase">Resumo das {D.total_casas} casas</p>
         <Pilulas opcoes={MEDIDAS} valor={medida} aoMudar={setMedida} rotulo="Medida dos cartões" />
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
         <Kpi rotulo="Luderias" valor={D.total_casas} detalhe={`${D.n_metropoles} metrópoles`} />
         <Kpi rotulo={`Nota (${nomeMedida[medida]})`} valor={num(G.avaliacao_media[medida], medida === "media" ? 2 : 1)} detalhe={`${num(G.avaliacao_media.min, 1)} a ${num(G.avaliacao_media.max, 1)}`} />
         <Kpi rotulo={`Avaliações (${nomeMedida[medida]})`} valor={num(G.volume_avaliacoes[medida])} detalhe="no Google" />
@@ -89,14 +89,14 @@ export default function S8Panorama() {
         <Kpi rotulo={`Comentários de 01/09 a 01/10 (${nomeMedida[medida]})`} valor={num(G.comentarios_periodo[medida], medida === "media" ? 1 : 0)} detalhe="total nos posts do período, por perfil" />
       </div>
 
-      <div className="mt-6">
+      <div>
         <Achados titulo={T.achados} itens={achadosGerais()} />
       </div>
 
       {/* Daqui para baixo, só no modo completo. */}
       <div className="space-y-6"><MapaCalor /><div className="grid gap-6 lg:grid-cols-2"><DiasFuncionamento /><Seguidores /></div></div>
       <span data-detalhe hidden />
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         <CartaoGrafico titulo={T.dias.titulo} descricao={T.dias.descricao} className="md:col-span-2">
           <ResponsiveContainer width="100%" height={230}>
             <BarChart data={D.dias} margin={{ top: 20, right: 8, left: -18, bottom: 0 }}>
@@ -188,7 +188,7 @@ export default function S8Panorama() {
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-titulo font-bold text-texto-2 mb-6">
+        <h2 className="mt-6 font-display text-titulo font-bold text-texto-2">
           {T.tabela.titulo}
           <Explicacao texto={T.tabela.descricao} titulo="Como ler" rotuloAcessivel="Como ler esta tabela" className="ml-2 -my-1 align-middle" />
         </h2>

@@ -61,7 +61,7 @@ export default function S9Metropoles() {
       {/* Daqui para baixo, só no modo completo. */}
       <div className="space-y-6"><CasasPorMetropole /><Densidade /></div>
       <span data-detalhe hidden />
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         <CartaoGrafico titulo={T.casas.titulo} descricao={T.casas.descricao} className="md:col-span-2">
           <BarrasHorizontais dados={casas} valor="casas" rotulo="rot"
             dica={(m) => [m.grupo, m.regiao, `${m.casas} casas (${pct(m.pct)})`]} />
@@ -77,7 +77,7 @@ export default function S9Metropoles() {
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-titulo font-bold text-texto-2 mb-6">
+        <h2 className="mt-6 font-display text-titulo font-bold text-texto-2">
           {T.tabela.titulo}
           <Explicacao texto={T.tabela.descricao} titulo="Como ler" rotuloAcessivel="Como ler esta tabela" className="ml-2 -my-1 align-middle" />
         </h2>

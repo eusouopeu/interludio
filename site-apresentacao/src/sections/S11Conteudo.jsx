@@ -66,7 +66,7 @@ export default function S11Conteudo() {
         <SobreEstesDados texto={c.intro} />
       </Reveal>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
         <Kpi rotulo="Comentários analisados" valor={num(D.comentarios)} detalhe={"Avaliações com texto, até \"3 meses atrás\""} />
         <Kpi rotulo="Estabelecimentos" valor={D.estabelecimentos} detalhe="Concorrentes do B1 com avaliações no recorte" />
         <Kpi rotulo="Temas codificados" valor={D.temas.length} detalhe="Cada tema conta uma vez por comentário e polaridade" />
@@ -76,7 +76,7 @@ export default function S11Conteudo() {
       {/* Daqui para baixo, só no modo completo. */}
       <div className="space-y-6"><ElogiosCriticas /><TemasCriticas /></div>
       <span data-detalhe hidden />
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         <CartaoGrafico titulo={c.temas.titulo} descricao={c.temas.descricao} className="md:col-span-2">
           <ResponsiveContainer width="100%" height={temas.length * 26 + 50}>
             <BarChart data={temas} layout="vertical" margin={{ top: 0, right: 40, left: 0, bottom: 0 }}>
@@ -126,7 +126,7 @@ export default function S11Conteudo() {
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-titulo font-bold text-texto mb-6">
+        <h2 className="mt-6 font-display text-titulo font-bold text-texto">
           {c.achados.titulo}
           <Explicacao texto={c.achados.descricao} titulo="Como ler" rotuloAcessivel="Como ler os achados" className="ml-2 -my-1 align-middle" />
         </h2>
@@ -146,7 +146,7 @@ export default function S11Conteudo() {
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-titulo font-bold text-texto mb-6">
+        <h2 className="mt-6 font-display text-titulo font-bold text-texto">
           {c.estabelecimentos.titulo}
           <Explicacao texto={c.estabelecimentos.descricao} titulo="Como ler" rotuloAcessivel="Como ler esta tabela" className="ml-2 -my-1 align-middle" />
         </h2>
