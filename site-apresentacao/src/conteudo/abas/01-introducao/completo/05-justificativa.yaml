@@ -1,7 +1,8 @@
 # Uma seção da aba. "titulo" aparece no botão da seção e no topo; "descricao" e "fonte" são opcionais.
 # Em "blocos", cada item começa por "tipo" (ver LEIA-ME.md). Mudar só o texto depois dos dois-pontos.
 
-titulo: Justificativa
+titulo: 1.2 Justificativa
+rotulo: Justificativa
 blocos:
 - tipo: cartoes
   colunas: 3
@@ -15,3 +16,4 @@ blocos:
   - rotulo: Social
     titulo: Lazer presencial
     texto: Alternativa ao entretenimento mediado por telas e à socialização mediada pelo álcool.
+fonte: seção 1.2

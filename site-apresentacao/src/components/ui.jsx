@@ -47,7 +47,7 @@ export function Selo({ children, forte = false }) {
   return (
     <span
       className={`inline-flex items-center rounded-full px-3 py-1 text-apoio whitespace-nowrap ${
-        forte ? "bg-destaque font-semibold text-sobre-destaque" : "bg-superficie font-medium text-texto-sub"
+        forte ? "bg-selo font-semibold text-sobre-destaque" : "bg-superficie font-medium text-texto-sub"
       }`}
     >
       {children}

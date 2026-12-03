@@ -17,7 +17,7 @@ const nivel = (t) => NIVEL[String(t ?? "").trim().toLowerCase().split(/[\s,(]/)[
 export function SeloValor({ texto }) {
   if (texto == null || texto === "") return null;
   const n = nivel(texto);
-  const tom = n === 3 ? "bg-destaque text-sobre-destaque" : n === 2 ? "bg-primaria-suave text-primaria-forte" : "bg-fundo text-texto-2";
+  const tom = n === 3 ? "bg-selo text-sobre-destaque" : n === 2 ? "bg-primaria-suave text-primaria-forte" : "bg-fundo text-texto-2";
   return <span className={`inline-flex items-center rounded-full px-2 py-1 text-apoio leading-none font-semibold whitespace-nowrap ${tom}`}>{texto}</span>;
 }
 

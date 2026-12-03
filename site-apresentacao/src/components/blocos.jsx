@@ -185,7 +185,7 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
     else if (c.selo) tipo = "selo";
     else if (c.numerica && j > 0) {
       const valores = comuns.map((l) => valorDe(l[j])).filter((v) => v != null);
-      if (cenarios && CENARIO.test(c.rotulo.trim())) tipo = "calor";
+      if (cenarios && CENARIO.test(c.rotulo.trim())) tipo = "numero";
       else if (anos && /^Ano \d+$/.test(c.rotulo.trim())) tipo = "serie";
       else if (!SEM_BARRA.test(c.rotulo) && (!misturada || unidade(c.rotulo)) && valores.length >= 3 && valores.every((v) => v >= 0)) tipo = "barra";
       else tipo = "numero";
@@ -346,7 +346,7 @@ function Cartoes({ b }) {
         <Cartao key={c.titulo ?? c.rotulo ?? i} className={`${span} grid grid-rows-subgrid gap-y-2 p-6 ${centro}`}>
           {usa.rotulo && (
             <span className={`self-center ${c.rotulo ? "inline-flex items-center" : ""} ${b.centralizar ? "justify-center" : ""}`}>
-              {c.rotulo && <span className="rounded-full bg-destaque px-2 py-1 text-apoio font-bold tracking-wide text-sobre-destaque">{c.rotulo}</span>}
+              {c.rotulo && <span className="rounded-full bg-selo px-2 py-1 text-apoio font-bold tracking-wide text-sobre-destaque">{c.rotulo}</span>}
               {c.rotulo && <DicaTermo rotulo={c.rotulo.replace(/^[×=+]\s*/, "")} explicacao={c.explicacao} />}
             </span>
           )}
