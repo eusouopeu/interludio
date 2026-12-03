@@ -64,17 +64,23 @@ export function ValorGrande({ valor, className = "" }) {
   return <span className={className}><PartesValor texto={t} /></span>;
 }
 
-export function Kpi({ rotulo, valor, detalhe, explicacao }) {
+/* Cartão de indicador. Ocupa três linhas da grade do grupo (subgrid): rótulo, valor e detalhe ficam alinhados
+   entre os cartões vizinhos, mesmo quando um rótulo quebra em duas linhas. `destaque` pinta o cartão em roxo
+   escuro com textura (um por grupo). */
+export function Kpi({ rotulo, valor, detalhe, explicacao, destaque = false }) {
   return (
-    <Cartao className="h-full p-6 text-center">
-      <p className="text-apoio font-semibold tracking-rotulo text-primaria uppercase">
+    <Cartao
+      tom={destaque ? "destaque" : "claro"}
+      className="row-span-3 grid grid-rows-subgrid gap-y-2 p-6 text-center"
+    >
+      <p className={`self-center text-apoio font-semibold tracking-rotulo uppercase ${destaque ? "text-sobre-destaque-2" : "text-primaria"}`}>
         {rotulo}
-        <DicaTermo rotulo={rotulo} explicacao={explicacao} />
+        <DicaTermo rotulo={rotulo} explicacao={explicacao} claro={destaque ? "destaque" : false} />
       </p>
-      <p className="mt-2 font-display text-numero-chave font-bold text-texto">
+      <p className={`self-center font-display text-numero-chave font-bold ${destaque ? "text-sobre-destaque" : "text-texto"}`}>
         <ValorGrande valor={valor} />
       </p>
-      {detalhe && <p className="mt-2 text-apoio text-texto-sub">{detalhe}</p>}
+      <p className={`self-start text-apoio ${destaque ? "text-sobre-destaque-2" : "text-texto-sub"}`}>{detalhe}</p>
     </Cartao>
   );
 }

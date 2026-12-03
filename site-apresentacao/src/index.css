@@ -35,10 +35,12 @@
   --primaria-forte: var(--purple-800);
   --primaria-suave: var(--purple-100);
   --primaria-linha: var(--purple-300);
-  --cabecalho-tabela: var(--purple-100);
+  --cabecalho-tabela: var(--destaque); /* cabeçalho de tabela em roxo escuro, texto branco */
   --sobre-primaria: #ffffff;
   /* Destaque escuro: chamadas e etiquetas em roxo fechado com texto claro. */
-  --destaque: var(--purple-900);
+  --destaque: var(--purple-800);
+  /* Textura do destaque: listras diagonais finas em branco translúcido sobre o roxo. */
+  --textura-destaque: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.07) 0 2px, transparent 2px 12px);
   --sobre-destaque: #ffffff;
   --sobre-destaque-2: var(--purple-200);
 
@@ -71,7 +73,7 @@
     --texto: #f3f4f6; --texto-2: #e4e0ea; --texto-sub: #a59db3;
     --borda: #2a2238; --borda-forte: #3b3150; --borda-card: var(--borda);
     --primaria: var(--purple-400); --primaria-forte: var(--purple-300); --primaria-suave: var(--purple-950);
-    --primaria-linha: var(--purple-800); --cabecalho-tabela: #2a1a40; --sobre-primaria: #110c1a;
+    --primaria-linha: var(--purple-800); --cabecalho-tabela: var(--destaque); --sobre-primaria: #110c1a;
     --serie-1: var(--purple-950); --serie-2: var(--purple-800); --serie-3: var(--purple-500); --serie-4: var(--purple-300);
     --ok: #4fae7c; --ok-suave: #163524; --alerta: #f59e0b; --alerta-suave: #3a2a0d; --erro: #e2776a; --erro-suave: #3a211d; --foco: #60a5fa;
     --sombra-camada: 0 8px 24px rgb(0 0 0 / 0.5);
@@ -82,7 +84,7 @@
   --texto: #f3f4f6; --texto-2: #e4e0ea; --texto-sub: #a59db3;
   --borda: #2a2238; --borda-forte: #3b3150; --borda-card: var(--borda);
   --primaria: var(--purple-400); --primaria-forte: var(--purple-300); --primaria-suave: var(--purple-950);
-  --primaria-linha: var(--purple-800); --cabecalho-tabela: #2a1a40; --sobre-primaria: #110c1a;
+  --primaria-linha: var(--purple-800); --cabecalho-tabela: var(--destaque); --sobre-primaria: #110c1a;
   --serie-1: var(--purple-950); --serie-2: var(--purple-800); --serie-3: var(--purple-500); --serie-4: var(--purple-300);
   --ok: #4fae7c; --ok-suave: #163524; --alerta: #f59e0b; --alerta-suave: #3a2a0d; --erro: #e2776a; --erro-suave: #3a211d; --foco: #60a5fa;
   --sombra-camada: 0 8px 24px rgb(0 0 0 / 0.5);

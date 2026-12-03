@@ -648,17 +648,18 @@ export function InvestimentoItem() {
 export function FaixaVpl({ b }) {
   return (
     <Reveal>
-      <div className="grid gap-4 rounded-card border border-borda-card bg-superficie p-6 md:grid-cols-[1fr_15rem] md:items-center">
-        <div>
-          <p className="text-apoio font-semibold tracking-rotulo text-primaria uppercase">{b.rotulo}<DicaTermo rotulo={b.rotulo} explicacao={b.explicacao} /></p>
-          <p className="mt-2 font-display text-numero-destaque font-bold text-texto"><ValorGrande valor={b.valor} /></p>
-          {b.detalhe && <p className="mt-2 text-apoio text-texto-sub">{b.detalhe}</p>}
+      {/* Faixa de destaque: roxo escuro, número grande em branco à esquerda e, à direita, o painel com textura. */}
+      <div className="grid overflow-hidden rounded-card bg-destaque text-sobre-destaque md:grid-cols-[1fr_20rem]">
+        <div className="p-6 sm:p-8">
+          <p className="text-apoio font-semibold tracking-rotulo text-sobre-destaque-2 uppercase">{b.rotulo}<DicaTermo rotulo={b.rotulo} explicacao={b.explicacao} claro="destaque" /></p>
+          <p className="mt-2 font-display text-numero-destaque font-bold"><ValorGrande valor={b.valor} /></p>
+          {b.detalhe && <p className="mt-2 text-apoio text-sobre-destaque-2">{b.detalhe}</p>}
         </div>
-        <div className="border-borda md:border-l md:pl-6">
-          <p className="text-apoio font-semibold tracking-rotulo text-primaria uppercase">{b.rotulo2}<DicaTermo rotulo={b.rotulo2} explicacao={b.explicacao2} /></p>
-          <p className="mt-2 font-display text-numero-chave font-bold text-texto"><ValorGrande valor={b.valor2} /></p>
-          <span className="mt-2 block h-2 rounded-full bg-borda"><span className="block h-full rounded-full bg-primaria" style={{ width: b.valor2 }} /></span>
-          {b.detalhe2 && <p className="mt-2 text-apoio text-texto-sub">{b.detalhe2}</p>}
+        <div className="flex flex-col justify-center border-t border-sobre-destaque/20 p-6 sm:p-8 md:border-t-0 md:border-l" style={{ backgroundImage: "var(--textura-destaque)" }}>
+          <p className="text-apoio font-semibold tracking-rotulo text-sobre-destaque-2 uppercase">{b.rotulo2}<DicaTermo rotulo={b.rotulo2} explicacao={b.explicacao2} claro="destaque" /></p>
+          <p className="mt-2 font-display text-numero-chave font-bold"><ValorGrande valor={b.valor2} /></p>
+          <span className="mt-2 block h-2 rounded-full bg-sobre-destaque/20"><span className="block h-full rounded-full bg-sobre-destaque" style={{ width: b.valor2 }} /></span>
+          {b.detalhe2 && <p className="mt-2 text-apoio text-sobre-destaque-2">{b.detalhe2}</p>}
         </div>
       </div>
     </Reveal>

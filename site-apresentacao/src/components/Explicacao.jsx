@@ -85,7 +85,7 @@ export function Explicacao({ texto, titulo, rotulo, rotuloAcessivel, className =
     : "inline-flex h-5 w-5 items-center justify-center rounded-full align-middle";
   const cores = aberta
     ? rotulo ? "border-primaria bg-primaria-suave text-primaria-forte" : "bg-primaria-suave text-primaria-forte"
-    : rotulo ? "border-transparent bg-superficie text-texto-sub hover:border-primaria hover:text-primaria-forte" : claro ? "text-sobre-primaria/80 hover:text-sobre-primaria" : "text-texto-sub/80 hover:bg-primaria-suave hover:text-primaria-forte";
+    : rotulo ? "border-transparent bg-superficie text-texto-sub hover:border-primaria hover:text-primaria-forte" : claro === "destaque" ? "text-sobre-destaque-2 hover:text-sobre-destaque" : claro ? "text-sobre-primaria/80 hover:text-sobre-primaria" : "text-texto-sub/80 hover:bg-primaria-suave hover:text-primaria-forte";
 
   return (
     <>

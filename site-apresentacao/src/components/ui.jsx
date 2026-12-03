@@ -94,14 +94,16 @@ export function TituloSecao({ id }) {
 }
 
 export function Cartao({ children, className = "", tom = "claro" }) {
+  const textura = tom === "destaque" ? { backgroundImage: "var(--textura-destaque)" } : undefined;
   const tons = {
+    destaque: "bg-destaque border-destaque text-sobre-destaque",
     claro: "bg-superficie border-borda-card",
     areia: "bg-suave border-borda-card",
     escuro: "bg-texto border-texto text-sobre-primaria",
     brasa: "bg-primaria border-primaria-forte text-sobre-primaria",
   };
   return (
-    <div className={`rounded-card border ${tons[tom]} ${className}`}>
+    <div className={`rounded-card border ${tons[tom]} ${className}`} style={textura}>
       {children}
     </div>
   );

@@ -120,7 +120,7 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
   const tabela = (
     <div className={`overflow-x-auto rounded-card border border-borda-card bg-superficie ${longa ? "max-h-[70vh] overflow-y-auto" : ""}`}>
       <table className="w-full text-left text-apoio">
-        <thead className="text-texto-2">
+        <thead className="text-sobre-destaque">
           <tr>
             {colunas.map((c, j) => {
               const ativo = ordem?.j === j;
@@ -134,9 +134,9 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
                   } ${longa ? "sticky top-0 z-10" : ""} ${longa && j === 0 ? "z-30" : ""}`}
                 >
                   {ordenavel && c.tipo !== "marca" && c.rotulo ? (
-                    <button type="button" onClick={() => alternar(j)} className="inline-flex cursor-pointer items-center gap-1 rounded-marca hover:text-primaria-forte" title="Ordenar por esta coluna">
+                    <button type="button" onClick={() => alternar(j)} className="inline-flex cursor-pointer items-center gap-1 rounded-marca hover:text-sobre-destaque-2" title="Ordenar por esta coluna">
                       {c.rotulo}
-                      <Icone nome="ChevronDown" className={`h-4 w-4 shrink-0 transition-transform duration-(--dur-micro) ${ativo ? "text-primaria" : "text-texto-sub/50"} ${ativo && ordem.dir === 1 ? "rotate-180" : ""}`} />
+                      <Icone nome="ChevronDown" className={`h-4 w-4 shrink-0 transition-transform duration-(--dur-micro) ${ativo ? "text-sobre-destaque" : "text-sobre-destaque-2/60"} ${ativo && ordem.dir === 1 ? "rotate-180" : ""}`} />
                     </button>
                   ) : (
                     c.rotulo || " "
@@ -242,8 +242,8 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
 
   return (
     <>
-      {conclusao && <p className="mb-4 max-w-(--largura-leitura) text-corpo font-semibold text-texto">{conclusao}</p>}
       {cartoes ? <><div className="hidden sm:block">{tabela}</div>{cartoes}</> : tabela}
+      {conclusao && <p className="mt-3 max-w-(--largura-leitura) text-corpo font-semibold text-texto">{conclusao}</p>}
     </>
   );
 }

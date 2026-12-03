@@ -313,37 +313,52 @@ function Cartoes({ b }) {
   const cols = b.colunas ?? 3;
   const grade = { 1: "", 2: "sm:grid-cols-2", 3: "sm:grid-cols-2 lg:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4", 5: "sm:grid-cols-2 lg:grid-cols-5" }[cols];
   const centro = b.centralizar ? "text-center" : "";
+  if (b.itens.some((c) => c.selo))
+    return (
+      <div className={`grid gap-4 ${grade}`}>
+        {b.itens.map((c, i) => (
+          /* Cartão com selo: quadrado roxo à esquerda (B1, (i)...), título, linha de fontes,
+             texto e etiqueta opcional no canto. */
+          <Cartao key={c.titulo ?? i} className="flex h-full items-stretch gap-4 p-6">
+            <span className="flex min-h-16 w-16 shrink-0 items-center justify-center rounded-controle bg-primaria px-1 text-center text-apoio font-bold text-sobre-primaria sm:w-24">{c.selo}</span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-start justify-between gap-3">
+                <h3 className="font-display text-corpo leading-snug font-bold text-texto">{c.titulo}</h3>
+                {c.etiqueta && <span className="shrink-0 text-apoio font-semibold text-primaria-forte">{c.etiqueta}</span>}
+              </div>
+              {c.subtitulo && <p className="text-apoio text-texto-sub">{c.subtitulo}</p>}
+              {c.texto && <p className="mt-2 text-apoio leading-relaxed text-texto-2"><Rico>{c.texto}</Rico></p>}
+            </div>
+          </Cartao>
+        ))}
+      </div>
+    );
+
+  // Cada cartão ocupa as linhas da grade do grupo (subgrid): etiqueta, título, texto e extras ficam
+  // alinhados entre os cartões vizinhos. Só entram as linhas que algum cartão do grupo usa.
+  const usa = { rotulo: b.itens.some((c) => c.rotulo), titulo: b.itens.some((c) => c.titulo), texto: b.itens.some((c) => c.texto) };
+  const extras = b.itens.some((c) => c.nota || c.lista || c.destaque);
+  const linhas = usa.rotulo + usa.titulo + usa.texto + extras;
+  const span = { 1: "row-span-1", 2: "row-span-2", 3: "row-span-3", 4: "row-span-4" }[linhas];
   return (
     <div className={`grid gap-4 ${grade}`}>
       {b.itens.map((c, i) => (
-        <Reveal key={c.titulo ?? c.rotulo ?? i}>
-          {c.selo ? (
-            /* Cartão com selo: quadrado roxo à esquerda (B1, (i)...), título, linha de fontes,
-               texto e etiqueta opcional no canto. */
-            <Cartao className="flex h-full items-stretch gap-4 p-6">
-              <span className="flex min-h-16 w-16 shrink-0 items-center justify-center rounded-controle bg-primaria px-1 text-center text-apoio font-bold text-sobre-primaria sm:w-24">{c.selo}</span>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-display text-corpo leading-snug font-bold text-texto">{c.titulo}</h3>
-                  {c.etiqueta && <span className="shrink-0 text-apoio font-semibold text-primaria-forte">{c.etiqueta}</span>}
-                </div>
-                {c.subtitulo && <p className="text-apoio text-texto-sub">{c.subtitulo}</p>}
-                {c.texto && <p className="mt-2 text-apoio leading-relaxed text-texto-2"><Rico>{c.texto}</Rico></p>}
-              </div>
-            </Cartao>
-          ) : (
-          <Cartao className={`h-full p-6 ${centro}`}>
-            {c.rotulo && (
-              <span className="inline-flex items-center">
-                <span className="rounded-full bg-destaque px-2 py-1 text-apoio font-bold tracking-wide text-sobre-destaque">{c.rotulo}</span>
-                <DicaTermo rotulo={c.rotulo.replace(/^[×=+]\s*/, "")} explicacao={c.explicacao} />
-              </span>
-            )}
-            {c.titulo && (
-              <h3 className={`mt-2 font-display leading-snug font-bold text-texto ${b.centralizar ? "text-numero-chave" : "text-corpo"}`}>{b.centralizar ? <ValorGrande valor={c.titulo} /> : c.titulo}</h3>
-            )}
-            {c.texto && <p className={`text-texto-2 ${c.titulo || c.rotulo ? `mt-2 leading-relaxed ${b.centralizar ? "text-apoio" : "text-apoio"}` : "text-corpo leading-relaxed"}`}><Rico>{c.texto}</Rico></p>}
-            {c.nota && <Explicacao texto={c.nota} titulo="Nota" rotuloAcessivel="Nota do cartão" className="mt-1" />}
+        <Cartao key={c.titulo ?? c.rotulo ?? i} className={`${span} grid grid-rows-subgrid gap-y-2 p-6 ${centro}`}>
+          {usa.rotulo && (
+            <span className={`self-center ${c.rotulo ? "inline-flex items-center" : ""} ${b.centralizar ? "justify-center" : ""}`}>
+              {c.rotulo && <span className="rounded-full bg-destaque px-2 py-1 text-apoio font-bold tracking-wide text-sobre-destaque">{c.rotulo}</span>}
+              {c.rotulo && <DicaTermo rotulo={c.rotulo.replace(/^[×=+]\s*/, "")} explicacao={c.explicacao} />}
+            </span>
+          )}
+          {usa.titulo && (
+            <h3 className={`self-center font-display leading-snug font-bold text-texto ${b.centralizar ? "text-numero-chave" : "text-corpo"}`}>
+              {c.titulo && (b.centralizar ? <ValorGrande valor={c.titulo} /> : c.titulo)}
+            </h3>
+          )}
+          {usa.texto && <p className="self-start text-apoio leading-relaxed text-texto-2">{c.texto && <Rico>{c.texto}</Rico>}</p>}
+          {extras && (
+            <div className="self-start">
+              {c.nota && <Explicacao texto={c.nota} titulo="Nota" rotuloAcessivel="Nota do cartão" />}
             {c.lista && (
               <ul className="mt-3 space-y-2">
                 {c.lista.map((t) => {
@@ -358,11 +373,28 @@ function Cartoes({ b }) {
                 })}
               </ul>
             )}
-            {c.destaque && <p className="mt-2 text-apoio font-semibold text-primaria">{c.destaque}</p>}
-          </Cartao>
+              {c.destaque && <p className="mt-2 text-apoio font-semibold text-primaria">{c.destaque}</p>}
+            </div>
           )}
-        </Reveal>
+        </Cartao>
       ))}
+    </div>
+  );
+}
+
+/* Chamada de destaque: roxo escuro com textura na faixa da direita; a primeira frase em tamanho de título e
+   negrito, o resto menor e em roxo claro, para a conclusão saltar antes da explicação. */
+function Chamada({ b }) {
+  const m = b.texto.match(/^(.+?[.!?:])\s+(.+)$/s);
+  const [frase, resto] = m ? [m[1], m[2]] : [b.texto, null];
+  return (
+    <div className="relative overflow-hidden rounded-card bg-destaque p-6 sm:p-8">
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-2/5" style={{ backgroundImage: "var(--textura-destaque)" }} />
+      <div className="relative max-w-(--largura-leitura)">
+        {b.rotulo && <p className="mb-2 text-apoio font-semibold tracking-rotulo text-sobre-destaque-2 uppercase">{b.rotulo}</p>}
+        <p className="font-display text-titulo font-bold text-sobre-destaque">{frase}</p>
+        {resto && <p className="mt-2 text-corpo text-sobre-destaque-2">{resto}</p>}
+      </div>
     </div>
   );
 }
@@ -524,9 +556,9 @@ export function Bloco({ b }) {
       return <Acompanhe />;
     case "kpis":
       return (
-        <div className={`grid auto-rows-fr gap-4 ${gradeCartoes(b.itens.length)}`}>
-          {b.itens.map((k) => (
-            <Reveal key={k.rotulo} className="h-full"><Kpi {...k} centralizar={b.centralizar} /></Reveal>
+        <div className={`grid gap-4 ${gradeCartoes(b.itens.length)}`}>
+          {b.itens.map((k, i) => (
+            <Kpi key={k.rotulo} {...k} destaque={k.destaque ?? (!b.itens.some((x) => x.destaque != null) && b.itens.length >= 3 && i === 0)} />
           ))}
         </div>
       );
@@ -551,22 +583,7 @@ export function Bloco({ b }) {
     case "titulo":
       return <Titulo titulo={b.titulo} descricao={b.descricao} />;
     case "chamada":
-      if (b.tom === "destaque")
-        return (
-          <Reveal>
-            <div className="rounded-card bg-destaque p-6 sm:p-8">
-              <p className="font-sans text-titulo leading-snug font-bold text-sobre-destaque">{b.texto}</p>
-            </div>
-          </Reveal>
-        );
-      return (
-        <Reveal>
-          <div className="rounded-card bg-destaque p-6">
-            {b.rotulo && <p className="mb-2 text-apoio font-semibold tracking-rotulo text-sobre-destaque-2 uppercase">{b.rotulo}</p>}
-            <p className="text-corpo leading-relaxed font-semibold text-sobre-destaque">{b.texto}</p>
-          </div>
-        </Reveal>
-      );
+      return <Chamada b={b} />;
     case "lista":
       return (<section><Titulo titulo={b.titulo2} /><Lista b={b} /></section>);
     case "cartoes":
