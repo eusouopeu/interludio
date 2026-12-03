@@ -6,6 +6,7 @@ import {
 import D from "../conteudo/b1-estatisticas.json";
 import c from "../conteudo/s8-b1-resultados.json";
 import { achadosGerais } from "../conteudo/b1-achados";
+import { SobreEstesDados, Explicacao } from "../components/Explicacao";
 import { TituloSecao, Reveal, Nota, Sanfona } from "../components/ui";
 import { Achados, CartaoGrafico, Dica, Kpi, Pilulas, Tabela } from "../components/graficos";
 import { MapaCalor, DiasFuncionamento, Seguidores } from "../components/graficosV3";
@@ -60,7 +61,7 @@ export default function S8Panorama() {
     <>
       <TituloSecao id="panorama" />
       <Reveal>
-        <p className="mb-6 max-w-3xl text-sm leading-relaxed text-azul-800/85 sm:text-base">{T.intro}</p>
+        <SobreEstesDados texto={T.intro} />
       </Reveal>
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -178,8 +179,10 @@ export default function S8Panorama() {
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-2xl font-bold text-azul-800">{T.tabela.titulo}</h2>
-        <p className="mt-1 mb-5 max-w-3xl text-sm text-azul-700/80">{T.tabela.descricao}</p>
+        <h2 className="mt-12 font-display text-2xl font-bold text-azul-800 mb-5">
+          {T.tabela.titulo}
+          <Explicacao texto={T.tabela.descricao} titulo="Como ler" rotuloAcessivel="Como ler esta tabela" className="ml-2 -my-1 align-middle" />
+        </h2>
       </Reveal>
       <div className="space-y-3">
         {GRUPOS.map((g, i) => {
@@ -192,7 +195,7 @@ export default function S8Panorama() {
         })}
       </div>
 
-      <Nota>{T.nota} {c.fonte}</Nota>
+      <Nota rotulo="Nota e fonte">{T.nota} {c.fonte}</Nota>
     </>
   );
 }

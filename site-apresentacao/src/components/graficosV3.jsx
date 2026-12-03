@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import G from "../conteudo/graficos-v3.json";
 import { CartaoGrafico, CaixaDica, Pilulas, ValorGrande } from "./graficos";
+import { DicaTermo } from "./Explicacao";
 import { Reveal } from "./ui";
 import { Icone } from "../icones";
 
@@ -601,12 +602,12 @@ export function FaixaVpl({ b }) {
     <Reveal>
       <div className="grid gap-4 rounded-xl border border-papel-200 bg-white p-6 md:grid-cols-[1fr_15rem] md:items-center">
         <div>
-          <p className="text-xs font-semibold tracking-[0.08em] text-roxo-600 uppercase">{b.rotulo}</p>
+          <p className="text-xs font-semibold tracking-[0.08em] text-roxo-600 uppercase">{b.rotulo}<DicaTermo rotulo={b.rotulo} explicacao={b.explicacao} /></p>
           <p className="mt-2 font-display text-5xl font-bold text-azul-950 sm:text-[4.5rem]"><ValorGrande valor={b.valor} /></p>
           {b.detalhe && <p className="mt-2 text-sm text-azul-700">{b.detalhe}</p>}
         </div>
         <div className="border-papel-200 md:border-l md:pl-6">
-          <p className="text-xs font-semibold tracking-[0.08em] text-roxo-600 uppercase">{b.rotulo2}</p>
+          <p className="text-xs font-semibold tracking-[0.08em] text-roxo-600 uppercase">{b.rotulo2}<DicaTermo rotulo={b.rotulo2} explicacao={b.explicacao2} /></p>
           <p className="mt-2 font-display text-[2.75rem] font-bold text-azul-950"><ValorGrande valor={b.valor2} /></p>
           <span className="mt-2 block h-2 rounded-full bg-papel-200"><span className="block h-full rounded-full bg-roxo-600" style={{ width: b.valor2 }} /></span>
           {b.detalhe2 && <p className="mt-2 text-xs text-azul-700">{b.detalhe2}</p>}

@@ -3,6 +3,7 @@ import {
 } from "recharts";
 import D from "../conteudo/auditorias.json";
 import c from "../conteudo/s12-auditorias.json";
+import { SobreEstesDados, Explicacao } from "../components/Explicacao";
 import { TituloSecao, Reveal, Nota, Sanfona, Cartao } from "../components/ui";
 import { CartaoGrafico, Dica, Kpi, Tabela } from "../components/graficos";
 import { AmostrasAuditoria } from "../components/graficosV3";
@@ -37,7 +38,7 @@ export default function S12Auditorias() {
     <>
       <TituloSecao id="auditorias" />
       <Reveal>
-        <p className="mb-6 max-w-3xl text-sm leading-relaxed text-azul-800/85 sm:text-base">{c.intro}</p>
+        <SobreEstesDados texto={c.intro} />
       </Reveal>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -99,8 +100,10 @@ export default function S12Auditorias() {
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-2xl font-bold text-azul-800">{c.tabela.titulo}</h2>
-        <p className="mt-1 mb-5 max-w-3xl text-sm text-azul-700/80">{c.tabela.descricao}</p>
+        <h2 className="mt-12 font-display text-2xl font-bold text-azul-800 mb-5">
+          {c.tabela.titulo}
+          <Explicacao texto={c.tabela.descricao} titulo="Como ler" rotuloAcessivel="Como ler esta tabela" className="ml-2 -my-1 align-middle" />
+        </h2>
       </Reveal>
       <Tabela
         linhas={LINHAS}
@@ -162,7 +165,7 @@ export default function S12Auditorias() {
         })}
       </div>
 
-      <Nota>{c.b3} {c.nota}</Nota>
+      <Nota rotulo="Nota e fonte">{c.b3} {c.nota}</Nota>
     </>
   );
 }

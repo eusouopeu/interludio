@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { ABAS } from "../conteudo";
+import { Explicacao } from "./Explicacao";
 
 /* O usuário pode ter pedido menos animação no sistema; nesse caso tudo entra já visível. */
 const semAnimacao = () =>
@@ -179,11 +180,14 @@ export function Contador({ valor, sufixo = "", decimais = 0, duracao = 900 }) {
   );
 }
 
-export function Nota({ children }) {
+/* Nota de rodapé de um bloco ou de uma aba: fica atrás do selo "Nota" e abre como dica. */
+export function Nota({ children, rotulo = "Nota" }) {
+  const partes = (Array.isArray(children) ? children : [children]).filter((x) => typeof x === "string" && x.trim());
+  if (!partes.length) return null;
   return (
-    <p className="mt-4 border-l-[3px] border-destaque-600/60 pl-3 text-xs leading-relaxed text-azul-700">
-      {children}
-    </p>
+    <div className="mt-4">
+      <Explicacao texto={partes.join(" ").replace(/\s+/g, " ").trim()} titulo={rotulo} rotulo={rotulo} />
+    </div>
   );
 }
 

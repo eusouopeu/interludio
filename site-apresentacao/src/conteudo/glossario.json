@@ -1,0 +1,95 @@
+{
+  "_leiaMe": "Glossário das dicas dos indicadores. 'padrao' é uma expressão regular procurada no rótulo do cartão (sem diferença de maiúsculas); vale o primeiro termo que casar, por isso os mais específicos vêm antes. Para um cartão com explicação própria, use o campo 'explicacao' no .yaml.",
+  "termos": [
+    {
+      "termo": "VPL positivo",
+      "padrao": "^VPL positivo",
+      "texto": "Parcela das 10 mil simulações de Monte Carlo em que o VPL ficou acima de zero. Cada simulação sorteia as premissas dentro das faixas do pessimista ao otimista e recalcula o modelo."
+    },
+    {
+      "termo": "VPL",
+      "padrao": "^VPL",
+      "texto": "Valor presente líquido: os fluxos de caixa do horizonte de 5 anos trazidos para hoje pela TMA, menos o investimento inicial. Acima de zero, o projeto rende mais que o retorno mínimo exigido. O valor residual é o que a casa ainda vale no fim do horizonte."
+    },
+    {
+      "termo": "TIR",
+      "padrao": "^TIR",
+      "texto": "Taxa interna de retorno: a taxa que zera o VPL. Real porque desconta a inflação. Quando passa a TMA (13,25% real ao ano), o projeto paga o custo do capital."
+    },
+    {
+      "termo": "Payback descontado",
+      "padrao": "^Payback",
+      "texto": "Tempo até o caixa acumulado, já descontado pela TMA, cobrir o investimento inicial."
+    },
+    {
+      "termo": "TMA",
+      "padrao": "^TMA",
+      "texto": "Taxa mínima de atratividade: o retorno mínimo que o investidor exige. No trabalho, 13,25% real ao ano, pelo CAPM, com prêmio de liquidez."
+    },
+    {
+      "termo": "Investimento inicial",
+      "padrao": "^Investimento",
+      "texto": "Tudo o que sai do caixa antes da abertura: reforma, acervo, mobiliário, cozinha, caução, gastos pré-operacionais e capital de giro. P10 e P90 são os valores abaixo dos quais ficam 10% e 90% das simulações."
+    },
+    {
+      "termo": "Receita madura",
+      "padrao": "^Receita madura",
+      "texto": "Receita de um mês típico depois que o movimento se estabiliza: clientes por dia aberto, vezes o ticket médio, vezes os dias abertos no mês."
+    },
+    {
+      "termo": "Equilíbrio",
+      "padrao": "^Equil[ií]brio",
+      "texto": "Receita mensal em que o LAJIDA (lucro antes de juros, impostos, depreciação e amortização) fica em zero: abaixo dela, a operação não se paga."
+    },
+    {
+      "termo": "Ruptura",
+      "padrao": "^Ruptura",
+      "texto": "Valor de uma premissa que zera o VPL, com as demais mantidas no cenário provável. Quanto mais perto do provável, mais sensível é o plano a ela."
+    },
+    {
+      "termo": "Permanência",
+      "padrao": "^Perman[eê]ncia",
+      "texto": "Tempo que um grupo fica na casa, da chegada à saída, medido na observação direta (bloco B3)."
+    },
+    {
+      "termo": "Ocupação",
+      "padrao": "^Ocupa[çc][ãa]o",
+      "texto": "Parcela da capacidade do salão em uso, em média."
+    },
+    {
+      "termo": "Giro",
+      "padrao": "^Giro",
+      "texto": "Quantos grupos ocupam a mesma mesa ao longo de um dia aberto."
+    },
+    {
+      "termo": "Contagem direta",
+      "padrao": "^Contagem direta",
+      "texto": "Pessoas que entram por hora no pico, contadas na observação direta do bloco B3. As NFC-e (notas fiscais ao consumidor) dão o piso, porque só registram quem pagou."
+    },
+    {
+      "termo": "Horários de pico",
+      "padrao": "Hor[áa]rios de pico",
+      "texto": "Índice de movimento do Google (0 a 100) usado para converter as horas abertas da semana em horas de pico equivalentes: uma hora com metade do movimento do pico conta como meia hora."
+    },
+    {
+      "termo": "Demanda madura",
+      "padrao": "Demanda madura",
+      "texto": "Pessoas por mês no regime estável: pessoas por hora no pico, vezes as horas de pico equivalentes da semana, vezes 4,33 semanas por mês."
+    },
+    {
+      "termo": "Gasto por pessoa",
+      "padrao": "^Gasto",
+      "texto": "Quanto cada cliente gasta na visita, segundo o que as casas declaram; é a base do ticket médio do modelo financeiro."
+    },
+    {
+      "termo": "Taxa de entrada",
+      "padrao": "^Entrada",
+      "texto": "Valor cobrado por pessoa para jogar com o acervo da casa, à parte do que se consome."
+    },
+    {
+      "termo": "Cesta",
+      "padrao": "^Cesta",
+      "texto": "Soma de taxa de entrada, uma bebida e um hambúrguer no cardápio da casa: um preço comparável entre luderias."
+    }
+  ]
+}

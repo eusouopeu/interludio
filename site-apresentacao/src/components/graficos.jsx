@@ -1,8 +1,9 @@
 import { Cartao, Reveal } from "./ui";
 import { Icone } from "../icones";
 import { slug } from "../auxiliares";
+import { Explicacao, DicaTermo } from "./Explicacao";
 
-/* Cartão de gráfico: título com a conclusão (16 px), descrição (12 px), controle opcional à direita,
+/* Cartão de gráfico: título com a conclusão (16 px), descrição na dica "i" ao lado do título, controle opcional à direita,
    o gráfico, a legenda e a fonte. O id do título alimenta o índice "Nesta página". */
 export function CartaoGrafico({ titulo, descricao, children, fonte, controle, legenda, className = "" }) {
   return (
@@ -10,8 +11,10 @@ export function CartaoGrafico({ titulo, descricao, children, fonte, controle, le
       <Cartao className="h-full p-6">
         <div id={slug(titulo)} data-indice={titulo} className="flex scroll-mt-24 flex-wrap items-center justify-between gap-x-4 gap-y-3">
           <div className="min-w-60 flex-1">
-            <h3 className="font-display text-base font-semibold text-azul-950">{titulo}</h3>
-            {descricao && <p className="mt-0.5 text-xs text-azul-700">{descricao}</p>}
+            <h3 className="font-display text-base font-semibold text-azul-950">
+              {titulo}
+              {descricao && <Explicacao texto={descricao} titulo="Como ler" rotuloAcessivel="Como ler este gráfico" className="ml-1.5 -my-1" />}
+            </h3>
           </div>
           {controle}
         </div>
@@ -50,10 +53,13 @@ export function ValorGrande({ valor, className = "" }) {
   );
 }
 
-export function Kpi({ rotulo, valor, detalhe }) {
+export function Kpi({ rotulo, valor, detalhe, explicacao }) {
   return (
     <Cartao className="h-full p-6">
-      <p className="text-xs font-semibold tracking-[0.08em] text-roxo-600 uppercase">{rotulo}</p>
+      <p className="text-xs font-semibold tracking-[0.08em] text-roxo-600 uppercase">
+        {rotulo}
+        <DicaTermo rotulo={rotulo} explicacao={explicacao} />
+      </p>
       <p className="mt-2 font-display text-[2rem] font-bold text-azul-950 sm:text-[2.125rem]">
         <ValorGrande valor={valor} />
       </p>

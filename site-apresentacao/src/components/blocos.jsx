@@ -12,6 +12,7 @@ import { QRCodeSVG } from "qrcode.react";
 import downloads from "../conteudo/downloads.json";
 import { META, QRCODE } from "../conteudo";
 import { numero, slug } from "../auxiliares";
+import { Explicacao, DicaTermo } from "./Explicacao";
 
 /* "**trecho**" vira negrito dentro de parágrafos e cartões. */
 function Rico({ children }) {
@@ -37,8 +38,10 @@ function Titulo({ titulo: bruto, descricao }) {
   const titulo = semNumero(bruto);
   return (
     <div id={slug(titulo)} data-indice={titulo} className="mb-4 scroll-mt-24">
-      <h2 className="font-display text-2xl font-bold text-azul-950 sm:text-[1.75rem]">{titulo}</h2>
-      {descricao && <p className="mt-1 max-w-3xl text-sm leading-relaxed text-azul-700">{descricao}</p>}
+      <h2 className="font-display text-2xl font-bold text-azul-950 sm:text-[1.75rem]">
+        {titulo}
+        {descricao && <Explicacao texto={descricao} titulo="Sobre esta parte" rotuloAcessivel={`Sobre: ${titulo}`} className="ml-2 -my-1 align-middle" />}
+      </h2>
     </div>
   );
 }
@@ -176,8 +179,12 @@ function Barras({ b }) {
   return (
     <Reveal>
       <Cartao className="p-6">
-        {b.titulo && <h3 className="font-display text-lg font-bold text-azul-950">{b.titulo}</h3>}
-        {b.descricao && !b.secao && <p className="mt-1 text-xs leading-relaxed text-azul-700 sm:text-sm">{b.descricao}</p>}
+        {b.titulo && (
+          <h3 className="font-display text-lg font-bold text-azul-950">
+            {b.titulo}
+            {b.descricao && !b.secao && <Explicacao texto={b.descricao} titulo="Como ler" rotuloAcessivel="Como ler este gráfico" className="ml-1.5 -my-1" />}
+          </h3>
+        )}
         <div className="mt-3" style={{ height: altura }} role="img" aria-label={b.titulo}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={dados} layout="vertical" margin={{ top: 0, right: 64, bottom: 0, left: 0 }}>
@@ -270,12 +277,17 @@ function Cartoes({ b }) {
             </Cartao>
           ) : (
           <Cartao className={`h-full p-6 ${centro}`}>
-            {c.rotulo && <span className="rounded bg-lavanda-100 px-2 py-0.5 text-xs font-bold tracking-wide text-roxo-700">{c.rotulo}</span>}
+            {c.rotulo && (
+              <span className="inline-flex items-center">
+                <span className="rounded bg-lavanda-100 px-2 py-0.5 text-xs font-bold tracking-wide text-roxo-700">{c.rotulo}</span>
+                <DicaTermo rotulo={c.rotulo.replace(/^[×=+]\s*/, "")} explicacao={c.explicacao} />
+              </span>
+            )}
             {c.titulo && (
               <h3 className={`mt-2 font-display leading-snug font-bold text-azul-950 ${b.centralizar ? "text-3xl sm:text-4xl" : "text-base sm:text-lg"}`}>{c.titulo}</h3>
             )}
             {c.texto && <p className={`text-azul-800 ${c.titulo || c.rotulo ? `mt-1.5 leading-relaxed ${b.centralizar ? "text-sm" : "text-sm"}` : "text-base leading-relaxed sm:text-base"}`}><Rico>{c.texto}</Rico></p>}
-            {c.nota && <p className="mt-1 text-xs text-azul-700">{c.nota}</p>}
+            {c.nota && <Explicacao texto={c.nota} titulo="Nota" rotuloAcessivel="Nota do cartão" className="mt-1" />}
             {c.lista && (
               <ul className="mt-3 space-y-2">
                 {c.lista.map((t) => {
