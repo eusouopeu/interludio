@@ -6,11 +6,13 @@ Entram os 170 primeiros, mais uma lista curada de jogos de massa/familiares/clá
 que o ranking hobbista da Ludopedia não cobre (comuns em luderias para público casual).
 Uso: python3 scripts/gerar_jogos.py
 """
+import os
 import csv
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[4]
+# Projeto do TCC (antes o app morava dentro dele); outro lugar pela variável TCC_LUDERIA_DIR.
+ROOT = Path(os.environ.get("TCC_LUDERIA_DIR", Path.home() / "Codigos" / "analise-dados" / "tcc-luderia"))
 SAIDA = Path(__file__).resolve().parents[1] / "src" / "domain" / "jogos.json"
 FONTE = ROOT / "arquivados" / "B5-jogos" / "_data" / "processed" / "[B5] Jogos (ludopedia)" / "B5_jogos_completo.csv"
 TOP = 170

@@ -1,6 +1,6 @@
 # Observação Luderia (app)
 
-App Android do roteiro de observação do Bloco B3 (TCC Luderia). Padrões herdados: `../../../../../apps/_shared/tech-standards.md`.
+App Android do roteiro de observação do Bloco B3 (TCC Luderia). Padrões herdados: `../../../../apps/_shared/tech-standards.md`. Mora em `~/Codigos/web/sites/Interlúdio/app-coleta/` (repositório `interludio`); os caminhos `_src/...` abaixo são do projeto do TCC (`~/Codigos/analise-dados/tcc-luderia/`).
 
 ## Mapa
 - `src/domain/model.ts` — modelo: unidade (mesas, sigla, acervo), visita (ficha, NFC-e, temporizador com pausas), grupo na mesa (`Registro`, com jogos), fluxo na porta (`Fluxo`: entrada e saída com o mesmo código `BV-n`), contagens periódicas, medições de som, `config`. `normalizar` completa estados de versões antigas (só acrescentar campos com padrão). `arquivosCsv` gera os CSVs `contagem_*` lidos por `_src/pyScripts/B3_Contagem/3_analise/B3a_contagem.py` — mudou coluna, mude o script.

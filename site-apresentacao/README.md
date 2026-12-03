@@ -38,10 +38,16 @@ resumo e os achados. O botão do canto superior direito alterna o tema claro e o
   Depois de cada versão do texto: `pnpm run tabelas`.
 - **Abas 9 a 13:** `src/conteudo/b1-estatisticas.json`, `b2-conteudo.json` e `auditorias.json`, com os textos em
   `s8-*.json`, `s11-*.json` e `s12-*.json`.
-- **Downloads (aba 1):** `scripts/copiar_downloads.py` roda antes do `dev` e do `build` e copia para
-  `public/downloads/` (fora do git) o `textos/TCC_luderia_v<n>.docx` de maior n, o
-  `slides-video-apresentacao/slides-vfinal.pptx` e as `textos/planilhas/B<n>_dados_agregados*.xlsx`, com o índice em
-  `src/conteudo/downloads.json`. Arquivo ausente na máquina vira botão desativado.
+- **Downloads (aba 1):** `scripts/copiar_downloads.py` copia para `public/downloads/` (fora do git) a versão
+  mais atual de cada arquivo do `tcc-luderia`: o `textos-tcc/TCC_luderia_v<n>.pdf` de maior n, o
+  `slides-video/slides-vfinal.pptx`, o `white-paper/white_paper_luderia.pdf`, as `planilhas/B<n>_dados_agregados*.xlsx`,
+  a `planilhas/quadros_do_texto.xlsx` e o modelo financeiro (`planilhas/P9_financeiro.xlsx`). O índice vai para
+  `public/downloads/indice.json`, que o site lê ao abrir, e para `src/conteudo/downloads.json`, embutido como reserva.
+  Arquivo ausente na máquina vira botão desativado. Roda antes do `dev` e do `build`.
+- **Sincronização automática dos downloads:** o agente `com.pedro.interludio-downloads` (launchd) vigia as pastas do
+  `tcc-luderia` e roda `scripts/sincronizar_downloads.sh`, que publica só a pasta `downloads/` do `gh-pages` quando
+  algum arquivo muda, sem refazer o site. Instalar: `scripts/instalar_sincronizacao.sh` (remover: `--remover`);
+  rodar à mão: `pnpm run sincronizar`; registro em `~/Library/Logs/interludio-downloads.log`.
 - **Abas de dados de apoio e moldura do site:** `src/conteudo/site.json`; títulos e tempos das abas do plano, no
   `_aba.yaml` de cada pasta.
 
@@ -74,6 +80,7 @@ Esse comando roda o build e envia o resultado para a branch `gh-pages` do reposi
 
 ## Onde fica
 
-O site mora aqui, em `interludio/site-apresentacao/`, e não no repositório do TCC. Os scripts de `scripts/` e os
-scripts do TCC que geram `b1-estatisticas.json`, `b2-conteudo.json` e `auditorias.json` esperam o `tcc-luderia` como
-pasta irmã do `interludio` (`~/Codigos/analise-dados/`).
+O site mora aqui, em `~/Codigos/web/sites/Interlúdio/site-apresentacao/` (repositório público `interludio`), e não
+no repositório do TCC. Os scripts de `scripts/` leem o `tcc-luderia` em `~/Codigos/analise-dados/tcc-luderia`
+(outro lugar pela variável `TCC_LUDERIA_DIR`); os scripts do TCC que geram `b1-estatisticas.json`,
+`b2-conteudo.json` e `auditorias.json` escrevem aqui (outro lugar pela variável `INTERLUDIO_DIR`).

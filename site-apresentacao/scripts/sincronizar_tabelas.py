@@ -6,12 +6,13 @@ cada versão do texto (pnpm run tabelas).
 
 Uso: python3 scripts/sincronizar_tabelas.py
 """
+import os
 import json
 import re
 from pathlib import Path
 
-# Projeto do TCC (tcc-luderia), pasta irmã do interludio.
-RAIZ = Path(__file__).resolve().parents[3] / "tcc-luderia"
+# Projeto do TCC (tcc-luderia); outro lugar pela variável TCC_LUDERIA_DIR.
+RAIZ = Path(os.environ.get("TCC_LUDERIA_DIR", Path.home() / "Codigos" / "analise-dados" / "tcc-luderia"))
 MD = RAIZ / "textos-tcc" / "capitulos"
 SAIDA = Path(__file__).resolve().parents[1] / "src" / "conteudo" / "tabelas.json"
 

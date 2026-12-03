@@ -4,12 +4,13 @@ em src/conteudo/b2-temas.json, que a aba "Análise de conteúdo" do site lê.
 
 Uso: python3 scripts/sincronizar_b2.py   (ou: pnpm run b2)
 """
+import os
 import csv
 import json
 from pathlib import Path
 
-# Projeto do TCC (tcc-luderia), pasta irmã do interludio.
-RAIZ = Path(__file__).resolve().parents[3] / "tcc-luderia"
+# Projeto do TCC (tcc-luderia); outro lugar pela variável TCC_LUDERIA_DIR.
+RAIZ = Path(os.environ.get("TCC_LUDERIA_DIR", Path.home() / "Codigos" / "analise-dados" / "tcc-luderia"))
 ENTRADA = RAIZ / "dados-agregados" / "B2_avaliacoes" / "analise_conteudo"
 SAIDA = Path(__file__).resolve().parents[1] / "src" / "conteudo" / "b2-temas.json"
 

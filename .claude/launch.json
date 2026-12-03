@@ -1,0 +1,27 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site-apresentacao",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "site-apresentacao",
+        "run",
+        "dev"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "app-coleta",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "app-coleta",
+        "run",
+        "dev"
+      ],
+      "port": 5174
+    }
+  ]
+}

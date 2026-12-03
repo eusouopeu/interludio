@@ -6,3 +6,6 @@ Dados agregados, scripts e material de apoio do plano de negócio da **Interlúd
 - `dados-agregados/`: bases tratadas e resultados das coletas (B1 a B5)
 - `_src/`: scripts de coleta, tratamento e análise
 - `site-apresentacao/`: código do site da apresentação, publicado em <https://eusouopeu.github.io/interludio/>
+- `app-coleta/`: app Android de observação usado na contagem direta (Bloco B3)
+
+`texto/`, `dados-agregados/`, `apresentacao/` e `_src/` são espelho do projeto do TCC, atualizados por `publicar_interludio.sh` (lá); o código do site e do app é editado aqui.

@@ -2,14 +2,14 @@
 // Tipos: grafico, faixa-vpl, acompanhe, kpis, titulo, downloads, texto, lista, cartoes, passos, chamada, tabela, barras, abas, sanfona, grade.
 // As tabelas e os quadros não são digitados: vêm de src/conteudo/tabelas.json, gerado do TMin por
 // scripts/sincronizar_tabelas.py, e o bloco só aponta o número ("Tabela 9.4").
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts";
 import tabelas from "../conteudo/tabelas.json";
 import { Cartao, Reveal, Nota, Sanfona } from "./ui";
 import { Kpi, Pilulas, Dica, gradeCartoes } from "./graficos";
 import { GRAFICOS, FaixaVpl } from "./graficosV3";
 import { QRCodeSVG } from "qrcode.react";
-import downloads from "../conteudo/downloads.json";
+import downloadsEmbutidos from "../conteudo/downloads.json";
 import { META, QRCODE } from "../conteudo";
 import { numero, slug } from "../auxiliares";
 import { Explicacao, DicaTermo } from "./Explicacao";
@@ -348,6 +348,21 @@ function Abas({ b }) {
 
 /* Botões para baixar o texto, os slides e as planilhas. Os arquivos e o índice saem de
    scripts/copiar_downloads.py, que roda antes do dev e do build; o que falta na máquina fica desativado. */
+/* Índice dos arquivos: o embutido no build e, ao abrir a página, o publicado em downloads/indice.json,
+   que a sincronização automática (scripts/sincronizar_downloads.sh) troca sem refazer o site. */
+function useDownloads() {
+  const [d, setD] = useState(downloadsEmbutidos);
+  useEffect(() => {
+    let vivo = true;
+    fetch(`${import.meta.env.BASE_URL}downloads/indice.json?t=${Date.now()}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => { if (vivo && j?.trabalho && j?.planilhas) setD(j); })
+      .catch(() => {});
+    return () => { vivo = false; };
+  }, []);
+  return d;
+}
+
 const tamanho = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1).replace(".", ",")} MB` : `${Math.round(b / 1024)} KB`);
 
 function IconeBaixar() {
@@ -386,6 +401,7 @@ function BotaoBaixar({ d, destaque }) {
 
 /* Arquivos do trabalho para baixar: o texto e os slides em destaque, depois as planilhas, numa grade só. */
 function Downloads() {
+  const downloads = useDownloads();
   return (
     <Reveal>
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -420,6 +436,7 @@ function ItemBaixar({ d }) {
 }
 
 function Acompanhe() {
+  const downloads = useDownloads();
   return (
     <Reveal>
       <Cartao className="flex items-center gap-8 p-6">
