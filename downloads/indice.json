@@ -24,13 +24,6 @@
       "tamanho": 1728393
     },
     {
-      "rotulo": "B1 · Concorrentes (resumida)",
-      "detalhe": "As abas principais do B1",
-      "formato": "XLSX",
-      "arquivo": "downloads/B1_dados_agregados_resumido.xlsx",
-      "tamanho": 1718157
-    },
-    {
       "rotulo": "B2 · Avaliações",
       "detalhe": "Análise de conteúdo das avaliações do Google Maps",
       "formato": "XLSX",
@@ -57,13 +50,6 @@
       "formato": "XLSX",
       "arquivo": "downloads/B5_dados_agregados.xlsx",
       "tamanho": 299175
-    },
-    {
-      "rotulo": "Quadros do texto",
-      "detalhe": "Os quadros do trabalho em planilha",
-      "formato": "XLSX",
-      "arquivo": "downloads/quadros_do_texto.xlsx",
-      "tamanho": 56996
     },
     {
       "rotulo": "Modelo financeiro",
