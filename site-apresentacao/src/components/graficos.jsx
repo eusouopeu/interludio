@@ -2,10 +2,11 @@ import { Cartao, Reveal } from "./ui";
 import { Icone } from "../icones";
 import { slug } from "../auxiliares";
 import { Explicacao, DicaTermo } from "./Explicacao";
+import { TabelaVisual } from "./TabelaVisual";
 
 /* Cartão de gráfico: título (16 px), subtítulo visível opcional (12 px, a conclusão nos gráficos v3), descrição
    na dica "i" ao lado do título, controle opcional à direita, o gráfico, a legenda (abaixo, ou acima e centralizada
-   com legendaAcima) e a fonte. O id do título alimenta o índice "Nesta página" da barra lateral. */
+   com legendaAcima) e a fonte. O id do título serve de âncora para a busca. */
 export function CartaoGrafico({ titulo, subtitulo, descricao, children, fonte, controle, legenda, legendaAcima = false, className = "" }) {
   return (
     <Reveal className={className}>
@@ -42,18 +43,25 @@ export function Legenda({ itens, centro = false }) {
   );
 }
 
-/* Valor de indicador com o "R$" e a unidade em cerca de 60% do tamanho do número. */
-const UNIDADE = /^(R\$\s)?(.*?)(\s(?:mil\/mês|mil|anos|pessoas\/h|mesas|h|min)|%)?$/;
+/* Valor de indicador: o número no tamanho cheio; sinal, "R$", "%" e sufixos (mi, /mês, pessoas, horas) na metade
+   (text-unidade). Uma faixa "X a Y" vira três linhas: o primeiro valor, o "a" e o segundo valor. */
+function PartesValor({ texto }) {
+  return texto.split(/(\d[\d.,]*)/).map((p, i) =>
+    /^\d/.test(p) ? p : p.trim() ? <span key={i} className="text-unidade">{p}</span> : p,
+  );
+}
 export function ValorGrande({ valor, className = "" }) {
   const t = String(valor);
-  const [, pre, meio, suf] = t === "3 + 1" ? [null, null, t, null] : t.match(UNIDADE) ?? [null, null, t, null];
-  return (
-    <span className={className}>
-      {pre && <span className="text-unidade">{pre}</span>}
-      {meio}
-      {suf && <span className="text-unidade">{suf}</span>}
-    </span>
-  );
+  const faixa = t.split(/\s+a\s+/);
+  if (faixa.length === 2)
+    return (
+      <span className={`block ${className}`}>
+        <span className="block"><PartesValor texto={faixa[0]} /></span>
+        <span className="block text-unidade font-semibold text-texto-sub">a</span>
+        <span className="block"><PartesValor texto={faixa[1]} /></span>
+      </span>
+    );
+  return <span className={className}><PartesValor texto={t} /></span>;
 }
 
 export function Kpi({ rotulo, valor, detalhe, explicacao }) {
@@ -101,42 +109,20 @@ export function Achados({ titulo, itens }) {
   );
 }
 
-/* Tabela com rolagem horizontal própria (a página nunca rola de lado). */
-export function Tabela({ colunas, linhas, destaque }) {
-  return (
-    <div className="overflow-x-auto rounded-card border border-borda-card bg-superficie">
-      <table className="w-full text-left text-apoio">
-        <thead className="bg-suave text-texto-2">
-          <tr>
-            {colunas.map((c, i) => (
-              <th key={c.rotulo} className={`px-3 py-2 font-semibold ${i ? "text-right whitespace-nowrap" : "sticky left-0 z-10 bg-suave"}`}>
-                {c.rotulo}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {linhas.map((l, j) => {
-            const marcada = destaque?.(l);
-            return (
-              <tr key={j} className={`border-t border-borda ${marcada ? "bg-primaria-suave" : ""}`}>
-                {colunas.map((c, i) => (
-                  <td
-                    key={c.rotulo}
-                    className={`px-3 py-2 tabular-nums ${
-                      i ? "text-right whitespace-nowrap" : `sticky left-0 z-10 min-w-[8rem] max-w-[11rem] font-semibold text-texto sm:max-w-[16rem] ${marcada ? "bg-primaria-suave text-primaria-forte" : "bg-superficie"}`
-                    }`}
-                  >
-                    {c.valor(l)}
-                  </td>
-                ))}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
+/* Tabela das abas de dados, no padrão de TabelaVisual. Cada coluna: { rotulo, valor(l) } e, opcionais,
+   num(l) (número para ordenar, barra e calor) e tipo ("barra", "selo", "texto"; padrão: número). */
+export function Tabela({ colunas, linhas, destaque, conclusao, ordenavel = linhas.length >= 4 }) {
+  const cols = colunas.map((c, j) => ({ rotulo: c.rotulo, tipo: c.tipo ?? (j === 0 ? "texto" : "numero") }));
+  const dados = linhas.map((l) => ({
+    tipo: "normal",
+    marcada: !!destaque?.(l),
+    celulas: colunas.map((c) => {
+      const v = c.valor(l);
+      const valor = c.num ? c.num(l) : typeof v === "number" ? v : null;
+      return { conteudo: v, valor: valor ?? null, texto: typeof v === "string" || typeof v === "number" ? String(v) : c.texto?.(l) ?? "" };
+    }),
+  }));
+  return <TabelaVisual colunas={cols} linhas={dados} ordenavel={ordenavel} conclusao={conclusao} />;
 }
 
 /* Dica de gráfico: caixa escura com a primeira linha em negrito, como nas telas do Figma. */

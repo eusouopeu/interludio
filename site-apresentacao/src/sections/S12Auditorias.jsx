@@ -7,7 +7,7 @@ import { SobreEstesDados, Explicacao } from "../components/Explicacao";
 import { TituloSecao, Reveal, Nota, Sanfona, Cartao } from "../components/ui";
 import { CartaoGrafico, Dica, Kpi, Tabela } from "../components/graficos";
 import { AmostrasAuditoria } from "../components/graficosV3";
-import { COR, eixo, num } from "../formato";
+import { COR, eixo, extenso, num } from "../formato";
 
 const A = D.amostras;
 const p1 = (v) => (v == null ? "–" : `${num(v, 1)}%`);
@@ -108,15 +108,20 @@ export default function S12Auditorias() {
       <Tabela
         linhas={LINHAS}
         destaque={(l) => !EXAUSTIVAS.has(l.id) && l.max_erros == null}
+        conclusao={(() => {
+          const amostradas = LINHAS.filter((l) => !EXAUSTIVAS.has(l.id));
+          const ok = amostradas.filter((l) => l.max_erros != null).length;
+          return `${extenso(ok, true)} dos ${extenso(amostradas.length)} conjuntos amostrados cumprem o critério de ${num(D.criterio_pct)}%; os outros ${extenso(EXAUSTIVAS.size)} foram conferidos por inteiro.`;
+        })()}
         colunas={[
-          { rotulo: "conjunto", valor: (l) => <span className="font-normal">{l.conjunto}</span> },
-          { rotulo: "unidade", valor: (l) => l.unidade },
-          { rotulo: "população", valor: (l) => num(l.populacao) },
-          { rotulo: "amostra", valor: (l) => num(l.n) },
-          { rotulo: "% da população", valor: (l) => p1(l.pct_populacao) },
+          { rotulo: "conjunto", valor: (l) => l.conjunto },
+          { rotulo: "unidade", valor: (l) => l.unidade, tipo: "texto" },
+          { rotulo: "população", valor: (l) => num(l.populacao), num: (l) => l.populacao },
+          { rotulo: "amostra", valor: (l) => num(l.n), num: (l) => l.n },
+          { rotulo: "% da população", valor: (l) => p1(l.pct_populacao), num: (l) => l.pct_populacao, tipo: "barra" },
           { rotulo: "estratos", valor: (l) => (l.alocacao ? `${l.alocacao.estratos} (${l.alocacao.min} a ${l.alocacao.max})` : "–") },
-          { rotulo: "limite com zero erros", valor: (l) => p1(l.wilson_zero) },
-          { rotulo: "cumpre 5%?", valor: cumpre },
+          { rotulo: "limite com zero erros", valor: (l) => p1(l.wilson_zero), num: (l) => l.wilson_zero },
+          { rotulo: "cumpre 5%?", valor: cumpre, tipo: "selo" },
         ]}
       />
 

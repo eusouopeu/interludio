@@ -28,14 +28,23 @@ const MEDIDAS = [{ id: "media", rotulo: "Média" }, { id: "mediana", rotulo: "Me
 const MODOS = [{ id: "simples", rotulo: "Simplificado" }, { id: "completo", rotulo: "Completo" }];
 const nomeMedida = { media: "média", mediana: "mediana" };
 
+/* Conclusão da tabela de um grupo: a variável mais dispersa pelo coeficiente de variação. */
+function conclusaoGrupo(linhas) {
+  const v = linhas.filter((l) => l.cv != null).sort((a, b) => b.cv - a.cv);
+  if (v.length < 2) return null;
+  const nome = (l) => l.rotulo.replace(/\s*\(.*\)$/, "");
+  const fim = v[v.length - 1];
+  return `Mais dispersa: ${nome(v[0])} (CV de ${num(v[0].cv, 2)}). Mais estável: ${nome(fim)} (CV de ${num(fim.cv, 2)}).`;
+}
+
 /* Tabela de um grupo de variáveis, com seletor entre o modo simplificado e o completo. */
 function TabelaGrupo({ linhas }) {
   const [modo, setModo] = useState("simples");
   const f = (campo) => (l) => porUnidade(l[campo], l.unidade);
-  const cv = { rotulo: "CV", valor: (l) => (l.cv == null ? "–" : num(l.cv, 2)) };
+  const cv = { rotulo: "CV", valor: (l) => (l.cv == null ? "–" : num(l.cv, 2)), num: (l) => l.cv, tipo: "barra" };
   const base = [
-    { rotulo: "variável", valor: (l) => <span className="font-normal">{l.rotulo}</span> },
-    { rotulo: "n", valor: (l) => l.n },
+    { rotulo: "variável", valor: (l) => l.rotulo },
+    { rotulo: "n", valor: (l) => l.n, tipo: "barra" },
     { rotulo: "média", valor: f("media") },
     { rotulo: "mediana", valor: f("mediana") },
     { rotulo: "DP", valor: f("dp") },
@@ -50,7 +59,7 @@ function TabelaGrupo({ linhas }) {
   return (
     <div className="space-y-3 p-3 sm:p-4">
       <Pilulas opcoes={MODOS} valor={modo} aoMudar={setModo} rotulo="Nível de detalhe da tabela" />
-      <Tabela linhas={linhas} colunas={modo === "simples" ? [...base, cv] : [...base, ...extras, cv]} />
+      <Tabela linhas={linhas} conclusao={conclusaoGrupo(linhas)} colunas={modo === "simples" ? [...base, cv] : [...base, ...extras, cv]} />
     </div>
   );
 }
@@ -167,7 +176,7 @@ export default function S8Panorama() {
           <ResponsiveContainer width="100%" height={260}>
             <ScatterChart margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
               <CartesianGrid stroke={COR.grade} />
-              <XAxis type="number" dataKey="seguidores" scale="log" domain={[1000, 250000]} ticks={[1000, 3000, 10000, 30000, 100000]} tick={eixo} tickFormatter={(v) => (v >= 1000 ? `${num(v / 1000)} mil` : num(v))} />
+              <XAxis type="number" dataKey="seguidores" scale="log" domain={[1000, 250000]} ticks={[1000, 3000, 10000, 30000, 100000]} tick={eixo} tickFormatter={(v) => num(v)} />
               <YAxis type="number" dataKey="interacoes_por_post" scale="log" domain={[1, 10000]} ticks={[1, 10, 100, 1000, 10000]} tick={eixo} tickFormatter={(v) => num(v)} />
               <Tooltip content={<Dica formatar={(p) => [p.nome, p.metropole, `${milhar(p.seguidores)} seguidores`, `${num(p.interacoes_por_post)} interações por post`]} />} />
               <Scatter data={D.dispersao_instagram}>

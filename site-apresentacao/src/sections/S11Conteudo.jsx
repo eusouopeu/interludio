@@ -7,7 +7,7 @@ import { SobreEstesDados, Explicacao } from "../components/Explicacao";
 import { TituloSecao, Reveal, Nota, Sanfona } from "../components/ui";
 import { CartaoGrafico, Dica, Kpi, Tabela } from "../components/graficos";
 import { ElogiosCriticas, TemasCriticas } from "../components/graficosV3";
-import { COR, eixo, num } from "../formato";
+import { COR, eixo, num, pct } from "../formato";
 
 const p1 = (v) => `${num(v, 1)}%`;
 const curto = (v, n) => (v.length > n ? `${v.slice(0, n - 1)}…` : v);
@@ -156,11 +156,12 @@ export default function S11Conteudo() {
           <Tabela
             linhas={estab}
             destaque={(e) => e.metropole === "Salvador"}
+            conclusao={`As cinco casas mais comentadas somam ${pct(estab.slice(0, 5).reduce((s, e) => s + e.comentarios, 0) / estab.reduce((s, e) => s + e.comentarios, 0))} dos ${num(estab.reduce((s, e) => s + e.comentarios, 0))} comentários.`}
             colunas={[
-              { rotulo: "estabelecimento", valor: (e) => <span className="font-normal">{e.nome}</span> },
-              { rotulo: "metrópole", valor: (e) => e.metropole },
-              { rotulo: "comentários", valor: (e) => num(e.comentarios) },
-              { rotulo: "com tema", valor: (e) => num(e.comTema) },
+              { rotulo: "estabelecimento", valor: (e) => e.nome },
+              { rotulo: "metrópole", valor: (e) => e.metropole, tipo: "texto" },
+              { rotulo: "comentários", valor: (e) => num(e.comentarios), num: (e) => e.comentarios, tipo: "barra" },
+              { rotulo: "com tema", valor: (e) => num(e.comTema), num: (e) => e.comTema, tipo: "barra" },
             ]}
           />
         </div>

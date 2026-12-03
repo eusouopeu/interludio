@@ -5,8 +5,10 @@
 import { useEffect, useState } from "react";
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts";
 import tabelas from "../conteudo/tabelas.json";
+import CONCLUSOES from "../conteudo/conclusoes-tabelas.json";
+import { TabelaVisual } from "./TabelaVisual";
 import { Cartao, Reveal, Nota, Sanfona } from "./ui";
-import { Kpi, Pilulas, Dica, gradeCartoes } from "./graficos";
+import { Kpi, Pilulas, Dica, gradeCartoes, ValorGrande } from "./graficos";
 import { eixo } from "../formato";
 import { Icone } from "../icones";
 import { GRAFICOS, FaixaVpl } from "./graficosV3";
@@ -121,18 +123,87 @@ function Notas({ nota, fonte }) {
   );
 }
 
-/* Tabela do TMin: primeira coluna fixa, colunas numéricas à direita, rolagem horizontal própria. */
-function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate }) {
+/* Conteúdo de célula do TMin: itens "– a · – b" (ou "→ a; · → b") viram lista; o resto fica como texto. */
+function TextoCelula({ texto }) {
+  const s = (texto ?? "").trim();
+  if (!/(^|·\s*)[–→]\s/.test(s)) return s;
+  const itens = s.split(/\s*·\s*/).map((x) => x.replace(/^[–→]\s*/, "").replace(/;$/, "")).filter(Boolean);
+  if (itens.length < 2) return itens[0] ?? s;
+  return (
+    <ul className="space-y-1">
+      {itens.map((x) => (
+        <li key={x} className="flex gap-2"><span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primaria" />{x}</li>
+      ))}
+    </ul>
+  );
+}
+
+const vazio = (c) => !c || /^(-|–|n\.a\.)$/.test(c.trim());
+/* "5.742,28" → 5742.28; "(23.276,35)" e "−611,96" → negativos; texto → null. */
+function valorDe(c) {
+  if (vazio(c) || !ehNumero(c.replace(/^\((.*)\)$/, "$1"))) return null;
+  const neg = /^\(.*\)$/.test(c.trim()) || /^[-−]/.test(c.trim());
+  const v = numero(c.replace(/[()−-]/g, ""));
+  return Number.isNaN(v) ? null : neg ? -v : v;
+}
+const TOTAL = /^(Total|Receita bruta|LAJIDA|EBITDA|Subtotal|Margem de contribuição|Resultado operacional|Lucro líquido|Fluxo de caixa$|Custos (fixos|variáveis)$|Carga sobre)/i;
+const CENARIO = /^(pessimista|provável|otimista|p10|mediana|p90)$/i;
+const SEM_BARRA = /^(id|código|posição|gatilho)$|seção|depende/i;
+const CODIGO = /^[A-Z]\d{1,2}\.?( \+ [A-Z]\d{1,2})*$/;
+const unidade = (t) => (t ?? "").match(/\(([^)]*)\)\s*$/)?.[1];
+
+/* Tabela do TMin (tabelas.json), lida pelos dados: cada coluna vira texto, número, barra (proporção e contagem
+   na mesma unidade), mapa de calor (cenários lado a lado), selo (códigos e níveis), marca (cronograma) ou
+   série (anos, com minigráfico). A frase de conclusão vem de conclusoes-tabelas.json ou do bloco. */
+function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conclusao }) {
   const t = tabelas[id];
   if (!t) return <Indisponivel oque="Esta tabela" />;
-  const linhas = ate ? t.linhas.slice(0, ate) : t.linhas;
-  const numerica = t.colunas.map((_, j) => {
-    const cel = linhas.map((l) => l[j]).filter((c) => c && c !== "-" && c !== "n.a.");
-    return cel.length > 0 && cel.filter(ehNumero).length / cel.length >= 0.7;
+  const brutas = ate ? t.linhas.slice(0, ate) : t.linhas;
+  const n = t.colunas.length;
+  const ehGrupo = (l) => n > 1 && (l[0] ?? "").trim() && l.slice(1).every(vazio) && !l.slice(1).some((c) => (c ?? "").trim());
+  const grupos = brutas.filter(ehGrupo).length >= 2;
+  const tipoLinha = (l) => (grupos && ehGrupo(l) ? "grupo" : TOTAL.test((l[0] ?? "").trim()) ? "total" : "normal");
+  const comuns = brutas.filter((l) => tipoLinha(l) === "normal");
+  // Linhas em unidades diferentes ("(R$)", "(pessoas por hora)") não admitem barra por coluna.
+  const misturada = new Set(comuns.map((l) => unidade(l[0]) ?? unidade(l[1])).filter(Boolean)).size > 1;
+
+  const base = t.colunas.map((rotulo, j) => {
+    const cel = comuns.map((l) => (l[j] ?? "").trim()).filter((c) => !vazio(c));
+    const numerica = cel.length > 0 && cel.filter((c) => ehNumero(c.replace(/^\((.*)\)$/, "$1"))).length / cel.length >= 0.7;
+    const marca = cel.length > 0 && cel.every((c) => c === "■");
+    const longa = comuns.reduce((s, l) => s + (l[j] ?? "").length, 0) / Math.max(1, comuns.length) > 45;
+    const curtos = cel.every((c) => c.length <= 12);
+    const selo = !numerica && !marca && cel.length >= 2 && curtos && (cel.every((c) => CODIGO.test(c)) || (j > 0 && new Set(cel).size <= 5 && cel.some((c) => /^(alt|méd|baix|sim|não)/i.test(c))));
+    return { rotulo, numerica, marca, longa, selo, cel };
   });
-  // Colunas de texto longo ganham largura mínima, para não esmagar a frase no celular.
-  const longa = t.colunas.map((_, j) => linhas.reduce((s, l) => s + (l[j] ?? "").length, 0) / linhas.length > 45);
-  const marcada = (l, i) => destacar.includes(i) || destacar.includes(l[0]) || destacar.includes(l[1]);
+  const cenarios = base.filter((c) => c.numerica && CENARIO.test(c.rotulo.trim())).length >= 3;
+  const anos = base.filter((c) => c.numerica && /^Ano \d+$/.test(c.rotulo.trim())).length >= 4;
+
+  const colunas = base.map((c, j) => {
+    let tipo = "texto";
+    if (c.marca) tipo = "marca";
+    else if (c.selo) tipo = "selo";
+    else if (c.numerica && j > 0) {
+      const valores = comuns.map((l) => valorDe(l[j])).filter((v) => v != null);
+      if (cenarios && CENARIO.test(c.rotulo.trim())) tipo = "calor";
+      else if (anos && /^Ano \d+$/.test(c.rotulo.trim())) tipo = "serie";
+      else if (!SEM_BARRA.test(c.rotulo) && (!misturada || unidade(c.rotulo)) && valores.length >= 3 && valores.every((v) => v >= 0)) tipo = "barra";
+      else tipo = "numero";
+    }
+    return { rotulo: c.rotulo, tipo, longa: c.longa };
+  });
+
+  const linhas = brutas.map((l, i) => ({
+    tipo: tipoLinha(l),
+    marcada: destacar.includes(i) || destacar.includes(l[0]) || destacar.includes(l[1]),
+    celulas: l.map((c, j) => ({
+      texto: (c ?? "").trim(),
+      valor: colunas[j].tipo === "texto" ? null : valorDe(c),
+      conteudo: colunas[j].tipo === "texto" ? <TextoCelula texto={c} /> : (c ?? "").trim(),
+    })),
+  }));
+  const ordenavel = !grupos && !linhas.some((l) => l.tipo === "total") && linhas.length >= 4 && colunas.some((c) => ["barra", "calor", "selo", "numero"].includes(c.tipo)) && !colunas.some((c) => c.tipo === "marca" || c.tipo === "serie");
+
   return (
     <Reveal>
       <figure>
@@ -141,42 +212,7 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate }) {
             <span className="text-primaria">{id}</span> · {titulo ?? t.titulo}
           </figcaption>
         )}
-        <div className="overflow-x-auto rounded-card border border-borda-card bg-superficie">
-          <table className="w-full text-left text-apoio">
-            <thead className="bg-suave text-texto-2">
-              <tr>
-                {t.colunas.map((c, j) => (
-                  <th
-                    key={j}
-                    className={`px-3 py-3 font-semibold ${numerica[j] ? "text-right whitespace-nowrap" : ""} ${j === 0 ? "sticky left-0 z-10 bg-suave" : ""}`}
-                  >
-                    {c || " "}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {linhas.map((l, i) => {
-                const m = marcada(l, i);
-                const total = /^(Total|Receita bruta|EBITDA|LAJIDA|Subtotal|VPL)/i.test(l[0]);
-                return (
-                  <tr key={i} className={`border-t border-borda align-top ${m ? "bg-primaria-suave" : ""} ${total ? "font-semibold" : ""}`}>
-                    {l.map((c, j) => (
-                      <td
-                        key={j}
-                        className={`px-3 py-2 ${numerica[j] ? "text-right whitespace-nowrap tabular-nums" : longa[j] ? "min-w-[15rem] leading-snug" : "min-w-[8rem] leading-snug"} ${
-                          j === 0 ? `sticky left-0 z-10 font-semibold ${m ? "bg-primaria-suave text-primaria-forte" : "bg-superficie text-texto"}` : "text-texto-2"
-                        }`}
-                      >
-                        {c}
-                      </td>
-                    ))}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <TabelaVisual colunas={colunas} linhas={linhas} ordenavel={ordenavel} conclusao={conclusao ?? CONCLUSOES[id]} />
         <Notas nota={t.nota} fonte={t.fonte} />
       </figure>
     </Reveal>
@@ -299,12 +335,12 @@ function Cartoes({ b }) {
           <Cartao className={`h-full p-6 ${centro}`}>
             {c.rotulo && (
               <span className="inline-flex items-center">
-                <span className="rounded-full bg-primaria-suave px-2 py-1 text-apoio font-bold tracking-wide text-primaria-forte">{c.rotulo}</span>
+                <span className="rounded-full bg-destaque px-2 py-1 text-apoio font-bold tracking-wide text-sobre-destaque">{c.rotulo}</span>
                 <DicaTermo rotulo={c.rotulo.replace(/^[×=+]\s*/, "")} explicacao={c.explicacao} />
               </span>
             )}
             {c.titulo && (
-              <h3 className={`mt-2 font-display leading-snug font-bold text-texto ${b.centralizar ? "text-numero-chave" : "text-corpo"}`}>{c.titulo}</h3>
+              <h3 className={`mt-2 font-display leading-snug font-bold text-texto ${b.centralizar ? "text-numero-chave" : "text-corpo"}`}>{b.centralizar ? <ValorGrande valor={c.titulo} /> : c.titulo}</h3>
             )}
             {c.texto && <p className={`text-texto-2 ${c.titulo || c.rotulo ? `mt-2 leading-relaxed ${b.centralizar ? "text-apoio" : "text-apoio"}` : "text-corpo leading-relaxed"}`}><Rico>{c.texto}</Rico></p>}
             {c.nota && <Explicacao texto={c.nota} titulo="Nota" rotuloAcessivel="Nota do cartão" className="mt-1" />}
@@ -435,7 +471,7 @@ function Downloads() {
 /* QR code e arquivos para baixar num cartão só (seção Agenda). O QR aparece só em telas grandes;
    no celular o próprio site já está aberto. */
 function ItemBaixar({ d }) {
-  const base = "flex items-center gap-3 rounded-controle border px-4 py-3 text-left transition-colors";
+  const base = "flex items-center gap-3 rounded-controle border py-2 pr-2 pl-4 text-left transition-colors";
   const conteudo = (
     <>
       <span className="min-w-0 flex-1">
@@ -444,12 +480,16 @@ function ItemBaixar({ d }) {
           {d.arquivo ? `.${d.formato.toLowerCase()} · ${tamanho(d.tamanho)}` : "Indisponível nesta versão"}
         </span>
       </span>
-      {d.arquivo && <span className="shrink-0 rounded-full bg-primaria-suave px-2 py-1 text-apoio font-semibold text-primaria-forte">Baixar</span>}
+      {d.arquivo && (
+        <span aria-hidden="true" className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-primaria transition-colors group-hover:bg-primaria-suave">
+          <Icone nome="ArrowDownTray" className="h-5 w-5" />
+        </span>
+      )}
     </>
   );
   if (!d.arquivo) return <span aria-disabled="true" className={`${base} cursor-not-allowed border-borda bg-suave opacity-60`}>{conteudo}</span>;
   return (
-    <a href={`${import.meta.env.BASE_URL}${d.arquivo}`} download title={d.detalhe} className={`${base} border-borda bg-superficie hover:border-primaria`}>
+    <a href={`${import.meta.env.BASE_URL}${d.arquivo}`} download title={d.detalhe} aria-label={`Baixar ${d.rotulo} (${d.formato}, ${tamanho(d.tamanho)})`} className={`group ${base} border-borda bg-superficie hover:border-primaria`}>
       {conteudo}
     </a>
   );
@@ -514,16 +554,16 @@ export function Bloco({ b }) {
       if (b.tom === "destaque")
         return (
           <Reveal>
-            <div className="rounded-card border border-primaria-linha bg-primaria-suave p-6 sm:p-8">
-              <p className="font-sans text-titulo leading-snug font-bold text-primaria-forte">{b.texto}</p>
+            <div className="rounded-card bg-destaque p-6 sm:p-8">
+              <p className="font-sans text-titulo leading-snug font-bold text-sobre-destaque">{b.texto}</p>
             </div>
           </Reveal>
         );
       return (
         <Reveal>
-          <div className="rounded-card border border-primaria-linha bg-primaria-suave p-6">
-            {b.rotulo && <p className="mb-2 text-apoio font-semibold tracking-rotulo text-primaria uppercase">{b.rotulo}</p>}
-            <p className="text-corpo leading-relaxed font-semibold text-primaria-forte">{b.texto}</p>
+          <div className="rounded-card bg-destaque p-6">
+            {b.rotulo && <p className="mb-2 text-apoio font-semibold tracking-rotulo text-sobre-destaque-2 uppercase">{b.rotulo}</p>}
+            <p className="text-corpo leading-relaxed font-semibold text-sobre-destaque">{b.texto}</p>
           </div>
         </Reveal>
       );
@@ -537,7 +577,7 @@ export function Bloco({ b }) {
       return (
         <section>
           <Titulo titulo={b.secao} descricao={b.descricao} />
-          <TabelaTMin id={b.id} titulo={b.titulo} destacar={b.destacar} ate={b.ate} mostrarTitulo={b.mostrarTitulo !== false && !b.secao} />
+          <TabelaTMin id={b.id} titulo={b.titulo} destacar={b.destacar} ate={b.ate} conclusao={b.conclusao} mostrarTitulo={b.mostrarTitulo !== false && !b.secao} />
           {b.nota && <Nota>{b.nota}</Nota>}
         </section>
       );

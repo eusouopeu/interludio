@@ -9,10 +9,10 @@ blocos:
     valor: 78,91%
     detalhe: dos cenários
   - rotulo: P10
-    valor: −R$ 339,48 mil
+    valor: −R$ 339.480
     detalhe: do VPL
   - rotulo: P90
-    valor: R$ 2.035,09 mil
+    valor: R$ 2,04 mi
     detalhe: do VPL
   centralizar: true
-fonte: simulação de Monte Carlo, 10 mil sorteios, TMA de 13,25% real (TCC_luderia_v50, Tabela 13; Apêndice G)
+fonte: simulação de Monte Carlo, 10.000 sorteios, TMA de 13,25% real (TCC_luderia_v50, Tabela 13; Apêndice G)

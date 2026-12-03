@@ -9,13 +9,20 @@ import { SobreEstesDados, Explicacao } from "../components/Explicacao";
 import { TituloSecao, Reveal, Nota } from "../components/ui";
 import { Achados, CartaoGrafico, Dica, Tabela } from "../components/graficos";
 import { ParticipacaoRegioes, NotaPorRegiao } from "../components/graficosV3";
-import { COR, eixo, hora, milhar, num, pct, reais } from "../formato";
+import { COR, eixo, extenso, hora, milhar, num, pct, reais } from "../formato";
 
 const T = c.regioes;
 const R = D.regioes;
 const ehNe = (r) => r.grupo === "Nordeste";
 const curto = (g) => (g === "Centro-Oeste" ? "C.-Oeste" : g);
 const med = (campo) => (r) => r[campo]?.mediana ?? null;
+
+/* Frase de conclusão da tabela, calculada dos dados (a região com mais casas e o Nordeste). */
+function conclusaoRegioes() {
+  const top = [...R].sort((a, b) => b.casas - a.casas)[0];
+  const ne = R.find(ehNe);
+  return `O ${top.grupo} concentra ${pct(top.pct)} das casas; o Nordeste tem ${extenso(ne.casas)} (${pct(ne.pct)}).`;
+}
 
 export default function S10Regioes() {
   const cesta = R.filter((r) => r.cesta_mediana.mediana != null).map((r) => ({
@@ -93,21 +100,22 @@ export default function S10Regioes() {
       <Tabela
         linhas={R}
         destaque={ehNe}
+        conclusao={conclusaoRegioes()}
         colunas={[
           { rotulo: "região", valor: (r) => r.grupo },
-          { rotulo: "casas", valor: (r) => `${r.casas} (${pct(r.pct)})` },
-          { rotulo: "nota", valor: (r) => num(med("avaliacao_media")(r), 2) },
-          { rotulo: "avaliações", valor: (r) => num(med("volume_avaliacoes")(r)) },
-          { rotulo: "horas/semana (média)", valor: (r) => num(r.horas_semana.media, 1) },
-          { rotulo: "fecha", valor: (r) => hora(med("fecha_tarde_h")(r)) },
-          { rotulo: "abre domingo", valor: (r) => pct(r.abre_domingo) },
-          { rotulo: "metrô ≤ 1 km", valor: (r) => pct(r.tem_metro_1000m) },
-          { rotulo: "seguidores", valor: (r) => milhar(med("seguidores")(r)) },
-          { rotulo: "interações/post", valor: (r) => num(med("interacoes_por_post")(r)) },
+          { rotulo: "casas", valor: (r) => `${r.casas} (${pct(r.pct)})`, num: (r) => r.casas, tipo: "barra" },
+          { rotulo: "nota", valor: (r) => num(med("avaliacao_media")(r), 2), num: med("avaliacao_media") },
+          { rotulo: "avaliações", valor: (r) => num(med("volume_avaliacoes")(r)), num: med("volume_avaliacoes") },
+          { rotulo: "horas/semana (média)", valor: (r) => num(r.horas_semana.media, 1), num: (r) => r.horas_semana.media },
+          { rotulo: "fecha", valor: (r) => hora(med("fecha_tarde_h")(r)), num: med("fecha_tarde_h") },
+          { rotulo: "abre domingo", valor: (r) => pct(r.abre_domingo), num: (r) => r.abre_domingo, tipo: "barra" },
+          { rotulo: "metrô ≤ 1 km", valor: (r) => pct(r.tem_metro_1000m), num: (r) => r.tem_metro_1000m, tipo: "barra" },
+          { rotulo: "seguidores", valor: (r) => milhar(med("seguidores")(r)), num: med("seguidores") },
+          { rotulo: "interações/post", valor: (r) => num(med("interacoes_por_post")(r)), num: med("interacoes_por_post") },
           { rotulo: "com cardápio", valor: (r) => r.com_cardapio },
-          { rotulo: "bebida", valor: (r) => reais(med("bebida_mediana")(r)) },
-          { rotulo: "entrada ou prato", valor: (r) => reais(med("entrada_ou_prato_mediana")(r)) },
-          { rotulo: "consumo mediano", valor: (r) => reais(med("cesta_mediana")(r)) },
+          { rotulo: "bebida", valor: (r) => reais(med("bebida_mediana")(r)), num: med("bebida_mediana") },
+          { rotulo: "entrada ou prato", valor: (r) => reais(med("entrada_ou_prato_mediana")(r)), num: med("entrada_ou_prato_mediana") },
+          { rotulo: "consumo mediano", valor: (r) => reais(med("cesta_mediana")(r)), num: med("cesta_mediana") },
           { rotulo: "avaliações B2", valor: (r) => num(r.avaliacoes_b2) },
         ]}
       />

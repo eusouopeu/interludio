@@ -3,7 +3,6 @@
 
 titulo: Agenda
 blocos:
-- tipo: acompanhe
 - tipo: cartoes
   colunas: 5
   itens:
@@ -22,3 +21,4 @@ blocos:
   - rotulo: '05'
     titulo: Considerações finais
     texto: Síntese, contribuições, limitações e próximos passos.
+- tipo: acompanhe

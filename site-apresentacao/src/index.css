@@ -37,6 +37,10 @@
   --primaria-linha: var(--purple-300);
   --cabecalho-tabela: var(--purple-100);
   --sobre-primaria: #ffffff;
+  /* Destaque escuro: chamadas e etiquetas em roxo fechado com texto claro. */
+  --destaque: var(--purple-900);
+  --sobre-destaque: #ffffff;
+  --sobre-destaque-2: var(--purple-200);
 
   /* Séries de gráfico e mapa de calor: degraus da primária, do mais claro ao mais forte. */
   --serie-1: var(--purple-200);
@@ -129,6 +133,9 @@
   --color-primaria-linha: var(--primaria-linha);
   --color-cabecalho-tabela: var(--cabecalho-tabela);
   --color-sobre-primaria: var(--sobre-primaria);
+  --color-destaque: var(--destaque);
+  --color-sobre-destaque: var(--sobre-destaque);
+  --color-sobre-destaque-2: var(--sobre-destaque-2);
   --color-serie-1: var(--serie-1);
   --color-serie-2: var(--serie-2);
   --color-serie-3: var(--serie-3);
@@ -160,7 +167,7 @@
   --text-numero-chave--line-height: 1.15;
   --text-numero-destaque: var(--tamanho-numero-destaque);
   --text-numero-destaque--line-height: 1.05;
-  --text-unidade: 0.6em;
+  --text-unidade: 0.5em;
 
   --tracking-rotulo: 0.08em;
 

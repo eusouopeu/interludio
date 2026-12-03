@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { ABAS as SECOES, META, BARRA, RODAPE, secoesDe } from "./conteudo";
 import { ModoContexto, BotaoModo, partesCabecalho, CLASSE_BOTAO_ICONE } from "./components/ui";
+import { semNumero } from "./components/blocos";
 import { Busca, rolarAteTermo, ehMac } from "./components/Busca";
 import { Icone as Heroicone, ICONE_ABA } from "./icones";
 import Secao from "./sections/Secao";
@@ -162,7 +163,6 @@ export default function App() {
     if (termo) setTimeout(() => rolarAteTermo(termo), 150);
   }, [modo, setModo]);
   const atalho = ehMac() ? "⌘K" : "Ctrl K";
-  const indicePagina = useIndicePagina(`${ativa}/${sec}/${modo}`);
   const anterior = SECOES[indice - 1];
   const proxima = SECOES[indice + 1];
 
@@ -179,7 +179,7 @@ export default function App() {
           <Heroicone nome={ICONE_ABA[s.rotulo] ?? "BookOpen"} className={`h-5 w-5 shrink-0 ${ativo ? "text-primaria" : "text-texto-sub"}`} />
           <span className={`min-w-0 flex-1 truncate text-apoio ${ativo ? "font-semibold text-primaria-forte" : "font-medium text-texto-2"}`}>{s.titulo}</span>
         </button>
-        {ativo && <NestaPagina {...indicePagina} aoClicar={aoClicar} />}
+        {ativo && <SecoesDaAba secoes={secoes} atual={sec} ir={(i) => { ir(s.id, i); aoClicar?.(); }} />}
       </li>
     );
   };
@@ -310,50 +310,21 @@ function CartaoNav({ alvo, lado, ir }) {
 }
 
 
-/* Índice da página: títulos dos gráficos e das seções da tela (elementos com data-indice), com a posição atual. */
-function useIndicePagina(chave) {
-  const [itens, setItens] = useState([]);
-  const [atual, setAtual] = useState(null);
-  useEffect(() => {
-    const main = document.getElementById("conteudo-principal");
-    if (!main) return;
-    let obs;
-    const ler = () => {
-      const els = [...main.querySelectorAll("[data-indice]")].filter((e) => e.offsetParent !== null);
-      setItens(els.map((e) => ({ id: e.id, texto: e.dataset.indice })));
-      obs?.disconnect();
-      obs = new IntersectionObserver((ents) => {
-        const v = ents.filter((x) => x.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (v) setAtual(v.target.id);
-      }, { rootMargin: "-10% 0px -70% 0px" });
-      els.forEach((e) => obs.observe(e));
-    };
-    const t = setTimeout(ler, 50);
-    const mo = new MutationObserver(() => { clearTimeout(mo.t); mo.t = setTimeout(ler, 120); });
-    mo.observe(main, { childList: true, subtree: true });
-    return () => { clearTimeout(t); mo.disconnect(); obs?.disconnect(); };
-  }, [chave]);
-  return { itens, atual };
-}
-
-/* "Nesta página" dentro do item ativo da barra lateral: a lista de títulos da tela, recuada sob o nome da aba. */
-function NestaPagina({ itens, atual, aoClicar }) {
-  if (itens.length < 2) return null;
+/* Seções da aba ativa, recuadas sob o nome dela na barra lateral; a atual em roxo. */
+function SecoesDaAba({ secoes, atual, ir }) {
+  if (!secoes || secoes.length < 2) return null;
   return (
-    <ul aria-label="Nesta página" className="mt-1 mb-2 ml-6 space-y-1 border-l border-borda">
-      {itens.map((x) => (
-        <li key={x.id}>
-          <a
-            href={`#${x.id}`}
-            onClick={(e) => {
-              e.preventDefault();
-              aoClicar?.();
-              setTimeout(() => document.getElementById(x.id)?.scrollIntoView({ behavior: "smooth", block: "start" }), aoClicar ? 60 : 0);
-            }}
-            className={`-ml-px block border-l-2 py-1 pr-2 pl-3 text-apoio leading-snug ${atual === x.id ? "border-primaria font-semibold text-primaria-forte" : "border-transparent text-texto-sub hover:text-texto"}`}
+    <ul aria-label="Seções da aba" className="mt-1 mb-2 ml-6 space-y-1 border-l border-borda">
+      {secoes.map((x, i) => (
+        <li key={x.arquivo}>
+          <button
+            type="button"
+            onClick={() => ir(i)}
+            aria-current={i === atual ? "step" : undefined}
+            className={`-ml-px block w-full cursor-pointer border-l-2 py-1 pr-2 pl-3 text-left text-apoio leading-snug ${i === atual ? "border-primaria font-semibold text-primaria-forte" : "border-transparent text-texto-sub hover:text-texto"}`}
           >
-            {x.texto}
-          </a>
+            {semNumero(x.rotulo ?? x.titulo)}
+          </button>
         </li>
       ))}
     </ul>

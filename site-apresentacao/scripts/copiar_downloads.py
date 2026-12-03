@@ -3,8 +3,7 @@
 Arquivos (sempre a versão mais atual, lida do projeto do TCC, `tcc-luderia`):
 - Texto do trabalho: textos-tcc/TCC_luderia_v<n>.pdf de maior n.
 - White paper: textos-tcc/white-paper/white_paper_luderia.pdf.
-- Planilhas agregadas dos blocos: textos-tcc/planilhas/B<n>_dados_agregados*.xlsx.
-- Quadros do texto: textos-tcc/planilhas/quadros_do_texto.xlsx.
+- Planilhas agregadas dos blocos: textos-tcc/planilhas/B<n>_dados_agregados*.xlsx, menos as de FORA.
 - Modelo financeiro: textos-tcc/planilhas/P9_financeiro.xlsx.
 
 O índice vai para dois lugares: public/downloads/indice.json, que o site publicado lê ao abrir (assim a
@@ -29,12 +28,14 @@ INDICE = APP / "src" / "conteudo" / "downloads.json"
 
 BLOCOS = {
     "B1_dados_agregados.xlsx": ("B1 · Concorrentes", "Estabelecimentos, cardápios, acervos e redes sociais"),
-    "B1_dados_agregados_resumido.xlsx": ("B1 · Concorrentes (resumida)", "As abas principais do B1"),
     "B2_dados_agregados.xlsx": ("B2 · Avaliações", "Análise de conteúdo das avaliações do Google Maps"),
     "B3_dados_agregados.xlsx": ("B3 · Contagem", "Ocupação, giro e NFC-e na São Jogue"),
     "B4_dados_agregados.xlsx": ("B4 · Bases públicas", "IBGE, Novo CAGED, FipeZap, Simples Nacional e BCB"),
     "B5_dados_agregados.xlsx": ("B5 · Aluguel e cotações", "Anúncios de aluguel, mobiliário e reforma"),
 }
+
+# Planilhas que o site não oferece: a versão resumida do B1 repete a completa.
+FORA = {"B1_dados_agregados_resumido.xlsx"}
 
 
 def versao(p: Path) -> int:
@@ -67,11 +68,10 @@ def main() -> None:
         item(TEXTOS / "white-paper" / "white_paper_luderia.pdf", "White paper", "O plano em 12 páginas", "PDF"),
     ]
     # Planilhas dos blocos: as conhecidas na ordem acima; outra B<n>_dados_agregados*.xlsx nova entra no fim.
-    extras = sorted(p.name for p in PLANILHAS.glob("B[0-9]_dados_agregados*.xlsx") if p.name not in BLOCOS)
+    extras = sorted(p.name for p in PLANILHAS.glob("B[0-9]_dados_agregados*.xlsx") if p.name not in BLOCOS and p.name not in FORA)
     planilhas = [item(PLANILHAS / nome, r, d, "XLSX") for nome, (r, d) in BLOCOS.items()]
     planilhas += [item(PLANILHAS / nome, nome.removesuffix(".xlsx"), "Dados agregados", "XLSX") for nome in extras]
     planilhas += [
-        item(PLANILHAS / "quadros_do_texto.xlsx", "Quadros do texto", "Os quadros do trabalho em planilha", "XLSX"),
         item(PLANILHAS / "P9_financeiro.xlsx", "Modelo financeiro", "Premissas, DRE, fluxo de caixa e cenários", "XLSX"),
     ]
 

@@ -47,7 +47,7 @@ export function Selo({ children, forte = false }) {
   return (
     <span
       className={`inline-flex items-center rounded-full px-3 py-1 text-apoio whitespace-nowrap ${
-        forte ? "bg-primaria-suave font-semibold text-primaria-forte" : "bg-superficie font-medium text-texto-sub"
+        forte ? "bg-destaque font-semibold text-sobre-destaque" : "bg-superficie font-medium text-texto-sub"
       }`}
     >
       {children}
@@ -68,7 +68,6 @@ export function partesCabecalho(s) {
   } else if (s.grupo !== "Plano" && s.capitulo) {
     selos.push({ texto: s.capitulo.replace(/^Dados dos blocos /, "Blocos ").replace(/^Auditoria dos blocos /, "Auditoria · "), forte: true });
   }
-  if (s.tempo && s.tempo !== "apoio") selos.push({ texto: `Leitura de ${s.tempo}`, forte: false });
   return { selos, sub };
 }
 

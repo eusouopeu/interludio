@@ -1,0 +1,249 @@
+// Tabela de dados no padrão de ~/Codigos/_shared/tabelas-e-graficos.md: cabeçalho tingido, coluna principal em
+// negrito, linha de total com borda, barra dentro da célula, mapa de calor, selos, minigráfico na linha,
+// ordenação pelo cabeçalho, zebra e cabeçalho fixo acima de 20 linhas e, no celular, um cartão por linha.
+//
+// colunas: [{ rotulo, tipo }] com tipo "texto" | "numero" | "barra" | "calor" | "selo" | "marca" | "serie".
+//   barra: fundo proporcional ao maior valor da coluna; calor: tom da primária pelo valor dentro da linha;
+//   marca: célula preenchida (cronograma); serie: valores que alimentam a coluna de minigráfico.
+// linhas: [{ celulas: [{ conteudo, valor, texto }], tipo: "normal" | "total" | "grupo", marcada }].
+//   valor é o número da célula (ordenação, barra, calor, minigráfico); texto, a versão em texto (selo, ordenação).
+import { useMemo, useState } from "react";
+import { Icone } from "../icones";
+
+const NIVEL = { alta: 3, alto: 3, forte: 3, sim: 3, "média": 2, "médio": 2, moderada: 2, moderado: 2, baixa: 1, baixo: 1, fraca: 1, fraco: 1, "não": 1 };
+const nivel = (t) => NIVEL[String(t ?? "").trim().toLowerCase().split(/[\s,(]/)[0]];
+
+/* Selo de valor codificado: nível alto em roxo escuro, médio em roxo claro, baixo e códigos em cinza. */
+export function SeloValor({ texto }) {
+  if (texto == null || texto === "") return null;
+  const n = nivel(texto);
+  const tom = n === 3 ? "bg-destaque text-sobre-destaque" : n === 2 ? "bg-primaria-suave text-primaria-forte" : "bg-fundo text-texto-2";
+  return <span className={`inline-flex items-center rounded-full px-2 py-1 text-apoio leading-none font-semibold whitespace-nowrap ${tom}`}>{texto}</span>;
+}
+
+/* Tom do mapa de calor: de 8% a 80% da primária sobre a superfície; texto claro nos tons fortes. */
+function estiloCalor(t) {
+  if (t == null || Number.isNaN(t)) return undefined;
+  const p = Math.round(8 + t * 72);
+  return { backgroundColor: `color-mix(in srgb, var(--primaria) ${p}%, var(--superficie))`, color: p > 50 ? "var(--sobre-primaria)" : undefined };
+}
+
+/* Minigráfico de linha dos valores da série, com a linha do zero quando a série cruza o zero. */
+function Minigrafico({ valores }) {
+  const v = valores.filter((x) => x != null && !Number.isNaN(x));
+  if (v.length < 2) return null;
+  const L = 88, A = 28, M = 3;
+  const min = Math.min(...v, 0), max = Math.max(...v, 0);
+  const y = (x) => (max === min ? A / 2 : M + (A - 2 * M) * (1 - (x - min) / (max - min)));
+  const pts = v.map((x, i) => [M + (i * (L - 2 * M)) / (v.length - 1), y(x)]);
+  const ultimo = pts[pts.length - 1];
+  return (
+    <svg viewBox={`0 0 ${L} ${A}`} width={L} height={A} className="inline-block align-middle" role="img" aria-label="Evolução ao longo da série">
+      {min < 0 && max > 0 && <line x1={0} x2={L} y1={y(0)} y2={y(0)} stroke="var(--borda-forte)" strokeDasharray="2 2" />}
+      <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke="var(--primaria)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={ultimo[0]} cy={ultimo[1]} r="3" fill="var(--primaria)" />
+    </svg>
+  );
+}
+
+/* Barra dentro da célula: fundo proporcional ao valor, com o número por cima, centrado. */
+function CelulaBarra({ conteudo, fracao }) {
+  return (
+    <span className="relative block min-w-24 rounded-marca">
+      {fracao != null && <span aria-hidden="true" className="absolute inset-y-0 left-0 rounded-marca bg-serie-1" style={{ width: `${Math.max(2, fracao * 100)}%` }} />}
+      <span className="relative block px-2 py-1 text-center">{conteudo}</span>
+    </span>
+  );
+}
+
+function Marca({ cheia }) {
+  return cheia ? <span role="img" aria-label="sim" className="mx-auto block h-4 w-full min-w-6 rounded-marca bg-primaria" /> : null;
+}
+
+function comparar(a, b, tipo) {
+  const va = a.valor ?? (tipo === "selo" ? nivel(a.texto) : null);
+  const vb = b.valor ?? (tipo === "selo" ? nivel(b.texto) : null);
+  if (va != null && vb != null) return va - vb;
+  if (va != null) return -1;
+  if (vb != null) return 1;
+  return String(a.texto ?? "").localeCompare(String(b.texto ?? ""), "pt-BR", { numeric: true });
+}
+
+export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, cartoesNoCelular = colunas.length >= 3 }) {
+  const [ordem, setOrdem] = useState(null); // { j, dir: 1 | -1 }
+
+  const normais = linhas.filter((l) => l.tipo !== "grupo" && l.tipo !== "total");
+  const iSerie = colunas.map((c, j) => (c.tipo === "serie" ? j : -1)).filter((j) => j >= 0);
+  const temSerie = iSerie.length >= 2;
+
+  // Escala de cada coluna de barra (pelo maior valor das linhas comuns) e de cada linha no mapa de calor.
+  const maximo = useMemo(
+    () => colunas.map((c, j) => (c.tipo === "barra" ? Math.max(...normais.map((l) => l.celulas[j]?.valor ?? 0), 0) : null)),
+    [colunas, normais],
+  );
+  const faixaLinha = (l) => {
+    const v = l.celulas.filter((_, j) => colunas[j].tipo === "calor").map((c) => c.valor).filter((x) => x != null);
+    return v.length ? [Math.min(...v), Math.max(...v)] : null;
+  };
+
+  const ordenadas = useMemo(() => {
+    if (!ordem) return linhas;
+    return [...linhas].sort((a, b) => ordem.dir * comparar(a.celulas[ordem.j], b.celulas[ordem.j], colunas[ordem.j].tipo));
+  }, [linhas, ordem, colunas]);
+
+  const longa = linhas.length > 20;
+  const alinhar = (tipo, j) => (j === 0 ? "text-left" : tipo === "numero" || tipo === "calor" ? "text-right" : tipo === "texto" ? "text-left" : "text-center");
+
+  const celula = (l, c, j) => {
+    const cel = l.celulas[j] ?? {};
+    if (c.tipo === "selo") return <SeloValor texto={cel.texto} />;
+    if (c.tipo === "marca") return <Marca cheia={!!cel.texto} />;
+    if (c.tipo === "barra" && l.tipo === "normal") {
+      const m = maximo[j];
+      return <CelulaBarra conteudo={cel.conteudo} fracao={cel.valor != null && m > 0 ? Math.max(0, cel.valor) / m : null} />;
+    }
+    return cel.conteudo;
+  };
+
+  const estiloCelula = (l, c, j) => {
+    if (c.tipo !== "calor" || l.tipo === "grupo") return undefined;
+    const f = faixaLinha(l);
+    const v = l.celulas[j]?.valor;
+    if (!f || v == null) return undefined;
+    return estiloCalor(f[1] === f[0] ? 0.5 : (v - f[0]) / (f[1] - f[0]));
+  };
+
+  const alternar = (j) => setOrdem((o) => (o?.j !== j ? { j, dir: colunas[j].tipo === "texto" ? 1 : -1 } : o.dir === -1 && colunas[j].tipo !== "texto" ? { j, dir: 1 } : o.dir === 1 && colunas[j].tipo === "texto" ? { j, dir: -1 } : null));
+
+  const fundoLinha = (l, i) => (l.marcada ? "bg-primaria-suave" : longa && i % 2 ? "bg-barra" : "bg-superficie");
+
+  const tabela = (
+    <div className={`overflow-x-auto rounded-card border border-borda-card bg-superficie ${longa ? "max-h-[70vh] overflow-y-auto" : ""}`}>
+      <table className="w-full text-left text-apoio">
+        <thead className="text-texto-2">
+          <tr>
+            {colunas.map((c, j) => {
+              const ativo = ordem?.j === j;
+              return (
+                <th
+                  key={j}
+                  scope="col"
+                  aria-sort={ativo ? (ordem.dir === 1 ? "ascending" : "descending") : undefined}
+                  className={`bg-cabecalho-tabela px-3 py-3 align-middle font-semibold ${alinhar(c.tipo, j)} ${c.tipo === "marca" ? "px-1" : ""} ${
+                    j === 0 ? "sticky left-0 z-20" : ""
+                  } ${longa ? "sticky top-0 z-10" : ""} ${longa && j === 0 ? "z-30" : ""}`}
+                >
+                  {ordenavel && c.tipo !== "marca" && c.rotulo ? (
+                    <button type="button" onClick={() => alternar(j)} className="inline-flex cursor-pointer items-center gap-1 rounded-marca hover:text-primaria-forte" title="Ordenar por esta coluna">
+                      {c.rotulo}
+                      <Icone nome="ChevronDown" className={`h-4 w-4 shrink-0 transition-transform duration-(--dur-micro) ${ativo ? "text-primaria" : "text-texto-sub/50"} ${ativo && ordem.dir === 1 ? "rotate-180" : ""}`} />
+                    </button>
+                  ) : (
+                    c.rotulo || " "
+                  )}
+                </th>
+              );
+            })}
+            {temSerie && <th scope="col" className={`bg-cabecalho-tabela px-3 py-3 text-center align-middle font-semibold ${longa ? "sticky top-0 z-10" : ""}`}>Evolução</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {ordenadas.map((l, i) => {
+            if (l.tipo === "grupo")
+              return (
+                <tr key={i} className="border-t border-borda bg-suave">
+                  <td colSpan={colunas.length + (temSerie ? 1 : 0)} className="px-3 py-2 text-apoio font-bold tracking-rotulo text-primaria-forte uppercase">
+                    <span className="sticky left-3">{l.celulas[0]?.conteudo}</span>
+                  </td>
+                </tr>
+              );
+            const total = l.tipo === "total";
+            const fundo = fundoLinha(l, i);
+            return (
+              <tr key={i} className={`align-top ${total ? "border-t-2 border-borda-forte font-bold" : "border-t border-borda"} ${fundo}`}>
+                {colunas.map((c, j) => (
+                  <td
+                    key={j}
+                    style={estiloCelula(l, c, j)}
+                    className={`px-3 py-2 ${alinhar(c.tipo, j)} ${c.tipo === "marca" ? "px-1 align-middle" : ""} ${
+                      c.tipo === "numero" || c.tipo === "calor" || c.tipo === "serie" ? "whitespace-nowrap tabular-nums" : ""
+                    } ${c.tipo === "texto" && j > 0 ? (c.longa ? "min-w-60 leading-snug" : "min-w-32 leading-snug") : ""} ${
+                      j === 0 ? `sticky left-0 z-10 ${c.tipo === "texto" ? "min-w-32 max-w-64" : ""} font-bold leading-snug ${l.marcada ? "text-primaria-forte" : "text-texto"} ${fundo}` : "text-texto-2"
+                    }`}
+                  >
+                    {celula(l, c, j)}
+                  </td>
+                ))}
+                {temSerie && (
+                  <td className="px-3 py-1 text-center align-middle">
+                    <Minigrafico valores={iSerie.map((j) => l.celulas[j]?.valor)} />
+                  </td>
+                )}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+
+  // No celular, tabela de três colunas ou mais vira um cartão por linha, com os valores em pares rótulo-valor.
+  const iMarca = colunas.map((c, j) => (c.tipo === "marca" ? j : -1)).filter((j) => j >= 0);
+  const cartoes = cartoesNoCelular && (
+    <ul className="space-y-2 sm:hidden">
+      {ordenadas.map((l, i) => {
+        if (l.tipo === "grupo")
+          return <li key={i} className="px-1 pt-3 text-apoio font-bold tracking-rotulo text-primaria-forte uppercase">{l.celulas[0]?.conteudo}</li>;
+        const total = l.tipo === "total";
+        return (
+          <li key={i} className={`rounded-card p-4 ${l.marcada ? "bg-primaria-suave" : "bg-superficie"} ${total ? "border-2 border-borda-forte" : "border border-borda-card"}`}>
+            <div className={`text-corpo font-bold ${l.marcada ? "text-primaria-forte" : "text-texto"}`}>{l.celulas[0]?.conteudo}</div>
+            <dl className="mt-2 space-y-2 text-apoio">
+              {colunas.map((c, j) => {
+                if (j === 0 || c.tipo === "marca") return null;
+                const cel = l.celulas[j] ?? {};
+                if (cel.texto == null || cel.texto === "") return null;
+                const calor = estiloCelula(l, c, j);
+                // Texto vai abaixo do rótulo; número, selo e barra ficam na mesma linha, à direita.
+                return c.tipo === "texto" ? (
+                  <div key={j}>
+                    <dt className="text-texto-sub">{c.rotulo}</dt>
+                    <dd className="mt-1 text-texto-2">{celula(l, c, j)}</dd>
+                  </div>
+                ) : (
+                  <div key={j} className="flex items-center justify-between gap-4">
+                    <dt className="min-w-0 text-texto-sub">{c.rotulo}</dt>
+                    <dd className={`shrink-0 font-semibold text-texto-2 ${calor ? "rounded-marca px-2" : ""} ${c.tipo === "barra" ? "w-1/2" : ""}`} style={calor}>{celula(l, c, j)}</dd>
+                  </div>
+                );
+              })}
+              {iMarca.length > 0 && (
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-texto-sub">Meses</dt>
+                  <dd className="flex gap-1">
+                    {iMarca.map((j) => (
+                      <span key={j} title={`Mês ${colunas[j].rotulo}`} className={`flex h-6 w-6 items-center justify-center rounded-marca text-apoio ${l.celulas[j]?.texto ? "bg-primaria text-sobre-primaria" : "bg-fundo text-texto-sub"}`}>{colunas[j].rotulo}</span>
+                    ))}
+                  </dd>
+                </div>
+              )}
+              {temSerie && (
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-texto-sub">Evolução</dt>
+                  <dd><Minigrafico valores={iSerie.map((j) => l.celulas[j]?.valor)} /></dd>
+                </div>
+              )}
+            </dl>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  return (
+    <>
+      {conclusao && <p className="mb-4 max-w-(--largura-leitura) text-corpo font-semibold text-texto">{conclusao}</p>}
+      {cartoes ? <><div className="hidden sm:block">{tabela}</div>{cartoes}</> : tabela}
+    </>
+  );
+}

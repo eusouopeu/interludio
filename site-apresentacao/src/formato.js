@@ -12,7 +12,14 @@ export const hora = (v) => {
   const m = Math.round((v % 1) * 60);
   return m ? `${h}h${String(m).padStart(2, "0")}` : `${h}h`;
 };
-export const milhar = (v) => (v == null ? "–" : v >= 10000 ? `${num(v / 1000, 1)} mil` : num(v));
+/* Milhares por extenso em algarismos (15.000, não "15 mil"); milhões ficam com "mi". */
+/* Números de zero a dez por extenso (padrão UFBA); acima disso, em algarismos. `maiuscula` para início de frase. */
+const EXTENSO = ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"];
+export const extenso = (n, maiuscula = false) => {
+  const s = Number.isInteger(n) && n >= 0 && n <= 10 ? EXTENSO[n] : num(n);
+  return maiuscula ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+};
+export const milhar = (v) => (v == null ? "–" : v >= 1e6 ? `${num(v / 1e6, 2)} mi` : num(v));
 
 /* Formata um valor conforme a unidade da variável no JSON gerado pelo script. */
 export function porUnidade(v, unidade) {

@@ -149,7 +149,7 @@ export function Seguidores() {
   const max = Math.max(...G.seguidores.map((x) => x.casas));
   return (
     <CartaoGrafico
-      conclusao="Metade das casas tem até 15 mil seguidores"
+      conclusao="Metade das casas tem até 15.000 seguidores"
       titulo="Casas por faixa de seguidores no Instagram (mil seguidores)"
       fonte="Fonte: B1 (Instagram), 61 perfis com seguidores coletados; B1_seguidores_histograma.csv."
     >
@@ -637,7 +637,7 @@ export function InvestimentoItem() {
     <CartaoGrafico
       conclusao="Reforma e instalações levam 27,94% do investimento"
       titulo="Investimento inicial por item, cenário provável (R$ mil)"
-      fonte="Fonte: TCC_luderia_v50, capítulo 9 (Tabela 5). Total de R$ 390,60 mil."
+      fonte="Fonte: TCC_luderia_v50, capítulo 9 (Tabela 5). Total de R$ 390.600."
     >
       <Linhas itens={itens} dica={d} max={109.15} largura="12rem" direita={(x) => `${fmt(x.valor, 2)} (${fmt(INVESTIMENTO.find((y) => y[0] === x.rotulo)[2], 2)}%)`} />
     </CartaoGrafico>

@@ -5,18 +5,18 @@ titulo: Em um minuto
 blocos:
 - tipo: faixa-vpl
   rotulo: VPL no cenário provável
-  valor: R$ 817,56 mil
-  detalhe: R$ 200,80 mil sem o valor residual · TMA de 13,25% real ao ano
+  valor: R$ 817.560
+  detalhe: R$ 200.800 sem o valor residual · TMA de 13,25% real ao ano
   rotulo2: VPL positivo
   valor2: 78,91%
-  detalhe2: em 10 mil sorteios de Monte Carlo
+  detalhe2: em 10.000 sorteios de Monte Carlo
 - tipo: kpis
   itens:
   - rotulo: Investimento inicial
-    valor: R$ 390,60 mil
+    valor: R$ 390.600
     detalhe: Todo com capital próprio
   - rotulo: Equilíbrio
-    valor: R$ 44,65 mil/mês
+    valor: R$ 44.650/mês
     detalhe: LAJIDA zero com 25,03 pessoas por dia
   - rotulo: TIR real
     valor: 51,72%
@@ -28,7 +28,7 @@ blocos:
     valor: R$ 61,05
     detalhe: 24% abaixo do provável zera o VPL
   - rotulo: Receita madura
-    valor: R$ 68,20 mil/mês
+    valor: R$ 68.200/mês
     detalhe: 39 clientes por dia, ticket de R$ 80,67
 - tipo: grafico
   id: escada

@@ -3,7 +3,7 @@ import { Bloco, semNumero } from "../components/blocos";
 import { Explicacao } from "../components/Explicacao";
 
 /* Aba do plano: mostra uma seção por vez (conteudo/abas/<aba>/<simples|completo>/<seção>.yaml). As seções aparecem
-   como abas sublinhadas, sem a numeração do trabalho, que fica na linha de fonte. As tabelas vêm de tabelas.json. */
+   como selos que quebram linha (sem rolagem lateral), sem a numeração do trabalho, que fica na linha de fonte. As tabelas vêm de tabelas.json. */
 export default function Secao({ aba, secoes, atual, irPara }) {
   const s = secoes[atual] ?? secoes[0];
   const total = secoes.length;
@@ -15,15 +15,15 @@ export default function Secao({ aba, secoes, atual, irPara }) {
     <>
       <TituloSecao id={aba.id} />
       {total > 1 && (
-        <nav aria-label="Seções da aba" className="no-print -mt-6 mb-12 overflow-x-auto border-b border-borda">
-          <div className="flex min-w-max gap-6">
+        <nav aria-label="Seções da aba" className="no-print -mt-6 mb-12">
+          <div className="flex flex-wrap gap-2">
             {secoes.map((x, i) => (
               <button
                 key={x.arquivo}
                 onClick={() => irPara(i)}
                 aria-current={i === atual ? "step" : undefined}
-                className={`-mb-px cursor-pointer border-b-2 pt-1 pb-3 text-apoio whitespace-nowrap transition-colors ${
-                  i === atual ? "border-primaria font-semibold text-texto" : "border-transparent font-medium text-texto-sub hover:text-texto"
+                className={`inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-apoio transition-colors ${
+                  i === atual ? "bg-destaque font-semibold text-sobre-destaque" : "bg-superficie font-medium text-texto-sub hover:bg-primaria-suave hover:text-primaria-forte"
                 }`}
               >
                 {semNumero(x.rotulo ?? x.titulo)}
