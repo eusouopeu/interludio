@@ -1,11 +1,14 @@
 // Gráficos das telas "site v3" do Figma: barras e pontos em HTML e CSS, com controle e dica ao passar o mouse.
 // As séries vêm de src/conteudo/graficos-v3.json; cada gráfico traz a fonte na última linha.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import G from "../conteudo/graficos-v3.json";
-import { CartaoGrafico, CaixaDica, Pilulas, ValorGrande } from "./graficos";
+import { CartaoGrafico as CartaoBase, CaixaDica, Pilulas, ValorGrande } from "./graficos";
 import { DicaTermo } from "./Explicacao";
 import { Reveal } from "./ui";
 import { Icone } from "../icones";
+
+/* Título diz o que o gráfico mostra; a conclusão vem logo abaixo, como subtítulo. */
+const CartaoGrafico = ({ titulo, conclusao, ...p }) => <CartaoBase titulo={titulo} subtitulo={conclusao} {...p} />;
 
 const fmt = (v, d = 0) => Number(v).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -65,11 +68,11 @@ export function MapaCalor() {
     : [[C.linha, "sem dado"], [C.h1, "índice abaixo de 25"], [C.h2, "25 a 49"], [C.h3, "50 a 74"], [C.h4, "75 a 100"]];
   return (
     <CartaoGrafico
-      titulo="Às 18h de quinta e sexta, 61 das 63 casas estão abertas"
-      descricao={modo === "casas" ? "Casas abertas em cada dia e hora, das 10h à meia-noite, entre as 63 casas" : "Índice de movimento do Google (0 a 100), mediana dos concorrentes, em cada dia e hora"}
+      conclusao="Às 18h de quinta e sexta, 61 das 63 casas estão abertas"
+      titulo={modo === "casas" ? "Casas abertas por dia e hora, das 10h à meia-noite (63 casas)" : "Movimento no Google por dia e hora (índice de 0 a 100)"}
       controle={<Pilulas opcoes={[{ id: "casas", rotulo: "Casas abertas" }, { id: "mov", rotulo: "Movimento no Google" }]} valor={modo} aoMudar={setModo} rotulo="Medida do mapa de calor" />}
       legenda={legenda}
-      fonte={modo === "casas" ? "Fonte: Bloco B1 (horários de funcionamento no Google Maps, 63 casas); B1_abertos_por_hora.csv." : "Fonte: Bloco B1 (horários de pico do Google Maps); B1_curva_pico_concorrentes.csv."}
+      fonte={modo === "casas" ? "Fonte: Bloco B1 (horários de funcionamento no Google Maps, 63 casas); B1_abertos_por_hora.csv." : "Mediana dos concorrentes. Fonte: Bloco B1 (horários de pico do Google Maps); B1_curva_pico_concorrentes.csv."}
     >
       <Area dica={d} className="overflow-x-auto">
         <div className="grid min-w-[36rem] gap-1" style={{ gridTemplateColumns: `2.5rem repeat(${horas.length}, minmax(0, 1fr))` }}>
@@ -82,7 +85,9 @@ export function MapaCalor() {
                 const hh = `${h % 24}h`;
                 const linhas = modo === "casas" ? [`${NOME_DIA[k]}, ${hh}`, `${casas} de 63 casas abertas`] : [`${NOME_DIA[k]}, ${hh}`, mov == null ? "sem dado de movimento" : `índice ${fmt(mov)}`];
                 return (
-                  <span key={h} {...d.mostrar(linhas)} className="h-7 rounded outline-offset-1 hover:outline-2 hover:outline-azul-950" style={{ background: modo === "casas" ? corCasas(casas) : corMov(mov) }} aria-label={linhas.join(": ")} />
+                  <span key={h} {...d.mostrar(linhas)} className="flex h-7 items-center justify-center rounded text-[0.6875rem] font-medium tabular-nums outline-offset-1 hover:outline-2 hover:outline-azul-950" style={{ background: modo === "casas" ? corCasas(casas) : corMov(mov), color: (modo === "casas" ? casas > 30 : mov >= 50) ? "var(--on-ink)" : "var(--ink)" }} aria-label={linhas.join(": ")}>
+                    {modo === "casas" ? (casas > 0 ? casas : "") : mov == null ? "" : fmt(mov)}
+                  </span>
                 );
               })}
             </div>
@@ -95,14 +100,17 @@ export function MapaCalor() {
   );
 }
 
-function Colunas({ dados, altura = 180, cor, rotulo, valor, abaixo, dica, marcar, linhas }) {
+function Colunas({ dados, altura = 180, cor, rotulo, valor, abaixo, sobValor, dica, marcar, linhas }) {
   const max = Math.max(...dados.map(valor));
   return (
     <Area dica={dica}>
       <div className="flex items-end gap-2" style={{ height: altura + 24 }}>
         {dados.map((x) => (
           <div key={rotulo(x)} className="flex min-w-0 flex-1 flex-col items-center justify-end gap-1">
-            <span className={`text-xs tabular-nums ${marcar?.(x) ? "font-semibold text-azul-950" : "text-azul-700"}`}>{fmt(valor(x))}</span>
+            <span className="flex flex-col items-center">
+              <span className={`text-xs tabular-nums ${marcar?.(x) || sobValor ? "font-semibold text-azul-950" : "text-azul-700"}`}>{fmt(valor(x))}</span>
+              {sobValor && <span className="text-xs text-azul-700 tabular-nums">{sobValor(x)}</span>}
+            </span>
             <span {...dica.mostrar(linhas(x))} className="w-full rounded-t-md" style={{ height: Math.max(2, (valor(x) / max) * altura), background: cor(x) }} aria-label={linhas(x).join(": ")} />
           </div>
         ))}
@@ -125,11 +133,12 @@ export function DiasFuncionamento() {
   const plano = new Set(["Ter", "Qua", "Qui", "Sex", "Sáb"]);
   return (
     <CartaoGrafico
-      titulo="Sexta é o único dia em que todas as 63 abrem; segunda, só 17"
-      descricao="Casas abertas em cada dia da semana, entre 63; em roxo, os dias do plano (terça a sábado)"
+      conclusao="Sexta é o único dia em que todas as 63 abrem; segunda, só 17"
+      titulo="Casas abertas por dia da semana (63 casas)"
+      legenda={[[C.caneta, "Dias do plano (terça a sábado)"], [C.h1, "Fora do plano"]]}
       fonte="Fonte: Bloco B1 (horários do Google Maps); B1_dias_abertos.csv."
     >
-      <Colunas linhas={linhas} dados={G.dias} dica={d} rotulo={(x) => x.dia} valor={(x) => x.casas} cor={(x) => (plano.has(x.dia) ? C.caneta : C.h1)} abaixo={(x) => `${fmt((x.casas / 63) * 100, 1)}%`} />
+      <Colunas linhas={linhas} dados={G.dias} dica={d} rotulo={(x) => x.dia} valor={(x) => x.casas} cor={(x) => (plano.has(x.dia) ? C.caneta : C.h1)} sobValor={(x) => `${fmt((x.casas / 63) * 100, 1)}%`} />
     </CartaoGrafico>
   );
 }
@@ -140,8 +149,8 @@ export function Seguidores() {
   const max = Math.max(...G.seguidores.map((x) => x.casas));
   return (
     <CartaoGrafico
-      titulo="Metade das casas tem até 15 mil seguidores"
-      descricao="Seguidores no Instagram por luderia (número de casas por faixa, em mil)"
+      conclusao="Metade das casas tem até 15 mil seguidores"
+      titulo="Casas por faixa de seguidores no Instagram (mil seguidores)"
       fonte="Fonte: B1 (Instagram), 61 perfis com seguidores coletados; B1_seguidores_histograma.csv."
     >
       <Colunas linhas={linhas} dados={G.seguidores} dica={d} altura={140} rotulo={(x) => x.faixa} valor={(x) => x.casas} cor={(x) => (x.casas === max ? C.caneta : C.h2)} />
@@ -180,8 +189,8 @@ export function CasasPorMetropole() {
   }));
   return (
     <CartaoGrafico
-      titulo="São Paulo tem 23 das 63 casas; Salvador, uma"
-      descricao="Luderias por metrópole, na cor da região"
+      conclusao="São Paulo tem 23 das 63 casas; Salvador, uma"
+      titulo="Luderias por metrópole"
       controle={<Pilulas opcoes={[{ id: "casas", rotulo: "Casas" }, { id: "pct", rotulo: "% do total" }]} valor={modo} aoMudar={setModo} rotulo="Unidade" />}
       legenda={Object.entries(COR_REGIAO).map(([r, c]) => [c, r])}
       fonte="Fonte: Bloco B1 (endereço no Google Maps); B1_casas_metro.csv."
@@ -199,8 +208,8 @@ export function Densidade() {
   }));
   return (
     <CartaoGrafico
-      titulo="Salvador tem a terceira menor densidade: 0,028 casa por 100 mil habitantes"
-      descricao="Luderias por 100 mil habitantes da região metropolitana; Salvador em destaque"
+      conclusao="Salvador tem a terceira menor densidade: 0,028 casa por 100 mil habitantes"
+      titulo="Luderias por 100 mil habitantes, por região metropolitana"
       fonte="Fonte: Bloco B1; população: IBGE, estimativa de 2026 por região metropolitana (B1_densidade_rm.csv)."
     >
       <Linhas itens={itens} dica={d} max={0.2} direita={(x) => fmt(x.valor, 3)} />
@@ -215,20 +224,19 @@ export function ParticipacaoRegioes() {
   const total = G.regioes.reduce((s, r) => s + r.casas, 0);
   return (
     <CartaoGrafico
-      titulo="O Sudeste reúne 63,5% das casas; o Nordeste, 6,3%"
-      descricao="Participação de cada região no total de luderias"
-      legenda={G.regioes.map((r) => [COR_REGIAO[r.regiao], `${r.regiao} · ${r.casas} (${fmt((r.casas / total) * 100, 1)}%)`])}
+      conclusao="O Sudeste reúne 63,5% das casas; o Nordeste, 6,3%"
+      titulo="Participação de cada região no total de luderias"
+      legenda={G.regioes.map((r) => [COR_REGIAO[r.regiao], r.regiao])}
       fonte="Fonte: Bloco B1 (região da capital da metrópole, IBGE); B1_casas_metro.csv."
     >
       <Area dica={d}>
+        <RotulosAcima partes={G.regioes.map((r) => ({ chave: r.regiao, p: (r.casas / total) * 100, texto: `${r.casas} (${fmt((r.casas / total) * 100, 1)}%)` }))} />
         <div className="flex h-12 overflow-hidden rounded-lg">
           {G.regioes.map((r) => {
             const p = (r.casas / total) * 100;
             const linhas = [r.regiao, `${r.casas} ${r.casas === 1 ? "casa" : "casas"} · ${fmt(p, 1)}%${r.regiao === "Nordeste" ? " · entre elas a São Jogue" : ""}`];
             return (
-              <span key={r.regiao} {...d.mostrar(linhas)} className="flex items-center justify-center border-r-2 border-white text-xs font-semibold last:border-r-0" style={{ width: `${p}%`, background: COR_REGIAO[r.regiao], color: ["Nordeste", "Sudeste"].includes(r.regiao) ? "var(--on-ink)" : "var(--ink)" }} aria-label={linhas.join(": ")}>
-                {p >= 6 ? `${fmt(p, 1)}%` : ""}
-              </span>
+              <span key={r.regiao} {...d.mostrar(linhas)} className="border-r-2 border-white last:border-r-0" style={{ width: `${p}%`, background: COR_REGIAO[r.regiao] }} aria-label={linhas.join(": ")} />
             );
           })}
         </div>
@@ -237,13 +245,47 @@ export function ParticipacaoRegioes() {
   );
 }
 
+/* Valores de uma barra empilhada, centralizados acima de cada parte. Mede a largura da barra e, quando um
+   rótulo encostaria no anterior, sobe-o para a linha de cima; nas pontas, o rótulo não passa da barra. */
+function RotulosAcima({ partes }) {
+  const ref = useRef(null);
+  const [largura, setLargura] = useState(0);
+  useEffect(() => {
+    const ro = new ResizeObserver(([e]) => setLargura(e.contentRect.width));
+    ro.observe(ref.current);
+    return () => ro.disconnect();
+  }, []);
+  const ALTURA = 18;
+  const fins = [];
+  const pos = [];
+  partes.forEach((x, i) => {
+    const inicio = partes.slice(0, i).reduce((a, y) => a + y.p, 0);
+    const w = x.texto.length * 6.6;
+    const centro = ((inicio + x.p / 2) / 100) * largura;
+    const esq = Math.min(Math.max(centro - w / 2, 0), Math.max(largura - w, 0));
+    let nivel = 0;
+    while (fins[nivel] != null && fins[nivel] + 6 > esq) nivel++;
+    fins[nivel] = esq + w;
+    pos.push({ ...x, esq, nivel });
+  });
+  const niveis = Math.max(1, ...pos.map((x) => x.nivel + 1));
+  return (
+    <div ref={ref} className="relative mb-1 text-xs font-semibold whitespace-nowrap text-azul-950 tabular-nums" style={{ height: niveis * ALTURA + 4 }}>
+      {largura > 0 && pos.map((x) => (
+        <span key={x.chave} className="absolute" style={{ left: x.esq, bottom: x.nivel * ALTURA }}>{x.texto}</span>
+      ))}
+    </div>
+  );
+}
+
 export function NotaPorRegiao() {
   const d = useDica();
   const x = (v) => `${((v - 4) / 1) * 100}%`;
   return (
     <CartaoGrafico
-      titulo="A nota mediana fica entre 4,7 e 4,8 em todas as regiões"
-      descricao="Cada ponto é uma casa; o traço escuro marca a mediana da região"
+      conclusao="A nota mediana fica entre 4,7 e 4,8 em todas as regiões"
+      titulo="Nota no Google por região"
+      descricao="Cada ponto é uma casa; o traço escuro marca a mediana da região."
       fonte="Fonte: Bloco B1 (nota média no Google Maps, 63 casas); B1_nota_regiao.csv."
     >
       <Area dica={d}>
@@ -283,10 +325,11 @@ export function ElogiosCriticas() {
   const linhas = (t) => [cap(t.tema), `${fmt(t.elogios)} elogios · ${fmt(t.criticas)} críticas`, `${fmt(((t.elogios + t.criticas) / 1628) * 100, 1)}% dos comentários`];
   return (
     <CartaoGrafico
-      titulo="Atendimento aparece em 55,6% dos comentários, quase sempre como elogio"
-      descricao="Comentários com cada tema, entre 1.628; à esquerda as críticas, à direita os elogios"
+      conclusao="Atendimento aparece em 55,6% dos comentários, quase sempre como elogio"
+      titulo="Críticas e elogios por tema (1.628 comentários)"
       controle={<Pilulas opcoes={[{ id: "todos", rotulo: "Todos" }, { id: "elogios", rotulo: "Elogios" }, { id: "criticas", rotulo: "Críticas" }]} valor={modo} aoMudar={setModo} rotulo="Ordem dos temas" />}
       legenda={[[C.erro, "Críticas"], [C.caneta, "Elogios"]]}
+      legendaAcima
       fonte="Fonte: Bloco B2 (1.628 avaliações com texto, análise de conteúdo de Bardin); B2_temas_frequencia.csv. Doze temas mais citados de 22."
     >
       <Area dica={d} className="overflow-x-auto">
@@ -316,8 +359,8 @@ export function TemasCriticas() {
   const max = Math.max(...temas.map((t) => t.criticas));
   return (
     <CartaoGrafico
-      titulo="Regras da casa e preço do cardápio recebem mais críticas que elogios"
-      descricao="Temas em que há mais comentários negativos que positivos"
+      conclusao="Regras da casa e preço do cardápio recebem mais críticas que elogios"
+      titulo="Temas com mais críticas que elogios"
       legenda={[[C.erro, "Críticas"], [C.h2, "Elogios"]]}
       fonte="Fonte: Bloco B2; B2_temas_frequencia.csv."
     >
@@ -353,10 +396,11 @@ export function AmostrasAuditoria({ amostras, minimo }) {
   const maxN = Math.max(...amostras.map((a) => a.conferidos));
   return (
     <CartaoGrafico
-      titulo={`${porExtenso(cumpre, true)} amostras cumprem o limite de 5%; nas outras ${porExtenso(amostras.length - cumpre)}, a população é menor que as ${minimo} conferências do critério`}
-      descricao="Itens conferidos e limite superior de erro (Wilson, 95%) com zero erros encontrados"
+      conclusao={`${porExtenso(cumpre, true)} amostras cumprem o limite de 5%; nas outras ${porExtenso(amostras.length - cumpre)}, a população é menor que as ${minimo} conferências do critério`}
+      titulo="Itens conferidos e limite de erro por amostra de auditoria"
       controle={<Pilulas opcoes={[{ id: "itens", rotulo: "Itens conferidos" }, { id: "limite", rotulo: "Limite de erro" }]} valor={modo} aoMudar={setModo} rotulo="Medida" />}
       legenda={[[C.caneta, "limite até 5%: cumpre o critério"], [C.erro, `acima de 5%: população menor que ${minimo} itens`]]}
+      descricao="Limite superior de Wilson (95%) com zero erros encontrados."
       fonte="Fonte: registros de auditoria dos scripts (auditoria_registro.csv de cada bloco, versões de 15 a 18/11/2026), resumidos em auditorias.json."
     >
       <Area dica={d}>
@@ -424,10 +468,11 @@ export function TaxaEntrada() {
   );
   return (
     <CartaoGrafico
-      titulo="A São Jogue cobra R$ 22,00 no dia útil e R$ 28,00 no fim de semana"
-      descricao="Taxa por pessoa em dia útil e no fim de semana, em R$; faixa quando o valor varia"
+      conclusao="A São Jogue cobra R$ 22,00 no dia útil e R$ 28,00 no fim de semana"
+      titulo="Taxa de entrada por pessoa, em dia útil e no fim de semana (R$)"
       controle={<Pilulas opcoes={[{ id: "ambos", rotulo: "Os dois" }, { id: "util", rotulo: "Dia útil" }, { id: "fds", rotulo: "Fim de semana" }]} valor={modo} aoMudar={setModo} rotulo="Dias" />}
       legenda={[[C.h2, "Dia útil"], [C.forte, "Fim de semana"]]}
+      descricao="Faixa quando o valor varia."
       fonte="Fonte: Bloco B1 (cardápio, rede social, site ou imprensa); B1_taxa_entrada_concorrentes.csv. 34 registros; duas casas não cobram."
     >
       <Area dica={d}>
@@ -461,8 +506,9 @@ export function AluguelBairro() {
   const pos = (v) => (v / 110) * 100;
   return (
     <CartaoGrafico
-      titulo="Itaigara e Caminho das Árvores têm o m² mais caro, acima de R$ 73"
-      descricao="Aluguel pedido de lojas e pontos em Salvador, R$ por m² ao mês: mediana (ponto) e faixa entre o 1º e o 3º quartil"
+      conclusao="Itaigara e Caminho das Árvores têm o m² mais caro, acima de R$ 73"
+      titulo="Aluguel pedido de lojas e pontos por bairro de Salvador (R$ por m² ao mês)"
+      descricao="Ponto: mediana; faixa: do 1º ao 3º quartil."
       fonte="Fonte: Bloco B5 (anúncios na OLX, no ZAP e no Viva Real, novembro de 2026), bairros com amostra suficiente."
     >
       <Area dica={d}>
@@ -500,10 +546,11 @@ export function MovimentoHora() {
   const linhas = (x) => [`${longos[dia]}, ${x.h}h`, `índice ${fmt(x.v)}${x === pico ? ", o pico do dia" : ""}`];
   return (
     <CartaoGrafico
-      titulo={`${dia === "sabado" ? "No sábado" : `Na ${longos[dia].toLowerCase()}`.replace("Na sábado", "No sábado").replace("Na domingo", "No domingo")}, o pico dos concorrentes é às ${pico.h}h${pico.h >= 14 && pico.h <= 22 ? ", dentro do horário do plano" : ""}`}
-      descricao="Índice de movimento do Google (0 a 100), mediana dos concorrentes; em roxo, as horas do plano (14h às 23h)"
+      conclusao={`${dia === "sabado" ? "No sábado" : `Na ${longos[dia].toLowerCase()}`.replace("Na sábado", "No sábado").replace("Na domingo", "No domingo")}, o pico dos concorrentes é às ${pico.h}h${pico.h >= 14 && pico.h <= 22 ? ", dentro do horário do plano" : ""}`}
+      titulo="Movimento por hora nos concorrentes (índice do Google, 0 a 100)"
       controle={<Pilulas opcoes={Object.entries(nomes).map(([id, rotulo]) => ({ id, rotulo }))} valor={dia} aoMudar={setDia} rotulo="Dia da semana" />}
       legenda={[[C.caneta, "Horas do plano"], [C.h1, "Fora do horário do plano"]]}
+      descricao="Mediana dos concorrentes."
       fonte="Fonte: Bloco B1 (horários de pico do Google Maps); B1_curva_pico_concorrentes.csv."
     >
       <Colunas linhas={linhas} dados={dados} dica={d} altura={160} rotulo={(x) => `${x.h}h`} valor={(x) => x.v} cor={(x) => (x.h >= 14 && x.h <= 22 ? C.caneta : C.h1)} marcar={(x) => x === pico} />
@@ -518,10 +565,11 @@ export function ContagemSaoJogue() {
   const max = Math.max(...G.b3.map((v) => v.ocupacao));
   return (
     <CartaoGrafico
-      titulo={`A ocupação média variou de ${fmt(min, 1)}% a ${fmt(max, 1)}% das mesas`}
-      descricao="Quatro visitas às duas unidades da São Jogue: ocupação das mesas (média e pico), pessoas por hora e permanência mediana"
+      conclusao={`A ocupação média variou de ${fmt(min, 1)}% a ${fmt(max, 1)}% das mesas`}
+      titulo="Ocupação, fluxo e permanência nas quatro visitas à São Jogue"
       controle={<Pilulas opcoes={[{ id: "ocupacao", rotulo: "Ocupação" }, { id: "fluxo", rotulo: "Pessoas por hora" }]} valor={modo} aoMudar={setModo} rotulo="Medida" />}
       legenda={modo === "ocupacao" ? [[C.caneta, "Ocupação média das mesas"], ["var(--ink)", "Pico"]] : [[C.caneta, "Pessoas por hora"]]}
+      descricao="Duas unidades; permanência mediana."
       fonte="Fonte: Bloco B3 (contagem direta, outubro de 2026); contagem_resumo_visitas.csv."
     >
       <Area dica={d}>
@@ -568,8 +616,8 @@ export function EscadaDemanda() {
   const itens = ESCADA.map(([r, v], i) => ({ rotulo: r, valor: v, cor: i === 2 ? C.caneta : i === 3 ? C.h1 : C.h2, dica: [r, `${fmt(v, 2)} pessoas por dia · ${fmt((v / 142.68) * 100, 1)}% do salão`] }));
   return (
     <CartaoGrafico
-      titulo="O equilíbrio pede 25,03 pessoas por dia; o provável, 38,50, ocupa 27% do salão"
-      descricao="Escada da demanda até a capacidade do salão (pessoas por dia aberto)"
+      conclusao="O equilíbrio pede 25,03 pessoas por dia; o provável, 38,50, ocupa 27% do salão"
+      titulo="Escada da demanda até a capacidade do salão (pessoas por dia aberto)"
       fonte="Fonte: TCC_luderia_v50, capítulos 9 e 10 (modelo financeiro, TMA de 13,25% real)."
     >
       <Linhas itens={itens} dica={d} max={142.68} largura="15rem" direita={(x) => fmt(x.valor, 2)} />
@@ -587,8 +635,8 @@ export function InvestimentoItem() {
   const itens = INVESTIMENTO.map(([r, v, p], i) => ({ rotulo: r, valor: v, cor: i === 0 ? C.caneta : C.h2, dica: [r, `R$ ${fmt(v, 2)} mil · ${fmt(p, 2)}% do investimento`] }));
   return (
     <CartaoGrafico
-      titulo="Reforma e instalações levam 27,94% do investimento"
-      descricao="Investimento inicial por item, cenário provável (R$ mil)"
+      conclusao="Reforma e instalações levam 27,94% do investimento"
+      titulo="Investimento inicial por item, cenário provável (R$ mil)"
       fonte="Fonte: TCC_luderia_v50, capítulo 9 (Tabela 5). Total de R$ 390,60 mil."
     >
       <Linhas itens={itens} dica={d} max={109.15} largura="12rem" direita={(x) => `${fmt(x.valor, 2)} (${fmt(INVESTIMENTO.find((y) => y[0] === x.rotulo)[2], 2)}%)`} />

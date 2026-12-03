@@ -3,9 +3,10 @@ import { Icone } from "../icones";
 import { slug } from "../auxiliares";
 import { Explicacao, DicaTermo } from "./Explicacao";
 
-/* Cartão de gráfico: título com a conclusão (16 px), descrição na dica "i" ao lado do título, controle opcional à direita,
-   o gráfico, a legenda e a fonte. O id do título alimenta o índice "Nesta página". */
-export function CartaoGrafico({ titulo, descricao, children, fonte, controle, legenda, className = "" }) {
+/* Cartão de gráfico: título (16 px), subtítulo visível opcional (12 px, a conclusão nos gráficos v3), descrição
+   na dica "i" ao lado do título, controle opcional à direita, o gráfico, a legenda (abaixo, ou acima e centralizada
+   com legendaAcima) e a fonte. O id do título alimenta o índice "Nesta página" da barra lateral. */
+export function CartaoGrafico({ titulo, subtitulo, descricao, children, fonte, controle, legenda, legendaAcima = false, className = "" }) {
   return (
     <Reveal className={className}>
       <Cartao className="h-full p-6">
@@ -15,20 +16,22 @@ export function CartaoGrafico({ titulo, descricao, children, fonte, controle, le
               {titulo}
               {descricao && <Explicacao texto={descricao} titulo="Como ler" rotuloAcessivel="Como ler este gráfico" className="ml-1.5 -my-1" />}
             </h3>
+            {subtitulo && <p className="mt-0.5 text-xs text-azul-700">{subtitulo}</p>}
           </div>
           {controle}
         </div>
+        {legenda && legendaAcima && <Legenda itens={legenda} centro />}
         <div className="mt-4">{children}</div>
-        {legenda && <Legenda itens={legenda} />}
+        {legenda && !legendaAcima && <Legenda itens={legenda} />}
         {fonte && <p className="mt-4 text-xs text-azul-700">{fonte}</p>}
       </Cartao>
     </Reveal>
   );
 }
 
-export function Legenda({ itens }) {
+export function Legenda({ itens, centro = false }) {
   return (
-    <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5">
+    <div className={`mt-4 flex flex-wrap gap-x-4 gap-y-1.5 ${centro ? "justify-center" : ""}`}>
       {itens.map(([cor, texto]) => (
         <span key={texto} className="inline-flex items-center gap-1.5 text-xs text-azul-700">
           <span className="h-2.5 w-2.5 rounded-sm" style={{ background: cor }} />
@@ -55,7 +58,7 @@ export function ValorGrande({ valor, className = "" }) {
 
 export function Kpi({ rotulo, valor, detalhe, explicacao }) {
   return (
-    <Cartao className="h-full p-6">
+    <Cartao className="h-full p-6 text-center">
       <p className="text-xs font-semibold tracking-[0.08em] text-roxo-600 uppercase">
         {rotulo}
         <DicaTermo rotulo={rotulo} explicacao={explicacao} />

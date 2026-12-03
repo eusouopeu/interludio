@@ -139,6 +139,7 @@ export default function App() {
   }, [indice, ir, ativa, sec, totalSec]);
 
   const [gaveta, setGaveta] = useState(false);
+  const indicePagina = useIndicePagina(`${ativa}/${sec}/${modo}`);
   const anterior = SECOES[indice - 1];
   const proxima = SECOES[indice + 1];
 
@@ -155,6 +156,7 @@ export default function App() {
           <Heroicone nome={ICONE_ABA[s.rotulo] ?? "BookOpen"} className={`h-5 w-5 shrink-0 ${ativo ? "text-roxo-600" : "text-azul-700"}`} />
           <span className={`min-w-0 flex-1 truncate text-sm ${ativo ? "font-semibold text-roxo-700" : "font-medium text-azul-900"}`}>{s.titulo}</span>
         </button>
+        {ativo && <NestaPagina {...indicePagina} aoClicar={aoClicar} />}
       </li>
     );
   };
@@ -224,7 +226,7 @@ export default function App() {
           <div className="h-full bg-roxo-600 transition-all duration-500" style={{ width: `${((indice + 1) / SECOES.length) * 100}%` }} />
         </div>
 
-        <div className="mx-auto flex w-full max-w-[76rem] flex-1 gap-8 px-4 sm:px-6 md:px-8 xl:px-14">
+        <div className="mx-auto flex w-full max-w-[64rem] flex-1 px-4 sm:px-6 md:px-8 xl:px-14">
           <main id="conteudo-principal" className="min-w-0 flex-1 py-8 md:py-10 lg:py-14">
             {Especial ? (
               <div className={modo === "simples" ? "so-resumo" : undefined}><Especial key={ativa} /></div>
@@ -232,11 +234,10 @@ export default function App() {
               <Secao key={ativa} aba={aba} secoes={secoes} atual={sec} irPara={irSecao} />
             )}
           </main>
-          <NestaPagina chave={`${ativa}/${sec}/${modo}`} />
         </div>
 
         <footer className="no-print border-t border-papel-200">
-          <div className="mx-auto flex w-full max-w-[76rem] flex-col gap-4 px-4 py-6 sm:flex-row sm:px-6 md:px-8 xl:px-14">
+          <div className="mx-auto grid w-full max-w-[64rem] auto-rows-fr grid-cols-1 gap-4 px-4 py-6 sm:grid-cols-2 sm:px-6 md:px-8 xl:px-14">
             <CartaoNav alvo={anterior} lado="anterior" ir={ir} />
             <CartaoNav alvo={proxima} lado="proxima" ir={ir} />
           </div>
@@ -248,13 +249,15 @@ export default function App() {
   );
 }
 
+/* Cartões de anterior e próximo: sempre com a mesma largura e a mesma altura (grade de duas colunas de
+   linhas iguais); a linha de apoio aparece nos dois ou em nenhum, e o lado sem destino fica vazio. */
 function CartaoNav({ alvo, lado, ir }) {
-  if (!alvo) return <span className="hidden flex-1 sm:block" />;
+  if (!alvo) return <span className="hidden sm:block" aria-hidden="true" />;
   const { sub } = partesCabecalho(alvo);
   return (
     <button
       onClick={() => ir(alvo.id)}
-      className={`flex min-w-0 flex-1 cursor-pointer items-center gap-4 rounded-xl border border-papel-200 bg-white p-4 transition-colors hover:border-roxo-600 ${lado === "proxima" ? "flex-row-reverse text-right" : "text-left"}`}
+      className={`flex h-full min-h-22 w-full min-w-0 cursor-pointer items-center gap-4 rounded-xl border border-papel-200 bg-white p-4 transition-colors hover:border-roxo-600 ${lado === "proxima" ? "flex-row-reverse text-right" : "text-left"}`}
     >
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-lavanda-100 text-roxo-600">
         <Heroicone nome={ICONE_ABA[alvo.rotulo] ?? "BookOpen"} />
@@ -262,7 +265,7 @@ function CartaoNav({ alvo, lado, ir }) {
       <span className="min-w-0 flex-1">
         <span className="block text-xs text-azul-700">{lado === "proxima" ? "Próximo" : "Anterior"}</span>
         <span className="block truncate text-base font-semibold text-azul-950">{alvo.titulo}</span>
-        {sub && <span className="hidden truncate text-xs text-azul-700 sm:block">{sub}</span>}
+        <span className="hidden truncate text-xs text-azul-700 sm:block">{sub || "\u00a0"}</span>
       </span>
       <Heroicone nome={lado === "proxima" ? "ArrowRight" : "ArrowLeft"} className="h-5 w-5 shrink-0 text-azul-700" />
     </button>
@@ -270,8 +273,8 @@ function CartaoNav({ alvo, lado, ir }) {
 }
 
 
-/* Coluna "Nesta página" (telas muito largas): títulos dos gráficos e das seções da tela, com a posição atual em roxo. */
-function NestaPagina({ chave }) {
+/* Índice da página: títulos dos gráficos e das seções da tela (elementos com data-indice), com a posição atual. */
+function useIndicePagina(chave) {
   const [itens, setItens] = useState([]);
   const [atual, setAtual] = useState(null);
   useEffect(() => {
@@ -293,25 +296,29 @@ function NestaPagina({ chave }) {
     mo.observe(main, { childList: true, subtree: true });
     return () => { clearTimeout(t); mo.disconnect(); obs?.disconnect(); };
   }, [chave]);
-  if (itens.length < 2) return <div className="hidden w-46 shrink-0 xl:block" />;
+  return { itens, atual };
+}
+
+/* "Nesta página" dentro do item ativo da barra lateral: a lista de títulos da tela, recuada sob o nome da aba. */
+function NestaPagina({ itens, atual, aoClicar }) {
+  if (itens.length < 2) return null;
   return (
-    <nav aria-label="Nesta página" className="no-print hidden w-46 shrink-0 xl:block">
-      <div className="sticky top-14 max-h-[calc(100vh-7rem)] overflow-y-auto py-14">
-        <p className="mb-3 text-xs font-semibold tracking-[0.08em] text-azul-700 uppercase">Nesta página</p>
-        <ul className="space-y-2 border-l border-papel-200">
-          {itens.map((x) => (
-            <li key={x.id}>
-              <a
-                href={`#${x.id}`}
-                onClick={(e) => { e.preventDefault(); document.getElementById(x.id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
-                className={`-ml-px block border-l-2 pl-3 text-xs ${atual === x.id ? "border-roxo-600 font-semibold text-roxo-700" : "border-transparent text-azul-700 hover:text-azul-950"}`}
-              >
-                {x.texto}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </nav>
+    <ul aria-label="Nesta página" className="mt-1 mb-2 ml-[1.375rem] space-y-0.5 border-l border-papel-200">
+      {itens.map((x) => (
+        <li key={x.id}>
+          <a
+            href={`#${x.id}`}
+            onClick={(e) => {
+              e.preventDefault();
+              aoClicar?.();
+              setTimeout(() => document.getElementById(x.id)?.scrollIntoView({ behavior: "smooth", block: "start" }), aoClicar ? 60 : 0);
+            }}
+            className={`-ml-px block border-l-2 py-1 pr-2 pl-3 text-xs leading-snug ${atual === x.id ? "border-roxo-600 font-semibold text-roxo-700" : "border-transparent text-azul-700 hover:text-azul-950"}`}
+          >
+            {x.texto}
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
