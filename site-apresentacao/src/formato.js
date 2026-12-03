@@ -24,16 +24,19 @@ export function porUnidade(v, unidade) {
   return Math.abs(v) >= 100 ? num(v) : num(v, Number.isInteger(v) ? 0 : 1);
 }
 
-/* Cores fixas dos gráficos (SVG não lê as classes do Tailwind). Séries em purple; `destaque`
-   (vermelho do padrão) só para o que importa à decisão: Salvador (ou o Nordeste), críticas, amostras fora do critério. */
+/* Cores dos gráficos (SVG não lê as classes do Tailwind), pelas variáveis de index.css. Séries em degraus da
+   primária: o item que importa à decisão (Salvador, o Nordeste) em `principal` e os demais em `clara`.
+   `alerta` só para estado (amostra fora do critério); cor semântica não decora série. */
 export const COR = {
-  azul: "var(--caneta)",
-  azulClaro: "var(--heat-2)",
-  neutra: "var(--line-strong)",
-  referencia: "var(--sub)",
-  destaque: "var(--erro)",
-  grade: "var(--line)",
-  texto: "var(--ink-3)",
+  principal: "var(--primaria)",
+  clara: "var(--serie-2)",
+  neutra: "var(--borda-forte)",
+  referencia: "var(--texto-sub)",
+  alerta: "var(--alerta)",
+  grade: "var(--borda)",
+  texto: "var(--texto-2)",
 };
 
-export const eixo = { fontSize: 12, fill: COR.texto, fontFamily: "Inter, sans-serif" };
+/* Texto dos gráficos no tamanho de apoio (--text-apoio, 14 px), em Montserrat. */
+export const TAMANHO_APOIO = 14;
+export const eixo = { fontSize: TAMANHO_APOIO, fill: COR.texto, fontFamily: "Montserrat, sans-serif" };

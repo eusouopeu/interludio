@@ -13,7 +13,7 @@ const M = D.metropoles; // já em ordem decrescente de casas
 const ehSsa = (m) => m.grupo === "Salvador";
 const med = (campo) => (m) => m[campo]?.mediana ?? null;
 
-function BarrasHorizontais({ dados, valor, rotulo, dica, cor = COR.azul, folga = 64 }) {
+function BarrasHorizontais({ dados, valor, rotulo, dica, cor = COR.clara, folga = 64 }) {
   return (
     <ResponsiveContainer width="100%" height={dados.length * 26 + 30}>
       <BarChart data={dados} layout="vertical" margin={{ top: 0, right: folga, left: 0, bottom: 0 }}>
@@ -22,8 +22,8 @@ function BarrasHorizontais({ dados, valor, rotulo, dica, cor = COR.azul, folga =
         <YAxis type="category" dataKey="grupo" tick={eixo} width={104} interval={0} />
         <Tooltip content={<Dica formatar={dica} />} />
         <Bar dataKey={valor} radius={[0, 4, 4, 0]} barSize={16}>
-          {dados.map((m) => <Cell key={m.grupo} fill={ehSsa(m) ? COR.destaque : cor} />)}
-          <LabelList dataKey={rotulo} position="right" style={{ fontSize: 11, fill: COR.texto }} />
+          {dados.map((m) => <Cell key={m.grupo} fill={ehSsa(m) ? COR.principal : cor} />)}
+          <LabelList dataKey={rotulo} position="right" style={{ fontSize: eixo.fontSize, fill: COR.texto }} />
         </Bar>
       </BarChart>
     </ResponsiveContainer>
@@ -57,17 +57,17 @@ export default function S9Metropoles() {
             dica={(m) => [m.grupo, m.regiao, `${m.casas} casas (${pct(m.pct)})`]} />
         </CartaoGrafico>
         <CartaoGrafico titulo={T.cesta.titulo} descricao={T.cesta.descricao}>
-          <BarrasHorizontais dados={cesta} valor="v" rotulo="rot" cor={COR.azul} folga={104}
+          <BarrasHorizontais dados={cesta} valor="v" rotulo="rot" cor={COR.clara} folga={104}
             dica={(m) => [m.grupo, `mediana ${reais(m.cesta_mediana.mediana)}`, `de ${reais(m.cesta_mediana.min)} a ${reais(m.cesta_mediana.max)}`, `${m.com_cardapio} de ${m.casas} casas com cardápio`]} />
         </CartaoGrafico>
         <CartaoGrafico titulo={T.seguidores.titulo} descricao={T.seguidores.descricao}>
-          <BarrasHorizontais dados={seg} valor="v" rotulo="rot" cor={COR.azulClaro}
+          <BarrasHorizontais dados={seg} valor="v" rotulo="rot" cor={COR.clara}
             dica={(m) => [m.grupo, `${milhar(m.seguidores.mediana)} seguidores (mediana)`, `${m.seguidores.n} perfis`]} />
         </CartaoGrafico>
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-2xl font-bold text-azul-800 mb-5">
+        <h2 className="mt-12 font-display text-titulo font-bold text-texto-2 mb-6">
           {T.tabela.titulo}
           <Explicacao texto={T.tabela.descricao} titulo="Como ler" rotuloAcessivel="Como ler esta tabela" className="ml-2 -my-1 align-middle" />
         </h2>

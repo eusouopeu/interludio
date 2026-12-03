@@ -14,8 +14,8 @@ const fmt = (v, d = 0) => Number(v).toLocaleString("pt-BR", { minimumFractionDig
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const C = {
-  caneta: "var(--caneta)", forte: "var(--caneta-forte)", soft: "var(--caneta-soft)", linha: "var(--line)", forteLinha: "var(--line-strong)",
-  h1: "var(--heat-1)", h2: "var(--heat-2)", h3: "var(--heat-3)", h4: "var(--heat-4)", ok: "var(--ok)", erro: "var(--erro)", sub: "var(--sub)",
+  caneta: "var(--primaria)", forte: "var(--primaria-forte)", soft: "var(--primaria-suave)", linha: "var(--borda)", forteLinha: "var(--borda-forte)",
+  h1: "var(--serie-1)", h2: "var(--serie-2)", h3: "var(--serie-3)", h4: "var(--serie-4)", alerta: "var(--alerta)", sub: "var(--texto-sub)", texto: "var(--texto)",
 };
 const COR_REGIAO = { Sudeste: C.h3, Sul: C.h2, "Centro-Oeste": C.h1, Nordeste: C.forte, Norte: C.forteLinha };
 
@@ -78,14 +78,14 @@ export function MapaCalor() {
         <div className="grid min-w-[36rem] gap-1" style={{ gridTemplateColumns: `2.5rem repeat(${horas.length}, minmax(0, 1fr))` }}>
           {DIAS.map(([k, rot, longo]) => (
             <div key={k} className="contents">
-              <span className="self-center text-xs text-azul-700">{rot}</span>
+              <span className="self-center text-apoio text-texto-sub">{rot}</span>
               {horas.map((h, i) => {
                 const casas = G.calor[k][i];
                 const mov = G.curva[longo]?.[h];
                 const hh = `${h % 24}h`;
                 const linhas = modo === "casas" ? [`${NOME_DIA[k]}, ${hh}`, `${casas} de 63 casas abertas`] : [`${NOME_DIA[k]}, ${hh}`, mov == null ? "sem dado de movimento" : `índice ${fmt(mov)}`];
                 return (
-                  <span key={h} {...d.mostrar(linhas)} className="flex h-7 items-center justify-center rounded text-[0.6875rem] font-medium tabular-nums outline-offset-1 hover:outline-2 hover:outline-azul-950" style={{ background: modo === "casas" ? corCasas(casas) : corMov(mov), color: (modo === "casas" ? casas > 30 : mov >= 50) ? "var(--on-ink)" : "var(--ink)" }} aria-label={linhas.join(": ")}>
+                  <span key={h} {...d.mostrar(linhas)} className="flex h-7 items-center justify-center rounded-marca text-apoio font-medium tabular-nums outline-offset-1 hover:outline-2 hover:outline-texto" style={{ background: modo === "casas" ? corCasas(casas) : corMov(mov), color: (modo === "casas" ? casas > 30 : mov >= 50) ? "var(--sobre-primaria)" : "var(--texto)" }} aria-label={linhas.join(": ")}>
                     {modo === "casas" ? (casas > 0 ? casas : "") : mov == null ? "" : fmt(mov)}
                   </span>
                 );
@@ -93,7 +93,7 @@ export function MapaCalor() {
             </div>
           ))}
           <span />
-          {horas.map((h) => <span key={h} className="text-center text-xs text-azul-700">{h % 24}h</span>)}
+          {horas.map((h) => <span key={h} className="text-center text-apoio text-texto-sub">{h % 24}h</span>)}
         </div>
       </Area>
     </CartaoGrafico>
@@ -108,18 +108,18 @@ function Colunas({ dados, altura = 180, cor, rotulo, valor, abaixo, sobValor, di
         {dados.map((x) => (
           <div key={rotulo(x)} className="flex min-w-0 flex-1 flex-col items-center justify-end gap-1">
             <span className="flex flex-col items-center">
-              <span className={`text-xs tabular-nums ${marcar?.(x) || sobValor ? "font-semibold text-azul-950" : "text-azul-700"}`}>{fmt(valor(x))}</span>
-              {sobValor && <span className="text-xs text-azul-700 tabular-nums">{sobValor(x)}</span>}
+              <span className={`text-apoio tabular-nums ${marcar?.(x) || sobValor ? "font-semibold text-texto" : "text-texto-sub"}`}>{fmt(valor(x))}</span>
+              {sobValor && <span className="text-apoio text-texto-sub tabular-nums">{sobValor(x)}</span>}
             </span>
-            <span {...dica.mostrar(linhas(x))} className="w-full rounded-t-md" style={{ height: Math.max(2, (valor(x) / max) * altura), background: cor(x) }} aria-label={linhas(x).join(": ")} />
+            <span {...dica.mostrar(linhas(x))} className="w-full rounded-t-marca" style={{ height: Math.max(2, (valor(x) / max) * altura), background: cor(x) }} aria-label={linhas(x).join(": ")} />
           </div>
         ))}
       </div>
       <div className="mt-2 flex gap-2">
         {dados.map((x) => (
           <div key={rotulo(x)} className="min-w-0 flex-1 text-center">
-            <p className="text-xs leading-tight text-azul-700">{rotulo(x)}</p>
-            {abaixo && <p className="text-xs text-azul-700/80">{abaixo(x)}</p>}
+            <p className="text-apoio leading-tight text-texto-sub">{rotulo(x)}</p>
+            {abaixo && <p className="text-apoio text-texto-sub/80">{abaixo(x)}</p>}
           </div>
         ))}
       </div>
@@ -163,14 +163,14 @@ export function Seguidores() {
 function Linhas({ itens, dica, max, largura = "9rem", direita }) {
   return (
     <Area dica={dica}>
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         {itens.map((x) => (
-          <div key={x.rotulo} className={`flex items-center gap-3 rounded-md ${x.destaque ? "bg-lavanda-100" : ""}`}>
-            <span className={`w-24 shrink-0 truncate px-1 text-xs sm:w-(--l) ${x.destaque ? "font-semibold text-roxo-700" : "text-azul-900"}`} style={{ "--l": largura }}>{x.rotulo}</span>
+          <div key={x.rotulo} className={`flex items-center gap-3 rounded-controle ${x.destaque ? "bg-primaria-suave" : ""}`}>
+            <span className={`w-24 shrink-0 truncate px-1 text-apoio sm:w-(--l) ${x.destaque ? "font-semibold text-primaria-forte" : "text-texto-2"}`} style={{ "--l": largura }}>{x.rotulo}</span>
             <span className="relative h-4 flex-1">
-              <span {...dica.mostrar(x.dica)} className="absolute inset-y-0 left-0 rounded" style={{ width: `${Math.max(0.5, (x.valor / max) * 100)}%`, background: x.cor }} aria-label={x.dica.join(": ")} />
+              <span {...dica.mostrar(x.dica)} className="absolute inset-y-0 left-0 rounded-marca" style={{ width: `${Math.max(0.5, (x.valor / max) * 100)}%`, background: x.cor }} aria-label={x.dica.join(": ")} />
             </span>
-            <span className="shrink-0 text-right text-xs whitespace-nowrap text-azul-700 tabular-nums sm:w-24">{direita(x)}</span>
+            <span className="shrink-0 text-right text-apoio whitespace-nowrap text-texto-sub tabular-nums sm:w-24">{direita(x)}</span>
           </div>
         ))}
       </div>
@@ -231,12 +231,12 @@ export function ParticipacaoRegioes() {
     >
       <Area dica={d}>
         <RotulosAcima partes={G.regioes.map((r) => ({ chave: r.regiao, p: (r.casas / total) * 100, texto: `${r.casas} (${fmt((r.casas / total) * 100, 1)}%)` }))} />
-        <div className="flex h-12 overflow-hidden rounded-lg">
+        <div className="flex h-12 overflow-hidden rounded-controle">
           {G.regioes.map((r) => {
             const p = (r.casas / total) * 100;
             const linhas = [r.regiao, `${r.casas} ${r.casas === 1 ? "casa" : "casas"} · ${fmt(p, 1)}%${r.regiao === "Nordeste" ? " · entre elas a São Jogue" : ""}`];
             return (
-              <span key={r.regiao} {...d.mostrar(linhas)} className="border-r-2 border-white last:border-r-0" style={{ width: `${p}%`, background: COR_REGIAO[r.regiao] }} aria-label={linhas.join(": ")} />
+              <span key={r.regiao} {...d.mostrar(linhas)} className="border-r-2 border-superficie last:border-r-0" style={{ width: `${p}%`, background: COR_REGIAO[r.regiao] }} aria-label={linhas.join(": ")} />
             );
           })}
         </div>
@@ -270,7 +270,7 @@ function RotulosAcima({ partes }) {
   });
   const niveis = Math.max(1, ...pos.map((x) => x.nivel + 1));
   return (
-    <div ref={ref} className="relative mb-1 text-xs font-semibold whitespace-nowrap text-azul-950 tabular-nums" style={{ height: niveis * ALTURA + 4 }}>
+    <div ref={ref} className="relative mb-1 text-apoio font-semibold whitespace-nowrap text-texto tabular-nums" style={{ height: niveis * ALTURA + 4 }}>
       {largura > 0 && pos.map((x) => (
         <span key={x.chave} className="absolute" style={{ left: x.esq, bottom: x.nivel * ALTURA }}>{x.texto}</span>
       ))}
@@ -292,20 +292,20 @@ export function NotaPorRegiao() {
         <div className="space-y-3">
           {Object.entries(G.notas).sort((a, b) => b[1].n - a[1].n).map(([reg, v]) => (
             <div key={reg} className="flex items-center gap-3">
-              <span className="w-24 shrink-0 text-xs text-azul-900">{reg}</span>
-              <span className="relative h-6 flex-1 rounded bg-papel-50">
+              <span className="w-24 shrink-0 text-apoio text-texto-2">{reg}</span>
+              <span className="relative h-6 flex-1 rounded-marca bg-barra">
                 {v.notas.map((n, i) => {
                   const iguais = v.notas.slice(0, i).filter((m) => m === n).length;
                   return <span key={i} className="absolute h-2.5 w-2.5 -translate-x-1/2 rounded-full opacity-80" style={{ left: x(n), top: 2 + (iguais % 3) * 6, background: COR_REGIAO[reg] }} />;
                 })}
-                <span {...d.mostrar([reg, `mediana ${fmt(v.mediana, 1)} · ${v.n} ${v.n === 1 ? "casa" : "casas"}`])} className="absolute -top-1 h-8 w-1 -translate-x-1/2 rounded bg-azul-950" style={{ left: x(v.mediana) }} aria-label={`${reg}: mediana ${fmt(v.mediana, 1)}`} />
+                <span {...d.mostrar([reg, `mediana ${fmt(v.mediana, 1)} · ${v.n} ${v.n === 1 ? "casa" : "casas"}`])} className="absolute -top-1 h-8 w-1 -translate-x-1/2 rounded-marca bg-texto" style={{ left: x(v.mediana) }} aria-label={`${reg}: mediana ${fmt(v.mediana, 1)}`} />
               </span>
-              <span className="w-16 shrink-0 text-right text-xs text-azul-700 tabular-nums">{v.n} {v.n === 1 ? "casa" : "casas"}</span>
+              <span className="w-16 shrink-0 text-right text-apoio text-texto-sub tabular-nums">{v.n} {v.n === 1 ? "casa" : "casas"}</span>
             </div>
           ))}
           <div className="flex gap-3">
             <span className="w-24 shrink-0" />
-            <span className="flex flex-1 justify-between text-xs text-azul-700">{[4, 4.2, 4.4, 4.6, 4.8, 5].map((t) => <span key={t}>{fmt(t, 1)}</span>)}</span>
+            <span className="flex flex-1 justify-between text-apoio text-texto-sub">{[4, 4.2, 4.4, 4.6, 4.8, 5].map((t) => <span key={t}>{fmt(t, 1)}</span>)}</span>
             <span className="w-16 shrink-0" />
           </div>
         </div>
@@ -328,22 +328,22 @@ export function ElogiosCriticas() {
       conclusao="Atendimento aparece em 55,6% dos comentários, quase sempre como elogio"
       titulo="Críticas e elogios por tema (1.628 comentários)"
       controle={<Pilulas opcoes={[{ id: "todos", rotulo: "Todos" }, { id: "elogios", rotulo: "Elogios" }, { id: "criticas", rotulo: "Críticas" }]} valor={modo} aoMudar={setModo} rotulo="Ordem dos temas" />}
-      legenda={[[C.erro, "Críticas"], [C.caneta, "Elogios"]]}
+      legenda={[[C.h2, "Críticas"], [C.caneta, "Elogios"]]}
       legendaAcima
       fonte="Fonte: Bloco B2 (1.628 avaliações com texto, análise de conteúdo de Bardin); B2_temas_frequencia.csv. Doze temas mais citados de 22."
     >
       <Area dica={d} className="overflow-x-auto">
-        <div className="min-w-[34rem] space-y-1.5">
+        <div className="min-w-[34rem] space-y-2">
           {temas.map((t) => (
-            <div key={t.tema} {...d.mostrar(linhas(t))} className="grid items-center gap-2 rounded-md hover:bg-papel-50" style={{ gridTemplateColumns: "11rem 1fr 1fr" }}>
-              <span className="truncate text-xs text-azul-900">{cap(t.tema)}</span>
-              <span className="flex items-center justify-end gap-1.5">
-                <span className="text-xs text-azul-700 tabular-nums">{fmt(t.criticas)}</span>
-                <span className="h-4 rounded-l" style={{ width: `${(t.criticas / max) * 100}%`, background: C.erro, opacity: modo === "elogios" ? 0.35 : 1 }} />
+            <div key={t.tema} {...d.mostrar(linhas(t))} className="grid items-center gap-2 rounded-controle hover:bg-barra" style={{ gridTemplateColumns: "11rem 1fr 1fr" }}>
+              <span className="truncate text-apoio text-texto-2">{cap(t.tema)}</span>
+              <span className="flex items-center justify-end gap-2">
+                <span className="text-apoio text-texto-sub tabular-nums">{fmt(t.criticas)}</span>
+                <span className="h-4 rounded-l-marca" style={{ width: `${(t.criticas / max) * 100}%`, background: C.h2, opacity: modo === "elogios" ? 0.35 : 1 }} />
               </span>
-              <span className="flex items-center gap-1.5 border-l border-azul-950/40">
-                <span className="h-4 rounded-r" style={{ width: `${(t.elogios / max) * 100}%`, background: C.caneta, opacity: modo === "criticas" ? 0.35 : 1 }} />
-                <span className="text-xs text-azul-700 tabular-nums">{fmt(t.elogios)}</span>
+              <span className="flex items-center gap-2 border-l border-texto/40">
+                <span className="h-4 rounded-r-marca" style={{ width: `${(t.elogios / max) * 100}%`, background: C.caneta, opacity: modo === "criticas" ? 0.35 : 1 }} />
+                <span className="text-apoio text-texto-sub tabular-nums">{fmt(t.elogios)}</span>
               </span>
             </div>
           ))}
@@ -361,18 +361,18 @@ export function TemasCriticas() {
     <CartaoGrafico
       conclusao="Regras da casa e preço do cardápio recebem mais críticas que elogios"
       titulo="Temas com mais críticas que elogios"
-      legenda={[[C.erro, "Críticas"], [C.h2, "Elogios"]]}
+      legenda={[[C.h2, "Críticas"], [C.caneta, "Elogios"]]}
       fonte="Fonte: Bloco B2; B2_temas_frequencia.csv."
     >
       <Area dica={d}>
         <div className="space-y-3">
           {temas.map((t) => (
             <div key={t.tema} {...d.mostrar([cap(t.tema), `${t.criticas} críticas · ${t.elogios} elogios`])}>
-              <p className="mb-1 text-xs font-semibold text-azul-900">{cap(t.tema)}</p>
-              {[["criticas", C.erro, "críticas"], ["elogios", C.h2, "elogios"]].map(([k, cor, nome]) => (
+              <p className="mb-1 text-apoio font-semibold text-texto-2">{cap(t.tema)}</p>
+              {[["criticas", C.h2, "críticas"], ["elogios", C.caneta, "elogios"]].map(([k, cor, nome]) => (
                 <div key={k} className="mb-1 flex items-center gap-2">
-                  <span className="h-3 rounded" style={{ width: `${(t[k] / max) * 80}%`, background: cor }} />
-                  <span className="text-xs text-azul-700 tabular-nums">{t[k]} {nome}</span>
+                  <span className="h-3 rounded-marca" style={{ width: `${(t[k] / max) * 80}%`, background: cor }} />
+                  <span className="text-apoio text-texto-sub tabular-nums">{t[k]} {nome}</span>
                 </div>
               ))}
             </div>
@@ -399,29 +399,29 @@ export function AmostrasAuditoria({ amostras, minimo }) {
       conclusao={`${porExtenso(cumpre, true)} amostras cumprem o limite de 5%; nas outras ${porExtenso(amostras.length - cumpre)}, a população é menor que as ${minimo} conferências do critério`}
       titulo="Itens conferidos e limite de erro por amostra de auditoria"
       controle={<Pilulas opcoes={[{ id: "itens", rotulo: "Itens conferidos" }, { id: "limite", rotulo: "Limite de erro" }]} valor={modo} aoMudar={setModo} rotulo="Medida" />}
-      legenda={[[C.caneta, "limite até 5%: cumpre o critério"], [C.erro, `acima de 5%: população menor que ${minimo} itens`]]}
+      legenda={[[C.caneta, "limite até 5%: cumpre o critério"], [C.alerta, `acima de 5%: população menor que ${minimo} itens`]]}
       descricao="Limite superior de Wilson (95%) com zero erros encontrados."
       fonte="Fonte: registros de auditoria dos scripts (auditoria_registro.csv de cada bloco, versões de 15 a 18/11/2026), resumidos em auditorias.json."
     >
       <Area dica={d}>
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {amostras.map((a) => {
             const ok = a.limite <= 5;
             const linhas = [a.conjunto, `${fmt(a.conferidos)} de ${fmt(a.total)} conferidos`, `com zero erros, o erro pode chegar a ${fmt(a.limite, 1)}%`];
             const w = modo === "limite" ? (a.limite / 25) * 100 : (a.conferidos / maxN) * 100;
             return (
               <div key={a.conjunto} className="flex items-center gap-3">
-                <span className="w-24 shrink-0 sm:w-44 truncate text-xs text-azul-900">{a.conjunto}</span>
+                <span className="w-24 shrink-0 sm:w-44 truncate text-apoio text-texto-2">{a.conjunto}</span>
                 <span className="relative h-4 flex-1">
-                  {modo === "limite" && <span className="absolute -inset-y-1 w-px bg-azul-950/60" style={{ left: "20%" }} />}
-                  <span {...d.mostrar(linhas)} className="absolute inset-y-0 left-0 rounded" style={{ width: `${w}%`, background: ok ? C.caneta : C.erro }} aria-label={linhas.join(": ")} />
+                  {modo === "limite" && <span className="absolute -inset-y-1 w-px bg-texto/60" style={{ left: "20%" }} />}
+                  <span {...d.mostrar(linhas)} className="absolute inset-y-0 left-0 rounded-marca" style={{ width: `${w}%`, background: ok ? C.caneta : C.alerta }} aria-label={linhas.join(": ")} />
                 </span>
-                <span className="w-20 shrink-0 text-right text-xs text-azul-700 tabular-nums sm:w-28">{modo === "limite" ? `≤ ${fmt(a.limite, 1)}%` : `${fmt(a.conferidos)} de ${fmt(a.total)}`}</span>
+                <span className="w-20 shrink-0 text-right text-apoio text-texto-sub tabular-nums sm:w-28">{modo === "limite" ? `≤ ${fmt(a.limite, 1)}%` : `${fmt(a.conferidos)} de ${fmt(a.total)}`}</span>
               </div>
             );
           })}
           {modo === "limite" && (
-            <div className="flex gap-3"><span className="w-24 shrink-0 sm:w-44" /><span className="relative h-4 flex-1 text-xs text-azul-700"><span className="absolute -translate-x-1/2" style={{ left: "20%" }}>5%</span></span><span className="w-20 shrink-0 sm:w-28" /></div>
+            <div className="flex gap-3"><span className="w-24 shrink-0 sm:w-44" /><span className="relative h-4 flex-1 text-apoio text-texto-sub"><span className="absolute -translate-x-1/2" style={{ left: "20%" }}>5%</span></span><span className="w-20 shrink-0 sm:w-28" /></div>
           )}
         </div>
       </Area>
@@ -433,7 +433,7 @@ export function AmostrasAuditoria({ amostras, minimo }) {
 
 function VerTodos({ aberto, alternar, rotulo }) {
   return (
-    <button onClick={alternar} aria-expanded={aberto} className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-lavanda-100 px-3 py-2 text-xs font-semibold text-roxo-700 hover:bg-lavanda-200">
+    <button onClick={alternar} aria-expanded={aberto} className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-controle bg-primaria-suave px-3 py-2 text-apoio font-semibold text-primaria-forte hover:bg-serie-1">
       {aberto ? "Mostrar só os 10 primeiros" : rotulo}
       <Icone nome="ChevronDown" className={`h-3.5 w-3.5 transition-transform ${aberto ? "rotate-180" : ""}`} />
     </button>
@@ -445,7 +445,7 @@ function Eixo({ ticks, fmtTick, direita = "sm:w-28" }) {
   return (
     <div className="mt-2 flex gap-3">
       <span className="w-24 shrink-0 sm:w-40" />
-      <span className="relative h-4 flex-1 text-xs text-azul-700">
+      <span className="relative h-4 flex-1 text-apoio text-texto-sub">
         {ticks.map((t) => <span key={t} className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${(t / max) * 100}%` }}>{fmtTick(t)}</span>)}
       </span>
       <span className={`hidden shrink-0 sm:block ${direita}`} />
@@ -462,7 +462,7 @@ export function TaxaEntrada() {
   const reais = (r) => (r[0] === r[1] ? `R$ ${fmt(r[0], 2)}` : `R$ ${fmt(r[0], 2)} a R$ ${fmt(r[1], 2)}`);
   const Faixa = ({ r, cor, y }) => (
     <>
-      {r[0] !== r[1] && <span className="absolute h-1 -translate-y-1/2 rounded" style={{ left: pos(r[0]), width: `${((r[1] - r[0]) / 50) * 100}%`, top: y, background: cor }} />}
+      {r[0] !== r[1] && <span className="absolute h-1 -translate-y-1/2 rounded-marca" style={{ left: pos(r[0]), width: `${((r[1] - r[0]) / 50) * 100}%`, top: y, background: cor }} />}
       {[...new Set(r)].map((v) => <span key={v} className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ left: pos(v), top: y, background: cor }} />)}
     </>
   );
@@ -481,13 +481,13 @@ export function TaxaEntrada() {
             const sj = x.casa.startsWith("São Jogue");
             const linhas = [x.casa, `${reais(x.util)} no dia útil · ${reais(x.fds)} no fim de semana`];
             return (
-              <div key={x.casa} {...d.mostrar(linhas)} className={`flex items-center gap-3 rounded-md ${sj ? "bg-lavanda-100" : "hover:bg-papel-50"}`}>
-                <span className={`w-24 shrink-0 truncate px-1 sm:w-40 text-xs ${sj ? "font-semibold text-roxo-700" : "text-azul-900"}`}>{x.casa}</span>
-                <span className="relative h-5 flex-1 border-b border-dotted border-papel-200">
+              <div key={x.casa} {...d.mostrar(linhas)} className={`flex items-center gap-3 rounded-controle ${sj ? "bg-primaria-suave" : "hover:bg-barra"}`}>
+                <span className={`w-24 shrink-0 truncate px-1 sm:w-40 text-apoio ${sj ? "font-semibold text-primaria-forte" : "text-texto-2"}`}>{x.casa}</span>
+                <span className="relative h-5 flex-1 border-b border-dotted border-borda">
                   {modo !== "fds" && <Faixa r={x.util} cor={C.h2} y="50%" />}
                   {modo !== "util" && <Faixa r={x.fds} cor={C.forte} y="50%" />}
                 </span>
-                <span className="hidden w-28 shrink-0 truncate text-xs text-azul-700 sm:block">{x.metropole}</span>
+                <span className="hidden w-28 shrink-0 truncate text-apoio text-texto-sub sm:block">{x.metropole}</span>
               </div>
             );
           })}
@@ -516,13 +516,13 @@ export function AluguelBairro() {
           {lista.map((x) => {
             const linhas = [`${x.bairro} · ${x.anuncios} anúncios`, `mediana de R$ ${fmt(x.mediana, 2)}/m²`, `metade entre R$ ${fmt(x.p25, 2)} e R$ ${fmt(x.p75, 2)}`];
             return (
-              <div key={x.bairro} {...d.mostrar(linhas)} className="flex items-center gap-3 rounded-md hover:bg-papel-50">
-                <span className="w-24 shrink-0 truncate px-1 sm:w-40 text-xs text-azul-900">{x.bairro}</span>
+              <div key={x.bairro} {...d.mostrar(linhas)} className="flex items-center gap-3 rounded-controle hover:bg-barra">
+                <span className="w-24 shrink-0 truncate px-1 sm:w-40 text-apoio text-texto-2">{x.bairro}</span>
                 <span className="relative h-5 flex-1">
-                  <span className="absolute top-1/2 h-2 -translate-y-1/2 rounded bg-lavanda-200" style={{ left: `${pos(x.p25)}%`, width: `${pos(x.p75) - pos(x.p25)}%` }} />
-                  <span className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-roxo-600" style={{ left: `${pos(x.mediana)}%` }} />
+                  <span className="absolute top-1/2 h-2 -translate-y-1/2 rounded-marca bg-serie-1" style={{ left: `${pos(x.p25)}%`, width: `${pos(x.p75) - pos(x.p25)}%` }} />
+                  <span className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primaria" style={{ left: `${pos(x.mediana)}%` }} />
                 </span>
-                <span className="hidden w-36 shrink-0 text-xs text-azul-700 tabular-nums sm:block">R$ {fmt(x.mediana, 2)} · {x.anuncios} anúncios</span>
+                <span className="hidden w-36 shrink-0 text-apoio text-texto-sub tabular-nums sm:block">R$ {fmt(x.mediana, 2)} · {x.anuncios} anúncios</span>
               </div>
             );
           })}
@@ -568,7 +568,7 @@ export function ContagemSaoJogue() {
       conclusao={`A ocupação média variou de ${fmt(min, 1)}% a ${fmt(max, 1)}% das mesas`}
       titulo="Ocupação, fluxo e permanência nas quatro visitas à São Jogue"
       controle={<Pilulas opcoes={[{ id: "ocupacao", rotulo: "Ocupação" }, { id: "fluxo", rotulo: "Pessoas por hora" }]} valor={modo} aoMudar={setModo} rotulo="Medida" />}
-      legenda={modo === "ocupacao" ? [[C.caneta, "Ocupação média das mesas"], ["var(--ink)", "Pico"]] : [[C.caneta, "Pessoas por hora"]]}
+      legenda={modo === "ocupacao" ? [[C.caneta, "Ocupação média das mesas"], [C.texto, "Pico"]] : [[C.caneta, "Pessoas por hora"]]}
       descricao="Duas unidades; permanência mediana."
       fonte="Fonte: Bloco B3 (contagem direta, outubro de 2026); contagem_resumo_visitas.csv."
     >
@@ -580,19 +580,19 @@ export function ContagemSaoJogue() {
             return (
               <div key={v.visita} className="grid items-center gap-x-4 gap-y-1 sm:grid-cols-[8rem_1fr_9rem]">
                 <div>
-                  <p className="text-sm font-semibold text-azul-950">{v.visita}</p>
-                  <p className="text-xs text-azul-700">{v.unidade}</p>
+                  <p className="text-apoio font-semibold text-texto">{v.visita}</p>
+                  <p className="text-apoio text-texto-sub">{v.unidade}</p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span {...d.mostrar(linhas)} className="relative h-2 flex-1 rounded-full bg-papel-200">
-                    <span className="absolute inset-y-0 left-0 rounded-full bg-roxo-600" style={{ width: `${w}%` }} />
-                    {modo === "ocupacao" && <span className="absolute -top-1.5 h-5 w-[3px] -translate-x-1/2 rounded bg-azul-950" style={{ left: `${v.pico}%` }} />}
+                  <span {...d.mostrar(linhas)} className="relative h-2 flex-1 rounded-full bg-borda">
+                    <span className="absolute inset-y-0 left-0 rounded-full bg-primaria" style={{ width: `${w}%` }} />
+                    {modo === "ocupacao" && <span className="absolute -top-1.5 h-5 w-[3px] -translate-x-1/2 rounded-marca bg-texto" style={{ left: `${v.pico}%` }} />}
                   </span>
-                  <span className="w-32 shrink-0 text-xs text-azul-700 tabular-nums">{modo === "ocupacao" ? `${fmt(v.ocupacao, 1)}% · pico ${fmt(v.pico, 1)}%` : `${fmt(v.pessoasHora, 2)} pessoas/h`}</span>
+                  <span className="w-32 shrink-0 text-apoio text-texto-sub tabular-nums">{modo === "ocupacao" ? `${fmt(v.ocupacao, 1)}% · pico ${fmt(v.pico, 1)}%` : `${fmt(v.pessoasHora, 2)} pessoas/h`}</span>
                 </div>
                 <div className="sm:text-right">
-                  <p className="text-sm font-semibold text-azul-950 tabular-nums">{fmt(v.pessoasHora, 2)} pessoas/h</p>
-                  <p className="text-xs text-azul-700">{fmt(v.permanencia)} min na mesa</p>
+                  <p className="text-apoio font-semibold text-texto tabular-nums">{fmt(v.pessoasHora, 2)} pessoas/h</p>
+                  <p className="text-apoio text-texto-sub">{fmt(v.permanencia)} min na mesa</p>
                 </div>
               </div>
             );
@@ -648,17 +648,17 @@ export function InvestimentoItem() {
 export function FaixaVpl({ b }) {
   return (
     <Reveal>
-      <div className="grid gap-4 rounded-xl border border-papel-200 bg-white p-6 md:grid-cols-[1fr_15rem] md:items-center">
+      <div className="grid gap-4 rounded-card border border-borda-card bg-superficie p-6 md:grid-cols-[1fr_15rem] md:items-center">
         <div>
-          <p className="text-xs font-semibold tracking-[0.08em] text-roxo-600 uppercase">{b.rotulo}<DicaTermo rotulo={b.rotulo} explicacao={b.explicacao} /></p>
-          <p className="mt-2 font-display text-5xl font-bold text-azul-950 sm:text-[4.5rem]"><ValorGrande valor={b.valor} /></p>
-          {b.detalhe && <p className="mt-2 text-sm text-azul-700">{b.detalhe}</p>}
+          <p className="text-apoio font-semibold tracking-rotulo text-primaria uppercase">{b.rotulo}<DicaTermo rotulo={b.rotulo} explicacao={b.explicacao} /></p>
+          <p className="mt-2 font-display text-numero-destaque font-bold text-texto"><ValorGrande valor={b.valor} /></p>
+          {b.detalhe && <p className="mt-2 text-apoio text-texto-sub">{b.detalhe}</p>}
         </div>
-        <div className="border-papel-200 md:border-l md:pl-6">
-          <p className="text-xs font-semibold tracking-[0.08em] text-roxo-600 uppercase">{b.rotulo2}<DicaTermo rotulo={b.rotulo2} explicacao={b.explicacao2} /></p>
-          <p className="mt-2 font-display text-[2.75rem] font-bold text-azul-950"><ValorGrande valor={b.valor2} /></p>
-          <span className="mt-2 block h-2 rounded-full bg-papel-200"><span className="block h-full rounded-full bg-roxo-600" style={{ width: b.valor2 }} /></span>
-          {b.detalhe2 && <p className="mt-2 text-xs text-azul-700">{b.detalhe2}</p>}
+        <div className="border-borda md:border-l md:pl-6">
+          <p className="text-apoio font-semibold tracking-rotulo text-primaria uppercase">{b.rotulo2}<DicaTermo rotulo={b.rotulo2} explicacao={b.explicacao2} /></p>
+          <p className="mt-2 font-display text-numero-chave font-bold text-texto"><ValorGrande valor={b.valor2} /></p>
+          <span className="mt-2 block h-2 rounded-full bg-borda"><span className="block h-full rounded-full bg-primaria" style={{ width: b.valor2 }} /></span>
+          {b.detalhe2 && <p className="mt-2 text-apoio text-texto-sub">{b.detalhe2}</p>}
         </div>
       </div>
     </Reveal>

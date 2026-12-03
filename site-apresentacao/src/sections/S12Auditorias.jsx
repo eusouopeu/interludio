@@ -52,30 +52,30 @@ export default function S12Auditorias() {
       <AmostrasAuditoria minimo={D.n_minimo_zero_erros} amostras={LINHAS.map((l) => ({ conjunto: l.conjunto, conferidos: l.n, total: l.populacao, limite: l.wilson_zero }))} />
       <span data-detalhe hidden />
       <Reveal>
-        <h2 className="mt-12 font-display text-2xl font-bold text-azul-800">{c.regras.titulo}</h2>
+        <h2 className="mt-12 font-display text-titulo font-bold text-texto-2">{c.regras.titulo}</h2>
       </Reveal>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        {c.regras.itens.map((r, i) => (
-          <Reveal key={r.titulo} delay={i * 60}>
-            <Cartao className="h-full p-5">
-              <h3 className="font-display text-base font-bold text-azul-950">{r.titulo}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-azul-800/90">{r.texto}</p>
+        {c.regras.itens.map((r) => (
+          <Reveal key={r.titulo}>
+            <Cartao className="h-full p-6">
+              <h3 className="font-display text-corpo font-bold text-texto">{r.titulo}</h3>
+              <p className="mt-2 text-apoio leading-relaxed text-texto-2/90">{r.texto}</p>
             </Cartao>
           </Reveal>
         ))}
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-2xl font-bold text-azul-800">{c.calculo.titulo}</h2>
+        <h2 className="mt-12 font-display text-titulo font-bold text-texto-2">{c.calculo.titulo}</h2>
       </Reveal>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         <Reveal>
-          <Cartao tom="escuro" className="h-full p-5 sm:p-6">
-            <p className="font-mono text-sm text-lavanda-200">limite = z² ÷ (n + z²), z = {num(D.z, 2)}</p>
-            <p className="mt-1 font-mono text-sm text-lavanda-200">n ≥ z² × (1 − 0,05) ÷ 0,05 = {num((D.z ** 2 * 0.95) / 0.05, 1)} → {D.n_minimo_zero_erros}</p>
+          <Cartao tom="escuro" className="h-full p-6 sm:p-6">
+            <p className="font-mono text-apoio text-serie-1">limite = z² ÷ (n + z²), z = {num(D.z, 2)}</p>
+            <p className="mt-1 font-mono text-apoio text-serie-1">n ≥ z² × (1 − 0,05) ÷ 0,05 = {num((D.z ** 2 * 0.95) / 0.05, 1)} → {D.n_minimo_zero_erros}</p>
             <div className="mt-4 space-y-3">
               {c.calculo.texto.map((t) => (
-                <p key={t} className="text-sm leading-relaxed">{t}</p>
+                <p key={t} className="text-apoio leading-relaxed">{t}</p>
               ))}
             </div>
           </Cartao>
@@ -89,10 +89,10 @@ export default function S12Auditorias() {
               <Tooltip content={<Dica formatar={(p) => [p.nome ?? `n = ${p.n}`, `limite com zero erros: ${p1(p.limite)}`]} />} />
               <ReferenceLine y={D.criterio_pct} stroke={COR.referencia} strokeDasharray="4 3" />
               <ReferenceLine x={D.n_minimo_zero_erros} stroke={COR.referencia} strokeDasharray="4 3" />
-              <Line dataKey="limite" stroke={COR.azul} dot={false} strokeWidth={2} isAnimationActive={false} />
+              <Line dataKey="limite" stroke={COR.principal} dot={false} strokeWidth={2} isAnimationActive={false} />
               <Scatter data={pontos} dataKey="limite">
-                {pontos.map((p) => <Cell key={p.nome} fill={p.limite > D.criterio_pct ? COR.destaque : COR.texto} />)}
-                <LabelList dataKey="n" position="top" style={{ fontSize: 10, fill: COR.texto }} />
+                {pontos.map((p) => <Cell key={p.nome} fill={p.limite > D.criterio_pct ? COR.alerta : COR.texto} />)}
+                <LabelList dataKey="n" position="top" style={{ fontSize: eixo.fontSize, fill: COR.texto }} />
               </Scatter>
             </ComposedChart>
           </ResponsiveContainer>
@@ -100,7 +100,7 @@ export default function S12Auditorias() {
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-2xl font-bold text-azul-800 mb-5">
+        <h2 className="mt-12 font-display text-titulo font-bold text-texto-2 mb-6">
           {c.tabela.titulo}
           <Explicacao texto={c.tabela.descricao} titulo="Como ler" rotuloAcessivel="Como ler esta tabela" className="ml-2 -my-1 align-middle" />
         </h2>
@@ -121,7 +121,7 @@ export default function S12Auditorias() {
       />
 
       <Reveal>
-        <h2 className="mt-12 font-display text-2xl font-bold text-azul-800">Cada auditoria</h2>
+        <h2 className="mt-12 font-display text-titulo font-bold text-texto-2">Cada auditoria</h2>
       </Reveal>
       <div className="mt-4 space-y-3">
         {c.conjuntos.map((x, i) => {
@@ -135,16 +135,16 @@ export default function S12Auditorias() {
           ];
           return (
             <Sanfona key={x.id} titulo={x.titulo} subtitulo={`${num(a.n)} de ${num(a.populacao)} · pasta ${x.pasta}`} aberto={i === 0}>
-              <div className="space-y-3 p-5">
+              <div className="space-y-3 p-6">
                 <dl className="grid gap-3 sm:grid-cols-[11rem_1fr]">
                   {campos.map(([k, v]) => (
                     <div key={k} className="contents">
-                      <dt className="text-xs font-semibold tracking-wide text-roxo-600 uppercase sm:pt-0.5">{k}</dt>
-                      <dd className="text-sm leading-relaxed text-azul-900">{v}</dd>
+                      <dt className="text-apoio font-semibold tracking-wide text-primaria uppercase sm:pt-1">{k}</dt>
+                      <dd className="text-apoio leading-relaxed text-texto-2">{v}</dd>
                     </div>
                   ))}
                 </dl>
-                <p className="rounded-lg bg-papel-100 px-4 py-3 text-sm text-azul-900 [font-variant-numeric:tabular-nums]">
+                <p className="rounded-controle bg-suave px-4 py-3 text-apoio text-texto-2 [font-variant-numeric:tabular-nums]">
                   Com zero erros, limite de {p1(a.wilson_zero)}.{" "}
                   {EXAUSTIVAS.has(x.id)
                     ? "Conferência exaustiva: a taxa observada é a da população."
@@ -154,8 +154,8 @@ export default function S12Auditorias() {
                   {a.semente ? ` Semente ${a.semente}; sorteio de ${a.gerado_em ?? "15/10/2026"}.` : ""}
                 </p>
                 {x.ressalva && (
-                  <p className="rounded-lg border-l-4 border-destaque-600 bg-destaque-50 px-4 py-3 text-sm leading-relaxed text-azul-950">
-                    <span className="font-semibold text-destaque-700">Atenção: </span>
+                  <p className="rounded-controle border-l-4 border-primaria bg-primaria-suave px-4 py-3 text-apoio leading-relaxed text-texto">
+                    <span className="font-semibold text-primaria-forte">Atenção: </span>
                     {x.ressalva}
                   </p>
                 )}

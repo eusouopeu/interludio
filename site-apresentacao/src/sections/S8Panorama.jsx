@@ -65,7 +65,7 @@ export default function S8Panorama() {
       </Reveal>
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-semibold tracking-wide text-azul-700/70 uppercase">Resumo das {D.total_casas} casas</p>
+        <p className="text-apoio font-semibold tracking-wide text-texto-sub/70 uppercase">Resumo das {D.total_casas} casas</p>
         <Pilulas opcoes={MEDIDAS} valor={medida} aoMudar={setMedida} rotulo="Medida dos cartões" />
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -96,14 +96,14 @@ export default function S8Panorama() {
               <YAxis tick={eixo} domain={[0, 1]} tickFormatter={(v) => pct(v)} />
               <Tooltip content={<Dica formatar={(p) => [p.dia, `${p.casas} casas (${pct(p.pct)})`]} />} />
               <Bar dataKey="pct" radius={[4, 4, 0, 0]}>
-                {D.dias.map((d) => <Cell key={d.dia} fill={d.pct === 1 ? COR.azul : COR.azulClaro} />)}
-                <LabelList dataKey="pct" position="top" formatter={(v) => pct(v)} style={{ fontSize: 11, fill: COR.texto }} />
+                {D.dias.map((d) => <Cell key={d.dia} fill={d.pct === 1 ? COR.principal : COR.clara} />)}
+                <LabelList dataKey="pct" position="top" formatter={(v) => pct(v)} style={{ fontSize: eixo.fontSize, fill: COR.texto }} />
               </Bar>
             </BarChart>
           </ResponsiveContainer>
         </CartaoGrafico>
 
-        {[["abertura", D.abertura, COR.azulClaro], ["fechamento", D.fechamento, COR.azul]].map(([k, dados, cor]) => (
+        {[["abertura", D.abertura, COR.clara], ["fechamento", D.fechamento, COR.principal]].map(([k, dados, cor]) => (
           <CartaoGrafico key={k} titulo={T[k].titulo} descricao={T[k].descricao}>
             <ResponsiveContainer width="100%" height={210}>
               <BarChart data={dados} margin={{ top: 18, right: 8, left: -24, bottom: 0 }}>
@@ -112,7 +112,7 @@ export default function S8Panorama() {
                 <YAxis tick={eixo} allowDecimals={false} />
                 <Tooltip content={<Dica formatar={(p) => [p.hora, `${p.casas} casas`]} />} />
                 <Bar dataKey="casas" fill={cor} radius={[4, 4, 0, 0]}>
-                  <LabelList dataKey="casas" position="top" style={{ fontSize: 11, fill: COR.texto }} />
+                  <LabelList dataKey="casas" position="top" style={{ fontSize: eixo.fontSize, fill: COR.texto }} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
@@ -124,12 +124,12 @@ export default function S8Panorama() {
             <BarChart data={CESTAS} layout="vertical" margin={{ top: 4, right: 16, left: 0, bottom: 0 }}>
               <CartesianGrid horizontal={false} stroke={COR.grade} />
               <XAxis type="number" tick={eixo} tickFormatter={(v) => `R$ ${v}`} />
-              <YAxis type="category" dataKey="nome" tick={{ ...eixo, fontSize: 10 }} width={130}
+              <YAxis type="category" dataKey="nome" tick={{ ...eixo, fontSize: eixo.fontSize }} width={130}
                 tickFormatter={(v) => (v.length > 20 ? `${v.slice(0, 19)}…` : v)} interval={0} />
               <Tooltip content={<Dica formatar={(p) => [p.nome, p.metropole, `baixa ${reais(p.baixa)}`, `mediana ${reais(p.mediana)}`, `alta ${reais(p.alta)}`]} />} />
               <ReferenceLine x={MEDIANA_CESTAS} stroke={COR.referencia} strokeDasharray="4 3" />
               <Bar dataKey={(p) => [p.baixa, p.alta]} radius={3} barSize={12}>
-                {CESTAS.map((p) => <Cell key={p.nome} fill={salvador(p) ? COR.destaque : COR.azul} />)}
+                {CESTAS.map((p) => <Cell key={p.nome} fill={salvador(p) ? COR.principal : COR.clara} />)}
               </Bar>
             </BarChart>
           </ResponsiveContainer>
@@ -139,11 +139,11 @@ export default function S8Panorama() {
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={D.hist_cesta} margin={{ top: 18, right: 8, left: -24, bottom: 0 }}>
               <CartesianGrid vertical={false} stroke={COR.grade} />
-              <XAxis dataKey="faixa" tick={{ ...eixo, fontSize: 10 }} interval={0} />
+              <XAxis dataKey="faixa" tick={{ ...eixo, fontSize: eixo.fontSize }} interval={0} />
               <YAxis tick={eixo} allowDecimals={false} />
               <Tooltip content={<Dica formatar={(p) => [`R$ ${p.faixa}`, `${p.casas} casas`]} />} />
-              <Bar dataKey="casas" fill={COR.azul} radius={[4, 4, 0, 0]}>
-                <LabelList dataKey="casas" position="top" style={{ fontSize: 11, fill: COR.texto }} />
+              <Bar dataKey="casas" fill={COR.principal} radius={[4, 4, 0, 0]}>
+                <LabelList dataKey="casas" position="top" style={{ fontSize: eixo.fontSize, fill: COR.texto }} />
               </Bar>
             </BarChart>
           </ResponsiveContainer>
@@ -157,7 +157,7 @@ export default function S8Panorama() {
               <YAxis type="number" dataKey="avaliacao_media" domain={[4, 5]} tick={eixo} tickFormatter={(v) => num(v, 1)} />
               <Tooltip content={<Dica formatar={(p) => [p.nome, p.metropole, `nota ${num(p.avaliacao_media, 1)}`, `${num(p.volume_avaliacoes)} avaliações`]} />} />
               <Scatter data={D.dispersao_google}>
-                {D.dispersao_google.map((p) => <Cell key={p.nome} fill={salvador(p) ? COR.destaque : COR.azul} fillOpacity={0.75} />)}
+                {D.dispersao_google.map((p) => <Cell key={p.nome} fill={salvador(p) ? COR.principal : COR.clara} fillOpacity={0.75} />)}
               </Scatter>
             </ScatterChart>
           </ResponsiveContainer>
@@ -171,7 +171,7 @@ export default function S8Panorama() {
               <YAxis type="number" dataKey="interacoes_por_post" scale="log" domain={[1, 10000]} ticks={[1, 10, 100, 1000, 10000]} tick={eixo} tickFormatter={(v) => num(v)} />
               <Tooltip content={<Dica formatar={(p) => [p.nome, p.metropole, `${milhar(p.seguidores)} seguidores`, `${num(p.interacoes_por_post)} interações por post`]} />} />
               <Scatter data={D.dispersao_instagram}>
-                {D.dispersao_instagram.map((p) => <Cell key={p.nome} fill={salvador(p) ? COR.destaque : COR.azul} fillOpacity={0.75} />)}
+                {D.dispersao_instagram.map((p) => <Cell key={p.nome} fill={salvador(p) ? COR.principal : COR.clara} fillOpacity={0.75} />)}
               </Scatter>
             </ScatterChart>
           </ResponsiveContainer>
@@ -179,7 +179,7 @@ export default function S8Panorama() {
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-2xl font-bold text-azul-800 mb-5">
+        <h2 className="mt-12 font-display text-titulo font-bold text-texto-2 mb-6">
           {T.tabela.titulo}
           <Explicacao texto={T.tabela.descricao} titulo="Como ler" rotuloAcessivel="Como ler esta tabela" className="ml-2 -my-1 align-middle" />
         </h2>

@@ -8,10 +8,10 @@ import glossario from "../conteudo/glossario.json";
 const ICONE_INFO =
   "m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z";
 
-const MARGEM = 16;
+const MARGEM = 12;
 const LARGURA = 320;
 
-/* Posição da caixa: abaixo do botão se couber, senão acima; presa às bordas da janela (16 px). */
+/* Posição da caixa: abaixo do botão se couber, senão acima; presa às bordas da janela (12 px). */
 function calcularPosicao(botao, caixa) {
   const r = botao.getBoundingClientRect();
   const largura = Math.min(LARGURA, window.innerWidth - MARGEM * 2);
@@ -81,11 +81,11 @@ export function Explicacao({ texto, titulo, rotulo, rotuloAcessivel, className =
   };
 
   const gatilho = rotulo
-    ? "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold"
+    ? "inline-flex items-center gap-1 rounded-full border px-3 py-1 text-apoio font-semibold"
     : "inline-flex h-5 w-5 items-center justify-center rounded-full align-middle";
   const cores = aberta
-    ? rotulo ? "border-roxo-600 bg-lavanda-100 text-roxo-700" : "bg-lavanda-100 text-roxo-700"
-    : rotulo ? "border-papel-200 bg-white text-azul-700 hover:border-roxo-600 hover:text-roxo-700" : claro ? "text-on-ink/80 hover:text-on-ink" : "text-azul-700/80 hover:bg-lavanda-100 hover:text-roxo-700";
+    ? rotulo ? "border-primaria bg-primaria-suave text-primaria-forte" : "bg-primaria-suave text-primaria-forte"
+    : rotulo ? "border-transparent bg-superficie text-texto-sub hover:border-primaria hover:text-primaria-forte" : claro ? "text-sobre-primaria/80 hover:text-sobre-primaria" : "text-texto-sub/80 hover:bg-primaria-suave hover:text-primaria-forte";
 
   return (
     <>
@@ -118,17 +118,17 @@ export function Explicacao({ texto, titulo, rotulo, rotuloAcessivel, className =
             onPointerEnter={() => clearTimeout(espera.current)}
             onPointerLeave={sair}
             style={pos ? { position: "fixed", left: pos.left, top: pos.top, width: pos.width } : { position: "fixed", left: 0, top: 0, width: Math.min(LARGURA, window.innerWidth - MARGEM * 2), visibility: "hidden" }}
-            className="z-50 block rounded-lg border border-papel-200 bg-white p-3 text-left text-xs leading-relaxed font-normal tracking-normal text-azul-900 normal-case animate-fade-up"
+            className="z-50 block rounded-controle bg-superficie p-3 shadow-camada text-left text-apoio leading-relaxed font-normal tracking-normal text-texto-2 normal-case animate-entrar"
           >
-            {titulo && <span className="mb-1 block text-xs font-bold tracking-[0.08em] text-roxo-600 uppercase">{titulo}</span>}
+            {titulo && <span className="mb-1 block text-apoio font-bold tracking-rotulo text-primaria uppercase">{titulo}</span>}
             {paragrafos.map((p, i) => (
-              <span key={i} className={`block ${i ? "mt-1.5" : ""}`}>{p}</span>
+              <span key={i} className={`block ${i ? "mt-2" : ""}`}>{p}</span>
             ))}
           </span>
         )}
       </span>
       {/* No papel, a explicação por extenso. */}
-      <span className="hidden text-xs leading-relaxed text-azul-700 print:block">{paragrafos.join(" ")}</span>
+      <span className="hidden text-apoio leading-relaxed text-texto-sub print:block">{paragrafos.join(" ")}</span>
     </>
   );
 }

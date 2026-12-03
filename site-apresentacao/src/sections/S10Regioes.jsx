@@ -42,12 +42,12 @@ export default function S10Regioes() {
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={R} margin={{ top: 20, right: 8, left: -24, bottom: 0 }}>
               <CartesianGrid vertical={false} stroke={COR.grade} />
-              <XAxis dataKey="grupo" tick={{ ...eixo, fontSize: 10 }} interval={0} tickFormatter={curto} />
+              <XAxis dataKey="grupo" tick={{ ...eixo, fontSize: eixo.fontSize }} interval={0} tickFormatter={curto} />
               <YAxis tick={eixo} allowDecimals={false} />
               <Tooltip content={<Dica formatar={(r) => [r.grupo, `${r.casas} casas (${pct(r.pct)})`]} />} />
               <Bar dataKey="casas" radius={[4, 4, 0, 0]}>
-                {R.map((r) => <Cell key={r.grupo} fill={ehNe(r) ? COR.destaque : COR.azul} />)}
-                <LabelList dataKey="pct" position="top" formatter={(v) => pct(v)} style={{ fontSize: 11, fill: COR.texto }} />
+                {R.map((r) => <Cell key={r.grupo} fill={ehNe(r) ? COR.principal : COR.clara} />)}
+                <LabelList dataKey="pct" position="top" formatter={(v) => pct(v)} style={{ fontSize: eixo.fontSize, fill: COR.texto }} />
               </Bar>
             </BarChart>
           </ResponsiveContainer>
@@ -57,12 +57,12 @@ export default function S10Regioes() {
           <ResponsiveContainer width="100%" height={240}>
             <ComposedChart data={cesta} margin={{ top: 20, right: 8, left: -10, bottom: 0 }}>
               <CartesianGrid vertical={false} stroke={COR.grade} />
-              <XAxis dataKey="grupo" tick={{ ...eixo, fontSize: 10 }} interval={0} tickFormatter={curto} />
+              <XAxis dataKey="grupo" tick={{ ...eixo, fontSize: eixo.fontSize }} interval={0} tickFormatter={curto} />
               <YAxis tick={eixo} tickFormatter={(v) => `R$ ${v}`} />
               <Tooltip content={<Dica formatar={(r) => [r.grupo, `mediana ${reais(r.ponto)}`, `de ${reais(r.faixa[0])} a ${reais(r.faixa[1])}`, `${r.com_cardapio} casas com cardápio`]} />} />
-              <Bar dataKey="faixa" fill={COR.azulClaro} radius={4} barSize={28} />
+              <Bar dataKey="faixa" fill={COR.clara} radius={4} barSize={28} />
               <Scatter dataKey="ponto" fill={COR.texto}>
-                <LabelList dataKey="ponto" position="right" formatter={(v) => reais(v)} style={{ fontSize: 10, fill: COR.texto }} />
+                <LabelList dataKey="ponto" position="right" formatter={(v) => reais(v)} style={{ fontSize: eixo.fontSize, fill: COR.texto }} />
               </Scatter>
             </ComposedChart>
           </ResponsiveContainer>
@@ -75,17 +75,17 @@ export default function S10Regioes() {
               <XAxis dataKey="grupo" tick={eixo} interval={0} />
               <YAxis tick={eixo} domain={[0, 1]} tickFormatter={(v) => pct(v)} />
               <Tooltip formatter={(v) => pct(v)} />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
-              <Bar dataKey="domingo" name="abre domingo" fill={COR.azul} radius={[3, 3, 0, 0]} />
-              <Bar dataKey="segunda" name="abre segunda" fill={COR.azulClaro} radius={[3, 3, 0, 0]} />
-              <Bar dataKey="metro" name="metrô ≤ 1 km" fill={COR.azul} radius={[3, 3, 0, 0]} />
+              <Legend wrapperStyle={{ fontSize: eixo.fontSize }} />
+              <Bar dataKey="domingo" name="abre domingo" fill={COR.principal} radius={[3, 3, 0, 0]} />
+              <Bar dataKey="segunda" name="abre segunda" fill={COR.clara} radius={[3, 3, 0, 0]} />
+              <Bar dataKey="metro" name="metrô ≤ 1 km" fill={COR.principal} radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CartaoGrafico>
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-2xl font-bold text-azul-800 mb-5">
+        <h2 className="mt-12 font-display text-titulo font-bold text-texto-2 mb-6">
           {T.tabela.titulo}
           <Explicacao texto={T.tabela.descricao} titulo="Como ler" rotuloAcessivel="Como ler esta tabela" className="ml-2 -my-1 align-middle" />
         </h2>

@@ -82,13 +82,13 @@ export default function S11Conteudo() {
             <BarChart data={temas} layout="vertical" margin={{ top: 0, right: 40, left: 0, bottom: 0 }}>
               <CartesianGrid horizontal={false} stroke={COR.grade} />
               <XAxis type="number" tick={eixo} tickFormatter={(v) => `${v}%`} />
-              <YAxis type="category" dataKey="nome" tick={{ ...eixo, fontSize: 10 }} width={170} interval={0} tickFormatter={(v) => curto(v, 30)} />
+              <YAxis type="category" dataKey="nome" tick={{ ...eixo, fontSize: eixo.fontSize }} width={170} interval={0} tickFormatter={(v) => curto(v, 30)} />
               <Tooltip content={<Dica formatar={(p) => [p.nome, `${p1(p.total)} (${num(p.n)} comentários)`, `elogio ${p1(p.pos)}`, `crítica ${p1(p.neg)}`]} />} />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
-              <Bar dataKey="pos" name="elogio" stackId="a" fill={COR.azul} />
-              <Bar dataKey="neg" name="crítica" stackId="a" fill={COR.destaque} />
+              <Legend wrapperStyle={{ fontSize: eixo.fontSize }} />
+              <Bar dataKey="pos" name="elogio" stackId="a" fill={COR.principal} />
+              <Bar dataKey="neg" name="crítica" stackId="a" fill={COR.clara} />
               <Bar dataKey="outra" name="outra polaridade" stackId="a" fill={COR.neutra} radius={[0, 3, 3, 0]}>
-                <LabelList dataKey="total" position="right" formatter={(v) => `${num(v, 0)}%`} style={{ fontSize: 10, fill: COR.texto }} />
+                <LabelList dataKey="total" position="right" formatter={(v) => `${num(v, 0)}%`} style={{ fontSize: eixo.fontSize, fill: COR.texto }} />
               </Bar>
             </BarChart>
           </ResponsiveContainer>
@@ -99,12 +99,12 @@ export default function S11Conteudo() {
             <BarChart data={notas} layout="vertical" margin={{ top: 0, right: 30, left: 0, bottom: 0 }}>
               <CartesianGrid horizontal={false} stroke={COR.grade} />
               <XAxis type="number" domain={[0, 5]} ticks={[1, 2, 3, 4, 5]} tick={eixo} />
-              <YAxis type="category" dataKey="nome" tick={{ ...eixo, fontSize: 10 }} width={150} interval={0} tickFormatter={(v) => curto(v, 26)} />
+              <YAxis type="category" dataKey="nome" tick={{ ...eixo, fontSize: eixo.fontSize }} width={150} interval={0} tickFormatter={(v) => curto(v, 26)} />
               <Tooltip content={<Dica formatar={(p) => [p.nome, `com elogio: ${num(p.elogio, 2)}`, `com crítica: ${num(p.critica, 2)} (${p.n} críticas)`]} />} />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
-              <Bar dataKey="elogio" name="com elogio" fill={COR.azulClaro} barSize={9} />
-              <Bar dataKey="critica" name="com crítica" fill={COR.destaque} barSize={9}>
-                <LabelList dataKey="critica" position="right" formatter={(v) => num(v, 1)} style={{ fontSize: 10, fill: COR.texto }} />
+              <Legend wrapperStyle={{ fontSize: eixo.fontSize }} />
+              <Bar dataKey="elogio" name="com elogio" fill={COR.principal} barSize={9} />
+              <Bar dataKey="critica" name="com crítica" fill={COR.clara} barSize={9}>
+                <LabelList dataKey="critica" position="right" formatter={(v) => num(v, 1)} style={{ fontSize: eixo.fontSize, fill: COR.texto }} />
               </Bar>
             </BarChart>
           </ResponsiveContainer>
@@ -115,10 +115,10 @@ export default function S11Conteudo() {
             <BarChart data={contexto} layout="vertical" margin={{ top: 0, right: 40, left: 0, bottom: 0 }}>
               <CartesianGrid horizontal={false} stroke={COR.grade} />
               <XAxis type="number" tick={eixo} tickFormatter={(v) => `${v}%`} />
-              <YAxis type="category" dataKey="nome" tick={{ ...eixo, fontSize: 10 }} width={90} interval={0} />
+              <YAxis type="category" dataKey="nome" tick={{ ...eixo, fontSize: eixo.fontSize }} width={90} interval={0} />
               <Tooltip content={<Dica formatar={(p) => [p.nome, `${p1(p.pct)} (${p.n} comentários)`]} />} />
-              <Bar dataKey="pct" fill={COR.azulClaro} barSize={14} radius={[0, 4, 4, 0]}>
-                <LabelList dataKey="pct" position="right" formatter={p1} style={{ fontSize: 10, fill: COR.texto }} />
+              <Bar dataKey="pct" fill={COR.clara} barSize={14} radius={[0, 4, 4, 0]}>
+                <LabelList dataKey="pct" position="right" formatter={p1} style={{ fontSize: eixo.fontSize, fill: COR.texto }} />
               </Bar>
             </BarChart>
           </ResponsiveContainer>
@@ -126,7 +126,7 @@ export default function S11Conteudo() {
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-2xl font-bold text-azul-950 mb-5">
+        <h2 className="mt-12 font-display text-titulo font-bold text-texto mb-6">
           {c.achados.titulo}
           <Explicacao texto={c.achados.descricao} titulo="Como ler" rotuloAcessivel="Como ler os achados" className="ml-2 -my-1 align-middle" />
         </h2>
@@ -134,9 +134,9 @@ export default function S11Conteudo() {
       <div className="space-y-3">
         {achados.map((a, i) => (
           <Sanfona key={a.titulo} titulo={`${i + 1}. ${a.titulo}`} aberto={i === 0}>
-            <div className="space-y-3 p-5">
-              <p className="text-sm leading-relaxed text-azul-900">{a.texto}</p>
-              <p className="rounded-lg border-l-4 border-roxo-600 bg-lavanda-100 px-4 py-3 text-sm leading-relaxed text-azul-950">
+            <div className="space-y-3 p-6">
+              <p className="text-apoio leading-relaxed text-texto-2">{a.texto}</p>
+              <p className="rounded-controle border-l-4 border-primaria bg-primaria-suave px-4 py-3 text-apoio leading-relaxed text-texto">
                 <span className="font-semibold">{c.achados.rotuloDecisao}: </span>
                 {a.decisao}
               </p>
@@ -146,7 +146,7 @@ export default function S11Conteudo() {
       </div>
 
       <Reveal>
-        <h2 className="mt-12 font-display text-2xl font-bold text-azul-950 mb-5">
+        <h2 className="mt-12 font-display text-titulo font-bold text-texto mb-6">
           {c.estabelecimentos.titulo}
           <Explicacao texto={c.estabelecimentos.descricao} titulo="Como ler" rotuloAcessivel="Como ler esta tabela" className="ml-2 -my-1 align-middle" />
         </h2>

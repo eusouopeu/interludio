@@ -1,41 +1,12 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useState } from "react";
+import { Icone } from "../icones";
 import { ABAS } from "../conteudo";
 import { Explicacao } from "./Explicacao";
 
-/* O usuário pode ter pedido menos animação no sistema; nesse caso tudo entra já visível. */
-const semAnimacao = () =>
-  typeof window !== "undefined" &&
-  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-/* Revela o conteúdo quando ele entra na viewport. */
-export function Reveal({ children, delay = 0, className = "" }) {
-  const ref = useRef(null);
-  const [visivel, setVisivel] = useState(semAnimacao);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || semAnimacao()) return;
-    const obs = new IntersectionObserver(
-      ([entrada]) => entrada.isIntersecting && setVisivel(true),
-      { threshold: 0.12 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        opacity: visivel ? 1 : 0,
-        transform: visivel ? "none" : "translateY(16px)",
-        transition: `opacity .55s cubic-bezier(.22,1,.36,1) ${delay}ms, transform .55s cubic-bezier(.22,1,.36,1) ${delay}ms`,
-      }}
-    >
-      {children}
-    </div>
-  );
+/* Agrupador dos blocos. Antes revelava o conteúdo ao rolar; o padrão único proíbe animação decorativa,
+   então o conteúdo entra já visível e o componente só repassa a classe. */
+export function Reveal({ children, className = "" }) {
+  return <div className={className}>{children}</div>;
 }
 
 /* Modo de leitura: "simples" (o roteiro dos slides, padrão) ou "completo" (o conteúdo detalhado). */
@@ -48,6 +19,10 @@ const ICONE_MODO = {
   completo: "M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z",
 };
 
+/* Botão-ícone sem fundo nem borda, isolado pelo espaço, com 44 px de área de toque. */
+export const CLASSE_BOTAO_ICONE =
+  "inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-texto-sub transition-colors hover:bg-primaria-suave hover:text-primaria";
+
 /* Botão do modo de leitura, no rodapé da barra lateral, ao lado do botão de tema. */
 export function BotaoModo({ className = "" }) {
   const { modo, alternar } = useModo();
@@ -58,9 +33,9 @@ export function BotaoModo({ className = "" }) {
       title={dica}
       aria-label={dica}
       aria-pressed={modo === "completo"}
-      className={`no-print cursor-pointer rounded-lg border border-papel-200 bg-white p-2 text-azul-700 transition-colors hover:border-roxo-600 hover:text-roxo-600 ${className}`}
+      className={`no-print ${CLASSE_BOTAO_ICONE} ${className}`}
     >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
         <path d={ICONE_MODO[modo]} />
       </svg>
     </button>
@@ -71,8 +46,8 @@ export function BotaoModo({ className = "" }) {
 export function Selo({ children, forte = false }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs whitespace-nowrap ${
-        forte ? "bg-lavanda-100 font-semibold text-roxo-700" : "border border-papel-200 bg-white font-medium text-azul-700"
+      className={`inline-flex items-center rounded-full px-3 py-1 text-apoio whitespace-nowrap ${
+        forte ? "bg-primaria-suave font-semibold text-primaria-forte" : "bg-superficie font-medium text-texto-sub"
       }`}
     >
       {children}
@@ -110,73 +85,26 @@ export function TituloSecao({ id }) {
           {selos.map((x) => <Selo key={x.texto} forte={x.forte}>{x.texto}</Selo>)}
         </div>
       )}
-      <h1 className="mt-2 font-display text-[2rem] font-bold text-azul-950 sm:text-4xl">
-        {s.rotulo !== "--" && <span className="text-roxo-600">{s.rotulo}&nbsp;&nbsp;</span>}
+      <h1 className="mt-2 font-display text-titulo-pagina font-bold text-texto">
+        {s.rotulo !== "--" && <span className="text-primaria">{s.rotulo}&nbsp;&nbsp;</span>}
         {s.titulo}
       </h1>
-      {sub && <p className="mt-2 max-w-3xl text-base text-azul-700">{sub}</p>}
+      {sub && <p className="mt-2 max-w-(--largura-leitura) text-corpo text-texto-sub">{sub}</p>}
     </header>
   );
 }
 
 export function Cartao({ children, className = "", tom = "claro" }) {
   const tons = {
-    claro: "bg-white border-papel-200",
-    areia: "bg-papel-100 border-papel-200",
-    escuro: "bg-azul-950 border-azul-950 text-on-ink",
-    brasa: "bg-roxo-600 border-roxo-700 text-on-ink",
+    claro: "bg-superficie border-borda-card",
+    areia: "bg-suave border-borda-card",
+    escuro: "bg-texto border-texto text-sobre-primaria",
+    brasa: "bg-primaria border-primaria-forte text-sobre-primaria",
   };
   return (
-    <div className={`rounded-xl border ${tons[tom]} ${className}`}>
+    <div className={`rounded-card border ${tons[tom]} ${className}`}>
       {children}
     </div>
-  );
-}
-
-export function Etiqueta({ children, cor = "var(--color-roxo-600)", escura = false }) {
-  return (
-    <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-wide whitespace-nowrap ${
-        escura ? "text-white" : "text-azul-950"
-      }`}
-      style={{ backgroundColor: cor }}
-    >
-      {children}
-    </span>
-  );
-}
-
-/* Números que contam a partir de zero quando entram na tela. */
-export function Contador({ valor, sufixo = "", decimais = 0, duracao = 900 }) {
-  const ref = useRef(null);
-  const [n, setN] = useState(() => (semAnimacao() ? valor : 0));
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || semAnimacao()) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      obs.disconnect();
-      const inicio = performance.now();
-      const passo = (agora) => {
-        const t = Math.min((agora - inicio) / duracao, 1);
-        setN(valor * (1 - Math.pow(1 - t, 3)));
-        if (t < 1) requestAnimationFrame(passo);
-      };
-      requestAnimationFrame(passo);
-    });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [valor, duracao]);
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      {n.toLocaleString("pt-BR", {
-        minimumFractionDigits: decimais,
-        maximumFractionDigits: decimais,
-      })}
-      {sufixo}
-    </span>
   );
 }
 
@@ -192,48 +120,27 @@ export function Nota({ children, rotulo = "Nota" }) {
 }
 
 /* Bloco recolhível. `aberto` define apenas o estado inicial. */
-export function Sanfona({ titulo, subtitulo, children, aberto = false, cor, corTexto = "var(--color-on-ink)", contagem }) {
+export function Sanfona({ titulo, subtitulo, children, aberto = false, contagem }) {
   const [ativo, setAtivo] = useState(aberto);
-  const fundo = cor ?? "var(--color-papel-100)";
-  const tinta = cor ? corTexto : "var(--color-azul-950)";
-
   return (
-    <div className="overflow-hidden rounded-xl border border-papel-200 bg-white">
+    <div className="overflow-hidden rounded-card border border-borda-card bg-superficie">
       <button
         onClick={() => setAtivo((v) => !v)}
         aria-expanded={ativo}
-        className="flex w-full cursor-pointer items-center justify-between gap-3 px-6 py-4 text-left transition-opacity hover:opacity-90"
-        style={{ backgroundColor: fundo }}
+        className="flex w-full cursor-pointer items-center justify-between gap-3 bg-suave px-6 py-4 text-left transition-colors hover:bg-primaria-suave"
       >
         <span className="min-w-0">
-          <span className="block font-display text-lg font-semibold" style={{ color: tinta }}>
-            {titulo}
-          </span>
-          {subtitulo && (
-            <span className="mt-0.5 block text-xs" style={{ color: tinta, opacity: 0.75 }}>
-              {subtitulo}
-            </span>
-          )}
+          <span className="block font-display text-corpo font-semibold text-texto">{titulo}</span>
+          {subtitulo && <span className="mt-1 block text-apoio text-texto-sub">{subtitulo}</span>}
         </span>
         <span className="flex shrink-0 items-center gap-3">
           {contagem != null && (
-            <span
-              className="rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums"
-              style={{ backgroundColor: "rgba(255,255,255,.28)", color: tinta }}
-            >
-              {contagem}
-            </span>
+            <span className="rounded-full bg-superficie px-3 py-1 text-apoio font-semibold text-texto-sub tabular-nums">{contagem}</span>
           )}
-          <svg
-            width="18" height="18" viewBox="0 0 24 24" fill="none"
-            stroke={tinta} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
-            style={{ transform: ativo ? "rotate(180deg)" : "none", transition: "transform .3s ease" }}
-          >
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
+          <Icone nome="ChevronDown" className={`h-5 w-5 text-texto-sub transition-transform duration-(--dur-micro) ease-move ${ativo ? "rotate-180" : ""}`} />
         </span>
       </button>
-      <div className="grid transition-all duration-300" style={{ gridTemplateRows: ativo ? "1fr" : "0fr" }}>
+      <div className="grid transition-[grid-template-rows] duration-(--dur-camada) ease-move" style={{ gridTemplateRows: ativo ? "1fr" : "0fr" }}>
         <div className="overflow-hidden">{children}</div>
       </div>
     </div>

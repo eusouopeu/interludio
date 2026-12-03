@@ -40,7 +40,7 @@ resumo e os achados. O botão do canto superior direito alterna o tema claro e o
   `s8-*.json`, `s11-*.json` e `s12-*.json`.
 - **Downloads (aba 1):** `scripts/copiar_downloads.py` copia para `public/downloads/` (fora do git) a versão
   mais atual de cada arquivo do `tcc-luderia`: o `textos-tcc/TCC_luderia_v<n>.pdf` de maior n, o
-  `slides-video/slides-vfinal.pptx`, o `white-paper/white_paper_luderia.pdf`, as `planilhas/B<n>_dados_agregados*.xlsx`,
+  `white-paper/white_paper_luderia.pdf`, as `planilhas/B<n>_dados_agregados*.xlsx`,
   a `planilhas/quadros_do_texto.xlsx` e o modelo financeiro (`planilhas/P9_financeiro.xlsx`). O índice vai para
   `public/downloads/indice.json`, que o site lê ao abrir, e para `src/conteudo/downloads.json`, embutido como reserva.
   Arquivo ausente na máquina vira botão desativado. Roda antes do `dev` e do `build`.
@@ -56,11 +56,23 @@ Os números escritos à mão nos `.yaml` (chamadas, KPIs e cartões) seguem a ap
 
 ## Identidade visual
 
-Padrão purple e slate dos apps (skill `identidade-visual-apps`): tema claro por padrão, escuro pelo sistema, borda de
-1,5 px e nenhuma sombra, ação primária em cor sólida, Lato nos títulos e Montserrat no resto (arquivos `.woff2` locais
-em `public/fonts/`). As cores são variáveis CSS em `src/index.css`; os nomes de cor dos JSON (`azul`, `roxo`,
-`lavanda`…) apontam para a escala do purple (`src/tema.js`), e os gráficos das abas de dados usam `COR`
-(`src/formato.js`). No tema escuro, o purple de ação clareia para `#a78bfa`.
+Segue o padrão único de `~/Codigos/_shared/` (`design-standards.md`, `desktop-design.md`, `mobile-design.md`,
+`minimalismo.md` e `tabelas-e-graficos.md`). Todo tamanho e toda cor saem das variáveis de `src/index.css`, com nome
+pelo papel (`--texto`, `--primaria`, `--borda-card`, `--serie-1`…), e o `@theme` dali tira a paleta e os tamanhos
+padrão do Tailwind, para não sobrar valor solto:
+
+- **Fonte:** Montserrat (`public/fonts/Montserrat-Variable.woff2`), com três tamanhos de interface (`text-apoio` 14 px,
+  `text-corpo` 16 px, `text-titulo` 24 px) e os de destaque com nome (`text-titulo-pagina`, `text-numero-chave`,
+  `text-numero-destaque`).
+- **Cor:** escala purple (primária 700; 400 no escuro), neutros e as cores semânticas (`--ok`, `--alerta`, `--erro`,
+  `--foco`) só para estado. Os gráficos usam `COR` (`src/formato.js`): o item que importa à decisão em `principal`,
+  os demais em `clara`.
+- **Forma:** raio de 12 px em controle, 16 px em cartão e 24 px em folha (`rounded-controle`, `rounded-card`,
+  `rounded-folha`); cartão branco sobre o fundo cinza sem borda; sombra só em camada (dica, gaveta, busca).
+- **Medidas:** conteúdo com até 1.120 px (720 px no texto corrido), margem lateral de 24 px (16 px no celular),
+  32 px no topo e 72 px no fim da página; espaços na grade de 4 px.
+- **Movimento:** 180 ms nas microinterações e 280 ms nas camadas, sem animação de entrada ao rolar.
+- **Busca:** lupa na barra lateral e no cabeçalho do celular, atalhos `/` e `Ctrl/⌘ K` (`src/components/Busca.jsx`).
 
 ## Rodar localmente
 

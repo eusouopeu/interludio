@@ -2,7 +2,6 @@
 
 Arquivos (sempre a versão mais atual, lida do projeto do TCC, `tcc-luderia`):
 - Texto do trabalho: textos-tcc/TCC_luderia_v<n>.pdf de maior n.
-- Slides: textos-tcc/slides-video/slides-vfinal.pptx.
 - White paper: textos-tcc/white-paper/white_paper_luderia.pdf.
 - Planilhas agregadas dos blocos: textos-tcc/planilhas/B<n>_dados_agregados*.xlsx.
 - Quadros do texto: textos-tcc/planilhas/quadros_do_texto.xlsx.
@@ -65,7 +64,6 @@ def main() -> None:
     n = versao(pdf) if pdf else None
     trabalho = [
         item(pdf, "Texto do TCC", f"Versão mais atual (v{n})" if n else "Versão mais atual", "PDF"),
-        item(TEXTOS / "slides-video" / "slides-vfinal.pptx", "Slides da apresentação", "Deck da defesa", "PPTX"),
         item(TEXTOS / "white-paper" / "white_paper_luderia.pdf", "White paper", "O plano em 12 páginas", "PDF"),
     ]
     # Planilhas dos blocos: as conhecidas na ordem acima; outra B<n>_dados_agregados*.xlsx nova entra no fim.

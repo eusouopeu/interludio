@@ -7,12 +7,32 @@ import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, XAxis, YAxis, Tool
 import tabelas from "../conteudo/tabelas.json";
 import { Cartao, Reveal, Nota, Sanfona } from "./ui";
 import { Kpi, Pilulas, Dica, gradeCartoes } from "./graficos";
+import { eixo } from "../formato";
+import { Icone } from "../icones";
 import { GRAFICOS, FaixaVpl } from "./graficosV3";
 import { QRCodeSVG } from "qrcode.react";
 import downloadsEmbutidos from "../conteudo/downloads.json";
 import { META, QRCODE } from "../conteudo";
 import { numero, slug } from "../auxiliares";
 import { Explicacao, DicaTermo } from "./Explicacao";
+
+const TAMANHO_QR = 112;
+
+/* Bloco que não carregou: diz o que faltou e como resolver, no lugar do conteúdo. */
+function Indisponivel({ oque }) {
+  return (
+    <div role="alert" className="flex items-start gap-3 rounded-card bg-erro-suave p-6">
+      <Icone nome="ExclamationTriangle" className="h-6 w-6 shrink-0 text-erro" />
+      <div className="min-w-0">
+        <p className="text-corpo font-semibold text-texto">{oque} não carregou.</p>
+        <p className="mt-1 text-apoio text-texto-2">Recarregue a página. Se continuar faltando, a versão publicada do site está incompleta e precisa ser gerada de novo.</p>
+        <button type="button" onClick={() => window.location.reload()} className="mt-3 inline-flex min-h-11 cursor-pointer items-center rounded-controle bg-primaria px-4 text-apoio font-semibold text-sobre-primaria hover:bg-primaria-forte">
+          Recarregar
+        </button>
+      </div>
+    </div>
+  );
+}
 
 /* "**trecho**" vira negrito dentro de parágrafos e cartões. */
 function Rico({ children }) {
@@ -38,7 +58,7 @@ function Titulo({ titulo: bruto, descricao }) {
   const titulo = semNumero(bruto);
   return (
     <div id={slug(titulo)} data-indice={titulo} className="mb-4 scroll-mt-24">
-      <h2 className="font-display text-2xl font-bold text-azul-950 sm:text-[1.75rem]">
+      <h2 className="font-display text-titulo font-bold text-texto ">
         {titulo}
         {descricao && <Explicacao texto={descricao} titulo="Sobre esta parte" rotuloAcessivel={`Sobre: ${titulo}`} className="ml-2 -my-1 align-middle" />}
       </h2>
@@ -64,8 +84,8 @@ function Notas({ nota, fonte }) {
   ];
   if (!itens.length) return null;
   return (
-    <div className="no-print relative mt-2 flex flex-wrap items-center gap-1.5" onMouseLeave={() => setAberta(null)}>
-      <span className="mr-0.5 text-xs font-semibold tracking-wide text-azul-700 uppercase">Notas</span>
+    <div className="no-print relative mt-2 flex flex-wrap items-center gap-2" onMouseLeave={() => setAberta(null)}>
+      <span className="mr-1 text-apoio font-semibold tracking-wide text-texto-sub uppercase">Notas</span>
       {itens.map((n, i) => (
         <span key={i}>
           <button
@@ -76,8 +96,8 @@ function Notas({ nota, fonte }) {
             onFocus={() => setAberta(i)}
             onBlur={() => setAberta(null)}
             onClick={() => setAberta(aberta === i ? null : i)}
-            className={`flex max-w-[11rem] cursor-pointer items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors ${
-              aberta === i ? "border-roxo-600 bg-lavanda-100 text-roxo-700" : "border-papel-200 bg-white text-azul-700 hover:border-roxo-600"
+            className={`flex max-w-[11rem] cursor-pointer items-center gap-1 rounded-full border px-3 py-1 text-apoio font-semibold transition-colors ${
+              aberta === i ? "border-primaria bg-primaria-suave text-primaria-forte" : "border-transparent bg-superficie text-texto-sub hover:border-primaria"
             }`}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-3 w-3 shrink-0" aria-hidden="true">
@@ -89,9 +109,9 @@ function Notas({ nota, fonte }) {
             <span
               role="tooltip"
               id={`nota-${i}`}
-              className="absolute bottom-full left-0 z-30 mb-2 block w-80 max-w-full rounded-lg border border-papel-200 bg-white p-3 text-xs leading-relaxed font-normal text-azul-900 normal-case"
+              className="absolute bottom-full left-0 z-30 mb-2 block w-80 max-w-full rounded-controle bg-superficie p-3 shadow-camada text-apoio leading-relaxed font-normal text-texto-2 normal-case"
             >
-              <span className="mb-1 block text-xs font-bold tracking-[0.08em] text-roxo-600 uppercase">{n.tipo}</span>
+              <span className="mb-1 block text-apoio font-bold tracking-rotulo text-primaria uppercase">{n.tipo}</span>
               {n.texto}
             </span>
           )}
@@ -104,7 +124,7 @@ function Notas({ nota, fonte }) {
 /* Tabela do TMin: primeira coluna fixa, colunas numéricas à direita, rolagem horizontal própria. */
 function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate }) {
   const t = tabelas[id];
-  if (!t) return <p className="text-sm text-erro">Tabela {id} não encontrada em tabelas.json.</p>;
+  if (!t) return <Indisponivel oque="Esta tabela" />;
   const linhas = ate ? t.linhas.slice(0, ate) : t.linhas;
   const numerica = t.colunas.map((_, j) => {
     const cel = linhas.map((l) => l[j]).filter((c) => c && c !== "-" && c !== "n.a.");
@@ -117,18 +137,18 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate }) {
     <Reveal>
       <figure>
         {mostrarTitulo && (
-          <figcaption className="mb-2 text-sm font-semibold text-azul-900">
-            <span className="text-roxo-600">{id}</span> · {titulo ?? t.titulo}
+          <figcaption className="mb-2 text-apoio font-semibold text-texto-2">
+            <span className="text-primaria">{id}</span> · {titulo ?? t.titulo}
           </figcaption>
         )}
-        <div className="overflow-x-auto rounded-xl border border-papel-200 bg-white">
-          <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="bg-papel-100 text-azul-900">
+        <div className="overflow-x-auto rounded-card border border-borda-card bg-superficie">
+          <table className="w-full text-left text-apoio">
+            <thead className="bg-suave text-texto-2">
               <tr>
                 {t.colunas.map((c, j) => (
                   <th
                     key={j}
-                    className={`px-3 py-2.5 font-semibold ${numerica[j] ? "text-right whitespace-nowrap" : ""} ${j === 0 ? "sticky left-0 z-10 bg-papel-100" : ""}`}
+                    className={`px-3 py-3 font-semibold ${numerica[j] ? "text-right whitespace-nowrap" : ""} ${j === 0 ? "sticky left-0 z-10 bg-suave" : ""}`}
                   >
                     {c || " "}
                   </th>
@@ -140,12 +160,12 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate }) {
                 const m = marcada(l, i);
                 const total = /^(Total|Receita bruta|EBITDA|LAJIDA|Subtotal|VPL)/i.test(l[0]);
                 return (
-                  <tr key={i} className={`border-t border-papel-200 align-top ${m ? "bg-destaque-50" : ""} ${total ? "font-semibold" : ""}`}>
+                  <tr key={i} className={`border-t border-borda align-top ${m ? "bg-primaria-suave" : ""} ${total ? "font-semibold" : ""}`}>
                     {l.map((c, j) => (
                       <td
                         key={j}
                         className={`px-3 py-2 ${numerica[j] ? "text-right whitespace-nowrap tabular-nums" : longa[j] ? "min-w-[15rem] leading-snug" : "min-w-[8rem] leading-snug"} ${
-                          j === 0 ? `sticky left-0 z-10 font-semibold ${m ? "bg-destaque-50 text-destaque-700" : "bg-white text-azul-950"}` : "text-azul-800"
+                          j === 0 ? `sticky left-0 z-10 font-semibold ${m ? "bg-primaria-suave text-primaria-forte" : "bg-superficie text-texto"}` : "text-texto-2"
                         }`}
                       >
                         {c}
@@ -180,9 +200,9 @@ function Barras({ b }) {
     <Reveal>
       <Cartao className="p-6">
         {b.titulo && (
-          <h3 className="font-display text-lg font-bold text-azul-950">
+          <h3 className="font-display text-corpo font-bold text-texto">
             {b.titulo}
-            {b.descricao && !b.secao && <Explicacao texto={b.descricao} titulo="Como ler" rotuloAcessivel="Como ler este gráfico" className="ml-1.5 -my-1" />}
+            {b.descricao && !b.secao && <Explicacao texto={b.descricao} titulo="Como ler" rotuloAcessivel="Como ler este gráfico" className="ml-2 -my-1" />}
           </h3>
         )}
         <div className="mt-3" style={{ height: altura }} role="img" aria-label={b.titulo}>
@@ -191,25 +211,25 @@ function Barras({ b }) {
               <XAxis type="number" hide domain={[0, "dataMax"]} />
               <YAxis
                 type="category" dataKey="rotulo" width={b.larguraRotulo ?? 150} axisLine={false} tickLine={false}
-                tick={{ fontSize: 12, fill: "var(--color-azul-800)" }}
+                tick={eixo}
               />
               <Tooltip
-                cursor={{ fill: "var(--color-papel-100)" }}
+                cursor={{ fill: "var(--color-suave)" }}
                 content={<Dica formatar={(p) => [p.rotulo, `${b.legenda ?? "Valor"}: ${formatar(p.valor)}${b.unidade ?? ""}`]} />}
               />
               <Bar dataKey="valor" radius={[0, 4, 4, 0]} barSize={20} isAnimationActive={false}>
                 {dados.map((d) => (
-                  <Cell key={d.rotulo} fill={dest.size === 0 || dest.has(d.rotulo) ? "var(--caneta)" : "var(--heat-1)"} />
+                  <Cell key={d.rotulo} fill={dest.size === 0 || dest.has(d.rotulo) ? "var(--primaria)" : "var(--serie-1)"} />
                 ))}
                 <LabelList
-                  dataKey="valor" position="right" fontSize={12} fill="var(--color-azul-950)"
+                  dataKey="valor" position="right" fontSize={eixo.fontSize} fill="var(--color-texto)"
                   formatter={(v) => `${formatar(v)}${b.unidade ?? ""}`}
                 />
               </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
-        {b.fonte && <p className="mt-2 text-xs leading-snug text-azul-700/80">{b.fonte}</p>}
+        {b.fonte && <p className="mt-2 text-apoio leading-snug text-texto-sub">{b.fonte}</p>}
       </Cartao>
     </Reveal>
   );
@@ -219,14 +239,14 @@ function Barras({ b }) {
 function QrCode() {
   return (
     <Reveal className="hidden lg:block">
-      <Cartao tom="areia" className="flex items-center gap-6 p-5">
-        <div className="shrink-0 rounded-lg bg-white p-2.5">
-          <QRCodeSVG value={META.url} size={112} bgColor="#ffffff" fgColor="#1e1b26" level="M" title="QR code do site da apresentação" />
+      <Cartao tom="areia" className="flex items-center gap-6 p-6">
+        <div className="shrink-0 rounded-controle bg-superficie p-3">
+          <QRCodeSVG value={META.url} size={TAMANHO_QR} bgColor="var(--qr-fundo)" fgColor="var(--qr-tinta)" level="M" title="QR code do site da apresentação" />
         </div>
         <div className="min-w-0">
-          <h3 className="font-display text-lg font-bold text-azul-950">{QRCODE.titulo}</h3>
-          {QRCODE.texto && <p className="mt-1 text-sm leading-relaxed text-azul-700">{QRCODE.texto}</p>}
-          <a href={META.url} className="mt-1.5 inline-block text-sm font-semibold break-all text-roxo-600 hover:underline">
+          <h3 className="font-display text-corpo font-bold text-texto">{QRCODE.titulo}</h3>
+          {QRCODE.texto && <p className="mt-1 text-apoio leading-relaxed text-texto-sub">{QRCODE.texto}</p>}
+          <a href={META.url} className="mt-2 inline-block text-apoio font-semibold break-all text-primaria hover:underline">
             {META.url}
           </a>
         </div>
@@ -239,11 +259,11 @@ function Lista({ b }) {
   return (
     <Reveal>
       <Cartao tom="areia" className="p-6">
-        {b.titulo && <p className="text-xs font-semibold tracking-[0.08em] text-roxo-600 uppercase">{b.titulo}</p>}
-        <ul className="mt-3 space-y-2.5">
+        {b.titulo && <p className="text-apoio font-semibold tracking-rotulo text-primaria uppercase">{b.titulo}</p>}
+        <ul className="mt-3 space-y-3">
           {b.itens.map((t) => (
-            <li key={t} className="flex items-start gap-3 text-sm leading-relaxed text-azul-900">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-roxo-600" />
+            <li key={t} className="flex items-start gap-3 text-apoio leading-relaxed text-texto-2">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primaria" />
               <span>{t}</span>
             </li>
           ))}
@@ -260,33 +280,33 @@ function Cartoes({ b }) {
   return (
     <div className={`grid gap-4 ${grade}`}>
       {b.itens.map((c, i) => (
-        <Reveal key={c.titulo ?? c.rotulo ?? i} delay={i * 50}>
+        <Reveal key={c.titulo ?? c.rotulo ?? i}>
           {c.selo ? (
             /* Cartão com selo: quadrado roxo à esquerda (B1, (i)...), título, linha de fontes,
                texto e etiqueta opcional no canto. */
             <Cartao className="flex h-full items-stretch gap-4 p-6">
-              <span className="flex min-h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-roxo-600 px-1 text-center text-sm font-bold text-on-ink sm:w-24">{c.selo}</span>
+              <span className="flex min-h-16 w-16 shrink-0 items-center justify-center rounded-controle bg-primaria px-1 text-center text-apoio font-bold text-sobre-primaria sm:w-24">{c.selo}</span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-display text-base leading-snug font-bold text-azul-950 sm:text-lg">{c.titulo}</h3>
-                  {c.etiqueta && <span className="shrink-0 text-xs font-semibold text-roxo-700">{c.etiqueta}</span>}
+                  <h3 className="font-display text-corpo leading-snug font-bold text-texto">{c.titulo}</h3>
+                  {c.etiqueta && <span className="shrink-0 text-apoio font-semibold text-primaria-forte">{c.etiqueta}</span>}
                 </div>
-                {c.subtitulo && <p className="text-sm text-azul-700">{c.subtitulo}</p>}
-                {c.texto && <p className="mt-2 text-sm leading-relaxed text-azul-900"><Rico>{c.texto}</Rico></p>}
+                {c.subtitulo && <p className="text-apoio text-texto-sub">{c.subtitulo}</p>}
+                {c.texto && <p className="mt-2 text-apoio leading-relaxed text-texto-2"><Rico>{c.texto}</Rico></p>}
               </div>
             </Cartao>
           ) : (
           <Cartao className={`h-full p-6 ${centro}`}>
             {c.rotulo && (
               <span className="inline-flex items-center">
-                <span className="rounded bg-lavanda-100 px-2 py-0.5 text-xs font-bold tracking-wide text-roxo-700">{c.rotulo}</span>
+                <span className="rounded-full bg-primaria-suave px-2 py-1 text-apoio font-bold tracking-wide text-primaria-forte">{c.rotulo}</span>
                 <DicaTermo rotulo={c.rotulo.replace(/^[×=+]\s*/, "")} explicacao={c.explicacao} />
               </span>
             )}
             {c.titulo && (
-              <h3 className={`mt-2 font-display leading-snug font-bold text-azul-950 ${b.centralizar ? "text-3xl sm:text-4xl" : "text-base sm:text-lg"}`}>{c.titulo}</h3>
+              <h3 className={`mt-2 font-display leading-snug font-bold text-texto ${b.centralizar ? "text-numero-chave" : "text-corpo"}`}>{c.titulo}</h3>
             )}
-            {c.texto && <p className={`text-azul-800 ${c.titulo || c.rotulo ? `mt-1.5 leading-relaxed ${b.centralizar ? "text-sm" : "text-sm"}` : "text-base leading-relaxed sm:text-base"}`}><Rico>{c.texto}</Rico></p>}
+            {c.texto && <p className={`text-texto-2 ${c.titulo || c.rotulo ? `mt-2 leading-relaxed ${b.centralizar ? "text-apoio" : "text-apoio"}` : "text-corpo leading-relaxed"}`}><Rico>{c.texto}</Rico></p>}
             {c.nota && <Explicacao texto={c.nota} titulo="Nota" rotuloAcessivel="Nota do cartão" className="mt-1" />}
             {c.lista && (
               <ul className="mt-3 space-y-2">
@@ -294,15 +314,15 @@ function Cartoes({ b }) {
                   // Item que começa por "(i)", "(ii)"... usa o próprio numeral como marcador.
                   const m = t.match(/^(\([ivxlc]+\))\s*(.*)$/);
                   return (
-                    <li key={t} className="flex items-start gap-2.5 text-sm leading-relaxed text-azul-900">
-                      {m ? <span className="shrink-0 font-bold text-roxo-600">{m[1]}</span> : <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-roxo-600" />}
+                    <li key={t} className="flex items-start gap-3 text-apoio leading-relaxed text-texto-2">
+                      {m ? <span className="shrink-0 font-bold text-primaria">{m[1]}</span> : <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primaria" />}
                       <span>{m ? m[2] : t}</span>
                     </li>
                   );
                 })}
               </ul>
             )}
-            {c.destaque && <p className="mt-2 text-xs font-semibold text-roxo-600">{c.destaque}</p>}
+            {c.destaque && <p className="mt-2 text-apoio font-semibold text-primaria">{c.destaque}</p>}
           </Cartao>
           )}
         </Reveal>
@@ -315,14 +335,14 @@ function Passos({ b }) {
   return (
     <ol className="space-y-2">
       {b.itens.map((p, i) => (
-        <Reveal key={p.titulo} delay={i * 60}>
-          <li className="flex gap-4 rounded-xl border border-papel-200 bg-white p-6">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-roxo-600 text-sm font-bold text-white">
+        <Reveal key={p.titulo}>
+          <li className="flex gap-4 rounded-card border border-borda-card bg-superficie p-6">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primaria text-apoio font-bold text-sobre-primaria">
               {i + 1}
             </span>
             <div className="min-w-0">
-              <h3 className="font-display text-base font-bold text-azul-950">{p.titulo}</h3>
-              <p className="mt-0.5 text-sm leading-relaxed text-azul-800">{p.texto}</p>
+              <h3 className="font-display text-corpo font-bold text-texto">{p.titulo}</h3>
+              <p className="mt-1 text-apoio leading-relaxed text-texto-2">{p.texto}</p>
             </div>
           </li>
         </Reveal>
@@ -339,14 +359,14 @@ function Abas({ b }) {
       <div className="mb-4 overflow-x-auto pb-1">
         <Pilulas opcoes={b.itens.map((i) => ({ id: i.id, rotulo: i.rotulo }))} valor={ativa} aoMudar={setAtiva} rotulo={b.titulo ?? "Abas"} />
       </div>
-      <div key={ativa} className="space-y-5 animate-fade-up">
+      <div key={ativa} className="space-y-6 animate-entrar">
         {item.blocos.map((x, i) => <Bloco key={i} b={x} />)}
       </div>
     </div>
   );
 }
 
-/* Botões para baixar o texto, os slides e as planilhas. Os arquivos e o índice saem de
+/* Botões para baixar o texto, o white paper e as planilhas. Os arquivos e o índice saem de
    scripts/copiar_downloads.py, que roda antes do dev e do build; o que falta na máquina fica desativado. */
 /* Índice dos arquivos: o embutido no build e, ao abrir a página, o publicado em downloads/indice.json,
    que a sincronização automática (scripts/sincronizar_downloads.sh) troca sem refazer o site. */
@@ -374,12 +394,12 @@ function IconeBaixar() {
 }
 
 function BotaoBaixar({ d, destaque }) {
-  const base = "flex h-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition-colors";
+  const base = "flex h-full items-center gap-3 rounded-controle border px-3 py-2 text-left transition-colors";
   const conteudo = (
     <>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm leading-snug font-semibold">{d.rotulo}</span>
-        <span className={`block text-xs leading-snug ${destaque ? "text-on-ink/80" : "text-azul-700"}`}>
+        <span className="block text-apoio leading-snug font-semibold">{d.rotulo}</span>
+        <span className={`block text-apoio leading-snug ${destaque ? "text-sobre-primaria/80" : "text-texto-sub"}`}>
           {d.arquivo ? `${d.detalhe} · ${d.formato} · ${tamanho(d.tamanho)}` : "Indisponível nesta versão do site"}
         </span>
       </span>
@@ -387,19 +407,19 @@ function BotaoBaixar({ d, destaque }) {
     </>
   );
   if (!d.arquivo)
-    return <span aria-disabled="true" className={`${base} cursor-not-allowed border-papel-200 bg-papel-100 text-azul-700 opacity-60`}>{conteudo}</span>;
+    return <span aria-disabled="true" className={`${base} cursor-not-allowed border-borda bg-suave text-texto-sub opacity-60`}>{conteudo}</span>;
   return (
     <a
       href={`${import.meta.env.BASE_URL}${d.arquivo}`}
       download
-      className={`${base} ${destaque ? "border-roxo-700 bg-roxo-600 text-on-ink hover:bg-roxo-700" : "border-papel-200 bg-white text-azul-950 hover:border-roxo-600 hover:text-roxo-600"}`}
+      className={`${base} ${destaque ? "border-primaria-forte bg-primaria text-sobre-primaria hover:bg-primaria-forte" : "border-borda-card bg-superficie text-texto hover:border-primaria hover:text-primaria"}`}
     >
       {conteudo}
     </a>
   );
 }
 
-/* Arquivos do trabalho para baixar: o texto e os slides em destaque, depois as planilhas, numa grade só. */
+/* Arquivos do trabalho para baixar: o texto e o white paper em destaque, depois as planilhas, numa grade só. */
 function Downloads() {
   const downloads = useDownloads();
   return (
@@ -415,21 +435,21 @@ function Downloads() {
 /* QR code e arquivos para baixar num cartão só (seção Agenda). O QR aparece só em telas grandes;
    no celular o próprio site já está aberto. */
 function ItemBaixar({ d }) {
-  const base = "flex items-center gap-3 rounded-lg border px-3.5 py-2.5 text-left transition-colors";
+  const base = "flex items-center gap-3 rounded-controle border px-4 py-3 text-left transition-colors";
   const conteudo = (
     <>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm leading-snug font-semibold text-azul-950">{d.rotulo}</span>
-        <span className="block text-xs leading-snug text-azul-700">
+        <span className="block text-apoio leading-snug font-semibold text-texto">{d.rotulo}</span>
+        <span className="block text-apoio leading-snug text-texto-sub">
           {d.arquivo ? `.${d.formato.toLowerCase()} · ${tamanho(d.tamanho)}` : "Indisponível nesta versão"}
         </span>
       </span>
-      {d.arquivo && <span className="shrink-0 rounded bg-lavanda-100 px-2 py-0.5 text-xs font-semibold text-roxo-700">Baixar</span>}
+      {d.arquivo && <span className="shrink-0 rounded-full bg-primaria-suave px-2 py-1 text-apoio font-semibold text-primaria-forte">Baixar</span>}
     </>
   );
-  if (!d.arquivo) return <span aria-disabled="true" className={`${base} cursor-not-allowed border-papel-200 bg-papel-100 opacity-60`}>{conteudo}</span>;
+  if (!d.arquivo) return <span aria-disabled="true" className={`${base} cursor-not-allowed border-borda bg-suave opacity-60`}>{conteudo}</span>;
   return (
-    <a href={`${import.meta.env.BASE_URL}${d.arquivo}`} download title={d.detalhe} className={`${base} border-papel-200 bg-white hover:border-roxo-600`}>
+    <a href={`${import.meta.env.BASE_URL}${d.arquivo}`} download title={d.detalhe} className={`${base} border-borda bg-superficie hover:border-primaria`}>
       {conteudo}
     </a>
   );
@@ -441,10 +461,10 @@ function Acompanhe() {
     <Reveal>
       <Cartao className="flex items-center gap-8 p-6">
         <div className="hidden shrink-0 flex-col items-center gap-3 lg:flex">
-          <div className="rounded-lg border-2 border-azul-950 bg-white p-2.5">
-            <QRCodeSVG value={META.url} size={104} bgColor="#ffffff" fgColor="#1e1b26" level="M" title="QR code do site da apresentação" />
+          <div className="rounded-controle bg-(--qr-fundo) p-3">
+            <QRCodeSVG value={META.url} size={TAMANHO_QR} bgColor="var(--qr-fundo)" fgColor="var(--qr-tinta)" level="M" title="QR code do site da apresentação" />
           </div>
-          <a href={META.url} className="text-xs font-semibold text-roxo-600 hover:underline">{META.url.replace(/^https?:\/\//, "")}</a>
+          <a href={META.url} className="text-apoio font-semibold text-primaria hover:underline">{META.url.replace(/^https?:\/\//, "")}</a>
         </div>
         <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {[...downloads.trabalho, ...downloads.planilhas].map((d) => <ItemBaixar key={d.rotulo} d={d} />)}
@@ -465,14 +485,14 @@ export function Bloco({ b }) {
     case "kpis":
       return (
         <div className={`grid auto-rows-fr gap-4 ${gradeCartoes(b.itens.length)}`}>
-          {b.itens.map((k, i) => (
-            <Reveal key={k.rotulo} delay={i * 40} className="h-full"><Kpi {...k} centralizar={b.centralizar} /></Reveal>
+          {b.itens.map((k) => (
+            <Reveal key={k.rotulo} className="h-full"><Kpi {...k} centralizar={b.centralizar} /></Reveal>
           ))}
         </div>
       );
     case "grafico": {
       const G = GRAFICOS[b.id];
-      return G ? <G /> : <p className="text-sm text-erro">Gráfico {b.id} não encontrado.</p>;
+      return G ? <G /> : <Indisponivel oque="Este gráfico" />;
     }
     case "faixa-vpl":
       return <FaixaVpl b={b} />;
@@ -480,9 +500,9 @@ export function Bloco({ b }) {
       return (
         <section>
           <Titulo titulo={b.titulo} descricao={b.descricao} />
-          <div className="max-w-3xl space-y-3">
+          <div className="max-w-(--largura-leitura) space-y-3">
             {b.paragrafos.map((p) => (
-              <p key={p} className="text-base leading-relaxed text-azul-900"><Rico>{p}</Rico></p>
+              <p key={p} className="text-corpo leading-relaxed text-texto-2"><Rico>{p}</Rico></p>
             ))}
           </div>
           {b.nota && <Nota>{b.nota}</Nota>}
@@ -494,16 +514,16 @@ export function Bloco({ b }) {
       if (b.tom === "destaque")
         return (
           <Reveal>
-            <div className="rounded-xl border border-lavanda-400 bg-lavanda-100 p-5 sm:p-7">
-              <p className="font-sans text-xl leading-snug font-bold text-roxo-700 sm:text-[2rem]">{b.texto}</p>
+            <div className="rounded-card border border-primaria-linha bg-primaria-suave p-6 sm:p-8">
+              <p className="font-sans text-titulo leading-snug font-bold text-primaria-forte">{b.texto}</p>
             </div>
           </Reveal>
         );
       return (
         <Reveal>
-          <div className="rounded-xl border border-lavanda-400 bg-lavanda-100 p-6">
-            {b.rotulo && <p className="mb-2 text-xs font-semibold tracking-[0.08em] text-roxo-600 uppercase">{b.rotulo}</p>}
-            <p className="text-base leading-relaxed font-semibold text-roxo-700 sm:text-lg">{b.texto}</p>
+          <div className="rounded-card border border-primaria-linha bg-primaria-suave p-6">
+            {b.rotulo && <p className="mb-2 text-apoio font-semibold tracking-rotulo text-primaria uppercase">{b.rotulo}</p>}
+            <p className="text-corpo leading-relaxed font-semibold text-primaria-forte">{b.texto}</p>
           </div>
         </Reveal>
       );
