@@ -1,0 +1,83 @@
+{
+  "trabalho": [
+    {
+      "rotulo": "Texto do TCC",
+      "detalhe": "Versão mais atual (v52)",
+      "formato": "PDF",
+      "arquivo": "downloads/TCC_luderia_v52.pdf",
+      "tamanho": 4568631
+    },
+    {
+      "rotulo": "Slides da apresentação",
+      "detalhe": "Deck da defesa",
+      "formato": "PPTX",
+      "arquivo": "downloads/slides-vfinal.pptx",
+      "tamanho": 1760586
+    },
+    {
+      "rotulo": "White paper",
+      "detalhe": "O plano em 12 páginas",
+      "formato": "PDF",
+      "arquivo": "downloads/white_paper_luderia.pdf",
+      "tamanho": 1381968
+    }
+  ],
+  "planilhas": [
+    {
+      "rotulo": "B1 · Concorrentes",
+      "detalhe": "Estabelecimentos, cardápios, acervos e redes sociais",
+      "formato": "XLSX",
+      "arquivo": "downloads/B1_dados_agregados.xlsx",
+      "tamanho": 1728393
+    },
+    {
+      "rotulo": "B1 · Concorrentes (resumida)",
+      "detalhe": "As abas principais do B1",
+      "formato": "XLSX",
+      "arquivo": "downloads/B1_dados_agregados_resumido.xlsx",
+      "tamanho": 1718157
+    },
+    {
+      "rotulo": "B2 · Avaliações",
+      "detalhe": "Análise de conteúdo das avaliações do Google Maps",
+      "formato": "XLSX",
+      "arquivo": "downloads/B2_dados_agregados.xlsx",
+      "tamanho": 1476574
+    },
+    {
+      "rotulo": "B3 · Contagem",
+      "detalhe": "Ocupação, giro e NFC-e na São Jogue",
+      "formato": "XLSX",
+      "arquivo": "downloads/B3_dados_agregados.xlsx",
+      "tamanho": 201522
+    },
+    {
+      "rotulo": "B4 · Bases públicas",
+      "detalhe": "IBGE, Novo CAGED, FipeZap, Simples Nacional e BCB",
+      "formato": "XLSX",
+      "arquivo": "downloads/B4_dados_agregados.xlsx",
+      "tamanho": 791910
+    },
+    {
+      "rotulo": "B5 · Aluguel e cotações",
+      "detalhe": "Anúncios de aluguel, mobiliário e reforma",
+      "formato": "XLSX",
+      "arquivo": "downloads/B5_dados_agregados.xlsx",
+      "tamanho": 299175
+    },
+    {
+      "rotulo": "Quadros do texto",
+      "detalhe": "Os quadros do trabalho em planilha",
+      "formato": "XLSX",
+      "arquivo": "downloads/quadros_do_texto.xlsx",
+      "tamanho": 56996
+    },
+    {
+      "rotulo": "Modelo financeiro",
+      "detalhe": "Premissas, DRE, fluxo de caixa e cenários",
+      "formato": "XLSX",
+      "arquivo": "downloads/P9_financeiro.xlsx",
+      "tamanho": 55293
+    }
+  ]
+}
