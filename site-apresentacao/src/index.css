@@ -28,7 +28,7 @@
   --texto-sub: #4b5563;
   --borda: #e5e7eb;
   --borda-forte: #d1d5db;
-  --borda-card: transparent; /* cartão branco sobre fundo cinza não leva borda */
+  --borda-card: var(--borda-forte); /* todo cartão leva borda cinza (borda-2 do Figma) */
 
   /* Primária */
   --primaria: var(--purple-700);

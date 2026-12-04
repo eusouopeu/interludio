@@ -6,14 +6,12 @@ rotulo: Justificativa
 blocos:
 - tipo: cartoes
   colunas: 3
+  estilo: contorno
   itens:
   - rotulo: Acadêmica
-    titulo: Lacuna e rigor
-    texto: Preenche uma lacuna sobre luderias e sustenta cada premissa em dados classificados por tipo de evidência.
+    texto: Preenche uma lacuna na literatura acadêmica acerca de luderias
   - rotulo: Gerencial
-    titulo: Investimento
-    texto: Orienta ponto, acervo, preço e horários, com um processo replicável de construção de premissas.
+    texto: A estrutura do trabalho e os scripts de coleta tornam o plano replicável por empreendedores de outras áreas
   - rotulo: Social
-    titulo: Lazer presencial
-    texto: Alternativa ao entretenimento mediado por telas e à socialização mediada pelo álcool.
+    texto: As informações produzidas podem orientar futuros empreendimentos em um mercado de entretenimento ativo e não mediado pelo álcool
 fonte: seção 1.2

@@ -381,7 +381,8 @@ function Cartoes({ b }) {
             <div className="min-w-0 flex-1">
               {/* No celular o selo vira um código pequeno ao lado do título, e o texto ocupa a largura toda. */}
               <div className="flex items-center gap-2">
-                <span className="inline-flex shrink-0 items-center justify-center rounded-card border border-primaria bg-primaria-suave p-3 text-apoio leading-none font-bold text-primaria md:hidden">{c.selo}</span>
+                {/* Selo que cobre vários blocos (B1 a B5) vem cheio, em roxo; os demais, em roxo claro com borda. */}
+                <span className={`inline-flex shrink-0 items-center justify-center rounded-card border border-primaria p-3 text-apoio leading-none font-bold whitespace-nowrap md:hidden ${/ a /.test(c.selo) ? "bg-primaria text-sobre-primaria" : "bg-primaria-suave text-primaria"}`}>{c.selo}</span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-1 md:gap-3">
                     <h3 className="font-display text-corpo leading-snug font-bold text-texto">{c.titulo}</h3>
@@ -417,8 +418,10 @@ function Cartoes({ b }) {
             </div>
           )}
           {usa.rotulo && !lado && (
-            <span className={`self-center ${c.rotulo ? "inline-flex items-center" : ""} ${b.centralizar ? "justify-center" : ""}`}>
-              {c.rotulo && <span className="rounded-full bg-selo px-2 py-1 text-apoio font-bold tracking-wide text-sobre-destaque">{c.rotulo}</span>}
+            <span className={`self-center ${c.rotulo ? "inline-flex items-center" : ""} ${b.centralizar || b.estilo === "contorno" ? "justify-center" : ""}`}>
+              {c.rotulo && (b.estilo === "contorno"
+                ? <span className="mx-auto rounded-full border border-primaria bg-primaria-suave px-3 py-1 text-apoio font-semibold text-primaria">{c.rotulo}</span>
+                : <span className="rounded-full bg-selo px-2 py-1 text-apoio font-bold tracking-wide text-sobre-destaque">{c.rotulo}</span>)}
               {c.rotulo && <DicaTermo rotulo={c.rotulo.replace(/^[×=+]\s*/, "")} explicacao={c.explicacao} />}
             </span>
           )}

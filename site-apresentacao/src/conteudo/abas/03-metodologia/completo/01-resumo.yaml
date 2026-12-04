@@ -56,7 +56,7 @@ blocos:
     texto: Observação sistemática, não participante; porta × mesas × NFC-e.
   - rotulo: B1 a B5 · Modelo
     titulo: Fluxo de caixa descontado
-    texto: Cenários, tornado, ponto de ruptura e Monte Carlo com 10.000 sorteios.
+    texto: Cenários, tornado, ponto de ruptura e Monte Carlo com 10 mil sorteios.
 - tipo: titulo
   titulo: 'Apêndice D: matriz de evidências'
   descricao: Objetivo, dimensão, variáveis e instrumento.

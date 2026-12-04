@@ -18,16 +18,16 @@ blocos:
   - selo: B1
     titulo: Concorrentes
     subtitulo: Google Maps, Instagram
-    texto: Nome, endereço, horário de funcionamento, cardápio, preços, acervo, nº de seguidores, nº de posts, etc.
+    texto: Nome, endereço, horário de funcionamento, cardápio, política de preços, acervo de jogos, nº de seguidores, nº de posts, etc.
     etiqueta: Censo
   - selo: B2
-    titulo: Avaliações espontâneas
+    titulo: Avaliações de clientes
     subtitulo: Google Maps
-    texto: Texto, nota e data das avaliações publicadas nos últimos 3 meses.
+    texto: Texto, nota geral, gasto por pessoa (quando presente), data relativa da avaliação
     etiqueta: Censo
   - selo: B3
     titulo: Contagem direta
-    subtitulo: São Jogue (duas unidades), NFC-e
+    subtitulo: São Jogue (duas unidades)
     texto: Fluxo na porta, ocupação das mesas, permanência e tamanho dos grupos.
     etiqueta: 4 visitas
   - selo: B4
