@@ -63,21 +63,21 @@ blocos:
 - tipo: cartoes
   colunas: 3
   itens:
-  - rotulo: (i)
+  - rotulo: OE1
     titulo: Mercado
     texto: 'Casas, taxa e cesta: B1 cardápios; B4 população.'
-  - rotulo: (ii)
+  - rotulo: OE2
     titulo: Satisfação
     texto: 'Temas e PRC: B2 texto e nota.'
-  - rotulo: (iii)
+  - rotulo: OE3
     titulo: Demanda
     texto: 'Circulação, grupo e permanência: B3 contagem; B1 pico.'
-  - rotulo: (iv)
+  - rotulo: OE4
     titulo: Operação e jurídico
     texto: 'Capacidade, equipe e tributo: B3 carga; B4 CAGED e Simples.'
-  - rotulo: (v)
+  - rotulo: OE5
     titulo: Financeiro
     texto: 'Investimento, custos e TMA: B5 orçamentos; B4 FipeZap e BCB.'
-  - rotulo: (vi) e (vii)
+  - rotulo: OE6 e OE7
     titulo: Risco
     texto: 'Ruptura e gatilhos: modelo com 45 premissas.'

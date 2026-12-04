@@ -1,5 +1,5 @@
 // Junta o conteúdo do site. As abas do plano vêm de conteudo/abas/: uma pasta por aba, com _aba.yaml e duas
-// subpastas, simples/ (o roteiro dos slides) e completo/ (o conteúdo detalhado), cada uma com um .yaml por seção,
+// a subpasta completo/, com um .yaml por seção (o modo simples, de slides, saiu do site),
 // na ordem do número no nome. As abas de dados de apoio e a moldura do site vêm de conteudo/site.json.
 import yaml from "js-yaml";
 import site from "./conteudo/site.json";

@@ -10,38 +10,13 @@ export function Reveal({ children, className = "" }) {
   return <div className={className}>{children}</div>;
 }
 
-/* Modo de leitura: "simples" (o roteiro dos slides, padrão) ou "completo" (o conteúdo detalhado). */
-export const ModoContexto = createContext({ modo: "simples", alternar: () => {} });
+/* Modo de leitura: só o completo (o modo simples, de slides, saiu do site). */
+export const ModoContexto = createContext({ modo: "completo", alternar: () => {} });
 export const useModo = () => useContext(ModoContexto);
-
-/* Ícones Heroicons (outline, 24): apresentação (modo simples) e documento (modo completo). */
-const ICONE_MODO = {
-  simples: "M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6",
-  completo: "M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z",
-};
 
 /* Botão-ícone sem fundo nem borda, isolado pelo espaço, com 44 px de área de toque. */
 export const CLASSE_BOTAO_ICONE =
   "inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-texto-sub transition-colors hover:bg-primaria-suave hover:text-primaria";
-
-/* Botão do modo de leitura, no rodapé da barra lateral, ao lado do botão de tema. */
-export function BotaoModo({ className = "" }) {
-  const { modo, alternar } = useModo();
-  const dica = modo === "simples" ? "Modo simples (slides). Clique para o modo completo" : "Modo completo. Clique para o modo simples (slides)";
-  return (
-    <button
-      onClick={alternar}
-      title={dica}
-      aria-label={dica}
-      aria-pressed={modo === "completo"}
-      className={`no-print ${CLASSE_BOTAO_ICONE} ${className}`}
-    >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
-        <path d={ICONE_MODO[modo]} />
-      </svg>
-    </button>
-  );
-}
 
 const ROMANO = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10 };
 export const OBJETIVO = /^Objetivos? \(([ivx]+)\)(?: e \(([ivx]+)\))?:?\s*/i;

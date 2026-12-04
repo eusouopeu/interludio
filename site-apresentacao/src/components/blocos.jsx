@@ -228,6 +228,48 @@ function MatrizCelular({ t }) {
   );
 }
 
+/* Matriz cruzada (SWOT) no desktop: grade 3 × 3 de cartões no lugar da tabela. Na linha de cima, os pontos
+   externos (Oportunidades, Ameaças); na coluna da esquerda, os internos (Forças, Fraquezas); no cruzamento, as
+   ações de cada par (FO, FA, DO, DA). Os cartões de pontos vêm em roxo claro; os de ações, em branco. */
+function MatrizDesktop({ t }) {
+  const ls = t.linhas;
+  const topo = ls.find((l) => !(l[0] ?? "").trim());
+  const internos = [];
+  for (let i = 0; i < ls.length; i++) {
+    const l = ls[i];
+    if ((l[0] ?? "").trim() && l.slice(1).every((c) => (c ?? "").length <= 20) && ls[i + 1]) {
+      const prox = ls[++i];
+      internos.push({ titulo: l[0], pontos: prox[0], acoes: l.slice(1).map((r, k) => ({ rotulo: r, texto: prox[k + 1] })) });
+    }
+  }
+  const externos = t.colunas.slice(1);
+  const ponto = "rounded-card border border-primaria-linha bg-primaria-suave p-4";
+  const titulo = "font-display text-apoio font-bold tracking-rotulo text-primaria-forte uppercase";
+  return (
+    <div className="grid gap-2 text-apoio" style={{ gridTemplateColumns: `minmax(14rem, 1fr) repeat(${externos.length}, minmax(0, 1.4fr))` }}>
+      <div className="flex items-end p-4 text-apoio font-semibold text-texto-sub">{t.colunas[0].replace(/\s*\\\s*/, " × ")}</div>
+      {externos.map((e, k) => (
+        <div key={e} className={ponto}>
+          <div className={titulo}>{e}</div>
+          <div className="mt-2 text-texto-2"><TextoCelula texto={topo?.[k + 1]} lista /></div>
+        </div>
+      ))}
+      {internos.map((r) => [
+        <div key={r.titulo} className={ponto}>
+          <div className={titulo}>{r.titulo}</div>
+          <div className="mt-2 text-texto-2"><TextoCelula texto={r.pontos} lista /></div>
+        </div>,
+        ...r.acoes.map((a) => (
+          <div key={r.titulo + a.rotulo} className="rounded-card border border-borda-card bg-superficie p-4">
+            <div className="font-semibold tracking-rotulo text-texto-sub uppercase">{a.rotulo}</div>
+            <p className="mt-2 leading-relaxed text-texto-2">{a.texto}</p>
+          </div>
+        )),
+      ])}
+    </div>
+  );
+}
+
 const vazio = (c) => !c || /^(-|–|n\.a\.)$/.test(c.trim());
 /* "5.742,28" → 5742.28; "(23.276,35)" e "−611,96" → negativos; texto → null. */
 function valorDe(c) {
@@ -253,7 +295,7 @@ const unidade = (t) => (t ?? "").match(/\(([^)]*)\)\s*$/)?.[1];
    série (anos, com minigráfico). A frase de conclusão vem de conclusoes-tabelas.json ou do bloco. */
 // semGrupos: tira as linhas de grupo (os órgãos do Quadro 17); colunasIguais: mesma largura para todas as colunas;
 // ultimaColuna: rótulo da coluna que vai para o fim, só na tabela do desktop.
-function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conclusao, semGrupos = false, colunasIguais = false, ultimaColuna }) {
+function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conclusao, semGrupos = false, colunasIguais = false, larguras, ultimaColuna }) {
   const t = tabelas[id];
   if (!t) return <Indisponivel oque="Esta tabela" />;
   const n = t.colunas.length;
@@ -294,7 +336,7 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
     }
     // Faixas "X a Y" e as colunas "Depende de" e "Seção" ficam centradas.
     const faixa = c.cel.length > 0 && c.cel.filter((x) => /^\S+ a \S+$/.test(x)).length / c.cel.length >= 0.6;
-    const centro = j > 0 && (faixa || /^(depende|seção)/i.test(c.rotulo.trim()));
+    const centro = (j > 0 && (faixa || /^(depende|seção)/i.test(c.rotulo.trim()))) || /^posição$/i.test(c.rotulo.trim());
     return { rotulo: semUni(c.rotulo), tipo, longa: c.longa, alinhar: centro ? "centro" : undefined, percentual: tipo === "barra" && uni(c.rotulo) === "%" };
   });
 
@@ -321,6 +363,7 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
     })),
   }));
   const linhas = compor(montadas, colunas);
+  const matriz = /\\/.test(t.colunas[0] ?? "");
   const ordenavel = !grupos && !linhas.some((l) => l.tipo === "total") && linhas.length >= 4 && colunas.some((c) => ["barra", "calor", "selo", "numero"].includes(c.tipo)) && !colunas.some((c) => c.tipo === "marca" || c.tipo === "serie");
 
   return (
@@ -331,12 +374,19 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
             <span className="text-primaria">{id}</span> · {semUni(tituloBase)}
           </figcaption>
         )}
+        {matriz ? (
+          <>
+            <div className="hidden sm:block"><MatrizDesktop t={t} /></div>
+            <div className="sm:hidden"><MatrizCelular t={t} /></div>
+          </>
+        ) : (
         <TabelaVisual
           colunas={colunas} linhas={linhas} ordenavel={ordenavel} conclusao={conclusao ?? CONCLUSOES[id]}
           celular={/\\/.test(t.colunas[0] ?? "") ? <MatrizCelular t={t} /> : id === "Quadro 19" ? <PremissasCelular t={t} /> : undefined}
           ordemCelular={ORDEM_CELULAR[id]} semGruposNoCelular={SEM_GRUPOS_CELULAR.has(id)} nota={NOTA_VISIVEL[id]}
-          colunasIguais={colunasIguais} ordemDesktop={ultimaColuna ? ordemComUltima(colunas, ultimaColuna) : undefined}
+          colunasIguais={colunasIguais} larguras={larguras} ordemDesktop={ultimaColuna ? ordemComUltima(colunas, ultimaColuna) : undefined}
         />
+        )}
         <Notas nota={t.nota} fonte={t.fonte} />
       </figure>
     </Reveal>
@@ -502,7 +552,7 @@ function Cartoes({ b }) {
   const usa = { rotulo: b.itens.some((c) => c.rotulo), titulo: b.itens.some((c) => c.titulo), texto: b.itens.some((c) => c.texto) };
   const extras = b.itens.some((c) => c.nota || c.lista || c.destaque);
   // Selo curto (B1, (iii), 2.1) fica ao lado do título, na mesma linha.
-  const lado = usa.rotulo && usa.titulo && !b.centralizar && b.itens.every((c) => !c.rotulo || c.rotulo.length <= 8);
+  const lado = usa.rotulo && usa.titulo && !b.centralizar && b.itens.every((c) => !c.rotulo || c.rotulo.length <= 10);
   const linhas = usa.rotulo + usa.titulo + usa.texto + extras - lado;
   const span = { 1: "row-span-1", 2: "row-span-2", 3: "row-span-3", 4: "row-span-4" }[linhas];
   return (
@@ -802,7 +852,7 @@ export function Bloco({ b }) {
       return (
         <section>
           <Titulo titulo={b.secao} descricao={b.descricao} />
-          <TabelaTMin id={b.id} titulo={b.titulo} destacar={b.destacar} ate={b.ate} conclusao={b.conclusao} mostrarTitulo={b.mostrarTitulo !== false && !b.secao} semGrupos={b.semGrupos} colunasIguais={b.colunasIguais} ultimaColuna={b.ultimaColuna} />
+          <TabelaTMin id={b.id} titulo={b.titulo} destacar={b.destacar} ate={b.ate} conclusao={b.conclusao} mostrarTitulo={b.mostrarTitulo !== false && !b.secao} semGrupos={b.semGrupos} colunasIguais={b.colunasIguais} larguras={b.larguras} ultimaColuna={b.ultimaColuna} />
           {b.nota && <Nota>{b.nota}</Nota>}
         </section>
       );

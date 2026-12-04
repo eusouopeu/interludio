@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { ABAS as SECOES, META, BARRA, RODAPE, secoesDe } from "./conteudo";
-import { ModoContexto, BotaoModo, partesCabecalho, CLASSE_BOTAO_ICONE } from "./components/ui";
+import { ModoContexto, partesCabecalho, CLASSE_BOTAO_ICONE } from "./components/ui";
 import { semNumero } from "./components/blocos";
 import { Busca, rolarAteTermo, ehMac } from "./components/Busca";
 import { Icone as Heroicone, ICONE_ABA } from "./icones";
@@ -76,19 +76,10 @@ function BotaoTema({ escuro, alternar, className = "" }) {
   );
 }
 
-/* Modo de leitura: simples (slides) por padrão; a escolha fica só neste navegador. */
-function useModoLeitura() {
-  const [modo, setModo] = useState(() => {
-    try { return localStorage.getItem("modo") === "completo" ? "completo" : "simples"; } catch { return "simples"; }
-  });
-  useEffect(() => {
-    try { localStorage.setItem("modo", modo); } catch { /* sem armazenamento */ }
-  }, [modo]);
-  return [modo, setModo];
-}
+/* O site tem um modo só, o completo (o modo simples, de slides, saiu). */
+const modo = "completo";
 
 export default function App() {
-  const [modo, setModo] = useModoLeitura();
   const [pos, setPos] = useState(() => lerHash(modo));
   const { id: ativa, sec } = pos;
   const [escuro, alternarTema] = useTema();
@@ -108,21 +99,15 @@ export default function App() {
     setPos({ id, sec: n });
     window.location.hash = n > 0 ? `${id}/${n + 1}` : id;
     window.scrollTo({ top: 0, behavior: "instant" });
-  }, [modo]);
+  }, []);
   const irSecao = useCallback((s) => ir(ativa, s), [ativa, ir]);
 
   useEffect(() => {
     const aoMudarHash = () => setPos(lerHash(modo));
     window.addEventListener("hashchange", aoMudarHash);
     return () => window.removeEventListener("hashchange", aoMudarHash);
-  }, [modo]);
+  }, []);
 
-  // Ao trocar de modo, a aba fica e a seção volta para a primeira.
-  const alternarModo = useCallback(() => {
-    setModo((m) => (m === "simples" ? "completo" : "simples"));
-    setPos((p) => ({ id: p.id, sec: 0 }));
-    window.location.hash = ativa;
-  }, [ativa, setModo]);
 
   // Setas do teclado passam as seções; na primeira ou na última, passam para a aba vizinha.
   useEffect(() => {
@@ -156,12 +141,11 @@ export default function App() {
 
   // Resultado da busca: abre a aba e a seção (trocando o modo, se o trecho for do outro) e rola até o termo.
   const irBusca = useCallback(({ abaId, sec, modo: alvo, termo }) => {
-    if (alvo && alvo !== modo) setModo(alvo);
     setPos({ id: abaId, sec });
     window.location.hash = sec > 0 ? `${abaId}/${sec + 1}` : abaId;
     window.scrollTo({ top: 0, behavior: "instant" });
     if (termo) setTimeout(() => rolarAteTermo(termo), 150);
-  }, [modo, setModo]);
+  }, []);
   const atalho = ehMac() ? "⌘K" : "Ctrl K";
   // Anterior e próximo passam primeiro pelas seções da aba; na primeira ou na última, vão para a aba vizinha.
   const navAba = (alvo, ultima) => alvo && { titulo: alvo.titulo, sub: partesCabecalho(alvo).sub, icone: ICONE_ABA[alvo.rotulo], ir: () => ir(alvo.id, 0, ultima) };
@@ -198,14 +182,13 @@ export default function App() {
     <div className="flex items-center justify-between gap-2 border-t border-borda px-6 py-4">
       <p className="min-w-0 truncate text-apoio font-semibold">{META.autor}</p>
       <div className="flex shrink-0 gap-2">
-        <BotaoModo />
         <BotaoTema escuro={escuro} alternar={alternarTema} />
       </div>
     </div>
   );
 
   return (
-    <ModoContexto.Provider value={{ modo, alternar: alternarModo }}>
+    <ModoContexto.Provider value={{ modo, alternar: () => {} }}>
     <div className="flex min-h-screen bg-barra font-sans text-texto">
       <a href="#conteudo-principal" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-controle focus:bg-primaria focus:px-3 focus:py-2 focus:text-sobre-primaria">
         Pular para o conteúdo

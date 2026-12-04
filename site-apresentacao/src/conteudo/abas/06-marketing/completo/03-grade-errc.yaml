@@ -6,3 +6,4 @@ descricao: Eliminar, reduzir, elevar e criar, diante do padrão dos concorrentes
 blocos:
 - tipo: tabela
   id: Quadro 9
+  larguras: [2, 3]

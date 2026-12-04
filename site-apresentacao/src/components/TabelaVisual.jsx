@@ -70,7 +70,7 @@ export function CelulaBarra({ conteudo, fracao, segmentos }) {
           />
         );
       })}
-      <span className={`relative block px-2 py-1 text-center ${tomMeio >= 500 ? "text-sobre-destaque" : ""}`}>{conteudo}</span>
+      <span className={`relative block px-2 py-1 text-center font-semibold ${tomMeio >= 500 ? "text-sobre-destaque" : ""}`}>{conteudo}</span>
     </span>
   );
 }
@@ -90,8 +90,10 @@ function comparar(a, b, tipo) {
 
 // nota: frase curta logo abaixo da tabela. ordemCelular: ordem das colunas nos cartões do celular (índices); semGruposNoCelular: os cartões saem sem as
 // linhas de grupo. Coluna com `curta: true` fica na mesma linha do rótulo no cartão, mesmo com texto longo por perto.
-// colunasIguais: colunas da mesma largura no desktop; ordemDesktop: ordem das colunas (índices) só na tabela do desktop.
-export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, cartoesNoCelular = colunas.length >= 3, celular, ordemCelular, semGruposNoCelular = false, nota, colunasIguais = false, ordemDesktop }) {
+// colunasIguais: colunas da mesma largura no desktop; larguras: peso de cada coluna ([2, 3] = 2/5 e 3/5); ordemDesktop: ordem das colunas (índices) só na tabela do desktop.
+export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, cartoesNoCelular = colunas.length >= 3, celular, ordemCelular, semGruposNoCelular = false, nota, colunasIguais = false, larguras, ordemDesktop }) {
+  const pesos = larguras ?? (colunasIguais ? colunas.map(() => 1) : null);
+  const somaPesos = pesos?.reduce((a, b) => a + b, 0);
   const [ordem, setOrdem] = useState(null); // { j, dir: 1 | -1 }
   const claro = useContext(CabecalhoClaro);
   const ordemCols = ordemDesktop ?? colunas.map((_, j) => j);
@@ -117,8 +119,7 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
 
   const longa = linhas.length > 20;
   // Tabela com linhas de total: o nome do total em negrito e o dos itens que o compõem em medium.
-  const comTotais = linhas.some((l) => l.tipo === "total");
-  const alinhar = (tipo, j) => (j === 0 ? "text-left" : colunas[j]?.alinhar === "centro" ? "text-center" : tipo === "numero" || tipo === "calor" ? "text-right" : tipo === "texto" ? "text-left" : "text-center");
+  const alinhar = (tipo, j) => (colunas[j]?.alinhar === "centro" ? "text-center" : j === 0 ? "text-left" : tipo === "numero" || tipo === "calor" ? "text-right" : tipo === "texto" ? "text-left" : "text-center");
 
   const celula = (l, c, j) => {
     const cel = l.celulas[j] ?? {};
@@ -152,8 +153,8 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
 
   const tabela = (
     <div className={`overflow-x-auto rounded-card border border-borda-card bg-superficie ${longa ? "max-h-[70vh] overflow-y-auto" : ""}`}>
-      <table className={`w-full text-left text-apoio ${colunasIguais ? "table-fixed" : ""}`}>
-        {colunasIguais && <colgroup>{ordemCols.map((j) => <col key={j} style={{ width: `${100 / colunas.length}%` }} />)}</colgroup>}
+      <table className={`w-full text-left text-apoio ${pesos ? "table-fixed" : ""}`}>
+        {pesos && <colgroup>{ordemCols.map((j) => <col key={j} style={{ width: `${(100 * (pesos[j] ?? 1)) / somaPesos}%` }} />)}</colgroup>}
         <thead className={claro ? "text-sobre-cabecalho-claro" : "text-sobre-destaque"}>
           <tr>
             {ordemCols.map((j) => {
@@ -203,7 +204,7 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
                     className={`px-3 py-2 ${alinhar(c.tipo, j)} ${c.tipo === "marca" ? "px-1 align-middle" : ""} ${
                       c.tipo === "numero" || c.tipo === "calor" || c.tipo === "serie" ? "whitespace-nowrap tabular-nums" : ""
                     } ${c.tipo === "texto" && j > 0 ? (c.longa ? "min-w-60 leading-snug" : "min-w-32 leading-snug") : ""} ${
-                      j === 0 ? `sticky left-0 z-10 ${c.tipo === "texto" ? "min-w-32 max-w-64" : ""} ${comTotais && !total ? "font-medium" : "font-bold"} leading-snug ${l.marcada ? "text-primaria-forte" : "text-texto"} ${fundo}` : "text-texto-2"
+                      j === 0 ? `sticky left-0 z-10 ${c.tipo === "texto" ? "min-w-32 max-w-64" : ""} ${total ? "font-bold" : "font-semibold"} leading-snug ${l.marcada ? "text-primaria-forte" : "text-texto"} ${fundo}` : "text-texto-2"
                     }`}
                   >
                     {celula(l, c, j)}
