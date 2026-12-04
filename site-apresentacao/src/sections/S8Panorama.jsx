@@ -40,7 +40,7 @@ function FaixasCelular() {
           const ssa = salvador(p);
           return (
             <li key={p.nome}>
-              <span className={`block truncate text-apoio ${ssa ? "font-bold text-primaria" : "text-texto-2"}`}>{p.nome}</span>
+              <span className={`block truncate text-center text-apoio ${ssa ? "font-bold text-primaria" : "text-texto-2"}`}>{p.nome}</span>
               <div className="relative mx-12 mt-1 h-6">
                 <span aria-hidden="true" className="absolute inset-y-0 border-l border-dashed border-texto-sub" style={{ left: `${posicao(MEDIANA_CESTAS)}%` }} />
                 {/* A barra tem largura mínima para caber a mediana; os extremos ficam colados a ela, por fora. */}

@@ -7,7 +7,7 @@ import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, XAxis, YAxis, Tool
 import tabelas from "../conteudo/tabelas.json";
 import CONCLUSOES from "../conteudo/conclusoes-tabelas.json";
 import { TabelaVisual } from "./TabelaVisual";
-import { Cartao, Reveal, Nota, Sanfona } from "./ui";
+import { Cartao, Reveal, Nota, Sanfona, Selo, seloObjetivo, OBJETIVO } from "./ui";
 import { Kpi, Pilulas, Dica, gradeCartoes, ValorGrande } from "./graficos";
 import { eixo } from "../formato";
 import { Icone } from "../icones";
@@ -50,7 +50,7 @@ const ehNumero = (s) => /^[-−+]?\d[\d.]*(,\d+)?\s?(%|min|m²|R\$)?$/.test((s ?
    a numeração fica na linha de fonte. */
 export function semNumero(t) {
   if (!t) return t;
-  let s = t.replace(/^(Apêndice [A-Z]|Quadro \d+):\s*/, "").replace(/\d+(?:\.\d+)+(?: a \d+(?:\.\d+)+)?\s+/g, "").replace(/^\d+\s+/, "").replace(/\s+/g, " ").trim();
+  let s = t.replace(OBJETIVO, "").replace(/^(Apêndice [A-Z]|Quadro \d+):\s*/, "").replace(/\d+(?:\.\d+)+(?: a \d+(?:\.\d+)+)?\s+/g, "").replace(/^\d+\s+/, "").replace(/\s+/g, " ").trim();
   s = s.replace(/ e ([A-ZÁÉÍÓÚ])(?=[a-záéíóúãõç])/g, (m, c) => " e " + c.toLowerCase());
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
@@ -62,6 +62,7 @@ function Titulo({ titulo: bruto, descricao }) {
     <div id={slug(titulo)} data-indice={titulo} className="mb-4 scroll-mt-24">
       <h2 className="font-display text-titulo font-bold text-texto ">
         {titulo}
+        {seloObjetivo(bruto) && <Selo forte className="ml-2 align-middle">{seloObjetivo(bruto)}</Selo>}
         {descricao && <Explicacao texto={descricao} titulo="Sobre esta parte" rotuloAcessivel={`Sobre: ${titulo}`} className="ml-2 -my-1 align-middle" />}
       </h2>
     </div>
@@ -124,11 +125,13 @@ function Notas({ nota, fonte }) {
 }
 
 /* Conteúdo de célula do TMin: itens "– a · – b" (ou "→ a; · → b") viram lista; o resto fica como texto. */
-function TextoCelula({ texto }) {
+// lista: a coluna tem marcadores em alguma linha, então o texto de um item só também vira lista.
+const temMarcadores = (texto) => /(^|·\s*)[–→]\s/.test((texto ?? "").trim());
+function TextoCelula({ texto, lista = false }) {
   const s = (texto ?? "").trim();
-  if (!/(^|·\s*)[–→]\s/.test(s)) return s;
+  if (!temMarcadores(s) && !(lista && s && !vazio(s))) return s;
   const itens = s.split(/\s*·\s*/).map((x) => x.replace(/^[–→]\s*/, "").replace(/;$/, "")).filter(Boolean);
-  if (itens.length < 2) return itens[0] ?? s;
+  if (itens.length < 2 && !lista) return itens[0] ?? s;
   return (
     <ul className="space-y-1">
       {itens.map((x) => (
@@ -246,13 +249,14 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
     const f = u === "%" ? `${n}%` : `R$ ${n}`;
     return neg ? `(${f})` : f;
   };
+  const comMarcadores = t.colunas.map((_, j) => brutas.some((l) => temMarcadores(l[j])));
   const linhas = brutas.map((l, i) => ({
     tipo: tipoLinha(l),
     marcada: destacar.includes(i) || destacar.includes(l[0]) || destacar.includes(l[1]),
     celulas: l.map((c, j) => ({
       texto: reais(c, j, l),
       valor: colunas[j].tipo === "texto" ? null : valorDe(c),
-      conteudo: colunas[j].tipo === "texto" ? <TextoCelula texto={reais(c, j, l)} /> : reais(c, j, l),
+      conteudo: colunas[j].tipo === "texto" ? <TextoCelula texto={reais(c, j, l)} lista={j > 0 && comMarcadores[j]} /> : reais(c, j, l),
     })),
   }));
   const ordenavel = !grupos && !linhas.some((l) => l.tipo === "total") && linhas.length >= 4 && colunas.some((c) => ["barra", "calor", "selo", "numero"].includes(c.tipo)) && !colunas.some((c) => c.tipo === "marca" || c.tipo === "serie");
@@ -431,7 +435,7 @@ function Cartoes({ b }) {
               <ul className="mt-3 space-y-2">
                 {c.lista.map((t) => {
                   // Item que começa por "(i)", "(ii)"... usa o próprio numeral como marcador.
-                  const m = t.match(/^(\([ivxlc]+\))\s*(.*)$/);
+                  const m = t.match(/^(\([ivxlc]+\)|OE\d+)\s*(.*)$/);
                   return (
                     <li key={t} className="flex items-start gap-3 text-apoio leading-relaxed text-texto-2">
                       {m ? <span className="shrink-0 font-bold text-primaria">{m[1]}</span> : <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primaria" />}

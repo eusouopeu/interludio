@@ -42,11 +42,19 @@ export function BotaoModo({ className = "" }) {
   );
 }
 
+const ROMANO = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10 };
+export const OBJETIVO = /^Objetivos? \(([ivx]+)\)(?: e \(([ivx]+)\))?:?\s*/i;
+/* Objetivo específico no título ("Objetivo (iii): ..." ou "Objetivos (vi) e (vii)") vira o selo "OE3" ou "OE6 e OE7". */
+export function seloObjetivo(t) {
+  const m = (t ?? "").match(OBJETIVO);
+  return m ? [m[1], m[2]].filter(Boolean).map((r) => `OE${ROMANO[r.toLowerCase()]}`).join(" e ") : null;
+}
+
 /* Selo redondo do cabeçalho: o objetivo em roxo; bloco de dados e tempo de leitura em cinza. */
-export function Selo({ children, forte = false }) {
+export function Selo({ children, forte = false, className = "" }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-3 py-1 text-apoio whitespace-nowrap ${
+      className={`${className} inline-flex items-center rounded-full px-3 py-1 text-apoio whitespace-nowrap ${
         forte ? "bg-selo font-semibold text-sobre-destaque" : "bg-superficie font-medium text-texto-sub"
       }`}
     >
@@ -63,7 +71,7 @@ export function partesCabecalho(s) {
   const selos = [];
   let sub = cab;
   if (m) {
-    selos.push({ texto: m[1], forte: true });
+    selos.push({ texto: seloObjetivo(m[1]) ?? m[1], forte: true, oe: !!seloObjetivo(m[1]) });
     sub = m[2].charAt(0).toUpperCase() + m[2].slice(1);
   } else if (s.grupo !== "Plano" && s.capitulo) {
     selos.push({ texto: s.capitulo.replace(/^Dados dos blocos /, "Blocos ").replace(/^Auditoria dos blocos /, "Auditoria · "), forte: true });
@@ -79,14 +87,16 @@ export function TituloSecao({ id }) {
   const { selos, sub } = partesCabecalho(s);
   return (
     <header className="mb-12">
-      {selos.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2">
-          {selos.map((x) => <Selo key={x.texto} forte={x.forte}>{x.texto}</Selo>)}
+      {selos.some((x) => !x.oe) && (
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          {selos.filter((x) => !x.oe).map((x) => <Selo key={x.texto} forte={x.forte}>{x.texto}</Selo>)}
         </div>
       )}
-      <h1 className="mt-2 font-display text-titulo-pagina font-bold text-texto">
+      {/* O selo do objetivo específico (OE1) vem logo depois do título, na mesma linha. */}
+      <h1 className="font-display text-titulo-pagina font-bold text-texto">
         {s.rotulo !== "--" && <span className="text-primaria">{s.rotulo}&nbsp;&nbsp;</span>}
         {s.titulo}
+        {selos.filter((x) => x.oe).map((x) => <Selo key={x.texto} forte className="ml-3 align-middle">{x.texto}</Selo>)}
       </h1>
       {sub && <p className="mt-2 max-w-(--largura-leitura) text-corpo text-texto-sub">{sub}</p>}
     </header>

@@ -230,7 +230,7 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
                 const provavel = /^provável$/i.test(String(c.rotulo).trim());
                 return (
                   <div key={j} className={`flex items-center justify-between gap-4 ${provavel ? "-mx-3 rounded-full bg-selo-suave px-3 py-1" : ""}`}>
-                    <dt className="min-w-0 font-semibold text-texto-sub">{c.rotulo}</dt>
+                    <dt className={`min-w-0 text-texto-sub ${deTexto ? "font-bold tracking-rotulo uppercase" : "font-semibold"}`}>{c.rotulo}</dt>
                     <dd className={`shrink-0 font-bold text-texto ${calor ? "rounded-marca px-2" : ""}`} style={calor}>{curto ? cel.texto : celula(l, c, j)}</dd>
                   </div>
                 );

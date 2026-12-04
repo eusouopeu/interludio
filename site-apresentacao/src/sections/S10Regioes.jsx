@@ -7,14 +7,16 @@ import c from "../conteudo/s8-b1-resultados.json";
 import { achadosRegioes } from "../conteudo/b1-achados";
 import { SobreEstesDados, Explicacao } from "../components/Explicacao";
 import { TituloSecao, Reveal, Nota } from "../components/ui";
-import { Achados, CartaoGrafico, Dica, Tabela } from "../components/graficos";
-import { ParticipacaoRegioes, NotaPorRegiao } from "../components/graficosV3";
+import { Achados, CartaoGrafico, Dica, Legenda, Tabela } from "../components/graficos";
+import { ParticipacaoRegioes, NotaPorRegiao, GruposCelular } from "../components/graficosV3";
 import { COR, eixo, extenso, hora, milhar, num, pct, reais } from "../formato";
 
 const T = c.regioes;
 const R = D.regioes;
 const ehNe = (r) => r.grupo === "Nordeste";
 const curto = (g) => (g === "Centro-Oeste" ? "C.-Oeste" : g);
+// Séries do gráfico de operação: chave, nome e cor (as três com tons distintos).
+const OPERACAO = [["domingo", "abre domingo", COR.principal], ["segunda", "abre segunda", COR.clara], ["metro", "metrô ≤ 1 km", "var(--serie-1)"]];
 const med = (campo) => (r) => r[campo]?.mediana ?? null;
 
 /* Frase de conclusão da tabela, calculada dos dados (a região com mais casas e o Nordeste). */
@@ -90,6 +92,12 @@ export default function S10Regioes() {
         </CartaoGrafico>
 
         <CartaoGrafico titulo={T.operacao.titulo} descricao={T.operacao.descricao} className="md:col-span-2">
+          {/* No celular: a região centrada acima e as três barras, cada uma com a porcentagem logo depois. */}
+          <div className="sm:hidden">
+            <GruposCelular grupos={operacao.map((r) => ({ nome: r.grupo, destaque: r.grupo === "Nordeste", barras: OPERACAO.map(([k, , cor]) => ({ fracao: r[k] ?? 0, cor, texto: pct(r[k] ?? 0) })) }))} />
+            <Legenda itens={OPERACAO.map(([, nome, cor]) => [cor, nome])} />
+          </div>
+          <div className="hidden sm:block">
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={operacao} margin={{ top: 20, right: 8, left: -18, bottom: 0 }}>
               <CartesianGrid vertical={false} stroke={COR.grade} />
@@ -99,9 +107,10 @@ export default function S10Regioes() {
               <Legend wrapperStyle={{ fontSize: eixo.fontSize }} />
               <Bar dataKey="domingo" name="abre domingo" fill={COR.principal} radius={[3, 3, 0, 0]} />
               <Bar dataKey="segunda" name="abre segunda" fill={COR.clara} radius={[3, 3, 0, 0]} />
-              <Bar dataKey="metro" name="metrô ≤ 1 km" fill={COR.principal} radius={[3, 3, 0, 0]} />
+              <Bar dataKey="metro" name="metrô ≤ 1 km" fill="var(--serie-1)" radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
+          </div>
         </CartaoGrafico>
       </div>
 

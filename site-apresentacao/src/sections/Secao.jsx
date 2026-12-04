@@ -1,4 +1,4 @@
-import { TituloSecao } from "../components/ui";
+import { TituloSecao, Selo, seloObjetivo } from "../components/ui";
 import { Bloco, semNumero } from "../components/blocos";
 import { Explicacao } from "../components/Explicacao";
 
@@ -39,6 +39,7 @@ export default function Secao({ aba, secoes, atual, irPara }) {
             {!repete ? (
               <h2 id="secao-atual" data-indice={titulo} className="scroll-mt-24 font-display text-titulo font-bold text-texto ">
                 {titulo}
+                {seloObjetivo(s.titulo) && <Selo forte className="ml-2 align-middle">{seloObjetivo(s.titulo)}</Selo>}
                 {descricao && <Explicacao texto={descricao} titulo="Sobre esta seção" rotuloAcessivel={`Sobre: ${titulo}`} className="ml-2 -my-1 align-middle" />}
               </h2>
             ) : (

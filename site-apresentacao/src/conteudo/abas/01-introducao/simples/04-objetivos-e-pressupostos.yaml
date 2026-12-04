@@ -11,17 +11,17 @@ blocos:
 - tipo: cartoes
   colunas: 2
   itens:
-  - rotulo: Objetivos específicos (i) a (v)
+  - rotulo: Objetivos específicos OE1 a OE5
     lista:
-    - (i) Analisar o mercado e os estabelecimentos concorrentes.
-    - (ii) Definir a proposta de valor e composto de marketing.
-    - (iii) Estimar a demanda, a taxa de ocupação e o giro de mesa.
-    - (iv) Dimensionar a operação e os requisitos jurídicos.
-    - (v) Projetar investimentos, custos, receitas e os indicadores.
-  - rotulo: Objetivos específicos (vi) e (vii)
+    - OE1 Analisar o mercado e os estabelecimentos concorrentes.
+    - OE2 Definir a proposta de valor e composto de marketing.
+    - OE3 Estimar a demanda, a taxa de ocupação e o giro de mesa.
+    - OE4 Dimensionar a operação e os requisitos jurídicos.
+    - OE5 Projetar investimentos, custos, receitas e os indicadores.
+  - rotulo: Objetivos específicos OE6 e OE7
     lista:
-    - (vi) Identificar premissas críticas e seus pontos de ruptura.
-    - (vii) Propor um plano de expansão e um de contingência, acionados por indicadores.
+    - OE6 Identificar premissas críticas e seus pontos de ruptura.
+    - OE7 Propor um plano de expansão e um de contingência, acionados por indicadores.
 - tipo: cartoes
   titulo: Pressupostos
   descricao: 'Sem hipóteses estatísticas: três pressupostos declarados.'

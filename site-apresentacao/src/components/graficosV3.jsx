@@ -146,6 +146,7 @@ function Colunas({ dados, altura = 180, cor, rotulo, valor, abaixo, sobValor, di
 
 export function DiasFuncionamento() {
   const d = useDica();
+  const d2 = useDica(); // dica da versão do celular
   const linhas = (x) => [x.dia, `${x.casas} de 63 casas abertas (${fmt((x.casas / 63) * 100, 1)}%)`];
   const plano = new Set(["Ter", "Qua", "Qui", "Sex", "Sáb"]);
   return (
@@ -155,13 +156,20 @@ export function DiasFuncionamento() {
       legenda={[[C.caneta, "Dias do plano (terça a sábado)"], [C.h1, "Fora do plano"]]}
       fonte="Fonte: Bloco B1 (horários do Google Maps); B1_dias_abertos.csv."
     >
-      <Colunas linhas={linhas} dados={G.dias} dica={d} rotulo={(x) => x.dia} valor={(x) => x.casas} cor={(x) => (plano.has(x.dia) ? C.caneta : C.h1)} sobValor={(x) => `${fmt((x.casas / 63) * 100, 1)}%`} />
+      <div className="hidden sm:block">
+        <Colunas linhas={linhas} dados={G.dias} dica={d} rotulo={(x) => x.dia} valor={(x) => x.casas} cor={(x) => (plano.has(x.dia) ? C.caneta : C.h1)} sobValor={(x) => `${fmt((x.casas / 63) * 100, 1)}%`} />
+      </div>
+      {/* No celular, barras deitadas: o dia à esquerda e as casas com a porcentagem à direita. */}
+      <div className="sm:hidden">
+        <Linhas dica={d2} max={63} itens={G.dias.map((x) => ({ rotulo: x.dia, valor: x.casas, cor: plano.has(x.dia) ? C.caneta : C.h1, dica: linhas(x) }))} direita={(x) => `${x.valor} · ${fmt((x.valor / 63) * 100, 1)}%`} />
+      </div>
     </CartaoGrafico>
   );
 }
 
 export function Seguidores() {
   const d = useDica();
+  const d2 = useDica(); // dica da versão do celular
   const linhas = (x) => [`${x.faixa} mil seguidores`, `${x.casas} casas`];
   const max = Math.max(...G.seguidores.map((x) => x.casas));
   return (
@@ -170,8 +178,42 @@ export function Seguidores() {
       titulo="Casas por faixa de seguidores no Instagram (mil seguidores)"
       fonte="Fonte: B1 (Instagram), 61 perfis com seguidores coletados; B1_seguidores_histograma.csv."
     >
-      <Colunas linhas={linhas} dados={G.seguidores} dica={d} altura={140} rotulo={(x) => x.faixa} valor={(x) => x.casas} cor={(x) => (x.casas === max ? C.caneta : C.h2)} />
+      <div className="hidden sm:block">
+        <Colunas linhas={linhas} dados={G.seguidores} dica={d} altura={140} rotulo={(x) => x.faixa} valor={(x) => x.casas} cor={(x) => (x.casas === max ? C.caneta : C.h2)} />
+      </div>
+      <div className="sm:hidden">
+        <Linhas dica={d2} max={max} itens={G.seguidores.map((x) => ({ rotulo: x.faixa, valor: x.casas, cor: x.casas === max ? C.caneta : C.h2, dica: linhas(x) }))} direita={(x) => `${x.valor} casas`} />
+      </div>
     </CartaoGrafico>
+  );
+}
+
+/* No celular: grupos de barras com o nome centrado acima e, em cada barra, o valor logo depois dela.
+   grupos: [{ nome, destaque, barras: [{ fracao, cor, texto }] }] ou, com pilha, uma barra só empilhada. */
+export function GruposCelular({ grupos }) {
+  return (
+    <ul className="space-y-3 sm:hidden">
+      {grupos.map((g) => (
+        <li key={g.nome}>
+          <p className={`mb-1 text-center text-apoio ${g.destaque ? "font-bold text-primaria" : "font-semibold text-texto-2"}`}>{g.nome}</p>
+          {g.pilha ? (
+            <div className="flex items-center gap-2">
+              <span className="flex h-3 overflow-hidden rounded-marca" style={{ width: `${Math.max(1, g.pilha.reduce((t, x) => t + x.fracao, 0) * 80)}%` }}>
+                {g.pilha.map((x, i) => <span key={i} style={{ flexGrow: x.fracao, background: x.cor }} />)}
+              </span>
+              <span className="text-apoio text-texto-sub tabular-nums">{g.texto}</span>
+            </div>
+          ) : (
+            g.barras.map((x, i) => (
+              <div key={i} className="mb-1 flex items-center gap-2">
+                <span className="h-3 rounded-marca" style={{ width: `${Math.max(1, x.fracao * 80)}%`, background: x.cor }} />
+                <span className="text-apoio text-texto-sub tabular-nums">{x.texto}</span>
+              </div>
+            ))
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -183,7 +225,7 @@ function Linhas({ itens, dica, max, largura = "9rem", direita }) {
       <div className="space-y-2">
         {itens.map((x) => (
           <div key={x.rotulo} className={`flex items-center gap-3 rounded-controle ${x.destaque ? "bg-primaria-suave" : ""}`}>
-            <span className={`w-24 shrink-0 truncate px-1 text-apoio sm:w-(--l) ${x.destaque ? "font-semibold text-primaria-forte" : "text-texto-2"}`} style={{ "--l": largura }}>{x.rotulo}</span>
+            <span className={`w-28 shrink-0 truncate px-1 text-apoio sm:w-(--l) ${x.destaque ? "font-semibold text-primaria-forte" : "text-texto-2"}`} style={{ "--l": largura }}>{x.rotulo}</span>
             <span className="relative h-4 flex-1">
               <span {...dica.mostrar(x.dica)} className="absolute inset-y-0 left-0 rounded-marca" style={{ width: `${Math.max(0.5, (x.valor / max) * 100)}%`, background: x.cor }} aria-label={x.dica.join(": ")} />
             </span>
@@ -238,6 +280,7 @@ export function Densidade() {
 
 export function ParticipacaoRegioes() {
   const d = useDica();
+  const d2 = useDica(); // dica da versão do celular
   const total = G.regioes.reduce((s, r) => s + r.casas, 0);
   return (
     <CartaoGrafico
@@ -246,7 +289,11 @@ export function ParticipacaoRegioes() {
       legenda={G.regioes.map((r) => [COR_REGIAO[r.regiao], r.regiao])}
       fonte="Fonte: Bloco B1 (região da capital da metrópole, IBGE); B1_casas_metro.csv."
     >
-      <Area dica={d}>
+      {/* No celular, uma barra por região com casas e porcentagem à direita. */}
+      <div className="sm:hidden">
+        <Linhas dica={d2} max={Math.max(...G.regioes.map((r) => r.casas))} itens={G.regioes.map((r) => ({ rotulo: r.regiao, valor: r.casas, cor: COR_REGIAO[r.regiao], destaque: r.regiao === "Nordeste", dica: [r.regiao, `${r.casas} ${r.casas === 1 ? "casa" : "casas"} · ${fmt((r.casas / total) * 100, 1)}%`] }))} direita={(x) => `${x.valor} (${fmt((x.valor / total) * 100, 1)}%)`} />
+      </div>
+      <Area dica={d} className="hidden sm:block">
         <RotulosAcima partes={G.regioes.map((r) => ({ chave: r.regiao, p: (r.casas / total) * 100, texto: `${r.casas} (${fmt((r.casas / total) * 100, 1)}%)` }))} />
         <div className="flex h-12 overflow-hidden rounded-controle">
           {G.regioes.map((r) => {
@@ -386,7 +433,7 @@ export function TemasCriticas() {
         <div className="space-y-3">
           {temas.map((t) => (
             <div key={t.tema} {...d.mostrar([cap(t.tema), `${t.criticas} críticas · ${t.elogios} elogios`])}>
-              <p className="mb-1 text-apoio font-semibold text-texto-2">{cap(t.tema)}</p>
+              <p className="mb-1 text-center text-apoio font-semibold text-texto-2 sm:text-left">{cap(t.tema)}</p>
               {[["criticas", C.h2], ["elogios", C.caneta]].map(([k, cor]) => (
                 <div key={k} className="mb-1 flex items-center gap-2">
                   <span className="h-3 rounded-marca" style={{ width: `${(t[k] / max) * 80}%`, background: cor }} />

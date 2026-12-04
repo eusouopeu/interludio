@@ -5,8 +5,8 @@ import D from "../conteudo/b2-temas.json";
 import c from "../conteudo/s11-b2-conteudo.json";
 import { SobreEstesDados, Explicacao } from "../components/Explicacao";
 import { TituloSecao, Reveal, Nota, Sanfona } from "../components/ui";
-import { CartaoGrafico, Dica, Kpi, Tabela } from "../components/graficos";
-import { ElogiosCriticas, TemasCriticas } from "../components/graficosV3";
+import { CartaoGrafico, Dica, Kpi, Legenda, Tabela } from "../components/graficos";
+import { ElogiosCriticas, TemasCriticas, GruposCelular } from "../components/graficosV3";
 import { COR, eixo, num, pct } from "../formato";
 
 const p1 = (v) => `${num(v, 1)}%`;
@@ -25,6 +25,8 @@ export default function S11Conteudo() {
     .filter((t) => t.critica >= 5 && t.notaCritica != null)
     .map((t) => ({ nome: t.tema, elogio: t.notaElogio, critica: t.notaCritica, n: t.critica }))
     .sort((a, b) => a.critica - b.critica);
+  const maxTema = Math.max(...temas.map((t) => t.total));
+  const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
   const contexto = D.contexto.map((x) => ({ nome: x.contexto, pct: x.pct, n: x.comentarios }));
   const kTemas = K(2, "temas");
   const kCtx = K(1, "contexto");
@@ -78,6 +80,12 @@ export default function S11Conteudo() {
       <span data-detalhe hidden />
       <div className="grid gap-4 md:grid-cols-2">
         <CartaoGrafico titulo={c.temas.titulo} descricao={c.temas.descricao} className="md:col-span-2">
+          {/* No celular: o tema centrado acima e a barra empilhada com o total logo depois. */}
+          <div className="sm:hidden">
+            <GruposCelular grupos={temas.map((t) => ({ nome: cap(t.nome), texto: `${num(t.total, 0)}%`, pilha: [{ fracao: t.pos / maxTema, cor: COR.principal }, { fracao: t.neg / maxTema, cor: COR.clara }, { fracao: (t.outra ?? 0) / maxTema, cor: COR.neutra }] }))} />
+            <Legenda itens={[[COR.principal, "elogio"], [COR.clara, "crítica"], [COR.neutra, "outra polaridade"]]} />
+          </div>
+          <div className="hidden sm:block">
           <ResponsiveContainer width="100%" height={temas.length * 26 + 50}>
             <BarChart data={temas} layout="vertical" margin={{ top: 0, right: 40, left: 0, bottom: 0 }}>
               <CartesianGrid horizontal={false} stroke={COR.grade} />
@@ -92,9 +100,16 @@ export default function S11Conteudo() {
               </Bar>
             </BarChart>
           </ResponsiveContainer>
+          </div>
         </CartaoGrafico>
 
         <CartaoGrafico titulo={c.notas.titulo} descricao={c.notas.descricao}>
+          {/* No celular: o tema centrado acima e as duas notas, cada uma com o valor logo depois. */}
+          <div className="sm:hidden">
+            <GruposCelular grupos={notas.map((t) => ({ nome: cap(t.nome), barras: [{ fracao: t.elogio / 5, cor: COR.principal, texto: num(t.elogio, 1) }, { fracao: t.critica / 5, cor: COR.clara, texto: num(t.critica, 1) }] }))} />
+            <Legenda itens={[[COR.principal, "com elogio"], [COR.clara, "com crítica"]]} />
+          </div>
+          <div className="hidden sm:block">
           <ResponsiveContainer width="100%" height={notas.length * 30 + 50}>
             <BarChart data={notas} layout="vertical" margin={{ top: 0, right: 30, left: 0, bottom: 0 }}>
               <CartesianGrid horizontal={false} stroke={COR.grade} />
@@ -108,6 +123,7 @@ export default function S11Conteudo() {
               </Bar>
             </BarChart>
           </ResponsiveContainer>
+          </div>
         </CartaoGrafico>
 
         <CartaoGrafico titulo={c.contexto.titulo} descricao={`${c.contexto.descricao} Concordância da recodificação: kappa de ${num(kCtx.kappa, 2)}, abaixo do critério.`}>
