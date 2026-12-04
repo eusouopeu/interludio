@@ -1,8 +1,8 @@
 // Busca do site (design-standards.md, "Busca"): lupa sempre visível, atalhos "/" e Ctrl/⌘+K, buscas recentes
 // antes de digitar, resultados na hora com o termo destacado, agrupados por tipo, e tolerância a acento e
-// maiúscula. Procura nos títulos das abas, nos títulos das seções e no texto dos blocos dos dois modos.
+// maiúscula. Procura nos títulos das abas, nos títulos das seções e no texto dos blocos.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ABAS } from "../conteudo";
+import { ABAS, secoesDe } from "../conteudo";
 import tabelas from "../conteudo/tabelas.json";
 import { semNumero } from "./blocos";
 import { Icone, ICONE_ABA } from "../icones";
@@ -41,19 +41,17 @@ function textosDe(valor, saida = [], nomeChave = "") {
   return saida;
 }
 
-/* Índice montado uma vez: abas, seções (por modo) e trechos de texto. */
+/* Índice montado uma vez: abas, seções e trechos de texto. */
 function montarIndice() {
   const itens = [];
   for (const aba of ABAS) {
     const base = { abaId: aba.id, rotulo: aba.rotulo, abaTitulo: aba.titulo };
-    itens.push({ ...base, tipo: "aba", sec: 0, modo: null, titulo: aba.titulo, texto: [aba.subtituloLongo ?? aba.subtitulo, aba.capitulo].filter(Boolean).join(" · ") });
-    for (const modo of ["simples", "completo"]) {
-      (aba.secoes?.[modo] ?? []).forEach((s, sec) => {
-        const titulo = semNumero(s.rotulo ?? s.titulo ?? "");
-        if (titulo) itens.push({ ...base, tipo: "secao", sec, modo, titulo, texto: "" });
-        for (const t of textosDe(s.blocos)) itens.push({ ...base, tipo: "trecho", sec, modo, titulo: titulo || aba.titulo, texto: t });
-      });
-    }
+    itens.push({ ...base, tipo: "aba", sec: 0, titulo: aba.titulo, texto: [aba.subtituloLongo ?? aba.subtitulo, aba.capitulo].filter(Boolean).join(" · ") });
+    (secoesDe(aba) ?? []).forEach((s, sec) => {
+      const titulo = semNumero(s.rotulo ?? s.titulo ?? "");
+      if (titulo) itens.push({ ...base, tipo: "secao", sec, titulo, texto: "" });
+      for (const t of textosDe(s.blocos)) itens.push({ ...base, tipo: "trecho", sec, titulo: titulo || aba.titulo, texto: t });
+    });
   }
   return itens.map((x) => ({ ...x, chaveTitulo: chave(x.titulo), chaveTexto: chave(x.texto) }));
 }
@@ -90,8 +88,8 @@ function guardarRecente(q) {
 
 export const ehMac = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform ?? navigator.userAgent);
 
-/* Painel da busca, montado só enquanto está aberto (cada abertura começa vazia). `aoIr({ abaId, sec, modo, termo })` leva ao resultado escolhido. */
-export function Busca({ fechar, modo, aoIr }) {
+/* Painel da busca, montado só enquanto está aberto (cada abertura começa vazia). `aoIr({ abaId, sec, termo })` leva ao resultado escolhido. */
+export function Busca({ fechar, aoIr }) {
   const indice = useMemo(() => montarIndice(), []);
   const [q, setQ] = useState("");
   const [ativo, setAtivo] = useState(0);
@@ -114,11 +112,10 @@ export function Busca({ fechar, modo, aoIr }) {
   const grupos = useMemo(() => {
     if (!termo) return [];
     const abas = indice.filter((x) => x.tipo === "aba" && (x.chaveTitulo.includes(termo) || x.chaveTexto.includes(termo)));
-    // Seções e trechos: o modo em uso primeiro; o mesmo título ou texto do outro modo não se repete.
-    const doModo = (x) => (x.modo === modo ? 0 : 1);
+    // Seções e trechos: o mesmo título ou texto na mesma aba não se repete.
     const unicos = (lista, k) => {
       const vistos = new Set();
-      return lista.sort((a, b) => doModo(a) - doModo(b)).filter((x) => {
+      return lista.filter((x) => {
         const id = `${x.abaId}|${k(x)}`;
         if (vistos.has(id)) return false;
         vistos.add(id);
@@ -132,7 +129,7 @@ export function Busca({ fechar, modo, aoIr }) {
       { nome: "Seções", itens: secoes },
       { nome: "No texto", itens: trechos },
     ].filter((g) => g.itens.length);
-  }, [termo, indice, modo]);
+  }, [termo, indice]);
   const planos = grupos.flatMap((g) => g.itens);
   const recentes = termo ? [] : lerRecentes();
 
@@ -143,7 +140,7 @@ export function Busca({ fechar, modo, aoIr }) {
   const escolher = (x) => {
     guardarRecente(q.trim());
     fechar();
-    aoIr({ abaId: x.abaId, sec: x.sec, modo: x.modo, termo: x.tipo === "trecho" ? termo : null });
+    aoIr({ abaId: x.abaId, sec: x.sec, termo: x.tipo === "trecho" ? termo : null });
   };
   const aoTeclar = (e) => {
     if (e.key === "Escape") { e.preventDefault(); fechar(); }
@@ -202,7 +199,7 @@ export function Busca({ fechar, modo, aoIr }) {
                 <ul className="flex flex-wrap gap-2 px-2">
                   {ABAS.map((a) => (
                     <li key={a.id}>
-                      <button type="button" onClick={() => { fechar(); aoIr({ abaId: a.id, sec: 0, modo: null, termo: null }); }} className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-fundo px-4 text-apoio text-texto transition-colors hover:bg-primaria-suave hover:text-primaria-forte">
+                      <button type="button" onClick={() => { fechar(); aoIr({ abaId: a.id, sec: 0, termo: null }); }} className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-fundo px-4 text-apoio text-texto transition-colors hover:bg-primaria-suave hover:text-primaria-forte">
                         {a.rotulo !== "--" && <span className="font-semibold text-primaria">{a.rotulo}</span>}
                         {a.titulo}
                       </button>
@@ -231,9 +228,8 @@ export function Busca({ fechar, modo, aoIr }) {
                 {g.itens.map((x) => {
                   n += 1;
                   const i = n;
-                  const outroModo = x.modo && x.modo !== modo;
                   return (
-                    <li key={`${x.tipo}-${x.abaId}-${x.modo}-${x.sec}-${i}`}>
+                    <li key={`${x.tipo}-${x.abaId}-${x.sec}-${i}`}>
                       <button
                         type="button"
                         id={`resultado-${i}`}
@@ -255,7 +251,6 @@ export function Busca({ fechar, modo, aoIr }) {
                           )}
                           <span className="mt-1 flex flex-wrap items-center gap-2 text-apoio text-texto-sub">
                             {x.tipo === "aba" && x.texto ? <Destaque texto={x.texto} termo={termo} recorte /> : <span>{x.rotulo !== "--" ? `${x.rotulo} · ` : ""}{x.abaTitulo}</span>}
-                            {outroModo && <span className="rounded-full bg-fundo px-2 text-apoio text-texto-sub">modo {x.modo}</span>}
                           </span>
                         </span>
                       </button>

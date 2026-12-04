@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { useState } from "react";
 import { Icone } from "../icones";
 import { ABAS } from "../conteudo";
 import { Explicacao } from "./Explicacao";
@@ -10,9 +10,6 @@ export function Reveal({ children, className = "" }) {
   return <div className={className}>{children}</div>;
 }
 
-/* Modo de leitura: só o completo (o modo simples, de slides, saiu do site). */
-export const ModoContexto = createContext({ modo: "completo", alternar: () => {} });
-export const useModo = () => useContext(ModoContexto);
 
 /* Botão-ícone sem fundo nem borda, isolado pelo espaço, com 44 px de área de toque. */
 export const CLASSE_BOTAO_ICONE =

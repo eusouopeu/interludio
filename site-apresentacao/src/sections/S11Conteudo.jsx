@@ -74,10 +74,7 @@ export default function S11Conteudo() {
         <Kpi rotulo="Temas codificados" valor={D.temas.length} detalhe="Cada tema conta uma vez por comentário e polaridade" />
         <Kpi rotulo="Concordância (kappa)" valor={num(kTemas.kappa, 2)} detalhe={`Recodificação cega, rodada 2, ${kTemas.linhas} comentários`} />
       </div>
-
-      {/* Daqui para baixo, só no modo completo. */}
       <div className="space-y-6"><ElogiosCriticas /><TemasCriticas /></div>
-      <span data-detalhe hidden />
       <div className="grid gap-4 md:grid-cols-2">
         <CartaoGrafico titulo={c.temas.titulo} descricao={c.temas.descricao} className="md:col-span-2">
           {/* No celular: o tema centrado acima e a barra empilhada com o total logo depois. */}

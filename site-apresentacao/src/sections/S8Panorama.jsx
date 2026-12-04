@@ -133,10 +133,7 @@ export default function S8Panorama() {
       <div>
         <Achados titulo={T.achados} itens={achadosGerais()} />
       </div>
-
-      {/* Daqui para baixo, só no modo completo. */}
       <div className="space-y-6"><MapaCalor /><div className="grid gap-6 lg:grid-cols-2"><DiasFuncionamento /><Seguidores /></div></div>
-      <span data-detalhe hidden />
       <div className="grid gap-4 md:grid-cols-2">
         <CartaoGrafico titulo={T.dias.titulo} descricao={T.dias.descricao} className="md:col-span-2">
           <ResponsiveContainer width="100%" height={230}>

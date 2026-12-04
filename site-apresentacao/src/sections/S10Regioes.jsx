@@ -43,10 +43,7 @@ export default function S10Regioes() {
       </Reveal>
 
       <Achados titulo={T.achados} itens={achadosRegioes()} />
-
-      {/* Daqui para baixo, só no modo completo. */}
       <div className="space-y-6"><ParticipacaoRegioes /><NotaPorRegiao /></div>
-      <span data-detalhe hidden />
       <div className="grid gap-4 md:grid-cols-2">
         <CartaoGrafico titulo={T.casas.titulo} descricao={T.casas.descricao}>
           <ResponsiveContainer width="100%" height={240}>

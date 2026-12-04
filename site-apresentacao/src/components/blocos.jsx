@@ -2,14 +2,12 @@
 // Tipos: grafico, faixa-vpl, acompanhe, kpis, titulo, downloads, texto, lista, cartoes, passos, chamada, tabela, barras, abas, sanfona, grade.
 // As tabelas e os quadros não são digitados: vêm de src/conteudo/tabelas.json, gerado do TMin por
 // scripts/sincronizar_tabelas.py, e o bloco só aponta o número ("Tabela 9.4").
-import { useEffect, useState } from "react";
-import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts";
+import { lazy, Suspense, useEffect, useState } from "react";
 import tabelas from "../conteudo/tabelas.json";
 import CONCLUSOES from "../conteudo/conclusoes-tabelas.json";
 import { TabelaVisual, CelulaBarra, SeloValor } from "./TabelaVisual";
 import { Cartao, Reveal, Nota, Sanfona, Selo, seloObjetivo, OBJETIVO } from "./ui";
-import { Kpi, Pilulas, Dica, gradeCartoes, ValorGrande } from "./graficos";
-import { eixo } from "../formato";
+import { Kpi, Pilulas, gradeCartoes, ValorGrande } from "./graficos";
 import { Icone } from "../icones";
 import { GRAFICOS, FaixaVpl } from "./graficosV3";
 import { QRCodeSVG } from "qrcode.react";
@@ -425,57 +423,9 @@ const ordemComUltima = (colunas, rotulo) => {
   return k < 0 ? idx : [...idx.filter((j) => j !== k), k];
 };
 
-/* Barras horizontais, de uma tabela do TMin (id + colunas) ou de dados em linha. */
-function Barras({ b }) {
-  let dados = b.dados;
-  if (!dados) {
-    const t = tabelas[b.id];
-    dados = t.linhas
-      .filter((l) => !(b.excluir ?? []).includes(l[b.rotulo]))
-      .map((l, i) => ({ rotulo: b.rotulos?.[i] ?? l[b.rotulo], valor: numero(l[b.valor]), texto: l[b.valor] }));
-    if (b.ate) dados = dados.slice(0, b.ate);
-  }
-  const dest = new Set(b.destacar ?? []);
-  const formatar = (v) => v.toLocaleString("pt-BR", { maximumFractionDigits: b.decimais ?? 0 });
-  const altura = dados.length * 34 + 16;
-  return (
-    <Reveal>
-      <Cartao className="p-6">
-        {b.titulo && (
-          <h3 className="font-display text-corpo font-bold text-texto">
-            {b.titulo}
-            {b.descricao && !b.secao && <Explicacao texto={b.descricao} titulo="Como ler" rotuloAcessivel="Como ler este gráfico" className="ml-2 -my-1" />}
-          </h3>
-        )}
-        <div className="mt-3" style={{ height: altura }} role="img" aria-label={b.titulo}>
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={dados} layout="vertical" margin={{ top: 0, right: 64, bottom: 0, left: 0 }}>
-              <XAxis type="number" hide domain={[0, "dataMax"]} />
-              <YAxis
-                type="category" dataKey="rotulo" width={b.larguraRotulo ?? 150} axisLine={false} tickLine={false}
-                tick={eixo}
-              />
-              <Tooltip
-                cursor={{ fill: "var(--color-suave)" }}
-                content={<Dica formatar={(p) => [p.rotulo, `${b.legenda ?? "Valor"}: ${formatar(p.valor)}${b.unidade ?? ""}`]} />}
-              />
-              <Bar dataKey="valor" radius={[0, 4, 4, 0]} barSize={20} isAnimationActive={false}>
-                {dados.map((d) => (
-                  <Cell key={d.rotulo} fill={dest.size === 0 || dest.has(d.rotulo) ? "var(--primaria)" : "var(--serie-1)"} />
-                ))}
-                <LabelList
-                  dataKey="valor" position="right" fontSize={eixo.fontSize} fill="var(--color-texto)"
-                  formatter={(v) => `${formatar(v)}${b.unidade ?? ""}`}
-                />
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-        {b.fonte && <p className="mt-2 text-apoio leading-snug text-texto-sub">{b.fonte}</p>}
-      </Cartao>
-    </Reveal>
-  );
-}
+/* Barras horizontais (Recharts): componente à parte, carregado só quando um bloco "barras" aparece. */
+const Barras = lazy(() => import("./BarrasRecharts"));
+
 
 /* QR code do site: só em telas grandes (na tela do celular, o próprio site já está aberto). */
 function QrCode() {
@@ -502,11 +452,12 @@ function Lista({ b }) {
     <Reveal>
       <Cartao className="p-6">
         {b.titulo && <p className="text-apoio font-semibold tracking-rotulo text-primaria uppercase">{b.titulo}</p>}
+        {/* marcadores: false (referências em ABNT): sem marcador, alinhado à esquerda, título em negrito via **...**. */}
         <ul className="mt-3 space-y-3">
           {b.itens.map((t) => (
             <li key={t} className="flex items-start gap-3 text-apoio leading-relaxed text-texto-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primaria" />
-              <span>{t}</span>
+              {b.marcadores !== false && <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primaria" />}
+              <span className="min-w-0 [overflow-wrap:anywhere]"><Rico>{t}</Rico></span>
             </li>
           ))}
         </ul>
@@ -857,7 +808,7 @@ export function Bloco({ b }) {
         </section>
       );
     case "barras":
-      return (<section><Titulo titulo={b.secao} descricao={b.descricao} /><Barras b={b} /></section>);
+      return (<section><Titulo titulo={b.secao} descricao={b.descricao} /><Suspense fallback={null}><Barras b={b} /></Suspense></section>);
     case "abas":
       return (<section><Titulo titulo={b.titulo} descricao={b.descricao} /><Abas b={b} /></section>);
     case "sanfona":

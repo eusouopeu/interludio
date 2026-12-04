@@ -47,10 +47,7 @@ export default function S12Auditorias() {
         <Kpi rotulo="Critério" valor={`≤ ${num(D.criterio_pct)}%`} detalhe="limite superior de Wilson (95%)" />
         <Kpi rotulo="n mínimo" valor={D.n_minimo_zero_erros} detalhe="para cumprir o critério com zero erros" />
       </div>
-
-      {/* Daqui para baixo, só no modo completo. */}
       <AmostrasAuditoria minimo={D.n_minimo_zero_erros} amostras={LINHAS.map((l) => ({ conjunto: l.conjunto, conferidos: l.n, total: l.populacao, limite: l.wilson_zero }))} />
-      <span data-detalhe hidden />
       <Reveal>
         <h2 className="mt-6 font-display text-titulo font-bold text-texto-2">{c.regras.titulo}</h2>
       </Reveal>

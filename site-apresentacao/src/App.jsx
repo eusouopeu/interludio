@@ -1,32 +1,34 @@
-import { useEffect, useState, useCallback } from "react";
+import { lazy, Suspense, useEffect, useState, useCallback } from "react";
 import { ABAS as SECOES, META, BARRA, RODAPE, secoesDe } from "./conteudo";
-import { ModoContexto, partesCabecalho, CLASSE_BOTAO_ICONE } from "./components/ui";
+import { partesCabecalho, CLASSE_BOTAO_ICONE } from "./components/ui";
 import { semNumero } from "./components/blocos";
 import { Busca, rolarAteTermo, ehMac } from "./components/Busca";
 import { Icone as Heroicone, ICONE_ABA } from "./icones";
 import Secao from "./sections/Secao";
-import S8Panorama from "./sections/S8Panorama";
-import S9Metropoles from "./sections/S9Metropoles";
-import S10Regioes from "./sections/S10Regioes";
-import S11Conteudo from "./sections/S11Conteudo";
-import S12Auditorias from "./sections/S12Auditorias";
 
-// Abas de dados têm componente próprio; as do plano usam a aba genérica (conteudo/abas/).
+// Abas de dados têm componente próprio; as do plano usam a aba genérica (conteudo/abas/). As de dados usam o
+// Recharts e entram em pedaços separados do bundle, baixados só quando a aba abre.
 const ESPECIAIS = {
-  panorama: S8Panorama,
-  metropoles: S9Metropoles,
-  regioes: S10Regioes,
-  conteudo: S11Conteudo,
-  auditorias: S12Auditorias,
+  panorama: lazy(() => import("./sections/S8Panorama")),
+  metropoles: lazy(() => import("./sections/S9Metropoles")),
+  regioes: lazy(() => import("./sections/S10Regioes")),
+  conteudo: lazy(() => import("./sections/S11Conteudo")),
+  auditorias: lazy(() => import("./sections/S12Auditorias")),
 };
 
 const GRUPOS = [...new Set(SECOES.map((s) => s.grupo))];
 
+/* Endereços antigos de seções fundidas ou removidas: "Demanda no mês maduro" (7) e "Escada da demanda" (8)
+   entraram na seção Demanda (6) do Plano de marketing. */
+const REDIRECIONAR = { "marketing/7": "marketing/6", "marketing/8": "marketing/6" };
+
 /* Endereço: #<aba> ou #<aba>/<seção>, com a seção contada a partir de 1. */
-function lerHash(modo) {
-  const [id, n] = window.location.hash.replace("#", "").split("/");
+function lerHash() {
+  const antigo = window.location.hash.replace("#", "");
+  if (REDIRECIONAR[antigo]) window.history.replaceState(null, "", `#${REDIRECIONAR[antigo]}`);
+  const [id, n] = (REDIRECIONAR[antigo] ?? antigo).split("/");
   const aba = SECOES.find((s) => s.id === id) ?? SECOES[0];
-  const total = secoesDe(aba, modo)?.length ?? 1;
+  const total = secoesDe(aba)?.length ?? 1;
   const sec = Math.min(Math.max((parseInt(n, 10) || 1) - 1, 0), total - 1);
   return { id: aba.id, sec };
 }
@@ -76,11 +78,9 @@ function BotaoTema({ escuro, alternar, className = "" }) {
   );
 }
 
-/* O site tem um modo só, o completo (o modo simples, de slides, saiu). */
-const modo = "completo";
 
 export default function App() {
-  const [pos, setPos] = useState(() => lerHash(modo));
+  const [pos, setPos] = useState(() => lerHash());
   const { id: ativa, sec } = pos;
   const [escuro, alternarTema] = useTema();
   const [busca, setBusca] = useState(false);
@@ -89,13 +89,13 @@ export default function App() {
   const Especial = ESPECIAIS[ativa];
 
   const aba = SECOES[indice];
-  const secoes = secoesDe(aba, modo);
+  const secoes = secoesDe(aba);
   const totalSec = secoes?.length ?? 1;
 
   // ultima: abre a aba na última seção (ao voltar de uma aba para a anterior pelo teclado).
   const ir = useCallback((id, s = 0, ultima = false) => {
     const alvo = SECOES.find((x) => x.id === id);
-    const n = ultima ? (secoesDe(alvo, modo)?.length ?? 1) - 1 : s;
+    const n = ultima ? (secoesDe(alvo)?.length ?? 1) - 1 : s;
     setPos({ id, sec: n });
     window.location.hash = n > 0 ? `${id}/${n + 1}` : id;
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -103,7 +103,7 @@ export default function App() {
   const irSecao = useCallback((s) => ir(ativa, s), [ativa, ir]);
 
   useEffect(() => {
-    const aoMudarHash = () => setPos(lerHash(modo));
+    const aoMudarHash = () => setPos(lerHash());
     window.addEventListener("hashchange", aoMudarHash);
     return () => window.removeEventListener("hashchange", aoMudarHash);
   }, []);
@@ -139,8 +139,8 @@ export default function App() {
     return () => window.removeEventListener("keydown", aoTeclar);
   }, [busca]);
 
-  // Resultado da busca: abre a aba e a seção (trocando o modo, se o trecho for do outro) e rola até o termo.
-  const irBusca = useCallback(({ abaId, sec, modo: alvo, termo }) => {
+  // Resultado da busca: abre a aba e a seção e rola até o termo.
+  const irBusca = useCallback(({ abaId, sec, termo }) => {
     setPos({ id: abaId, sec });
     window.location.hash = sec > 0 ? `${abaId}/${sec + 1}` : abaId;
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -188,7 +188,6 @@ export default function App() {
   );
 
   return (
-    <ModoContexto.Provider value={{ modo, alternar: () => {} }}>
     <div className="flex min-h-screen bg-barra font-sans text-texto">
       <a href="#conteudo-principal" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-controle focus:bg-primaria focus:px-3 focus:py-2 focus:text-sobre-primaria">
         Pular para o conteúdo
@@ -251,7 +250,9 @@ export default function App() {
         <div className="flex w-full flex-1 px-(--margem-tela)">
           <main id="conteudo-principal" className="mx-auto w-full max-w-(--largura-conteudo) min-w-0 flex-1 pt-(--topo-pagina) pb-(--fim-pagina)">
             {Especial ? (
-              <div className={`flex flex-col gap-6 ${modo === "simples" ? "so-resumo" : ""}`}><Especial key={ativa} /></div>
+              <div className="flex flex-col gap-6">
+                <Suspense fallback={<p className="text-apoio text-texto-sub">Carregando os dados…</p>}><Especial key={ativa} /></Suspense>
+              </div>
             ) : (
               <Secao key={ativa} aba={aba} secoes={secoes} atual={sec} irPara={irSecao} />
             )}
@@ -266,9 +267,8 @@ export default function App() {
           {!proxima && <p className="pb-6 text-center text-apoio text-texto-sub">{RODAPE.fim}</p>}
         </footer>
       </div>
-      {busca && <Busca fechar={() => setBusca(false)} modo={modo} aoIr={irBusca} />}
+      {busca && <Busca fechar={() => setBusca(false)} aoIr={irBusca} />}
     </div>
-    </ModoContexto.Provider>
   );
 }
 
