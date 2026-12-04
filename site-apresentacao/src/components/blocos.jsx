@@ -183,8 +183,10 @@ function valorDe(c) {
   return Number.isNaN(v) ? null : neg ? -v : v;
 }
 const TOTAL = /^(Total|Receita bruta|LAJIDA|EBITDA|Subtotal|Margem de contribuição|Resultado operacional|Lucro líquido|Fluxo de caixa$|Custos (fixos|variáveis)$|Carga sobre)/i;
+// Rótulos de coluna encurtados na exibição (o dado do TMin fica como está).
+const RENOMEAR = { "Custo mensal com encargos": "Custo com encargos" };
 const CENARIO = /^(pessimista|provável|otimista|p10|mediana|p90)$/i;
-const SEM_BARRA = /^(id|código|posição|gatilho)$|seção|depende/i;
+const SEM_BARRA = /^(id|código|posição|gatilho|pessoas)$|seção|depende/i;
 const CODIGO = /^[A-Z]\d{1,2}\.?( \+ [A-Z]\d{1,2})*$/;
 const unidade = (t) => (t ?? "").match(/\(([^)]*)\)\s*$/)?.[1];
 
@@ -205,7 +207,7 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
 
   const base = t.colunas.map((rotulo, j) => {
     const cel = comuns.map((l) => (l[j] ?? "").trim()).filter((c) => !vazio(c));
-    const numerica = cel.length > 0 && cel.filter((c) => ehNumero(c.replace(/^\((.*)\)$/, "$1"))).length / cel.length >= 0.7;
+    const numerica = cel.length > 0 && cel.filter((c) => ehNumero(c.replace(/^\((.*)\)$/, "$1"))).length / cel.length >= 0.6;
     const marca = cel.length > 0 && cel.every((c) => c === "■");
     const longa = comuns.reduce((s, l) => s + (l[j] ?? "").length, 0) / Math.max(1, comuns.length) > 45;
     const curtos = cel.every((c) => c.length <= 12);
@@ -215,6 +217,9 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
   const cenarios = base.filter((c) => c.numerica && CENARIO.test(c.rotulo.trim())).length >= 3;
   const anos = base.filter((c) => c.numerica && /^Ano \d+$/.test(c.rotulo.trim())).length >= 4;
 
+  const tituloBase = titulo ?? t.titulo;
+  const uni = (x) => (x ?? "").match(/\s*\((R\$|%)\)\s*$/)?.[1];
+  const semUni = (x) => RENOMEAR[(x ?? "").replace(/\s*\((R\$|%)\)\s*$/, "")] ?? (x ?? "").replace(/\s*\((R\$|%)\)\s*$/, "");
   const colunas = base.map((c, j) => {
     let tipo = "texto";
     if (c.marca) tipo = "marca";
@@ -226,18 +231,20 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
       else if (!SEM_BARRA.test(c.rotulo) && (!misturada || unidade(c.rotulo)) && valores.length >= 3 && valores.every((v) => v >= 0)) tipo = "barra";
       else tipo = "numero";
     }
-    return { rotulo: c.rotulo, tipo, longa: c.longa };
+    return { rotulo: semUni(c.rotulo), tipo, longa: c.longa };
   });
 
-  // Tabela em reais: o "(R$)" sai do título e vai para cada valor, menos nas linhas com unidade própria ("(%)").
-  const tituloBase = titulo ?? t.titulo;
-  const emReais = /\s*\(R\$\)\s*$/.test(tituloBase);
+  // Unidades R$ e %: saem do título da tabela, do cabeçalho da coluna e do rótulo da linha e vão para cada valor.
+  // A unidade da linha vale sobre a da coluna, que vale sobre a do título.
   const reais = (c, j, l) => {
     const v = (c ?? "").trim();
-    if (!emReais || j === 0 || /\(%\)\s*$/.test(l[0] ?? "") || /\(%\)\s*$/.test(t.colunas[j] ?? "")) return v;
+    const u = j === 0 ? null : uni(l[0]) ?? uni(t.colunas[j]) ?? uni(tituloBase);
+    if (!u) return j === 0 ? semUni(v) : v;
     const neg = v.match(/^\((.*)\)$/); // negativo contábil: (6.075,13) vira (R$ 6.075,13)
     const n = neg ? neg[1] : v;
-    return ehNumero(n) && !/%$/.test(n) ? (neg ? `(R$ ${n})` : `R$ ${n}`) : v;
+    if (!ehNumero(n) || /%$/.test(n)) return v;
+    const f = u === "%" ? `${n}%` : `R$ ${n}`;
+    return neg ? `(${f})` : f;
   };
   const linhas = brutas.map((l, i) => ({
     tipo: tipoLinha(l),
@@ -255,7 +262,7 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
       <figure>
         {mostrarTitulo && (
           <figcaption className="mb-2 text-apoio font-semibold text-texto-2">
-            <span className="text-primaria">{id}</span> · {emReais ? tituloBase.replace(/\s*\(R\$\)\s*$/, "") : tituloBase}
+            <span className="text-primaria">{id}</span> · {semUni(tituloBase)}
           </figcaption>
         )}
         <TabelaVisual colunas={colunas} linhas={linhas} ordenavel={ordenavel} conclusao={conclusao ?? CONCLUSOES[id]} celular={/\\/.test(t.colunas[0] ?? "") ? <MatrizCelular t={t} /> : undefined} />
@@ -340,7 +347,7 @@ function QrCode() {
 function Lista({ b }) {
   return (
     <Reveal>
-      <Cartao tom="areia" className="p-6">
+      <Cartao className="p-6">
         {b.titulo && <p className="text-apoio font-semibold tracking-rotulo text-primaria uppercase">{b.titulo}</p>}
         <ul className="mt-3 space-y-3">
           {b.itens.map((t) => (
@@ -395,7 +402,7 @@ function Cartoes({ b }) {
   return (
     <div className={`grid gap-4 ${grade}`}>
       {b.itens.map((c, i) => (
-        <Cartao key={c.titulo ?? c.rotulo ?? i} href={c.aba ? `#${c.aba}` : undefined} rotulo={c.aba ? `Ir para ${c.titulo}` : undefined} className={`${span} grid grid-rows-subgrid gap-y-2 p-6 ${centro}`}>
+        <Cartao key={c.titulo ?? `${c.rotulo}-${i}`} href={c.aba ? `#${c.aba}` : undefined} rotulo={c.aba ? `Ir para ${c.titulo}` : undefined} className={`${span} grid grid-rows-subgrid gap-y-2 p-6 ${centro}`}>
           {usa.rotulo && (
             <span className={`self-center ${c.rotulo ? "inline-flex items-center" : ""} ${b.centralizar ? "justify-center" : ""}`}>
               {c.rotulo && <span className="rounded-full bg-selo px-2 py-1 text-apoio font-bold tracking-wide text-sobre-destaque">{c.rotulo}</span>}
@@ -451,6 +458,30 @@ function Chamada({ b }) {
   );
 }
 
+/* Conceitos do plano, por capítulo: um cartão por capítulo, com o rótulo em letra de forma roxa e, abaixo,
+   cada conceito em título grande e os autores em texto de apoio. */
+function Conceitos({ b }) {
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {b.grupos.map((g) => (
+        <Reveal key={g.rotulo}>
+          <Cartao className="h-full p-6">
+            <p className="text-apoio font-semibold tracking-rotulo text-primaria uppercase">{g.rotulo}</p>
+            <ul className="mt-3 space-y-3">
+              {g.itens.map((c) => (
+                <li key={c.titulo}>
+                  <h3 className="font-display text-titulo leading-tight font-bold text-texto">{c.titulo}</h3>
+                  <p className="text-apoio text-texto-sub">{c.autores}</p>
+                </li>
+              ))}
+            </ul>
+          </Cartao>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
 function Passos({ b }) {
   return (
     <ol className="space-y-2">
@@ -458,7 +489,7 @@ function Passos({ b }) {
         <Reveal key={p.titulo}>
           <li className="flex gap-4 rounded-card border border-borda-card bg-superficie p-6">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primaria text-apoio font-bold text-sobre-primaria">
-              {i + 1}
+              {String(i).padStart(2, "0")}
             </span>
             <div className="min-w-0">
               <h3 className="font-display text-corpo font-bold text-texto">{p.titulo}</h3>
@@ -648,6 +679,8 @@ export function Bloco({ b }) {
       return (<section><Titulo titulo={b.titulo2} /><Lista b={b} /></section>);
     case "cartoes":
       return (<section><Titulo titulo={b.titulo} descricao={b.descricao} /><Cartoes b={b} /></section>);
+    case "conceitos":
+      return (<section><Titulo titulo={b.titulo} descricao={b.descricao} /><Conceitos b={b} /></section>);
     case "passos":
       return (<section><Titulo titulo={b.titulo} descricao={b.descricao} /><Passos b={b} /></section>);
     case "tabela":

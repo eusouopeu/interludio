@@ -189,6 +189,8 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
 
   // No celular, tabela de três colunas ou mais vira um cartão por linha, com os valores em pares rótulo-valor.
   const iMarca = colunas.map((c, j) => (c.tipo === "marca" ? j : -1)).filter((j) => j >= 0);
+  // Tabela com texto longo (Quadros): todo texto, até o curto ("Seção 6.1"), vai abaixo do rótulo.
+  const deTexto = colunas.some((c, j) => j > 0 && c.tipo === "texto" && linhas.some((l) => String(l.celulas[j]?.texto ?? "").length > 12));
   const cartoes = cartoesNoCelular && (
     <ul className="space-y-2 sm:hidden">
       {ordenadas.map((l, i) => {
@@ -200,7 +202,8 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
           <li key={i} className={`rounded-card border p-4 ${total || l.marcada ? "border-primaria bg-primaria-suave" : "border-borda-forte bg-superficie"}`}>
             {/* Título do cartão em letra de forma, negrito, roxo escuro. */}
             <div className="font-display text-subtitulo font-bold text-primaria-forte uppercase">{l.celulas[0]?.conteudo}</div>
-            <dl className="mt-2 space-y-2 text-apoio">
+            {/* Cronograma: os campos curtos ficam dois por linha, e os meses numa linha própria. */}
+            <dl className={`mt-2 text-apoio ${iMarca.length > 0 ? "grid grid-cols-2 gap-x-6 gap-y-2" : "space-y-2"}`}>
               {colunas.map((c, j) => {
                 if (j === 0 || c.tipo === "marca") return null;
                 const cel = l.celulas[j] ?? {};
@@ -208,7 +211,7 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
                 const calor = estiloCelula(l, c, j);
                 // Texto longo vai abaixo do rótulo, que fica em letra de forma; número, selo, barra e texto curto
                 // ("n.a.") ficam na mesma linha, à direita, em negrito. A linha "Provável" ganha um selo roxo claro.
-                const curto = c.tipo === "texto" && String(cel.texto).length <= 12;
+                const curto = c.tipo === "texto" && !deTexto && String(cel.texto).length <= 12;
                 if (c.tipo === "texto" && !curto)
                   return (
                     <div key={j}>
@@ -233,11 +236,11 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
                 );
               })}
               {iMarca.length > 0 && (
-                <div className="flex items-center justify-between gap-4">
-                  <dt className="text-texto-sub">Meses</dt>
-                  <dd className="flex gap-1">
+                <div className="col-span-2 flex items-center justify-between gap-4">
+                  <dt className="font-bold text-texto-sub">Meses</dt>
+                  <dd className="flex w-[70%] gap-1">
                     {iMarca.map((j) => (
-                      <span key={j} title={`Mês ${colunas[j].rotulo}`} className={`flex h-6 w-6 items-center justify-center rounded-marca text-apoio ${l.celulas[j]?.texto ? "bg-primaria text-sobre-primaria" : "bg-fundo text-texto-sub"}`}>{colunas[j].rotulo}</span>
+                      <span key={j} title={`Mês ${colunas[j].rotulo}`} className={`flex h-6 flex-1 items-center justify-center rounded-marca text-apoio ${l.celulas[j]?.texto ? "bg-primaria text-sobre-primaria" : "bg-fundo text-texto-sub"}`}>{colunas[j].rotulo}</span>
                     ))}
                   </dd>
                 </div>

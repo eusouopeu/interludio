@@ -5,3 +5,35 @@ titulo: Resumo
 blocos:
 - tipo: chamada
   texto: 'Os 3M de Dornelas (2021) organizam o plano: estrutura do mercado no capítulo 5, demanda no capítulo 6 e margem no capítulo 9. Cada bloco de teoria sustenta uma decisão.'
+- tipo: conceitos
+  grupos:
+  - rotulo: Análise de mercado (capítulo 5)
+    itens:
+    - titulo: Economia da experiência
+      autores: Pine e Gilmore apud Fitzsimmons e Fitzsimmons (2014)
+  - rotulo: Plano de marketing (capítulo 6)
+    itens:
+    - titulo: Modelo Kano e PRC
+      autores: Picolo e Tontini (2008)
+    - titulo: PESTEL
+      autores: Kotler e Keller (2013)
+    - titulo: Cinco forças
+      autores: Porter (2008)
+  - rotulo: Plano operacional (capítulo 7)
+    itens:
+    - titulo: Equilíbrio e lei de Little
+      autores: Bruni (2018); Fitzsimmons e Fitzsimmons (2014)
+  - rotulo: Análise financeira (capítulo 9)
+    itens:
+    - titulo: TMA
+      autores: Bruni (2018); Assaf Neto (2014); Pfeffer e Sutton (2006)
+    - titulo: TIR
+      autores: Bruni (2018); Assaf Neto (2014); Pfeffer e Sutton (2006)
+    - titulo: VPL
+      autores: Bruni (2018); Assaf Neto (2014); Pfeffer e Sutton (2006)
+    - titulo: Ponto de ruptura
+      autores: Bruni (2018); Assaf Neto (2014); Pfeffer e Sutton (2006)
+  - rotulo: Análise estratégica e de riscos (capítulo 10)
+    itens:
+    - titulo: SWOT
+      autores: Kotler e Keller (2013)
