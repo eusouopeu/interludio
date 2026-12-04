@@ -78,8 +78,10 @@ export function CartoesB1({ grupos, regiao = false, destaque }) {
                 <Campo rotulo="Abertura">{hora(med(g, "abre_cedo_h"))}</Campo>
                 <Campo rotulo="Fechamento">{hora(med(g, "fecha_tarde_h"))}</Campo>
               </Par>
-              <Campo rotulo="Horas/semana">{num(med(g, "horas_semana"), 1)}</Campo>
-              <Campo rotulo="Gasto por pessoa">{reais(med(g, "cesta_mediana"))}</Campo>
+              <Par>
+                <Campo rotulo="Horas/sem.">{num(med(g, "horas_semana"), 1)}</Campo>
+                <Campo rotulo="Ticket">{reais(med(g, "cesta_mediana"))}</Campo>
+              </Par>
 
               <Divisoria rotulo="Média" />
               <Par>
