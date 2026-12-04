@@ -150,7 +150,7 @@ export function CaixaDica({ linhas, className = "", style }) {
 /* Controle segmentado: `opcoes` = [{ id, rotulo }]. */
 export function Pilulas({ opcoes, valor, aoMudar, rotulo }) {
   return (
-    <div role="tablist" aria-label={rotulo} className="inline-flex gap-1 rounded-full bg-fundo p-1">
+    <div role="tablist" aria-label={rotulo} className="inline-flex gap-0.5 rounded-full bg-fundo p-0.5">
       {opcoes.map((o) => {
         const ativo = o.id === valor;
         return (
@@ -159,7 +159,7 @@ export function Pilulas({ opcoes, valor, aoMudar, rotulo }) {
             role="tab"
             aria-selected={ativo}
             onClick={() => aoMudar(o.id)}
-            className={`cursor-pointer rounded-full border px-4 py-2 text-apoio whitespace-nowrap transition-colors ${
+            className={`cursor-pointer rounded-full border px-3 py-1 text-apoio whitespace-nowrap transition-colors ${
               ativo ? "border-borda-forte bg-superficie font-semibold text-texto" : "border-transparent font-medium text-texto-sub hover:text-texto"
             }`}
           >

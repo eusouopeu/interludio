@@ -295,7 +295,7 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
     // Faixas "X a Y" e as colunas "Depende de" e "Seção" ficam centradas.
     const faixa = c.cel.length > 0 && c.cel.filter((x) => /^\S+ a \S+$/.test(x)).length / c.cel.length >= 0.6;
     const centro = j > 0 && (faixa || /^(depende|seção)/i.test(c.rotulo.trim()));
-    return { rotulo: semUni(c.rotulo), tipo, longa: c.longa, alinhar: centro ? "centro" : undefined };
+    return { rotulo: semUni(c.rotulo), tipo, longa: c.longa, alinhar: centro ? "centro" : undefined, percentual: tipo === "barra" && uni(c.rotulo) === "%" };
   });
 
   // Unidades R$ e %: saem do título da tabela, do cabeçalho da coluna e do rótulo da linha e vão para cada valor.
@@ -311,7 +311,7 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
     return neg ? `(${f})` : f;
   };
   const comMarcadores = t.colunas.map((_, j) => brutas.some((l) => temMarcadores(l[j])));
-  const linhas = brutas.map((l, i) => ({
+  const montadas = brutas.map((l, i) => ({
     tipo: tipoLinha(l),
     marcada: destacar.includes(i) || destacar.includes(l[0]) || destacar.includes(l[1]),
     celulas: l.map((c, j) => ({
@@ -320,6 +320,7 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
       conteudo: colunas[j].tipo === "texto" ? <TextoCelula texto={reais(c, j, l)} lista={j > 0 && comMarcadores[j]} /> : reais(c, j, l),
     })),
   }));
+  const linhas = compor(montadas, colunas);
   const ordenavel = !grupos && !linhas.some((l) => l.tipo === "total") && linhas.length >= 4 && colunas.some((c) => ["barra", "calor", "selo", "numero"].includes(c.tipo)) && !colunas.some((c) => c.tipo === "marca" || c.tipo === "serie");
 
   return (
@@ -340,6 +341,32 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
       </figure>
     </Reveal>
   );
+}
+
+/* Participação em % com linhas de total que abrem cada grupo (Receita bruta, depois os seus itens): os itens vão do
+   maior para o menor percentual, cada um num tom da escala purple (o menor em 300, os outros subindo: 400, 500...),
+   e a barra do total é a soma das barras dos itens, do tom mais escuro ao mais claro. Total sem itens (Margem de
+   contribuição) leva barra única em purple-700. */
+function compor(linhas, colunas) {
+  const j = colunas.findIndex((c) => c.percentual);
+  const primeira = linhas.find((l) => l.tipo !== "grupo");
+  if (j < 0 || primeira?.tipo !== "total") return linhas;
+  const saida = [];
+  for (let i = 0; i < linhas.length; ) {
+    const l = linhas[i++];
+    if (l.tipo !== "total") { saida.push(l); continue; }
+    const itens = [];
+    while (i < linhas.length && linhas[i].tipo === "normal") itens.push(linhas[i++]);
+    const v = (x) => x.celulas[j]?.valor ?? 0;
+    itens.sort((a, b) => v(b) - v(a));
+    const tom = (k) => Math.min(950, 300 + 100 * (itens.length - 1 - k));
+    const comTom = itens.map((x, k) => ({ ...x, celulas: x.celulas.map((c, jj) => (jj === j ? { ...c, tom: tom(k) } : c)) }));
+    const segmentos = itens.length
+      ? itens.map((x, k) => ({ fracao: Math.max(0, v(x)) / 100, tom: tom(k) }))
+      : [{ fracao: Math.max(0, v(l)) / 100, tom: 700 }];
+    saida.push({ ...l, celulas: l.celulas.map((c, jj) => (jj === j ? { ...c, segmentos } : c)) }, ...comTom);
+  }
+  return saida;
 }
 
 const ordemComUltima = (colunas, rotulo) => {

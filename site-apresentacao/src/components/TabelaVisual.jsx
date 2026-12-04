@@ -49,12 +49,28 @@ function Minigrafico({ valores }) {
   );
 }
 
-/* Barra dentro da célula: fundo proporcional ao valor, com o número por cima, centrado. */
-export function CelulaBarra({ conteudo, fracao }) {
+/* Barra dentro da célula: fundo proporcional ao valor, com o número por cima, centrado. `segmentos` troca a barra
+   única por trechos em tons da escala purple ([{ fracao, tom }], tom 300 a 950), um depois do outro: a linha de
+   total vira a soma das barras dos seus itens. Sob tom 500 ou mais escuro, o número fica em branco. */
+export function CelulaBarra({ conteudo, fracao, segmentos }) {
+  const trechos = segmentos ?? (fracao != null ? [{ fracao: Math.max(0.02, fracao) }] : []);
+  let x = 0, tomMeio;
+  for (const t of trechos) { if (x <= 0.5 && x + t.fracao > 0.5) tomMeio = t.tom; x += t.fracao; }
+  x = 0;
   return (
-    <span className="relative block min-w-24 rounded-marca bg-borda">
-      {fracao != null && <span aria-hidden="true" className="absolute inset-y-0 left-0 rounded-marca bg-barra-celula" style={{ width: `${Math.max(2, fracao * 100)}%` }} />}
-      <span className="relative block px-2 py-1 text-center">{conteudo}</span>
+    <span className="relative block min-w-24 overflow-hidden rounded-marca bg-borda">
+      {trechos.map((t, i) => {
+        const esq = x; x += t.fracao;
+        const ultimo = i === trechos.length - 1;
+        return (
+          <span
+            key={i} aria-hidden="true"
+            className={`absolute inset-y-0 ${t.tom ? "" : "bg-barra-celula"} ${i === 0 ? "rounded-l-marca" : ""} ${ultimo ? "rounded-r-marca" : ""}`}
+            style={{ left: `${esq * 100}%`, width: `${Math.min(t.fracao, 1 - esq) * 100}%`, background: t.tom ? `var(--purple-${t.tom})` : undefined }}
+          />
+        );
+      })}
+      <span className={`relative block px-2 py-1 text-center ${tomMeio >= 500 ? "text-sobre-destaque" : ""}`}>{conteudo}</span>
     </span>
   );
 }
@@ -100,15 +116,20 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
   }, [linhas, ordem, colunas]);
 
   const longa = linhas.length > 20;
+  // Tabela com linhas de total: o nome do total em negrito e o dos itens que o compõem em medium.
+  const comTotais = linhas.some((l) => l.tipo === "total");
   const alinhar = (tipo, j) => (j === 0 ? "text-left" : colunas[j]?.alinhar === "centro" ? "text-center" : tipo === "numero" || tipo === "calor" ? "text-right" : tipo === "texto" ? "text-left" : "text-center");
 
   const celula = (l, c, j) => {
     const cel = l.celulas[j] ?? {};
     if (c.tipo === "selo") return <SeloValor texto={cel.texto} />;
     if (c.tipo === "marca") return <Marca cheia={!!cel.texto} />;
-    if (c.tipo === "barra" && l.tipo === "normal") {
-      const m = maximo[j];
-      return <CelulaBarra conteudo={cel.conteudo} fracao={cel.valor != null && m > 0 ? Math.max(0, cel.valor) / m : null} />;
+    if (c.tipo === "barra" && (l.tipo === "normal" || cel.segmentos)) {
+      // Coluna em % (participação): a barra mostra o próprio percentual, sobre 100.
+      const m = c.percentual ? 100 : maximo[j];
+      if (cel.segmentos) return <CelulaBarra conteudo={cel.conteudo} segmentos={cel.segmentos} />;
+      const fracao = cel.valor != null && m > 0 ? Math.max(0, cel.valor) / m : null;
+      return <CelulaBarra conteudo={cel.conteudo} fracao={fracao} segmentos={cel.tom && fracao != null ? [{ fracao, tom: cel.tom }] : undefined} />;
     }
     return cel.conteudo;
   };
@@ -182,7 +203,7 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
                     className={`px-3 py-2 ${alinhar(c.tipo, j)} ${c.tipo === "marca" ? "px-1 align-middle" : ""} ${
                       c.tipo === "numero" || c.tipo === "calor" || c.tipo === "serie" ? "whitespace-nowrap tabular-nums" : ""
                     } ${c.tipo === "texto" && j > 0 ? (c.longa ? "min-w-60 leading-snug" : "min-w-32 leading-snug") : ""} ${
-                      j === 0 ? `sticky left-0 z-10 ${c.tipo === "texto" ? "min-w-32 max-w-64" : ""} font-bold leading-snug ${l.marcada ? "text-primaria-forte" : "text-texto"} ${fundo}` : "text-texto-2"
+                      j === 0 ? `sticky left-0 z-10 ${c.tipo === "texto" ? "min-w-32 max-w-64" : ""} ${comTotais && !total ? "font-medium" : "font-bold"} leading-snug ${l.marcada ? "text-primaria-forte" : "text-texto"} ${fundo}` : "text-texto-2"
                     }`}
                   >
                     {celula(l, c, j)}

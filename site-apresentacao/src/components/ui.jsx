@@ -149,6 +149,9 @@ export function Sanfona({ titulo, subtitulo, children, aberto = false, contagem,
         <button
           onClick={() => setAtivo((v) => !v)}
           aria-expanded={ativo}
+          // Sem o "scale" do button:active global: o transform faria a camada ::after encolher para o tamanho do
+          // botão no meio do clique, e o clique fora do título se perdia.
+          style={{ transform: "none" }}
           className="min-w-0 flex-1 cursor-pointer text-left after:absolute after:inset-0 after:content-['']"
         >
           <span className="block font-display text-corpo font-semibold text-sobre-destaque">{titulo}</span>
