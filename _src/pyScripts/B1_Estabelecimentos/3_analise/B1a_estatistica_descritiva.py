@@ -441,12 +441,17 @@ def site(d):
             if grp == "metropole":
                 item["regiao"] = REGIAO[g]
             for c in ["avaliacao_media", "volume_avaliacoes", "seguidores", "interacoes_por_post", "cesta_mediana",
-                      "fecha_tarde_h", "horas_semana", "n_posts_periodo", "dist_metro_m", "dist_trilhos_m", "bebida_mediana",
+                      "abre_cedo_h", "fecha_tarde_h", "horas_semana", "n_posts_periodo", "dist_metro_m", "dist_trilhos_m", "bebida_mediana",
                       "entrada_ou_prato_mediana", "couvert_mediana"]:
                 item[c] = resumo(s["cesta_site_mediana" if c == "cesta_mediana" else c])
             for c in ["tem_metro_1000m", "tem_trilhos_1000m", "abre_domingo", "abre_segunda"]:
                 m = s[c].mean()
                 item[c] = None if pd.isna(m) else round(float(m), 4)
+            # Shopping de porte até 1000 m, só entre as casas em que o porte foi buscado.
+            sh = num(s.shopping_porte_1000m).dropna()
+            item["tem_shopping_1000m"] = round(float((sh > 0).mean()), 4) if len(sh) else None
+            item["n_shopping_buscado"] = int(len(sh))
+            item["avaliacoes_b2_com_texto"] = int(num(s.avaliacoes_b2_com_texto).fillna(0).sum())
             item["com_cardapio"] = int(s.tem_cardapio.sum())
             item["avaliacoes_b2"] = int(num(s.avaliacoes_b2).fillna(0).sum())
             out.append(item)

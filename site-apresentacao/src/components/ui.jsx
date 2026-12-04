@@ -144,17 +144,17 @@ export function Sanfona({ titulo, subtitulo, children, aberto = false, contagem 
       <button
         onClick={() => setAtivo((v) => !v)}
         aria-expanded={ativo}
-        className="flex w-full cursor-pointer items-center justify-between gap-3 bg-suave px-6 py-4 text-left transition-colors hover:bg-primaria-suave"
+        className="flex w-full cursor-pointer items-center justify-between gap-3 bg-selo px-6 py-4 text-left transition-colors hover:bg-destaque"
       >
         <span className="min-w-0">
-          <span className="block font-display text-corpo font-semibold text-texto">{titulo}</span>
-          {subtitulo && <span className="mt-1 block text-apoio text-texto-sub">{subtitulo}</span>}
+          <span className="block font-display text-corpo font-semibold text-sobre-destaque">{titulo}</span>
+          {subtitulo && <span className="mt-1 block text-apoio text-sobre-destaque-2">{subtitulo}</span>}
         </span>
         <span className="flex shrink-0 items-center gap-3">
           {contagem != null && (
             <span className="rounded-full bg-superficie px-3 py-1 text-apoio font-semibold text-texto-sub tabular-nums">{contagem}</span>
           )}
-          <Icone nome="ChevronDown" className={`h-5 w-5 text-texto-sub transition-transform duration-(--dur-micro) ease-move ${ativo ? "rotate-180" : ""}`} />
+          <Icone nome="ChevronDown" className={`h-5 w-5 text-sobre-destaque transition-transform duration-(--dur-micro) ease-move ${ativo ? "rotate-180" : ""}`} />
         </span>
       </button>
       <div className="grid transition-[grid-template-rows] duration-(--dur-camada) ease-move" style={{ gridTemplateRows: ativo ? "1fr" : "0fr" }}>

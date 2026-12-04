@@ -68,7 +68,7 @@ export default function S11Conteudo() {
         <SobreEstesDados texto={c.intro} />
       </Reveal>
 
-      <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <Kpi rotulo="Comentários analisados" valor={num(D.comentarios)} detalhe={"Avaliações com texto, até \"3 meses atrás\""} />
         <Kpi rotulo="Estabelecimentos" valor={D.estabelecimentos} detalhe="Concorrentes do B1 com avaliações no recorte" />
         <Kpi rotulo="Temas codificados" valor={D.temas.length} detalhe="Cada tema conta uma vez por comentário e polaridade" />
@@ -175,7 +175,7 @@ export default function S11Conteudo() {
             conclusao={`As cinco casas mais comentadas somam ${pct(estab.slice(0, 5).reduce((s, e) => s + e.comentarios, 0) / estab.reduce((s, e) => s + e.comentarios, 0))} dos ${num(estab.reduce((s, e) => s + e.comentarios, 0))} comentários.`}
             colunas={[
               { rotulo: "estabelecimento", valor: (e) => e.nome },
-              { rotulo: "metrópole", valor: (e) => e.metropole, tipo: "texto" },
+              { rotulo: "metrópole", valor: (e) => e.metropole, tipo: "texto", curta: true },
               { rotulo: "comentários", valor: (e) => num(e.comentarios), num: (e) => e.comentarios, tipo: "barra" },
               { rotulo: "com tema", valor: (e) => num(e.comTema), num: (e) => e.comTema, tipo: "barra" },
             ]}

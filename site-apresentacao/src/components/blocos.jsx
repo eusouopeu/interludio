@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts";
 import tabelas from "../conteudo/tabelas.json";
 import CONCLUSOES from "../conteudo/conclusoes-tabelas.json";
-import { TabelaVisual } from "./TabelaVisual";
+import { TabelaVisual, CelulaBarra, SeloValor } from "./TabelaVisual";
 import { Cartao, Reveal, Nota, Sanfona, Selo, seloObjetivo, OBJETIVO } from "./ui";
 import { Kpi, Pilulas, Dica, gradeCartoes, ValorGrande } from "./graficos";
 import { eixo } from "../formato";
@@ -143,6 +143,57 @@ function TextoCelula({ texto, lista = false }) {
 
 /* Matriz cruzada (SWOT) no celular: um cartão por quadrante externo (Oportunidades, Ameaças) e um por
    quadrante interno (Forças, Fraquezas), com os pontos em lista e as ações cruzadas abaixo, cada uma com o rótulo. */
+/* Unidade da premissa ("Ticket médio (R$)") levada a cada valor: R$ 80,67, 4,90 h, 6,40 pessoas/h. */
+const UNIDADE_PREMISSA = { h: (v) => `${v} h`, "pessoas por hora": (v) => `${v} pessoas/h`, "por mês": (v) => `${v}/mês`, "R$ por m² ao mês": (v) => `R$ ${v}/m²` };
+function comUnidade(v, u) {
+  if (!u || /%$/.test(v) || !ehNumero(v)) return v;
+  if (UNIDADE_PREMISSA[u]) return UNIDADE_PREMISSA[u](v);
+  if (/^R\$/.test(u)) return `R$ ${v}`;
+  if (/^%/.test(u)) return `${v}%`;
+  return `${v} ${u}`;
+}
+
+/* Premissas da análise de sensibilidade (Quadro 19) no celular: o ID e a premissa em letra de forma na mesma
+   linha, o código logo abaixo, os três cenários com a unidade no valor e a amplitude no VPL em barra. */
+function PremissasCelular({ t }) {
+  const col = (re) => t.colunas.findIndex((c) => re.test(c));
+  const [iPrem, iCod, iAmp] = [col(/^premissa/i), col(/^código/i), col(/^amplitude/i)];
+  const cenarios = ["Pessimista", "Provável", "Otimista"].map((r) => [r, col(new RegExp(`^${r}`, "i"))]);
+  const max = Math.max(...t.linhas.map((l) => valorDe(l[iAmp]) ?? 0));
+  return (
+    <ul className="space-y-2">
+      {t.linhas.map((l) => {
+        const u = (l[iPrem] ?? "").match(/\(([^)]*)\)\s*$/)?.[1];
+        const premissa = (l[iPrem] ?? "").replace(/\s*\([^)]*\)\s*$/, "");
+        return (
+          <li key={l[0]} className="rounded-card border border-borda-forte bg-superficie p-4">
+            <div className="flex items-baseline gap-3">
+              <span className="font-display text-subtitulo font-bold text-primaria-forte">{l[0]}</span>
+              <span className="min-w-0 text-apoio font-bold tracking-rotulo text-texto-2 uppercase">{premissa}</span>
+            </div>
+            <dl className="mt-2 space-y-2 text-apoio">
+              <div className="flex items-center justify-between gap-4">
+                <dt className="font-bold tracking-rotulo text-texto-sub uppercase">{t.colunas[iCod]}</dt>
+                <dd><SeloValor texto={l[iCod]} /></dd>
+              </div>
+              {cenarios.map(([r, j]) => (
+                <div key={r} className={`flex items-center justify-between gap-4 ${r === "Provável" ? "-mx-3 rounded-full bg-selo-suave px-3 py-1" : ""}`}>
+                  <dt className="font-bold tracking-rotulo text-texto-sub uppercase">{t.colunas[j]}</dt>
+                  <dd className="shrink-0 font-bold text-texto">{comUnidade(l[j], u)}</dd>
+                </div>
+              ))}
+              <div>
+                <dt className="font-semibold text-texto-sub">{t.colunas[iAmp]}</dt>
+                <dd className="mt-1 font-bold text-texto"><CelulaBarra conteudo={l[iAmp]} fracao={max > 0 ? (valorDe(l[iAmp]) ?? 0) / max : null} /></dd>
+              </div>
+            </dl>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function MatrizCelular({ t }) {
   const cartoes = [];
   const ls = t.linhas;
@@ -187,7 +238,11 @@ function valorDe(c) {
 }
 const TOTAL = /^(Total|Receita bruta|LAJIDA|EBITDA|Subtotal|Margem de contribuição|Resultado operacional|Lucro líquido|Fluxo de caixa$|Custos (fixos|variáveis)$|Carga sobre)/i;
 // Rótulos de coluna encurtados na exibição (o dado do TMin fica como está).
-const RENOMEAR = { "Custo mensal com encargos": "Custo com encargos" };
+const RENOMEAR = { "Custo mensal com encargos": "Custo mensal" };
+// Ajustes por tabela nos cartões do celular: ordem dos campos, linhas de grupo fora e nota visível abaixo.
+const ORDEM_CELULAR = { "Quadro 13": [0, 1, 3, 2] };
+const SEM_GRUPOS_CELULAR = new Set(["Quadro 17"]);
+const NOTA_VISIVEL = { "Quadro 13": "Os custos mensais já incluem os encargos." };
 const CENARIO = /^(pessimista|provável|otimista|p10|mediana|p90)$/i;
 const SEM_BARRA = /^(id|código|posição|gatilho|pessoas)$|seção|depende/i;
 const CODIGO = /^[A-Z]\d{1,2}\.?( \+ [A-Z]\d{1,2})*$/;
@@ -269,7 +324,11 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
             <span className="text-primaria">{id}</span> · {semUni(tituloBase)}
           </figcaption>
         )}
-        <TabelaVisual colunas={colunas} linhas={linhas} ordenavel={ordenavel} conclusao={conclusao ?? CONCLUSOES[id]} celular={/\\/.test(t.colunas[0] ?? "") ? <MatrizCelular t={t} /> : undefined} />
+        <TabelaVisual
+          colunas={colunas} linhas={linhas} ordenavel={ordenavel} conclusao={conclusao ?? CONCLUSOES[id]}
+          celular={/\\/.test(t.colunas[0] ?? "") ? <MatrizCelular t={t} /> : id === "Quadro 19" ? <PremissasCelular t={t} /> : undefined}
+          ordemCelular={ORDEM_CELULAR[id]} semGruposNoCelular={SEM_GRUPOS_CELULAR.has(id)} nota={NOTA_VISIVEL[id]}
+        />
         <Notas nota={t.nota} fonte={t.fonte} />
       </figure>
     </Reveal>

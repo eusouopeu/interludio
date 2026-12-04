@@ -7,6 +7,7 @@ import c from "../conteudo/s8-b1-resultados.json";
 import { achadosRegioes } from "../conteudo/b1-achados";
 import { SobreEstesDados, Explicacao } from "../components/Explicacao";
 import { TituloSecao, Reveal, Nota } from "../components/ui";
+import { CartoesB1 } from "../components/CartoesB1";
 import { Achados, CartaoGrafico, Dica, Legenda, Tabela } from "../components/graficos";
 import { ParticipacaoRegioes, NotaPorRegiao, GruposCelular } from "../components/graficosV3";
 import { COR, eixo, extenso, hora, milhar, num, pct, reais } from "../formato";
@@ -123,6 +124,7 @@ export default function S10Regioes() {
       <Tabela
         linhas={R}
         destaque={ehNe}
+        celular={<CartoesB1 grupos={R} destaque={ehNe} regiao />}
         conclusao={conclusaoRegioes()}
         colunas={[
           { rotulo: "região", valor: (r) => r.grupo },
@@ -139,7 +141,7 @@ export default function S10Regioes() {
           { rotulo: "bebida", valor: (r) => reais(med("bebida_mediana")(r)), num: med("bebida_mediana") },
           { rotulo: "entrada ou prato", valor: (r) => reais(med("entrada_ou_prato_mediana")(r)), num: med("entrada_ou_prato_mediana") },
           { rotulo: "consumo mediano", valor: (r) => reais(med("cesta_mediana")(r)), num: med("cesta_mediana") },
-          { rotulo: "avaliações B2", valor: (r) => num(r.avaliacoes_b2) },
+          { rotulo: "avaliações com texto", valor: (r) => num(r.avaliacoes_b2_com_texto), num: (r) => r.avaliacoes_b2_com_texto },
         ]}
       />
       <Nota rotulo="Nota e fonte">{c.fonte}</Nota>

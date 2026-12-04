@@ -2119,6 +2119,18 @@
     "amplitude": 56.0,
     "cv": 0.3267
    },
+   "abre_cedo_h": {
+    "n": 23.0,
+    "media": 12.8261,
+    "mediana": 13.0,
+    "dp": 2.3091,
+    "min": 10.0,
+    "p25": 11.0,
+    "p75": 13.5,
+    "max": 18.0,
+    "amplitude": 8.0,
+    "cv": 0.18
+   },
    "fecha_tarde_h": {
     "n": 23.0,
     "media": 22.8478,
@@ -2219,6 +2231,9 @@
    "tem_trilhos_1000m": 0.6957,
    "abre_domingo": 0.7391,
    "abre_segunda": 0.1739,
+   "tem_shopping_1000m": 0.5217,
+   "n_shopping_buscado": 23,
+   "avaliacoes_b2_com_texto": 1012,
    "com_cardapio": 17,
    "avaliacoes_b2": 1637
   },
@@ -2286,6 +2301,18 @@
     "max": 64.0,
     "amplitude": 33.0,
     "cv": 0.3427
+   },
+   "abre_cedo_h": {
+    "n": 7.0,
+    "media": 13.2857,
+    "mediana": 14.0,
+    "dp": 1.7995,
+    "min": 11.0,
+    "p25": 12.0,
+    "p75": 14.0,
+    "max": 16.0,
+    "amplitude": 5.0,
+    "cv": 0.1354
    },
    "fecha_tarde_h": {
     "n": 7.0,
@@ -2387,6 +2414,9 @@
    "tem_trilhos_1000m": 0.4286,
    "abre_domingo": 0.8571,
    "abre_segunda": 0.2857,
+   "tem_shopping_1000m": 0.7143,
+   "n_shopping_buscado": 7,
+   "avaliacoes_b2_com_texto": 152,
    "com_cardapio": 4,
    "avaliacoes_b2": 252
   },
@@ -2454,6 +2484,18 @@
     "max": 56.0,
     "amplitude": 27.5,
     "cv": 0.4602
+   },
+   "abre_cedo_h": {
+    "n": 6.0,
+    "media": 13.3333,
+    "mediana": 14.0,
+    "dp": 1.0328,
+    "min": 12.0,
+    "p25": 12.5,
+    "p75": 14.0,
+    "max": 14.0,
+    "amplitude": 2.0,
+    "cv": 0.0775
    },
    "fecha_tarde_h": {
     "n": 6.0,
@@ -2555,6 +2597,9 @@
    "tem_trilhos_1000m": 0.6667,
    "abre_domingo": 0.8333,
    "abre_segunda": 0.3333,
+   "tem_shopping_1000m": 0.3333,
+   "n_shopping_buscado": 6,
+   "avaliacoes_b2_com_texto": 77,
    "com_cardapio": 5,
    "avaliacoes_b2": 123
   },
@@ -2622,6 +2667,18 @@
     "max": 65.0,
     "amplitude": 19.0,
     "cv": 0.1604
+   },
+   "abre_cedo_h": {
+    "n": 6.0,
+    "media": 13.5,
+    "mediana": 13.0,
+    "dp": 1.2247,
+    "min": 12.0,
+    "p25": 13.0,
+    "p75": 14.5,
+    "max": 15.0,
+    "amplitude": 3.0,
+    "cv": 0.0907
    },
    "fecha_tarde_h": {
     "n": 6.0,
@@ -2723,6 +2780,9 @@
    "tem_trilhos_1000m": 0.1667,
    "abre_domingo": 0.8333,
    "abre_segunda": 0.0,
+   "tem_shopping_1000m": 0.5,
+   "n_shopping_buscado": 6,
+   "avaliacoes_b2_com_texto": 461,
    "com_cardapio": 6,
    "avaliacoes_b2": 577
   },
@@ -2790,6 +2850,18 @@
     "max": 38.0,
     "amplitude": 0.0,
     "cv": null
+   },
+   "abre_cedo_h": {
+    "n": 6.0,
+    "media": 13.5,
+    "mediana": 14.0,
+    "dp": 2.1679,
+    "min": 10.0,
+    "p25": 12.5,
+    "p75": 14.75,
+    "max": 16.0,
+    "amplitude": 6.0,
+    "cv": 0.1606
    },
    "fecha_tarde_h": {
     "n": 6.0,
@@ -2873,6 +2945,9 @@
    "tem_trilhos_1000m": 0.0,
    "abre_domingo": 0.6667,
    "abre_segunda": 0.3333,
+   "tem_shopping_1000m": 0.5,
+   "n_shopping_buscado": 6,
+   "avaliacoes_b2_com_texto": 68,
    "com_cardapio": 4,
    "avaliacoes_b2": 145
   },
@@ -2940,6 +3015,18 @@
     "max": 54.8,
     "amplitude": 0.0,
     "cv": null
+   },
+   "abre_cedo_h": {
+    "n": 3.0,
+    "media": 14.6667,
+    "mediana": 14.0,
+    "dp": 1.1547,
+    "min": 14.0,
+    "p25": 14.0,
+    "p75": 15.0,
+    "max": 16.0,
+    "amplitude": 2.0,
+    "cv": 0.0787
    },
    "fecha_tarde_h": {
     "n": 3.0,
@@ -3023,6 +3110,9 @@
    "tem_trilhos_1000m": 0.0,
    "abre_domingo": 0.6667,
    "abre_segunda": 0.0,
+   "tem_shopping_1000m": 0.6667,
+   "n_shopping_buscado": 3,
+   "avaliacoes_b2_com_texto": 40,
    "com_cardapio": 1,
    "avaliacoes_b2": 68
   },
@@ -3090,6 +3180,18 @@
     "max": 32.7,
     "amplitude": 0.8,
     "cv": 0.0175
+   },
+   "abre_cedo_h": {
+    "n": 3.0,
+    "media": 14.1667,
+    "mediana": 13.0,
+    "dp": 3.8837,
+    "min": 11.0,
+    "p25": 12.0,
+    "p75": 15.75,
+    "max": 18.5,
+    "amplitude": 7.5,
+    "cv": 0.2741
    },
    "fecha_tarde_h": {
     "n": 3.0,
@@ -3173,6 +3275,9 @@
    "tem_trilhos_1000m": 0.0,
    "abre_domingo": 0.6667,
    "abre_segunda": 0.6667,
+   "tem_shopping_1000m": 0.3333,
+   "n_shopping_buscado": 3,
+   "avaliacoes_b2_com_texto": 54,
    "com_cardapio": 3,
    "avaliacoes_b2": 97
   },
@@ -3240,6 +3345,18 @@
     "max": 35.0,
     "amplitude": 0.0,
     "cv": null
+   },
+   "abre_cedo_h": {
+    "n": 2.0,
+    "media": 11.5,
+    "mediana": 11.5,
+    "dp": 4.9497,
+    "min": 8.0,
+    "p25": 9.75,
+    "p75": 13.25,
+    "max": 15.0,
+    "amplitude": 7.0,
+    "cv": 0.4304
    },
    "fecha_tarde_h": {
     "n": 2.0,
@@ -3341,6 +3458,9 @@
    "tem_trilhos_1000m": 0.5,
    "abre_domingo": 1.0,
    "abre_segunda": 0.5,
+   "tem_shopping_1000m": 1.0,
+   "n_shopping_buscado": 2,
+   "avaliacoes_b2_com_texto": 22,
    "com_cardapio": 1,
    "avaliacoes_b2": 37
   },
@@ -3408,6 +3528,18 @@
     "max": 65.0,
     "amplitude": 0.0,
     "cv": null
+   },
+   "abre_cedo_h": {
+    "n": 2.0,
+    "media": 17.5,
+    "mediana": 17.5,
+    "dp": 0.7071,
+    "min": 17.0,
+    "p25": 17.25,
+    "p75": 17.75,
+    "max": 18.0,
+    "amplitude": 1.0,
+    "cv": 0.0404
    },
    "fecha_tarde_h": {
     "n": 2.0,
@@ -3491,6 +3623,9 @@
    "tem_trilhos_1000m": 0.0,
    "abre_domingo": 0.5,
    "abre_segunda": 1.0,
+   "tem_shopping_1000m": 0.5,
+   "n_shopping_buscado": 2,
+   "avaliacoes_b2_com_texto": 26,
    "com_cardapio": 2,
    "avaliacoes_b2": 42
   },
@@ -3550,6 +3685,18 @@
    "cesta_mediana": {
     "n": 0
    },
+   "abre_cedo_h": {
+    "n": 1.0,
+    "media": 10.0,
+    "mediana": 10.0,
+    "dp": null,
+    "min": 10.0,
+    "p25": 10.0,
+    "p75": 10.0,
+    "max": 10.0,
+    "amplitude": 0.0,
+    "cv": null
+   },
    "fecha_tarde_h": {
     "n": 1.0,
     "media": 22.0,
@@ -3605,6 +3752,9 @@
    "tem_trilhos_1000m": 0.0,
    "abre_domingo": 1.0,
    "abre_segunda": 1.0,
+   "tem_shopping_1000m": 1.0,
+   "n_shopping_buscado": 1,
+   "avaliacoes_b2_com_texto": 5,
    "com_cardapio": 0,
    "avaliacoes_b2": 13
   },
@@ -3670,6 +3820,18 @@
     "p25": 44.5,
     "p75": 44.5,
     "max": 44.5,
+    "amplitude": 0.0,
+    "cv": null
+   },
+   "abre_cedo_h": {
+    "n": 1.0,
+    "media": 14.0,
+    "mediana": 14.0,
+    "dp": null,
+    "min": 14.0,
+    "p25": 14.0,
+    "p75": 14.0,
+    "max": 14.0,
     "amplitude": 0.0,
     "cv": null
    },
@@ -3755,6 +3917,9 @@
    "tem_trilhos_1000m": 0.0,
    "abre_domingo": 1.0,
    "abre_segunda": 0.0,
+   "tem_shopping_1000m": 0.0,
+   "n_shopping_buscado": 1,
+   "avaliacoes_b2_com_texto": 9,
    "com_cardapio": 1,
    "avaliacoes_b2": 16
   },
@@ -3820,6 +3985,18 @@
     "p25": 41.0,
     "p75": 41.0,
     "max": 41.0,
+    "amplitude": 0.0,
+    "cv": null
+   },
+   "abre_cedo_h": {
+    "n": 1.0,
+    "media": 12.0,
+    "mediana": 12.0,
+    "dp": null,
+    "min": 12.0,
+    "p25": 12.0,
+    "p75": 12.0,
+    "max": 12.0,
     "amplitude": 0.0,
     "cv": null
    },
@@ -3914,6 +4091,9 @@
    "tem_trilhos_1000m": 1.0,
    "abre_domingo": 1.0,
    "abre_segunda": 1.0,
+   "tem_shopping_1000m": 1.0,
+   "n_shopping_buscado": 1,
+   "avaliacoes_b2_com_texto": 4,
    "com_cardapio": 1,
    "avaliacoes_b2": 6
   },
@@ -3979,6 +4159,18 @@
     "p25": 38.0,
     "p75": 38.0,
     "max": 38.0,
+    "amplitude": 0.0,
+    "cv": null
+   },
+   "abre_cedo_h": {
+    "n": 1.0,
+    "media": 14.0,
+    "mediana": 14.0,
+    "dp": null,
+    "min": 14.0,
+    "p25": 14.0,
+    "p75": 14.0,
+    "max": 14.0,
     "amplitude": 0.0,
     "cv": null
    },
@@ -4064,6 +4256,9 @@
    "tem_trilhos_1000m": 0.0,
    "abre_domingo": 1.0,
    "abre_segunda": 0.0,
+   "tem_shopping_1000m": 1.0,
+   "n_shopping_buscado": 1,
+   "avaliacoes_b2_com_texto": 22,
    "com_cardapio": 1,
    "avaliacoes_b2": 36
   },
@@ -4122,6 +4317,18 @@
    },
    "cesta_mediana": {
     "n": 0
+   },
+   "abre_cedo_h": {
+    "n": 1.0,
+    "media": 14.0,
+    "mediana": 14.0,
+    "dp": null,
+    "min": 14.0,
+    "p25": 14.0,
+    "p75": 14.0,
+    "max": 14.0,
+    "amplitude": 0.0,
+    "cv": null
    },
    "fecha_tarde_h": {
     "n": 1.0,
@@ -4205,6 +4412,9 @@
    "tem_trilhos_1000m": 0.0,
    "abre_domingo": 1.0,
    "abre_segunda": 0.0,
+   "tem_shopping_1000m": 1.0,
+   "n_shopping_buscado": 1,
+   "avaliacoes_b2_com_texto": 6,
    "com_cardapio": 1,
    "avaliacoes_b2": 9
   }
@@ -4271,6 +4481,18 @@
     "p25": 38.0,
     "p75": 38.0,
     "max": 38.0,
+    "amplitude": 0.0,
+    "cv": null
+   },
+   "abre_cedo_h": {
+    "n": 1.0,
+    "media": 14.0,
+    "mediana": 14.0,
+    "dp": null,
+    "min": 14.0,
+    "p25": 14.0,
+    "p75": 14.0,
+    "max": 14.0,
     "amplitude": 0.0,
     "cv": null
    },
@@ -4356,6 +4578,9 @@
    "tem_trilhos_1000m": 0.0,
    "abre_domingo": 1.0,
    "abre_segunda": 0.0,
+   "tem_shopping_1000m": 1.0,
+   "n_shopping_buscado": 1,
+   "avaliacoes_b2_com_texto": 22,
    "com_cardapio": 1,
    "avaliacoes_b2": 36
   },
@@ -4422,6 +4647,18 @@
     "max": 44.5,
     "amplitude": 9.5,
     "cv": 0.1196
+   },
+   "abre_cedo_h": {
+    "n": 4.0,
+    "media": 12.25,
+    "mediana": 13.0,
+    "dp": 3.0957,
+    "min": 8.0,
+    "p25": 11.0,
+    "p75": 14.25,
+    "max": 15.0,
+    "amplitude": 7.0,
+    "cv": 0.2527
    },
    "fecha_tarde_h": {
     "n": 4.0,
@@ -4523,6 +4760,9 @@
    "tem_trilhos_1000m": 0.5,
    "abre_domingo": 1.0,
    "abre_segunda": 0.5,
+   "tem_shopping_1000m": 0.75,
+   "n_shopping_buscado": 4,
+   "avaliacoes_b2_com_texto": 35,
    "com_cardapio": 3,
    "avaliacoes_b2": 59
   },
@@ -4589,6 +4829,18 @@
     "max": 56.0,
     "amplitude": 27.5,
     "cv": 0.4602
+   },
+   "abre_cedo_h": {
+    "n": 7.0,
+    "media": 12.8571,
+    "mediana": 14.0,
+    "dp": 1.5736,
+    "min": 10.0,
+    "p25": 12.0,
+    "p75": 14.0,
+    "max": 14.0,
+    "amplitude": 4.0,
+    "cv": 0.1224
    },
    "fecha_tarde_h": {
     "n": 7.0,
@@ -4690,6 +4942,9 @@
    "tem_trilhos_1000m": 0.5714,
    "abre_domingo": 0.8571,
    "abre_segunda": 0.4286,
+   "tem_shopping_1000m": 0.4286,
+   "n_shopping_buscado": 7,
+   "avaliacoes_b2_com_texto": 82,
    "com_cardapio": 5,
    "avaliacoes_b2": 136
   },
@@ -4756,6 +5011,18 @@
     "max": 72.0,
     "amplitude": 56.0,
     "cv": 0.2807
+   },
+   "abre_cedo_h": {
+    "n": 40.0,
+    "media": 13.175,
+    "mediana": 13.0,
+    "dp": 2.0113,
+    "min": 10.0,
+    "p25": 11.75,
+    "p75": 14.0,
+    "max": 18.0,
+    "amplitude": 8.0,
+    "cv": 0.1527
    },
    "fecha_tarde_h": {
     "n": 40.0,
@@ -4857,6 +5124,9 @@
    "tem_trilhos_1000m": 0.5,
    "abre_domingo": 0.775,
    "abre_segunda": 0.15,
+   "tem_shopping_1000m": 0.575,
+   "n_shopping_buscado": 40,
+   "avaliacoes_b2_com_texto": 1671,
    "com_cardapio": 29,
    "avaliacoes_b2": 2543
   },
@@ -4923,6 +5193,18 @@
     "max": 65.0,
     "amplitude": 33.1,
     "cv": 0.3732
+   },
+   "abre_cedo_h": {
+    "n": 11.0,
+    "media": 14.4091,
+    "mediana": 14.0,
+    "dp": 2.8002,
+    "min": 10.0,
+    "p25": 12.5,
+    "p75": 16.5,
+    "max": 18.5,
+    "amplitude": 8.5,
+    "cv": 0.1943
    },
    "fecha_tarde_h": {
     "n": 11.0,
@@ -5006,6 +5288,9 @@
    "tem_trilhos_1000m": 0.0,
    "abre_domingo": 0.6364,
    "abre_segunda": 0.5455,
+   "tem_shopping_1000m": 0.4545,
+   "n_shopping_buscado": 11,
+   "avaliacoes_b2_com_texto": 148,
    "com_cardapio": 9,
    "avaliacoes_b2": 284
   }

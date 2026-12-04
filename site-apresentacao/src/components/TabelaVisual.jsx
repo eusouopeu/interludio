@@ -47,7 +47,7 @@ function Minigrafico({ valores }) {
 }
 
 /* Barra dentro da célula: fundo proporcional ao valor, com o número por cima, centrado. */
-function CelulaBarra({ conteudo, fracao }) {
+export function CelulaBarra({ conteudo, fracao }) {
   return (
     <span className="relative block min-w-24 rounded-marca bg-fundo">
       {fracao != null && <span aria-hidden="true" className="absolute inset-y-0 left-0 rounded-marca bg-barra-celula" style={{ width: `${Math.max(2, fracao * 100)}%` }} />}
@@ -69,7 +69,9 @@ function comparar(a, b, tipo) {
   return String(a.texto ?? "").localeCompare(String(b.texto ?? ""), "pt-BR", { numeric: true });
 }
 
-export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, cartoesNoCelular = colunas.length >= 3, celular }) {
+// nota: frase curta logo abaixo da tabela. ordemCelular: ordem das colunas nos cartões do celular (índices); semGruposNoCelular: os cartões saem sem as
+// linhas de grupo. Coluna com `curta: true` fica na mesma linha do rótulo no cartão, mesmo com texto longo por perto.
+export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, cartoesNoCelular = colunas.length >= 3, celular, ordemCelular, semGruposNoCelular = false, nota }) {
   const [ordem, setOrdem] = useState(null); // { j, dir: 1 | -1 }
 
   const normais = linhas.filter((l) => l.tipo !== "grupo" && l.tipo !== "total");
@@ -190,10 +192,15 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
   // No celular, tabela de três colunas ou mais vira um cartão por linha, com os valores em pares rótulo-valor.
   const iMarca = colunas.map((c, j) => (c.tipo === "marca" ? j : -1)).filter((j) => j >= 0);
   // Tabela com texto longo (Quadros): todo texto, até o curto ("Seção 6.1"), vai abaixo do rótulo.
-  const deTexto = colunas.some((c, j) => j > 0 && c.tipo === "texto" && linhas.some((l) => String(l.celulas[j]?.texto ?? "").length > 12));
+  const deTexto = colunas.some((c, j) => j > 0 && c.tipo === "texto" && !c.curta && linhas.some((l) => String(l.celulas[j]?.texto ?? "").length > 12));
+  // Primeira coluna só de números curtos (posição) seguida de texto: o número, o rótulo e o texto da segunda
+  // coluna dividem a linha do título do cartão.
+  const numerada = colunas.length > 2 && colunas[1].tipo === "texto" && normais.length > 0 && normais.every((l) => /^\d{1,3}$/.test(String(l.celulas[0]?.texto ?? "").trim()));
+  const ordemCampos = ordemCelular ?? colunas.map((_, j) => j);
   const cartoes = cartoesNoCelular && (
     <ul className="space-y-2 sm:hidden">
       {ordenadas.map((l, i) => {
+        if (l.tipo === "grupo" && semGruposNoCelular) return null;
         if (l.tipo === "grupo")
           return <li key={i} className="px-1 pt-3 text-apoio font-bold tracking-rotulo text-primaria-forte uppercase">{l.celulas[0]?.conteudo}</li>;
         const total = l.tipo === "total";
@@ -201,17 +208,26 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
           // Todo cartão leva borda; o de total (e a linha marcada) vem em roxo claro com borda roxa escura.
           <li key={i} className={`rounded-card border p-4 ${total || l.marcada ? "border-primaria bg-primaria-suave" : "border-borda-forte bg-superficie"}`}>
             {/* Título do cartão em letra de forma, negrito, roxo escuro. */}
-            <div className="font-display text-subtitulo font-bold text-primaria-forte uppercase">{l.celulas[0]?.conteudo}</div>
+            {numerada ? (
+              <div className="flex items-baseline gap-3">
+                <span className="font-display text-subtitulo font-bold text-primaria-forte">{l.celulas[0]?.conteudo}</span>
+                <span className="shrink-0 text-apoio font-bold tracking-rotulo text-texto-sub uppercase">{colunas[1].rotulo}</span>
+                <span className="min-w-0 text-apoio text-texto-2">{celula(l, colunas[1], 1)}</span>
+              </div>
+            ) : (
+              <div className="font-display text-subtitulo font-bold text-primaria-forte uppercase">{l.celulas[0]?.conteudo}</div>
+            )}
             {/* Cronograma: os campos curtos ficam dois por linha, e os meses numa linha própria. */}
             <dl className={`mt-2 text-apoio ${iMarca.length > 0 ? "grid grid-cols-2 gap-x-6 gap-y-2" : "space-y-2"}`}>
-              {colunas.map((c, j) => {
-                if (j === 0 || c.tipo === "marca") return null;
+              {ordemCampos.map((j) => {
+                const c = colunas[j];
+                if (j === 0 || c.tipo === "marca" || (numerada && j === 1)) return null;
                 const cel = l.celulas[j] ?? {};
                 if (cel.texto == null || cel.texto === "") return null;
                 const calor = estiloCelula(l, c, j);
                 // Texto longo vai abaixo do rótulo, que fica em letra de forma; número, selo, barra e texto curto
                 // ("n.a.") ficam na mesma linha, à direita, em negrito. A linha "Provável" ganha um selo roxo claro.
-                const curto = c.tipo === "texto" && !deTexto && String(cel.texto).length <= 12;
+                const curto = c.tipo === "texto" && (c.curta || (!deTexto && String(cel.texto).length <= 12));
                 if (c.tipo === "texto" && !curto)
                   return (
                     <div key={j}>
@@ -261,6 +277,7 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
   return (
     <>
       {celular ? <><div className="hidden sm:block">{tabela}</div><div className="sm:hidden">{celular}</div></> : cartoes ? <><div className="hidden sm:block">{tabela}</div>{cartoes}</> : tabela}
+      {nota && <p className="mt-2 text-apoio text-texto-sub">{nota}</p>}
       {conclusao && <p className="mt-3 max-w-(--largura-leitura) text-corpo font-semibold text-texto">{conclusao}</p>}
     </>
   );

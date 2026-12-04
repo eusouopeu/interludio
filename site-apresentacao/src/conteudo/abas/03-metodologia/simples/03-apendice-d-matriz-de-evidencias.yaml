@@ -8,27 +8,27 @@ blocos:
 - tipo: cartoes
   colunas: 2
   itens:
-  - selo: (i)
+  - selo: OE1
     titulo: Mercado
     subtitulo: B1 cardápios; B4 população
     texto: Casas, taxa e cesta.
-  - selo: (ii)
+  - selo: OE2
     titulo: Satisfação
     subtitulo: B2 texto e nota
     texto: Temas e PRC.
-  - selo: (iii)
+  - selo: OE3
     titulo: Demanda
     subtitulo: B3 contagem; B1 pico
     texto: Circulação, grupo e permanência.
-  - selo: (iv)
+  - selo: OE4
     titulo: Operação e jurídico
     subtitulo: B3 carga; B4 CAGED e Simples
     texto: Capacidade, equipe e tributo.
-  - selo: (v)
+  - selo: OE5
     titulo: Financeiro
     subtitulo: B5 orçamentos; B4 FipeZap e BCB
     texto: Investimento, custos e TMA.
-  - selo: (vi) e (vii)
+  - selo: OE6 e OE7
     titulo: Risco
     subtitulo: Modelo com 45 premissas
     texto: Ruptura e gatilhos.

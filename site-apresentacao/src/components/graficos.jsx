@@ -117,8 +117,8 @@ export function Achados({ titulo, itens }) {
 
 /* Tabela das abas de dados, no padrão de TabelaVisual. Cada coluna: { rotulo, valor(l) } e, opcionais,
    num(l) (número para ordenar, barra e calor) e tipo ("barra", "selo", "texto"; padrão: número). */
-export function Tabela({ colunas, linhas, destaque, conclusao, ordenavel = linhas.length >= 4 }) {
-  const cols = colunas.map((c, j) => ({ rotulo: c.rotulo, tipo: c.tipo ?? (j === 0 ? "texto" : "numero") }));
+export function Tabela({ colunas, linhas, destaque, conclusao, ordenavel = linhas.length >= 4, celular }) {
+  const cols = colunas.map((c, j) => ({ rotulo: c.rotulo, tipo: c.tipo ?? (j === 0 ? "texto" : "numero"), curta: c.curta }));
   const dados = linhas.map((l) => ({
     tipo: "normal",
     marcada: !!destaque?.(l),
@@ -128,7 +128,7 @@ export function Tabela({ colunas, linhas, destaque, conclusao, ordenavel = linha
       return { conteudo: v, valor: valor ?? null, texto: typeof v === "string" || typeof v === "number" ? String(v) : c.texto?.(l) ?? "" };
     }),
   }));
-  return <TabelaVisual colunas={cols} linhas={dados} ordenavel={ordenavel} conclusao={conclusao} />;
+  return <TabelaVisual colunas={cols} linhas={dados} ordenavel={ordenavel} conclusao={conclusao} celular={celular} />;
 }
 
 /* Dica de gráfico: caixa escura com a primeira linha em negrito, como nas telas do Figma. */

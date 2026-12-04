@@ -4,6 +4,7 @@ import c from "../conteudo/s8-b1-resultados.json";
 import { achadosMetropoles } from "../conteudo/b1-achados";
 import { SobreEstesDados, Explicacao } from "../components/Explicacao";
 import { TituloSecao, Reveal, Nota } from "../components/ui";
+import { CartoesB1 } from "../components/CartoesB1";
 import { Achados, CartaoGrafico, Dica, Tabela } from "../components/graficos";
 import { CasasPorMetropole, Densidade } from "../components/graficosV3";
 import { COR, eixo, extenso, hora, milhar, num, pct, reais } from "../formato";
@@ -85,6 +86,7 @@ export default function S9Metropoles() {
       <Tabela
         linhas={M}
         destaque={ehSsa}
+        celular={<CartoesB1 grupos={M} destaque={ehSsa} />}
         conclusao={conclusaoMetropoles()}
         colunas={[
           { rotulo: "metrópole", valor: (m) => m.grupo },
@@ -101,7 +103,7 @@ export default function S9Metropoles() {
           { rotulo: "interações/post", valor: (m) => num(med("interacoes_por_post")(m)), num: med("interacoes_por_post") },
           { rotulo: "com cardápio", valor: (m) => m.com_cardapio },
           { rotulo: "consumo mediano", valor: (m) => reais(med("cesta_mediana")(m)), num: med("cesta_mediana") },
-          { rotulo: "avaliações B2", valor: (m) => num(m.avaliacoes_b2), num: (m) => m.avaliacoes_b2, tipo: "barra" },
+          { rotulo: "avaliações com texto", valor: (m) => num(m.avaliacoes_b2_com_texto), num: (m) => m.avaliacoes_b2_com_texto, tipo: "barra" },
         ]}
       />
       <Nota rotulo="Nota e fonte">{c.fonte}</Nota>
