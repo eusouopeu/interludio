@@ -354,7 +354,7 @@ export function ElogiosCriticas() {
         <div className="space-y-3 sm:min-w-[34rem] sm:space-y-2">
           {temas.map((t) => (
             <div key={t.tema} {...d.mostrar(linhas(t))} className="grid grid-cols-2 items-center gap-x-2 gap-y-1 rounded-controle hover:bg-barra sm:grid-cols-[11rem_1fr_1fr] sm:gap-y-2">
-              <span className="col-span-2 truncate text-apoio text-texto-2 sm:col-span-1">{cap(t.tema)}</span>
+              <span className="col-span-2 truncate text-center text-apoio text-texto-2 sm:col-span-1 sm:text-left">{cap(t.tema)}</span>
               <span className="flex items-center justify-end gap-2">
                 <span className="text-apoio text-texto-sub tabular-nums">{fmt(t.criticas)}</span>
                 <span className="h-4 rounded-l-marca" style={{ width: `${(t.criticas / max) * 100}%`, background: C.h2, opacity: modo === "elogios" ? 0.35 : 1 }} />
@@ -387,10 +387,10 @@ export function TemasCriticas() {
           {temas.map((t) => (
             <div key={t.tema} {...d.mostrar([cap(t.tema), `${t.criticas} críticas · ${t.elogios} elogios`])}>
               <p className="mb-1 text-apoio font-semibold text-texto-2">{cap(t.tema)}</p>
-              {[["criticas", C.h2, "críticas"], ["elogios", C.caneta, "elogios"]].map(([k, cor, nome]) => (
+              {[["criticas", C.h2], ["elogios", C.caneta]].map(([k, cor]) => (
                 <div key={k} className="mb-1 flex items-center gap-2">
                   <span className="h-3 rounded-marca" style={{ width: `${(t[k] / max) * 80}%`, background: cor }} />
-                  <span className="text-apoio text-texto-sub tabular-nums">{t[k]} {nome}</span>
+                  <span className="text-apoio text-texto-sub tabular-nums">{t[k]}</span>
                 </div>
               ))}
             </div>

@@ -13,7 +13,9 @@ blocos:
       autores: Pine e Gilmore apud Fitzsimmons e Fitzsimmons (2014)
   - rotulo: Plano de marketing (capítulo 6)
     itens:
-    - titulo: Modelo Kano e PRC
+    - titulo: Modelo Kano
+      autores: Picolo e Tontini (2008)
+    - titulo: PRC
       autores: Picolo e Tontini (2008)
     - titulo: PESTEL
       autores: Kotler e Keller (2013)
@@ -21,18 +23,20 @@ blocos:
       autores: Porter (2008)
   - rotulo: Plano operacional (capítulo 7)
     itens:
-    - titulo: Equilíbrio e lei de Little
-      autores: Bruni (2018); Fitzsimmons e Fitzsimmons (2014)
+    - titulo: Ponto de equilíbrio
+      autores: Bruni (2018)
+    - titulo: Lei de Little
+      autores: Fitzsimmons e Fitzsimmons (2014)
   - rotulo: Análise financeira (capítulo 9)
     itens:
     - titulo: TMA
-      autores: Bruni (2018); Assaf Neto (2014); Pfeffer e Sutton (2006)
+      autores: Bruni (2018); Assaf Neto (2014)
     - titulo: TIR
-      autores: Bruni (2018); Assaf Neto (2014); Pfeffer e Sutton (2006)
+      autores: Bruni (2018)
     - titulo: VPL
-      autores: Bruni (2018); Assaf Neto (2014); Pfeffer e Sutton (2006)
+      autores: Bruni (2018)
     - titulo: Ponto de ruptura
-      autores: Bruni (2018); Assaf Neto (2014); Pfeffer e Sutton (2006)
+      autores: Assaf Neto (2014)
   - rotulo: Análise estratégica e de riscos (capítulo 10)
     itens:
     - titulo: SWOT

@@ -397,19 +397,28 @@ function Cartoes({ b }) {
   // alinhados entre os cartões vizinhos. Só entram as linhas que algum cartão do grupo usa.
   const usa = { rotulo: b.itens.some((c) => c.rotulo), titulo: b.itens.some((c) => c.titulo), texto: b.itens.some((c) => c.texto) };
   const extras = b.itens.some((c) => c.nota || c.lista || c.destaque);
-  const linhas = usa.rotulo + usa.titulo + usa.texto + extras;
+  // Selo curto (B1, (iii), 2.1) fica ao lado do título, na mesma linha.
+  const lado = usa.rotulo && usa.titulo && !b.centralizar && b.itens.every((c) => !c.rotulo || c.rotulo.length <= 8);
+  const linhas = usa.rotulo + usa.titulo + usa.texto + extras - lado;
   const span = { 1: "row-span-1", 2: "row-span-2", 3: "row-span-3", 4: "row-span-4" }[linhas];
   return (
     <div className={`grid gap-4 ${grade}`}>
       {b.itens.map((c, i) => (
         <Cartao key={c.titulo ?? `${c.rotulo}-${i}`} href={c.aba ? `#${c.aba}` : undefined} rotulo={c.aba ? `Ir para ${c.titulo}` : undefined} className={`${span} grid grid-rows-subgrid gap-y-2 p-6 ${centro}`}>
-          {usa.rotulo && (
+          {lado && (
+            <div className="flex items-center gap-3 self-center">
+              {c.rotulo && <span className="shrink-0 rounded-full bg-selo px-2 py-1 text-apoio font-bold tracking-wide text-sobre-destaque">{c.rotulo}</span>}
+              {c.rotulo && c.explicacao && <DicaTermo rotulo={c.rotulo} explicacao={c.explicacao} />}
+              <h3 className="font-display text-corpo leading-snug font-bold text-texto">{c.titulo}</h3>
+            </div>
+          )}
+          {usa.rotulo && !lado && (
             <span className={`self-center ${c.rotulo ? "inline-flex items-center" : ""} ${b.centralizar ? "justify-center" : ""}`}>
               {c.rotulo && <span className="rounded-full bg-selo px-2 py-1 text-apoio font-bold tracking-wide text-sobre-destaque">{c.rotulo}</span>}
               {c.rotulo && <DicaTermo rotulo={c.rotulo.replace(/^[×=+]\s*/, "")} explicacao={c.explicacao} />}
             </span>
           )}
-          {usa.titulo && (
+          {usa.titulo && !lado && (
             <h3 className={`self-center font-display leading-snug font-bold text-texto ${b.centralizar ? "text-numero-chave" : "text-corpo"}`}>
               {c.titulo && (b.centralizar ? <ValorGrande valor={c.titulo} /> : c.titulo)}
             </h3>
