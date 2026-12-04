@@ -1,10 +1,16 @@
 // Cartões do celular das tabelas de metrópoles e regiões (abas A2 e A3), com as variáveis em blocos:
 // contagens e proporções, depois as medianas e as médias, cada bloco aberto por um rótulo em letra de forma.
 import { CelulaBarra, SeloValor } from "./TabelaVisual";
-import { hora, milhar, num, pct, reais } from "../formato";
+import { milhar, num, pct, reais } from "../formato";
 
 const med = (g, campo) => g[campo]?.mediana ?? null;
 const media = (g, campo) => g[campo]?.media ?? null;
+/* Hora com dois dígitos de minuto, mesmo cheia: 14h00, 23h30. */
+const hora = (v) => {
+  if (v == null) return "–";
+  const t = Math.round(v * 60);
+  return `${Math.floor(t / 60) % 24}h${String(t % 60).padStart(2, "0")}`;
+};
 
 /* Rótulo à esquerda e valor à direita; `par` os põe dois por linha. */
 function Campo({ rotulo, children }) {
@@ -35,8 +41,8 @@ function Divisoria({ rotulo }) {
   );
 }
 
-/* grupos: itens de b1-estatisticas.json (metropoles ou regioes); regiao: cartões das regiões (avaliações
-   com texto em barra, com a porcentagem do total); destaque: linha do cartão em roxo claro. */
+/* grupos: itens de b1-estatisticas.json (metropoles ou regioes); regiao: cartões das regiões (sem o campo
+   Região); destaque: linha do cartão em roxo claro. */
 export function CartoesB1({ grupos, regiao = false, destaque }) {
   const maxTexto = Math.max(...grupos.map((g) => g.avaliacoes_b2_com_texto ?? 0));
   const totalTexto = grupos.reduce((s, g) => s + (g.avaliacoes_b2_com_texto ?? 0), 0);
@@ -62,7 +68,7 @@ export function CartoesB1({ grupos, regiao = false, destaque }) {
               </Par>
               <Barra
                 rotulo="Avaliações com texto"
-                texto={regiao ? `${num(textos(g))} (${pct(totalTexto ? textos(g) / totalTexto : null)})` : num(textos(g))}
+                texto={`${num(textos(g))} (${pct(totalTexto ? textos(g) / totalTexto : null)})`}
                 fracao={maxTexto ? textos(g) / maxTexto : null}
               />
               <Divisoria rotulo="Mediana" />
