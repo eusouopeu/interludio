@@ -42,9 +42,9 @@ export default function S12Auditorias() {
       </Reveal>
 
       <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-        <Kpi rotulo="Amostras auditadas" valor={LINHAS.length} detalhe="B1, B2 e B4" />
+        <Kpi textura="pontos-b" rotulo="Amostras auditadas" valor={LINHAS.length} detalhe="B1, B2 e B4" />
         <Kpi rotulo="Itens a conferir" valor={num(total)} detalhe="somando todas as amostras" />
-        <Kpi rotulo="Critério" valor={`≤ ${num(D.criterio_pct)}%`} detalhe="limite superior de Wilson (95%)" />
+        <Kpi textura="pontos-c" rotulo="Critério" valor={`≤ ${num(D.criterio_pct)}%`} detalhe="limite superior de Wilson (95%)" />
         <Kpi rotulo="n mínimo" valor={D.n_minimo_zero_erros} detalhe="para cumprir o critério com zero erros" />
       </div>
       <AmostrasAuditoria minimo={D.n_minimo_zero_erros} amostras={LINHAS.map((l) => ({ conjunto: l.conjunto, conferidos: l.n, total: l.populacao, limite: l.wilson_zero }))} />

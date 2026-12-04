@@ -71,10 +71,11 @@ export function ValorGrande({ valor, className = "", emLinha = false }) {
 /* Cartão de indicador. Ocupa três linhas da grade do grupo (subgrid): rótulo, valor e detalhe ficam alinhados
    entre os cartões vizinhos, mesmo quando um rótulo quebra em duas linhas. `destaque` pinta o cartão em roxo
    escuro com textura (um por grupo). */
-export function Kpi({ rotulo, valor, detalhe, explicacao, destaque = false, largo = false }) {
+export function Kpi({ rotulo, valor, detalhe, explicacao, destaque = false, largo = false, textura }) {
   return (
     <Cartao
       tom={destaque ? "destaque" : "claro"}
+      textura={textura}
       className={`row-span-3 grid grid-rows-subgrid gap-y-2 p-6 text-center ${largo ? "largo:col-span-2" : ""}`}
     >
       <p className={`self-center text-apoio font-semibold tracking-rotulo uppercase ${destaque ? "text-sobre-destaque-2" : "text-primaria"}`}>

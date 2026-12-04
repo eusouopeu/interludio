@@ -6,7 +6,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import tabelas from "../conteudo/tabelas.json";
 import CONCLUSOES from "../conteudo/conclusoes-tabelas.json";
 import { TabelaVisual, CelulaBarra, SeloValor } from "./TabelaVisual";
-import { Cartao, Reveal, Nota, Sanfona, Selo, seloObjetivo, OBJETIVO } from "./ui";
+import { Cartao, Reveal, Nota, Sanfona, Selo, seloObjetivo, OBJETIVO, texturasDaGrade, diagonalDe } from "./ui";
 import { Kpi, Pilulas, gradeCartoes, ValorGrande } from "./graficos";
 import { Icone } from "../icones";
 import { GRAFICOS, FaixaVpl } from "./graficosV3";
@@ -466,13 +466,14 @@ function Cartoes({ b }) {
   const cols = b.colunas ?? 3;
   const grade = { 1: "", 2: "sm:grid-cols-2", 3: "sm:grid-cols-2 lg:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4", 5: "sm:grid-cols-2 lg:grid-cols-5" }[cols];
   const centro = b.centralizar ? "text-center" : "";
+  const tex = texturasDaGrade(b.itens.length, cols, [], b.itens[0]?.titulo ?? b.itens[0]?.rotulo);
   if (b.itens.some((c) => c.selo))
     return (
       <div className={`grid gap-4 ${grade}`}>
         {b.itens.map((c, i) => (
           /* Cartão com selo: quadrado roxo à esquerda (B1, (i)...), título, linha de fontes,
              texto e etiqueta opcional no canto. */
-          <Cartao key={c.titulo ?? i} className="flex h-full flex-col gap-2 p-4 md:flex-row md:items-stretch md:gap-4 md:p-6">
+          <Cartao key={c.titulo ?? i} textura={tex[i]} className="flex h-full flex-col gap-2 p-4 md:flex-row md:items-stretch md:gap-4 md:p-6">
             <span className="hidden min-h-16 w-24 shrink-0 items-center justify-center rounded-controle bg-primaria px-1 text-center text-apoio font-bold text-sobre-primaria md:flex">{c.selo}</span>
             <div className="min-w-0 flex-1">
               {/* No celular o selo vira um código pequeno ao lado do título, e o texto ocupa a largura toda. */}
@@ -505,7 +506,7 @@ function Cartoes({ b }) {
   return (
     <div className={`grid gap-4 ${grade}`}>
       {b.itens.map((c, i) => (
-        <Cartao key={c.titulo ?? `${c.rotulo}-${i}`} href={c.aba ? `#${c.aba}` : undefined} rotulo={c.aba ? `Ir para ${c.titulo}` : undefined} className={`${span} grid grid-rows-subgrid gap-y-2 p-6 ${centro}`}>
+        <Cartao key={c.titulo ?? `${c.rotulo}-${i}`} textura={tex[i]} href={c.aba ? `#${c.aba}` : undefined} rotulo={c.aba ? `Ir para ${c.titulo}` : undefined} className={`${span} grid grid-rows-subgrid gap-y-2 p-6 ${centro}`}>
           {lado && (
             <div className="flex items-center gap-3 self-center">
               {c.rotulo && <span className="shrink-0 rounded-full bg-selo px-2 py-1 text-apoio font-bold tracking-wide text-sobre-destaque">{c.rotulo}</span>}
@@ -559,7 +560,7 @@ function Chamada({ b }) {
   const m = b.texto.match(/^(.+?[.!?:])\s+(.+)$/s);
   const [frase, resto] = m ? [m[1], m[2]] : [b.texto, null];
   return (
-    <div className="textura-diagonal-a rounded-card bg-destaque p-6 sm:p-8">
+    <div className={`textura-${diagonalDe(b.texto)} rounded-card bg-destaque p-6 sm:p-8`}>
       <div className="relative sm:max-w-[80%]">
         {b.rotulo && <p className="mb-2 text-apoio font-semibold tracking-rotulo text-sobre-destaque-2 uppercase">{b.rotulo}</p>}
         <p className="font-display text-titulo font-bold text-sobre-destaque sm:text-chamada">{frase}</p>
@@ -574,11 +575,12 @@ function Chamada({ b }) {
 const faixaNoFim = (itens) => itens.length === 4 && /\s+a\s+/.test(String(itens[3].valor ?? ""));
 
 function Conceitos({ b }) {
+  const tex = texturasDaGrade(b.grupos.length, 3, [], b.grupos[0]?.rotulo);
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {b.grupos.map((g) => (
+      {b.grupos.map((g, i) => (
         <Reveal key={g.rotulo}>
-          <Cartao className="h-full p-6">
+          <Cartao textura={tex[i]} className="h-full p-6">
             <p className="text-apoio font-semibold tracking-rotulo text-primaria uppercase">{g.rotulo}</p>
             <ul className="mt-3 space-y-3">
               {g.itens.map((c) => (
@@ -763,10 +765,16 @@ export function Bloco({ b }) {
         // Quatro cartões com uma faixa "X a Y" no último: a partir de 1440 px o último ocupa 2/5 da linha e a faixa
         // fica numa linha só.
         <div className={`grid gap-6 ${faixaNoFim(b.itens) ? "grid-cols-1 sm:grid-cols-2 largo:grid-cols-5" : gradeCartoes(b.itens.length)}`}>
-          {b.itens.map((k, i) => {
-            const largo = faixaNoFim(b.itens) && i === b.itens.length - 1;
-            return <Kpi key={k.rotulo} {...k} largo={largo} destaque={k.destaque ?? (!b.itens.some((x) => x.destaque != null) && b.itens.length >= 3 && i === (b.itens.length >= 4 ? 2 : 1))} />;
-          })}
+          {(() => {
+            const n = b.itens.length;
+            const roxo = (k, i) => k.destaque ?? (!b.itens.some((x) => x.destaque != null) && n >= 3 && i === (n >= 4 ? 2 : 1));
+            const cols = n <= 4 ? n : n % 3 === 0 ? 3 : 4;
+            const tex = texturasDaGrade(n, cols, b.itens.map((k, i) => (roxo(k, i) ? i : -1)).filter((i) => i >= 0), b.itens[0]?.rotulo);
+            return b.itens.map((k, i) => {
+              const largo = faixaNoFim(b.itens) && i === n - 1;
+              return <Kpi key={k.rotulo} {...k} largo={largo} destaque={roxo(k, i)} textura={tex[i]} />;
+            });
+          })()}
         </div>
       );
     case "grafico": {

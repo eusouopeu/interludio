@@ -119,14 +119,14 @@ export default function S8Panorama() {
         <Pilulas opcoes={MEDIDAS} valor={medida} aoMudar={setMedida} rotulo="Medida dos cartões" />
       </div>
       <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
-        <Kpi rotulo="Luderias" valor={D.total_casas} detalhe={`${D.n_metropoles} metrópoles`} />
+        <Kpi textura="pontos-a" rotulo="Luderias" valor={D.total_casas} detalhe={`${D.n_metropoles} metrópoles`} />
         <Kpi rotulo={`Nota (${nomeMedida[medida]})`} valor={num(G.avaliacao_media[medida], medida === "media" ? 2 : 1)} detalhe={`${num(G.avaliacao_media.min, 1)} a ${num(G.avaliacao_media.max, 1)}`} />
         <Kpi rotulo={`Avaliações (${nomeMedida[medida]})`} valor={num(G.volume_avaliacoes[medida])} detalhe="no Google" />
         <Kpi rotulo={`Consumo (${nomeMedida[medida]})`} valor={reais(G.cesta_mediana[medida])} detalhe={`consumo mediano de ${G.cesta_mediana.n} casas com cardápio`} />
-        <Kpi rotulo={`Seguidores (${nomeMedida[medida]})`} valor={milhar(G.seguidores[medida])} detalhe="no Instagram" />
+        <Kpi textura="pontos-c" rotulo={`Seguidores (${nomeMedida[medida]})`} valor={milhar(G.seguidores[medida])} detalhe="no Instagram" />
         <Kpi rotulo={`Horas por semana (${nomeMedida[medida]})`} valor={num(G.horas_semana[medida], medida === "media" ? 1 : 0)} detalhe="abertas" />
         <Kpi rotulo={`Itens no cardápio (${nomeMedida[medida]})`} valor={num(G.itens_com_preco[medida], 1)} detalhe={`itens com preço, em ${G.itens_com_preco.n} casas`} />
-        <Kpi rotulo={`Posts de 01/09 a 01/10 (${nomeMedida[medida]})`} valor={num(G.n_posts_periodo[medida], 1)} detalhe={`por perfil, em ${G.n_posts_periodo.n} casas`} />
+        <Kpi textura="pontos-b" rotulo={`Posts de 01/09 a 01/10 (${nomeMedida[medida]})`} valor={num(G.n_posts_periodo[medida], 1)} detalhe={`por perfil, em ${G.n_posts_periodo.n} casas`} />
         <Kpi rotulo={`Comentários de 01/09 a 01/10 (${nomeMedida[medida]})`} valor={num(G.comentarios_periodo[medida], medida === "media" ? 1 : 0)} detalhe="total nos posts do período, por perfil" />
       </div>
 

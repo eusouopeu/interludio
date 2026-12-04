@@ -76,6 +76,35 @@ export function TituloSecao({ id }) {
   );
 }
 
+/* Texturas de uma grade de cartões (index.css, "Texturas"), linha a linha: um cartão texturizado por linha, dois
+   (não vizinhos) se a linha tiver quatro ou mais; o cartão roxo da linha é o primeiro e leva diagonal (A ou B,
+   alternando); os demais levam pontilhado, alternando A, B e C. `semente` (um texto do bloco) faz a escolha variar
+   de um bloco para outro sem mudar a cada visita. */
+const hash = (s) => {
+  let h = [...String(s)].reduce((x, c) => (Math.imul(x, 31) + c.charCodeAt(0)) >>> 0, 7);
+  h = Math.imul(h ^ (h >>> 16), 0x45d9f3b) >>> 0;
+  return (h ^ (h >>> 16)) >>> 0;
+};
+export function texturasDaGrade(n, cols, destaques = [], semente = "") {
+  const h = hash(semente);
+  const saida = Array(n).fill(undefined);
+  let k = 0;
+  for (let r = 0; r * cols < n; r++) {
+    const linha = Array.from({ length: Math.min(cols, n - r * cols) }, (_, j) => r * cols + j);
+    const quantos = linha.length >= 4 ? 2 : 1;
+    let usados = 0;
+    const roxo = linha.find((i) => destaques.includes(i));
+    if (roxo != null) { saida[roxo] = (h + r) % 2 ? "diagonal-b" : "diagonal-a"; usados++; }
+    const livres = linha.filter((i) => !destaques.includes(i) && (roxo == null || Math.abs(i - roxo) > 1 || linha.length < 4));
+    if (!livres.length) continue;
+    const ini = (h + r) % livres.length;
+    for (let t = 0; usados < quantos && t < livres.length; t += 2, usados++)
+      saida[livres[(ini + t) % livres.length]] = ["pontos-a", "pontos-b", "pontos-c"][(h + k++) % 3];
+  }
+  return saida;
+}
+export const diagonalDe = (semente) => (hash(semente) % 2 ? "diagonal-b" : "diagonal-a");
+
 export function Cartao({ children, className = "", tom = "claro", href, rotulo, textura }) {
   /* Textura (index.css, "Texturas"): o cartão roxo leva a diagonal A salvo outra; pontilhado só em KPI e texto. */
   const tex = textura ?? (tom === "destaque" ? "diagonal-a" : undefined);
