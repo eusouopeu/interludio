@@ -19,3 +19,4 @@ blocos:
   titulo: Obrigações legais
 - tipo: tabela
   id: Quadro 17
+  semGrupos: true

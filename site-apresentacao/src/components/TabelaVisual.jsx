@@ -7,17 +7,20 @@
 //   marca: célula preenchida (cronograma); serie: valores que alimentam a coluna de minigráfico.
 // linhas: [{ celulas: [{ conteudo, valor, texto }], tipo: "normal" | "total" | "grupo", marcada }].
 //   valor é o número da célula (ordenação, barra, calor, minigráfico); texto, a versão em texto (selo, ordenação).
-import { useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useState } from "react";
 import { Icone } from "../icones";
 
 const NIVEL = { alta: 3, alto: 3, forte: 3, sim: 3, "média": 2, "médio": 2, moderada: 2, moderado: 2, baixa: 1, baixo: 1, fraca: 1, fraco: 1, "não": 1 };
 const nivel = (t) => NIVEL[String(t ?? "").trim().toLowerCase().split(/[\s,(]/)[0]];
 
-/* Selo de valor codificado: nível alto em roxo escuro, médio em roxo claro, baixo e códigos em cinza. */
+/* Tabela dentro de sanfona: cabeçalho em roxo claro (purple-300) com texto escuro, em vez do roxo escuro. */
+export const CabecalhoClaro = createContext(false);
+
+/* Selo de valor codificado: nível alto em roxo escuro, médio em roxo claro, baixo e códigos em cinza escuro. */
 export function SeloValor({ texto }) {
   if (texto == null || texto === "") return null;
   const n = nivel(texto);
-  const tom = n === 3 ? "bg-selo text-sobre-destaque" : n === 2 ? "bg-primaria-suave text-primaria-forte" : "bg-fundo text-texto-2";
+  const tom = n === 3 ? "bg-selo text-sobre-destaque" : n === 2 ? "bg-primaria-suave text-primaria-forte" : "bg-selo-neutro text-sobre-destaque";
   return <span className={`inline-flex items-center rounded-full px-2 py-1 text-apoio leading-none font-semibold whitespace-nowrap ${tom}`}>{texto}</span>;
 }
 
@@ -49,7 +52,7 @@ function Minigrafico({ valores }) {
 /* Barra dentro da célula: fundo proporcional ao valor, com o número por cima, centrado. */
 export function CelulaBarra({ conteudo, fracao }) {
   return (
-    <span className="relative block min-w-24 rounded-marca bg-fundo">
+    <span className="relative block min-w-24 rounded-marca bg-borda">
       {fracao != null && <span aria-hidden="true" className="absolute inset-y-0 left-0 rounded-marca bg-barra-celula" style={{ width: `${Math.max(2, fracao * 100)}%` }} />}
       <span className="relative block px-2 py-1 text-center">{conteudo}</span>
     </span>
@@ -71,8 +74,11 @@ function comparar(a, b, tipo) {
 
 // nota: frase curta logo abaixo da tabela. ordemCelular: ordem das colunas nos cartões do celular (índices); semGruposNoCelular: os cartões saem sem as
 // linhas de grupo. Coluna com `curta: true` fica na mesma linha do rótulo no cartão, mesmo com texto longo por perto.
-export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, cartoesNoCelular = colunas.length >= 3, celular, ordemCelular, semGruposNoCelular = false, nota }) {
+// colunasIguais: colunas da mesma largura no desktop; ordemDesktop: ordem das colunas (índices) só na tabela do desktop.
+export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, cartoesNoCelular = colunas.length >= 3, celular, ordemCelular, semGruposNoCelular = false, nota, colunasIguais = false, ordemDesktop }) {
   const [ordem, setOrdem] = useState(null); // { j, dir: 1 | -1 }
+  const claro = useContext(CabecalhoClaro);
+  const ordemCols = ordemDesktop ?? colunas.map((_, j) => j);
 
   const normais = linhas.filter((l) => l.tipo !== "grupo" && l.tipo !== "total");
   const iSerie = colunas.map((c, j) => (c.tipo === "serie" ? j : -1)).filter((j) => j >= 0);
@@ -94,7 +100,7 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
   }, [linhas, ordem, colunas]);
 
   const longa = linhas.length > 20;
-  const alinhar = (tipo, j) => (j === 0 ? "text-left" : tipo === "numero" || tipo === "calor" ? "text-right" : tipo === "texto" ? "text-left" : "text-center");
+  const alinhar = (tipo, j) => (j === 0 ? "text-left" : colunas[j]?.alinhar === "centro" ? "text-center" : tipo === "numero" || tipo === "calor" ? "text-right" : tipo === "texto" ? "text-left" : "text-center");
 
   const celula = (l, c, j) => {
     const cel = l.celulas[j] ?? {};
@@ -117,28 +123,34 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
 
   const alternar = (j) => setOrdem((o) => (o?.j !== j ? { j, dir: colunas[j].tipo === "texto" ? 1 : -1 } : o.dir === -1 && colunas[j].tipo !== "texto" ? { j, dir: 1 } : o.dir === 1 && colunas[j].tipo === "texto" ? { j, dir: -1 } : null));
 
-  const fundoLinha = (l, i) => (l.marcada ? "bg-primaria-suave" : longa && i % 2 ? "bg-barra" : "bg-superficie");
+  // Zebra em todas as tabelas do desktop: linha sim, linha não em cinza (gray-100), sem borda entre as linhas.
+  // A contagem recomeça depois de cada linha de grupo.
+  const zebra = [];
+  ordenadas.reduce((k, l) => { zebra.push(k); return l.tipo === "grupo" ? 0 : k + 1; }, 0);
+  const fundoLinha = (l, i) => (l.marcada ? "bg-primaria-suave" : zebra[i] % 2 ? "bg-fundo" : "bg-superficie");
 
   const tabela = (
     <div className={`overflow-x-auto rounded-card border border-borda-card bg-superficie ${longa ? "max-h-[70vh] overflow-y-auto" : ""}`}>
-      <table className="w-full text-left text-apoio">
-        <thead className="text-sobre-destaque">
+      <table className={`w-full text-left text-apoio ${colunasIguais ? "table-fixed" : ""}`}>
+        {colunasIguais && <colgroup>{ordemCols.map((j) => <col key={j} style={{ width: `${100 / colunas.length}%` }} />)}</colgroup>}
+        <thead className={claro ? "text-sobre-cabecalho-claro" : "text-sobre-destaque"}>
           <tr>
-            {colunas.map((c, j) => {
+            {ordemCols.map((j) => {
+              const c = colunas[j];
               const ativo = ordem?.j === j;
               return (
                 <th
                   key={j}
                   scope="col"
                   aria-sort={ativo ? (ordem.dir === 1 ? "ascending" : "descending") : undefined}
-                  className={`bg-cabecalho-tabela px-3 py-3 align-middle font-semibold ${alinhar(c.tipo, j)} ${c.tipo === "marca" ? "px-1" : ""} ${
+                  className={`${claro ? "bg-cabecalho-claro" : "bg-cabecalho-tabela"} px-3 py-3 align-middle font-semibold ${alinhar(c.tipo, j)} ${c.tipo === "marca" ? "px-1" : ""} ${
                     j === 0 ? "sticky left-0 z-20" : ""
                   } ${longa ? "sticky top-0 z-10" : ""} ${longa && j === 0 ? "z-30" : ""}`}
                 >
                   {ordenavel && c.tipo !== "marca" && c.rotulo ? (
-                    <button type="button" onClick={() => alternar(j)} className="inline-flex cursor-pointer items-center gap-1 rounded-marca hover:text-sobre-destaque-2" title="Ordenar por esta coluna">
+                    <button type="button" onClick={() => alternar(j)} className="inline-flex cursor-pointer items-center gap-1 rounded-marca hover:opacity-80" title="Ordenar por esta coluna">
                       {c.rotulo}
-                      <Icone nome="ChevronDown" className={`h-4 w-4 shrink-0 transition-transform duration-(--dur-micro) ${ativo ? "text-sobre-destaque" : "text-sobre-destaque-2/60"} ${ativo && ordem.dir === 1 ? "rotate-180" : ""}`} />
+                      <Icone nome="ChevronDown" className={`h-4 w-4 shrink-0 transition-transform duration-(--dur-micro) ${ativo ? "" : "opacity-60"} ${ativo && ordem.dir === 1 ? "rotate-180" : ""}`} />
                     </button>
                   ) : (
                     c.rotulo || " "
@@ -146,14 +158,14 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
                 </th>
               );
             })}
-            {temSerie && <th scope="col" className={`bg-cabecalho-tabela px-3 py-3 text-center align-middle font-semibold ${longa ? "sticky top-0 z-10" : ""}`}>Evolução</th>}
+            {temSerie && <th scope="col" className={`${claro ? "bg-cabecalho-claro" : "bg-cabecalho-tabela"} px-3 py-3 text-center align-middle font-semibold ${longa ? "sticky top-0 z-10" : ""}`}>Evolução</th>}
           </tr>
         </thead>
         <tbody>
           {ordenadas.map((l, i) => {
             if (l.tipo === "grupo")
               return (
-                <tr key={i} className="border-t border-borda bg-suave">
+                <tr key={i} className="bg-suave">
                   <td colSpan={colunas.length + (temSerie ? 1 : 0)} className="px-3 py-2 text-apoio font-bold tracking-rotulo text-primaria-forte uppercase">
                     <span className="sticky left-3">{l.celulas[0]?.conteudo}</span>
                   </td>
@@ -162,8 +174,8 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
             const total = l.tipo === "total";
             const fundo = fundoLinha(l, i);
             return (
-              <tr key={i} className={`align-middle ${total ? "border-t-2 border-borda-forte font-bold" : "border-t border-borda"} ${fundo}`}>
-                {colunas.map((c, j) => (
+              <tr key={i} className={`align-middle ${total ? "border-t-2 border-borda-forte font-bold" : ""} ${fundo}`}>
+                {ordemCols.map((j) => colunas[j]).map((c, k) => { const j = ordemCols[k]; return (
                   <td
                     key={j}
                     style={estiloCelula(l, c, j)}
@@ -175,7 +187,7 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
                   >
                     {celula(l, c, j)}
                   </td>
-                ))}
+                ); })}
                 {temSerie && (
                   <td className="px-3 py-1 text-center align-middle">
                     <Minigrafico valores={iSerie.map((j) => l.celulas[j]?.valor)} />

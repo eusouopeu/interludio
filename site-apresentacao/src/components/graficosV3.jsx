@@ -393,7 +393,6 @@ export function ElogiosCriticas() {
       titulo="Críticas e elogios por tema (1.628 comentários)"
       controle={<div className="hidden sm:block"><Pilulas opcoes={[{ id: "todos", rotulo: "Todos" }, { id: "elogios", rotulo: "Elogios" }, { id: "criticas", rotulo: "Críticas" }]} valor={modo} aoMudar={setModo} rotulo="Ordem dos temas" /></div>}
       legenda={[[C.h2, "Críticas"], [C.caneta, "Elogios"]]}
-      legendaAcima
       fonte="Fonte: Bloco B2 (1.628 avaliações com texto, análise de conteúdo de Bardin); B2_temas_frequencia.csv. Doze temas mais citados de 22."
     >
       <Area dica={d} className="overflow-x-auto">

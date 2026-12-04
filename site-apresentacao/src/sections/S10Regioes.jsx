@@ -95,8 +95,8 @@ export default function S10Regioes() {
         <CartaoGrafico titulo={T.operacao.titulo} descricao={T.operacao.descricao} className="md:col-span-2">
           {/* No celular: a região centrada acima e as três barras, cada uma com a porcentagem logo depois. */}
           <div className="sm:hidden">
-            <GruposCelular grupos={operacao.map((r) => ({ nome: r.grupo, destaque: r.grupo === "Nordeste", barras: OPERACAO.map(([k, , cor]) => ({ fracao: r[k] ?? 0, cor, texto: pct(r[k] ?? 0) })) }))} />
             <Legenda itens={OPERACAO.map(([, nome, cor]) => [cor, nome])} />
+            <GruposCelular grupos={operacao.map((r) => ({ nome: r.grupo, destaque: r.grupo === "Nordeste", barras: OPERACAO.map(([k, , cor]) => ({ fracao: r[k] ?? 0, cor, texto: pct(r[k] ?? 0) })) }))} />
           </div>
           <div className="hidden sm:block">
           <ResponsiveContainer width="100%" height={260}>
@@ -105,7 +105,7 @@ export default function S10Regioes() {
               <XAxis dataKey="grupo" tick={eixo} interval={0} />
               <YAxis tick={eixo} domain={[0, 1]} tickFormatter={(v) => pct(v)} />
               <Tooltip formatter={(v) => pct(v)} />
-              <Legend wrapperStyle={{ fontSize: eixo.fontSize }} />
+              <Legend verticalAlign="top" align="center" wrapperStyle={{ fontSize: eixo.fontSize, paddingBottom: 8 }} />
               <Bar dataKey="domingo" name="abre domingo" fill={COR.principal} radius={[3, 3, 0, 0]} />
               <Bar dataKey="segunda" name="abre segunda" fill={COR.clara} radius={[3, 3, 0, 0]} />
               <Bar dataKey="metro" name="metrô ≤ 1 km" fill="var(--serie-1)" radius={[3, 3, 0, 0]} />

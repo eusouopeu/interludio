@@ -5,3 +5,4 @@ titulo: Equipe proposta
 blocos:
 - tipo: tabela
   id: Quadro 13
+  ultimaColuna: Escala

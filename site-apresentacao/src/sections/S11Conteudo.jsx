@@ -82,8 +82,8 @@ export default function S11Conteudo() {
         <CartaoGrafico titulo={c.temas.titulo} descricao={c.temas.descricao} className="md:col-span-2">
           {/* No celular: o tema centrado acima e a barra empilhada com o total logo depois. */}
           <div className="sm:hidden">
-            <GruposCelular grupos={temas.map((t) => ({ nome: cap(t.nome), texto: `${num(t.total, 0)}%`, pilha: [{ fracao: t.pos / maxTema, cor: COR.principal }, { fracao: t.neg / maxTema, cor: COR.clara }, { fracao: (t.outra ?? 0) / maxTema, cor: COR.neutra }] }))} />
             <Legenda itens={[[COR.principal, "elogio"], [COR.clara, "crítica"], [COR.neutra, "outra polaridade"]]} />
+            <GruposCelular grupos={temas.map((t) => ({ nome: cap(t.nome), texto: `${num(t.total, 0)}%`, pilha: [{ fracao: t.pos / maxTema, cor: COR.principal }, { fracao: t.neg / maxTema, cor: COR.clara }, { fracao: (t.outra ?? 0) / maxTema, cor: COR.neutra }] }))} />
           </div>
           <div className="hidden sm:block">
           <ResponsiveContainer width="100%" height={temas.length * 26 + 50}>
@@ -92,7 +92,7 @@ export default function S11Conteudo() {
               <XAxis type="number" tick={eixo} tickFormatter={(v) => `${v}%`} />
               <YAxis type="category" dataKey="nome" tick={{ ...eixo, fontSize: eixo.fontSize }} width={170} interval={0} tickFormatter={(v) => curto(v, 30)} />
               <Tooltip content={<Dica formatar={(p) => [p.nome, `${p1(p.total)} (${num(p.n)} comentários)`, `elogio ${p1(p.pos)}`, `crítica ${p1(p.neg)}`]} />} />
-              <Legend wrapperStyle={{ fontSize: eixo.fontSize }} />
+              <Legend verticalAlign="top" align="center" wrapperStyle={{ fontSize: eixo.fontSize, paddingBottom: 8 }} />
               <Bar dataKey="pos" name="elogio" stackId="a" fill={COR.principal} />
               <Bar dataKey="neg" name="crítica" stackId="a" fill={COR.clara} />
               <Bar dataKey="outra" name="outra polaridade" stackId="a" fill={COR.neutra} radius={[0, 3, 3, 0]}>
@@ -106,8 +106,8 @@ export default function S11Conteudo() {
         <CartaoGrafico titulo={c.notas.titulo} descricao={c.notas.descricao}>
           {/* No celular: o tema centrado acima e as duas notas, cada uma com o valor logo depois. */}
           <div className="sm:hidden">
-            <GruposCelular grupos={notas.map((t) => ({ nome: cap(t.nome), barras: [{ fracao: t.elogio / 5, cor: COR.principal, texto: num(t.elogio, 1) }, { fracao: t.critica / 5, cor: COR.clara, texto: num(t.critica, 1) }] }))} />
             <Legenda itens={[[COR.principal, "com elogio"], [COR.clara, "com crítica"]]} />
+            <GruposCelular grupos={notas.map((t) => ({ nome: cap(t.nome), barras: [{ fracao: t.elogio / 5, cor: COR.principal, texto: num(t.elogio, 1) }, { fracao: t.critica / 5, cor: COR.clara, texto: num(t.critica, 1) }] }))} />
           </div>
           <div className="hidden sm:block">
           <ResponsiveContainer width="100%" height={notas.length * 30 + 50}>
@@ -116,7 +116,7 @@ export default function S11Conteudo() {
               <XAxis type="number" domain={[0, 5]} ticks={[1, 2, 3, 4, 5]} tick={eixo} />
               <YAxis type="category" dataKey="nome" tick={{ ...eixo, fontSize: eixo.fontSize }} width={150} interval={0} tickFormatter={(v) => curto(v, 26)} />
               <Tooltip content={<Dica formatar={(p) => [p.nome, `com elogio: ${num(p.elogio, 2)}`, `com crítica: ${num(p.critica, 2)} (${p.n} críticas)`]} />} />
-              <Legend wrapperStyle={{ fontSize: eixo.fontSize }} />
+              <Legend verticalAlign="top" align="center" wrapperStyle={{ fontSize: eixo.fontSize, paddingBottom: 8 }} />
               <Bar dataKey="elogio" name="com elogio" fill={COR.principal} barSize={9} />
               <Bar dataKey="critica" name="com crítica" fill={COR.clara} barSize={9}>
                 <LabelList dataKey="critica" position="right" formatter={(v) => num(v, 1)} style={{ fontSize: eixo.fontSize, fill: COR.texto }} />

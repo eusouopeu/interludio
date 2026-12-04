@@ -4,18 +4,18 @@
 titulo: 'Objetivo (i): 5.4 Concorrência e localização e 6.3 Preço'
 descricao: Bloco B1 (Apêndice A; seções 5.4 e 6.3).
 blocos:
-- tipo: cartoes
-  colunas: 3
+- tipo: kpis
   itens:
   - rotulo: Entrada
-    titulo: R$ 15,00
-    texto: Mediana de terça a quinta; R$ 25,00 de sexta a domingo (21 casas).
+    valor: R$ 15,00
+    detalhe: Mediana de terça a quinta; R$ 25,00 de sexta a domingo (21 casas)
   - rotulo: Cesta
-    titulo: R$ 70,45
-    texto: Mediana de taxa, bebida e hambúrguer (16 casas).
+    valor: R$ 70,45
+    detalhe: Mediana de taxa, bebida e hambúrguer (16 casas)
   - rotulo: Gasto
-    titulo: R$ 80,67
-    texto: Gasto declarado por pessoa, mediana das 21 casas.
+    valor: R$ 80,67
+    detalhe: Gasto declarado por pessoa, mediana das 21 casas
+  centralizar: true
 - tipo: titulo
   titulo: Concorrentes nas metrópoles e regiões (Bloco B1)
 - tipo: grafico

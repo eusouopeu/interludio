@@ -5,9 +5,9 @@ import { Explicacao, DicaTermo } from "./Explicacao";
 import { TabelaVisual } from "./TabelaVisual";
 
 /* Cartão de gráfico: título (16 px), subtítulo visível opcional (12 px, a conclusão nos gráficos v3), descrição
-   na dica "i" ao lado do título, controle opcional à direita, o gráfico, a legenda (abaixo, ou acima e centralizada
-   com legendaAcima) e a fonte. O id do título serve de âncora para a busca. */
-export function CartaoGrafico({ titulo, subtitulo, descricao, children, fonte, controle, legenda, legendaAcima = false, className = "" }) {
+   na dica "i" ao lado do título, controle opcional à direita, o gráfico, a legenda (acima do gráfico, centralizada)
+   e a fonte. O id do título serve de âncora para a busca. */
+export function CartaoGrafico({ titulo, subtitulo, descricao, children, fonte, controle, legenda, className = "" }) {
   return (
     <Reveal className={className}>
       <Cartao className="h-full p-6">
@@ -21,16 +21,16 @@ export function CartaoGrafico({ titulo, subtitulo, descricao, children, fonte, c
           </div>
           {controle}
         </div>
-        {legenda && legendaAcima && <Legenda itens={legenda} centro />}
+        {/* Legenda sempre acima do gráfico, centrada na linha. */}
+        {legenda && <Legenda itens={legenda} centro />}
         <div className="mt-4">{children}</div>
-        {legenda && !legendaAcima && <Legenda itens={legenda} />}
         {fonte && <p className="mt-4 text-apoio text-texto-sub">{fonte}</p>}
       </Cartao>
     </Reveal>
   );
 }
 
-export function Legenda({ itens, centro = false }) {
+export function Legenda({ itens, centro = true }) {
   return (
     <div className={`mt-4 flex flex-wrap gap-x-4 gap-y-2 ${centro ? "justify-center" : ""}`}>
       {itens.map(([cor, texto]) => (
@@ -150,7 +150,7 @@ export function CaixaDica({ linhas, className = "", style }) {
 /* Controle segmentado: `opcoes` = [{ id, rotulo }]. */
 export function Pilulas({ opcoes, valor, aoMudar, rotulo }) {
   return (
-    <div role="tablist" aria-label={rotulo} className="inline-flex gap-1 rounded-controle bg-fundo p-1">
+    <div role="tablist" aria-label={rotulo} className="inline-flex gap-1 rounded-full bg-fundo p-1">
       {opcoes.map((o) => {
         const ativo = o.id === valor;
         return (
@@ -159,8 +159,8 @@ export function Pilulas({ opcoes, valor, aoMudar, rotulo }) {
             role="tab"
             aria-selected={ativo}
             onClick={() => aoMudar(o.id)}
-            className={`cursor-pointer rounded-controle border px-3 py-2 text-apoio transition-colors ${
-              ativo ? "border-transparent bg-superficie font-semibold text-texto" : "border-transparent font-medium text-texto-sub hover:text-texto"
+            className={`cursor-pointer rounded-full border px-4 py-2 text-apoio whitespace-nowrap transition-colors ${
+              ativo ? "border-borda-forte bg-superficie font-semibold text-texto" : "border-transparent font-medium text-texto-sub hover:text-texto"
             }`}
           >
             {o.rotulo}

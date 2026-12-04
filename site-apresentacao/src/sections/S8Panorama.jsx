@@ -70,9 +70,18 @@ function conclusaoGrupo(linhas) {
   return `Mais dispersa: ${nome(v[0])} (CV de ${num(v[0].cv, 2)}). Mais estável: ${nome(fim)} (CV de ${num(fim.cv, 2)}).`;
 }
 
-/* Tabela de um grupo de variáveis, com seletor entre o modo simplificado e o completo. */
-function TabelaGrupo({ linhas }) {
+/* Grupo de variáveis numa sanfona: o seletor entre o modo simplificado e o completo fica no cabeçalho. */
+function SanfonaGrupo({ titulo, linhas, aberto }) {
   const [modo, setModo] = useState("simples");
+  return (
+    <Sanfona titulo={titulo} contagem={linhas.length} aberto={aberto} acao={<Pilulas opcoes={MODOS} valor={modo} aoMudar={setModo} rotulo="Nível de detalhe da tabela" />}>
+      <TabelaGrupo linhas={linhas} modo={modo} />
+    </Sanfona>
+  );
+}
+
+/* Tabela de um grupo de variáveis, no modo simplificado ou no completo. */
+function TabelaGrupo({ linhas, modo }) {
   const f = (campo) => (l) => porUnidade(l[campo], l.unidade);
   const cv = { rotulo: "CV", valor: (l) => (l.cv == null ? "–" : num(l.cv, 2)), num: (l) => l.cv, tipo: "barra" };
   const base = [
@@ -90,8 +99,7 @@ function TabelaGrupo({ linhas }) {
     { rotulo: "amplitude", valor: f("amplitude") },
   ];
   return (
-    <div className="space-y-3 p-3 sm:p-4">
-      <Pilulas opcoes={MODOS} valor={modo} aoMudar={setModo} rotulo="Nível de detalhe da tabela" />
+    <div className="p-3 sm:p-4">
       <Tabela linhas={linhas} conclusao={conclusaoGrupo(linhas)} colunas={modo === "simples" ? [...base, cv] : [...base, ...extras, cv]} />
     </div>
   );
@@ -233,9 +241,7 @@ export default function S8Panorama() {
         {GRUPOS.map((g, i) => {
           const linhas = Object.values(G).filter((v) => v.grupo === g);
           return (
-            <Sanfona key={g} titulo={g} contagem={linhas.length} aberto={i === 0}>
-              <TabelaGrupo linhas={linhas} />
-            </Sanfona>
+            <SanfonaGrupo key={g} titulo={g} linhas={linhas} aberto={i === 0} />
           );
         })}
       </div>

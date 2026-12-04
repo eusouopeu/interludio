@@ -251,12 +251,15 @@ const unidade = (t) => (t ?? "").match(/\(([^)]*)\)\s*$/)?.[1];
 /* Tabela do TMin (tabelas.json), lida pelos dados: cada coluna vira texto, número, barra (proporção e contagem
    na mesma unidade), mapa de calor (cenários lado a lado), selo (códigos e níveis), marca (cronograma) ou
    série (anos, com minigráfico). A frase de conclusão vem de conclusoes-tabelas.json ou do bloco. */
-function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conclusao }) {
+// semGrupos: tira as linhas de grupo (os órgãos do Quadro 17); colunasIguais: mesma largura para todas as colunas;
+// ultimaColuna: rótulo da coluna que vai para o fim, só na tabela do desktop.
+function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conclusao, semGrupos = false, colunasIguais = false, ultimaColuna }) {
   const t = tabelas[id];
   if (!t) return <Indisponivel oque="Esta tabela" />;
-  const brutas = ate ? t.linhas.slice(0, ate) : t.linhas;
   const n = t.colunas.length;
   const ehGrupo = (l) => n > 1 && (l[0] ?? "").trim() && l.slice(1).every(vazio) && !l.slice(1).some((c) => (c ?? "").trim());
+  const todas = ate ? t.linhas.slice(0, ate) : t.linhas;
+  const brutas = semGrupos ? todas.filter((l) => !ehGrupo(l)) : todas;
   const grupos = brutas.filter(ehGrupo).length >= 2;
   const tipoLinha = (l) => (grupos && ehGrupo(l) ? "grupo" : TOTAL.test((l[0] ?? "").trim()) ? "total" : "normal");
   const comuns = brutas.filter((l) => tipoLinha(l) === "normal");
@@ -289,7 +292,10 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
       else if (!SEM_BARRA.test(c.rotulo) && (!misturada || unidade(c.rotulo)) && valores.length >= 3 && valores.every((v) => v >= 0)) tipo = "barra";
       else tipo = "numero";
     }
-    return { rotulo: semUni(c.rotulo), tipo, longa: c.longa };
+    // Faixas "X a Y" e as colunas "Depende de" e "Seção" ficam centradas.
+    const faixa = c.cel.length > 0 && c.cel.filter((x) => /^\S+ a \S+$/.test(x)).length / c.cel.length >= 0.6;
+    const centro = j > 0 && (faixa || /^(depende|seção)/i.test(c.rotulo.trim()));
+    return { rotulo: semUni(c.rotulo), tipo, longa: c.longa, alinhar: centro ? "centro" : undefined };
   });
 
   // Unidades R$ e %: saem do título da tabela, do cabeçalho da coluna e do rótulo da linha e vão para cada valor.
@@ -328,12 +334,19 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
           colunas={colunas} linhas={linhas} ordenavel={ordenavel} conclusao={conclusao ?? CONCLUSOES[id]}
           celular={/\\/.test(t.colunas[0] ?? "") ? <MatrizCelular t={t} /> : id === "Quadro 19" ? <PremissasCelular t={t} /> : undefined}
           ordemCelular={ORDEM_CELULAR[id]} semGruposNoCelular={SEM_GRUPOS_CELULAR.has(id)} nota={NOTA_VISIVEL[id]}
+          colunasIguais={colunasIguais} ordemDesktop={ultimaColuna ? ordemComUltima(colunas, ultimaColuna) : undefined}
         />
         <Notas nota={t.nota} fonte={t.fonte} />
       </figure>
     </Reveal>
   );
 }
+
+const ordemComUltima = (colunas, rotulo) => {
+  const k = colunas.findIndex((c) => c.rotulo.trim().toLowerCase() === rotulo.trim().toLowerCase());
+  const idx = colunas.map((_, j) => j);
+  return k < 0 ? idx : [...idx.filter((j) => j !== k), k];
+};
 
 /* Barras horizontais, de uma tabela do TMin (id + colunas) ou de dados em linha. */
 function Barras({ b }) {
@@ -762,7 +775,7 @@ export function Bloco({ b }) {
       return (
         <section>
           <Titulo titulo={b.secao} descricao={b.descricao} />
-          <TabelaTMin id={b.id} titulo={b.titulo} destacar={b.destacar} ate={b.ate} conclusao={b.conclusao} mostrarTitulo={b.mostrarTitulo !== false && !b.secao} />
+          <TabelaTMin id={b.id} titulo={b.titulo} destacar={b.destacar} ate={b.ate} conclusao={b.conclusao} mostrarTitulo={b.mostrarTitulo !== false && !b.secao} semGrupos={b.semGrupos} colunasIguais={b.colunasIguais} ultimaColuna={b.ultimaColuna} />
           {b.nota && <Nota>{b.nota}</Nota>}
         </section>
       );

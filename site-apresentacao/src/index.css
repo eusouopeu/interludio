@@ -40,6 +40,9 @@
   /* Destaque escuro: chamadas e etiquetas em roxo fechado com texto claro. */
   --destaque: var(--purple-800);
   --selo: var(--purple-700); /* selos, tags, pílulas e cabeçalho de tabela */
+  --selo-neutro: #6b7280; /* gray-500: selos de nível baixo e de código (R01, N1) */
+  --cabecalho-claro: var(--purple-300); /* cabeçalho das tabelas dentro de sanfona */
+  --sobre-cabecalho-claro: #111827;
   --selo-suave: var(--purple-200); /* faixa da linha "Provável" nos cartões de tabela do celular */
   --barra-celula: var(--purple-400); /* barra de valor dentro da célula de tabela, sobre trilho no tom do fundo */
   /* Textura do destaque: listras diagonais finas em branco translúcido sobre o roxo. */
@@ -141,6 +144,9 @@
   --color-destaque: var(--destaque);
   --color-selo: var(--selo);
   --color-selo-suave: var(--selo-suave);
+  --color-selo-neutro: var(--selo-neutro);
+  --color-cabecalho-claro: var(--cabecalho-claro);
+  --color-sobre-cabecalho-claro: var(--sobre-cabecalho-claro);
   --color-barra-celula: var(--barra-celula);
   --color-sobre-destaque: var(--sobre-destaque);
   --color-sobre-destaque-2: var(--sobre-destaque-2);

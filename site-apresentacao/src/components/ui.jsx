@@ -2,6 +2,7 @@ import { createContext, useContext, useState } from "react";
 import { Icone } from "../icones";
 import { ABAS } from "../conteudo";
 import { Explicacao } from "./Explicacao";
+import { CabecalhoClaro } from "./TabelaVisual";
 
 /* Agrupador dos blocos. Antes revelava o conteúdo ao rolar; o padrão único proíbe animação decorativa,
    então o conteúdo entra já visível e o componente só repassa a classe. */
@@ -136,29 +137,34 @@ export function Nota({ children, rotulo = "Nota" }) {
   );
 }
 
-/* Bloco recolhível. `aberto` define apenas o estado inicial. */
-export function Sanfona({ titulo, subtitulo, children, aberto = false, contagem }) {
+/* Bloco recolhível. `aberto` define apenas o estado inicial. `acao` (ex.: as pílulas de uma tabela) fica na
+   linha do cabeçalho, à direita do título, fora do botão que abre e fecha. As tabelas de dentro levam o
+   cabeçalho em roxo claro. */
+export function Sanfona({ titulo, subtitulo, children, aberto = false, contagem, acao }) {
   const [ativo, setAtivo] = useState(aberto);
   return (
     <div className="overflow-hidden rounded-card border border-borda-card bg-superficie">
-      <button
-        onClick={() => setAtivo((v) => !v)}
-        aria-expanded={ativo}
-        className="flex w-full cursor-pointer items-center justify-between gap-3 bg-selo px-6 py-4 text-left transition-colors hover:bg-destaque"
-      >
-        <span className="min-w-0">
+      {/* O botão cobre o cabeçalho inteiro (camada ::after); as pílulas ficam por cima e não abrem nem fecham. */}
+      <div className="relative flex flex-wrap items-center gap-x-3 gap-y-3 bg-selo px-6 py-4 transition-colors has-[>button:hover]:bg-destaque">
+        <button
+          onClick={() => setAtivo((v) => !v)}
+          aria-expanded={ativo}
+          className="min-w-0 flex-1 cursor-pointer text-left after:absolute after:inset-0 after:content-['']"
+        >
           <span className="block font-display text-corpo font-semibold text-sobre-destaque">{titulo}</span>
           {subtitulo && <span className="mt-1 block text-apoio text-sobre-destaque-2">{subtitulo}</span>}
-        </span>
-        <span className="flex shrink-0 items-center gap-3">
+          {contagem != null && <span className="sr-only"> ({contagem})</span>}
+        </button>
+        {acao && <div className="relative z-10 order-last w-full sm:order-none sm:w-auto">{acao}</div>}
+        <span aria-hidden="true" className="pointer-events-none flex shrink-0 items-center gap-3">
           {contagem != null && (
             <span className="rounded-full bg-superficie px-3 py-1 text-apoio font-semibold text-texto-sub tabular-nums">{contagem}</span>
           )}
           <Icone nome="ChevronDown" className={`h-5 w-5 text-sobre-destaque transition-transform duration-(--dur-micro) ease-move ${ativo ? "rotate-180" : ""}`} />
         </span>
-      </button>
+      </div>
       <div className="grid transition-[grid-template-rows] duration-(--dur-camada) ease-move" style={{ gridTemplateRows: ativo ? "1fr" : "0fr" }}>
-        <div className="overflow-hidden">{children}</div>
+        <div className="overflow-hidden"><CabecalhoClaro.Provider value={true}>{children}</CabecalhoClaro.Provider></div>
       </div>
     </div>
   );

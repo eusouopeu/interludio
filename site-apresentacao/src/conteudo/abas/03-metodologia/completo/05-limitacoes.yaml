@@ -5,3 +5,4 @@ titulo: Limitações
 blocos:
 - tipo: tabela
   id: Quadro 5
+  colunasIguais: true
