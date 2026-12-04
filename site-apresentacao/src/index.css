@@ -41,6 +41,7 @@
   --destaque: var(--purple-800);
   --selo: var(--purple-700); /* selos, tags, pílulas e cabeçalho de tabela */
   --selo-suave: var(--purple-200); /* faixa da linha "Provável" nos cartões de tabela do celular */
+  --barra-celula: var(--purple-400); /* barra de valor dentro da célula de tabela, sobre trilho no tom do fundo */
   /* Textura do destaque: listras diagonais finas em branco translúcido sobre o roxo. */
   --textura-destaque: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.07) 0 2px, transparent 2px 12px);
   --sobre-destaque: #ffffff;
@@ -74,7 +75,7 @@
     --fundo: #0d0915; --barra: #110c1a; --superficie: #1c1429; --suave: #170f24;
     --texto: #f3f4f6; --texto-2: #e4e0ea; --texto-sub: #a59db3;
     --borda: #2a2238; --borda-forte: #3b3150; --borda-card: var(--borda);
-    --primaria: var(--purple-400); --primaria-forte: var(--purple-300); --primaria-suave: var(--purple-950); --selo-suave: var(--purple-900);
+    --primaria: var(--purple-400); --primaria-forte: var(--purple-300); --primaria-suave: var(--purple-950); --selo-suave: var(--purple-900); --barra-celula: var(--purple-700);
     --primaria-linha: var(--purple-800); --cabecalho-tabela: var(--selo); --sobre-primaria: #110c1a;
     --serie-1: var(--purple-950); --serie-2: var(--purple-800); --serie-3: var(--purple-500); --serie-4: var(--purple-300);
     --ok: #4fae7c; --ok-suave: #163524; --alerta: #f59e0b; --alerta-suave: #3a2a0d; --erro: #e2776a; --erro-suave: #3a211d; --foco: #60a5fa;
@@ -85,7 +86,7 @@
   --fundo: #0d0915; --barra: #110c1a; --superficie: #1c1429; --suave: #170f24;
   --texto: #f3f4f6; --texto-2: #e4e0ea; --texto-sub: #a59db3;
   --borda: #2a2238; --borda-forte: #3b3150; --borda-card: var(--borda);
-  --primaria: var(--purple-400); --primaria-forte: var(--purple-300); --primaria-suave: var(--purple-950); --selo-suave: var(--purple-900);
+  --primaria: var(--purple-400); --primaria-forte: var(--purple-300); --primaria-suave: var(--purple-950); --selo-suave: var(--purple-900); --barra-celula: var(--purple-700);
   --primaria-linha: var(--purple-800); --cabecalho-tabela: var(--selo); --sobre-primaria: #110c1a;
   --serie-1: var(--purple-950); --serie-2: var(--purple-800); --serie-3: var(--purple-500); --serie-4: var(--purple-300);
   --ok: #4fae7c; --ok-suave: #163524; --alerta: #f59e0b; --alerta-suave: #3a2a0d; --erro: #e2776a; --erro-suave: #3a211d; --foco: #60a5fa;
@@ -140,6 +141,7 @@
   --color-destaque: var(--destaque);
   --color-selo: var(--selo);
   --color-selo-suave: var(--selo-suave);
+  --color-barra-celula: var(--barra-celula);
   --color-sobre-destaque: var(--sobre-destaque);
   --color-sobre-destaque-2: var(--sobre-destaque-2);
   --color-serie-1: var(--serie-1);
@@ -240,6 +242,8 @@ body {
 ::selection { background: var(--serie-1); color: var(--texto); }
 
 :focus-visible { outline: 2px solid var(--primaria); outline-offset: 2px; }
+/* Gráficos do Recharts: o toque não deixa contorno preto em volta da área do gráfico. */
+.recharts-wrapper:focus, .recharts-wrapper :focus { outline: none; }
 /* Campo de texto em foco: anel azul (minimalismo.md, "Cores semânticas"). */
 input:focus-visible { outline-color: var(--foco); }
 

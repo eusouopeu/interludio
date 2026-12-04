@@ -196,7 +196,13 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
   // Tabela em reais: o "(R$)" sai do título e vai para cada valor, menos nas linhas com unidade própria ("(%)").
   const tituloBase = titulo ?? t.titulo;
   const emReais = /\s*\(R\$\)\s*$/.test(tituloBase);
-  const reais = (c, j, l) => (emReais && j > 0 && !/\(%\)\s*$/.test(l[0] ?? "") && ehNumero((c ?? "").trim()) ? `R$ ${(c ?? "").trim()}` : (c ?? "").trim());
+  const reais = (c, j, l) => {
+    const v = (c ?? "").trim();
+    if (!emReais || j === 0 || /\(%\)\s*$/.test(l[0] ?? "") || /\(%\)\s*$/.test(t.colunas[j] ?? "")) return v;
+    const neg = v.match(/^\((.*)\)$/); // negativo contábil: (6.075,13) vira (R$ 6.075,13)
+    const n = neg ? neg[1] : v;
+    return ehNumero(n) && !/%$/.test(n) ? (neg ? `(R$ ${n})` : `R$ ${n}`) : v;
+  };
   const linhas = brutas.map((l, i) => ({
     tipo: tipoLinha(l),
     marcada: destacar.includes(i) || destacar.includes(l[0]) || destacar.includes(l[1]),

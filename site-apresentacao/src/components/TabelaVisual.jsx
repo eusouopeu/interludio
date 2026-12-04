@@ -49,8 +49,8 @@ function Minigrafico({ valores }) {
 /* Barra dentro da célula: fundo proporcional ao valor, com o número por cima, centrado. */
 function CelulaBarra({ conteudo, fracao }) {
   return (
-    <span className="relative block min-w-24 rounded-marca">
-      {fracao != null && <span aria-hidden="true" className="absolute inset-y-0 left-0 rounded-marca bg-serie-1" style={{ width: `${Math.max(2, fracao * 100)}%` }} />}
+    <span className="relative block min-w-24 rounded-marca bg-fundo">
+      {fracao != null && <span aria-hidden="true" className="absolute inset-y-0 left-0 rounded-marca bg-barra-celula" style={{ width: `${Math.max(2, fracao * 100)}%` }} />}
       <span className="relative block px-2 py-1 text-center">{conteudo}</span>
     </span>
   );
@@ -216,11 +216,19 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
                       <dd className="mt-1 text-texto-2">{celula(l, c, j)}</dd>
                     </div>
                   );
+                // Barra: rótulo acima e barra na largura toda do cartão.
+                if (c.tipo === "barra")
+                  return (
+                    <div key={j}>
+                      <dt className="font-bold text-texto-2">{c.rotulo}</dt>
+                      <dd className="mt-1 font-bold text-texto">{celula(l, c, j)}</dd>
+                    </div>
+                  );
                 const provavel = /^provável$/i.test(String(c.rotulo).trim());
                 return (
                   <div key={j} className={`flex items-center justify-between gap-4 ${provavel ? "-mx-3 rounded-full bg-selo-suave px-3 py-1" : ""}`}>
                     <dt className="min-w-0 font-bold text-texto-2">{c.rotulo}</dt>
-                    <dd className={`shrink-0 font-bold text-texto ${calor ? "rounded-marca px-2" : ""} ${c.tipo === "barra" ? "w-1/2" : ""}`} style={calor}>{curto ? cel.texto : celula(l, c, j)}</dd>
+                    <dd className={`shrink-0 font-bold text-texto ${calor ? "rounded-marca px-2" : ""}`} style={calor}>{curto ? cel.texto : celula(l, c, j)}</dd>
                   </div>
                 );
               })}
