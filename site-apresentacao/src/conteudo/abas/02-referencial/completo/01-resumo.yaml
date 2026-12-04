@@ -7,10 +7,20 @@ blocos:
   texto: 'Os 3M de Dornelas (2021) organizam o plano: estrutura do mercado no capítulo 5, demanda no capítulo 6 e margem no capítulo 9. Cada bloco de teoria sustenta uma decisão.'
 - tipo: conceitos
   grupos:
+  - rotulo: Geral
+    itens:
+    - titulo: Gestão baseada em evidências
+      autores: Pfeffer e Sutton (2006)
+    - titulo: Análise de conteúdo
+      autores: Bardin (2002)
+    - titulo: Concordância kappa
+      autores: Cohen (1960)
   - rotulo: Análise de mercado (capítulo 5)
     itens:
     - titulo: Economia da experiência
       autores: Pine e Gilmore apud Fitzsimmons e Fitzsimmons (2014)
+    - titulo: Grade ERRC
+      autores: Kim e Mauborgne (2005)
   - rotulo: Plano de marketing (capítulo 6)
     itens:
     - titulo: Modelo Kano

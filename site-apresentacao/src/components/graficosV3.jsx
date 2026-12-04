@@ -381,17 +381,15 @@ export function NotaPorRegiao() {
 /* ── A4 ─────────────────────────────────────────────── */
 
 export function ElogiosCriticas() {
-  const [modo, setModo] = useState("todos");
   const d = useDica();
-  const ordem = { todos: (t) => t.elogios + t.criticas, elogios: (t) => t.elogios, criticas: (t) => t.criticas }[modo];
-  const temas = [...G.temas].sort((a, b) => ordem(b) - ordem(a)).slice(0, 12);
+  // Temas pelo total de comentários (elogios mais críticas).
+  const temas = [...G.temas].sort((a, b) => b.elogios + b.criticas - (a.elogios + a.criticas)).slice(0, 12);
   const max = Math.max(...G.temas.map((t) => Math.max(t.elogios, t.criticas)));
   const linhas = (t) => [cap(t.tema), `${fmt(t.elogios)} elogios · ${fmt(t.criticas)} críticas`, `${fmt(((t.elogios + t.criticas) / 1628) * 100, 1)}% dos comentários`];
   return (
     <CartaoGrafico
       conclusao="Atendimento aparece em 55,6% dos comentários, quase sempre como elogio"
       titulo="Críticas e elogios por tema (1.628 comentários)"
-      controle={<div className="hidden sm:block"><Pilulas opcoes={[{ id: "todos", rotulo: "Todos" }, { id: "elogios", rotulo: "Elogios" }, { id: "criticas", rotulo: "Críticas" }]} valor={modo} aoMudar={setModo} rotulo="Ordem dos temas" /></div>}
       legenda={[[C.h2, "Críticas"], [C.caneta, "Elogios"]]}
       fonte="Fonte: Bloco B2 (1.628 avaliações com texto, análise de conteúdo de Bardin); B2_temas_frequencia.csv. Doze temas mais citados de 22."
     >
