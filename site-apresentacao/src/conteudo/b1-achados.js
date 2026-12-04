@@ -39,7 +39,7 @@ export function achadosMetropoles() {
   const barato = menor(com2, "cesta_mediana");
   const seg = maior(M.filter((m) => m.casas >= 2), "seguidores");
   return [
-    `${primeira.grupo} concentra ${primeira.casas} das ${D.total_casas} casas (${pct(primeira.pct)}), ${num(primeira.casas / segunda.casas, 1)} vezes o número da segunda colocada. Seguem-se ${lista(empatadas)}, com ${segunda.casas} casas cada uma.`,
+    `${primeira.grupo} concentra ${primeira.casas} das ${D.total_casas} casas (${pct(primeira.pct)}), ${num(primeira.casas / segunda.casas, 1)} vezes o número da segunda colocada. ${empatadas.length > 1 ? `Seguem-se ${lista(empatadas)}, com ${segunda.casas} casas cada uma.` : `${lista(empatadas)} vem em seguida, com ${segunda.casas} casas.`}`,
     `${umaCasa.length} metrópoles têm uma única luderia com mais de 100 avaliações: ${lista(umaCasa)}. Em Salvador, essa casa é a São Jogue, com ${num(ssa.volume_avaliacoes.mediana)} avaliações e nota ${num(ssa.avaliacao_media.mediana, 1)}.`,
     `Entre as metrópoles com ao menos duas casas com cardápio, o consumo mediano vai de ${reais(barato.cesta_mediana.mediana)} em ${barato.grupo} a ${reais(caro.cesta_mediana.mediana)} em ${caro.grupo}.`,
     `Entre as metrópoles com duas casas ou mais, ${seg.grupo} tem a maior mediana de seguidores (${milhar(seg.seguidores.mediana)}).`,
