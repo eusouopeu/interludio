@@ -154,7 +154,7 @@ export default function App() {
         <button
           onClick={() => { ir(s.id); aoClicar?.(); }}
           aria-current={ativo ? "page" : undefined}
-          className={`relative flex w-full cursor-pointer items-center gap-3 rounded-controle px-3 py-2 text-left transition-colors ${ativo ? "bg-primaria-suave" : "hover:bg-borda/60"}`}
+          className={`relative flex w-full cursor-pointer items-center gap-3 rounded-controle px-3 py-2 text-left transition-colors ${ativo ? "bg-aba-ativa" : "hover:bg-borda/60"}`}
         >
           {ativo && <span className="absolute inset-y-1.5 left-0 w-[3px] rounded-full bg-primaria" />}
           <Heroicone nome={ICONE_ABA[s.rotulo] ?? "BookOpen"} className={`h-5 w-5 shrink-0 ${ativo ? "text-primaria" : "text-texto-sub"}`} />

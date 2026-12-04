@@ -34,6 +34,7 @@
   --primaria: #7e22ce;
   --primaria-forte: #6b21a8;
   --primaria-suave: #f3e8ff;
+  --aba-ativa: #d8b4fe;       /* purple-300: fundo da aba ativa na barra lateral */
   --primaria-linha: #d8b4fe;
   --cabecalho-tabela: var(--selo); /* cabeçalho de tabela em roxo escuro, texto branco */
   --sobre-primaria: #ffffff;
@@ -83,7 +84,7 @@
   --fundo: #1c1b19; --barra: #161514; --superficie: #33312e; --suave: #403d39;
   --texto: #f1eee8; --texto-2: #e2ded6; --texto-sub: #b3ada4;
   --borda: #4a4743; --borda-forte: #5c5853; --borda-card: var(--borda);
-  --primaria: #a855f7; --primaria-forte: #c084fc; --primaria-suave: #3b2a4d; --primaria-linha: #6b21a8;
+  --primaria: #a855f7; --primaria-forte: #c084fc; --primaria-suave: #3b2a4d; --aba-ativa: #3b2a4d; --primaria-linha: #6b21a8;
   --destaque: #6b21a8; --selo: #7e22ce; --selo-neutro: #5c5853; --selo-suave: #3b2a4d;
   --cabecalho-tabela: #7e22ce; --cabecalho-claro: #3b2a4d; --sobre-cabecalho-claro: #e9d5ff;
   --barra-celula: #7e22ce; --sobre-primaria: #161514; --sobre-destaque: #ffffff; --sobre-destaque-2: #f3e8ff;
@@ -135,6 +136,7 @@
   --color-primaria: var(--primaria);
   --color-primaria-forte: var(--primaria-forte);
   --color-primaria-suave: var(--primaria-suave);
+  --color-aba-ativa: var(--aba-ativa);
   --color-primaria-linha: var(--primaria-linha);
   --color-cabecalho-tabela: var(--cabecalho-tabela);
   --color-sobre-primaria: var(--sobre-primaria);

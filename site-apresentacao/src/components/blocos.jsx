@@ -67,26 +67,20 @@ function Titulo({ titulo: bruto, descricao }) {
   );
 }
 
-/* Notas e fonte de uma tabela: em vez do bloco de texto corrido, cada frase da nota vira um botão com
-   dica (passar o mouse, focar ou tocar), e a fonte vira mais um. Poupa a tela durante a apresentação. */
+/* Fontes e notas de uma tabela: dois selos, "Fontes" e "Notas", nessa ordem, cada um com dica (passar o mouse,
+   focar ou tocar); a dica das notas lista uma frase por linha. Poupa a tela durante a apresentação. */
 function dividirNota(nota) {
-  return nota.split(/(?<=[.;])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕ])/).map((s) => s.trim()).filter(Boolean);
+  return nota.split(/(?<=[.;])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕ])/).map((s) => s.trim()).filter(Boolean).map((s) => s.charAt(0).toUpperCase() + s.slice(1));
 }
-const rotuloCurto = (s) => {
-  const palavras = s.replace(/[()]/g, "").split(/\s+/).slice(0, 3).join(" ");
-  return palavras.length < s.length ? `${palavras.replace(/[,;:]$/, "")}…` : palavras;
-};
-
 function Notas({ nota, fonte }) {
   const [aberta, setAberta] = useState(null);
   const itens = [
-    ...(nota ? dividirNota(nota).map((texto) => ({ rotulo: rotuloCurto(texto), texto, tipo: "Nota" })) : []),
-    ...(fonte ? [{ rotulo: "Fonte", texto: fonte, tipo: "Fonte" }] : []),
+    ...(fonte ? [{ rotulo: "Fontes", texto: fonte }] : []),
+    ...(nota ? [{ rotulo: "Notas", texto: dividirNota(nota) }] : []),
   ];
   if (!itens.length) return null;
   return (
     <div className="no-print relative mt-2 flex flex-wrap items-center gap-2" onMouseLeave={() => setAberta(null)}>
-      <span className="mr-1 text-apoio font-semibold tracking-wide text-texto-sub uppercase">Notas</span>
       {itens.map((n, i) => (
         <span key={i}>
           <button
@@ -104,7 +98,7 @@ function Notas({ nota, fonte }) {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-3 w-3 shrink-0" aria-hidden="true">
               <path d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
             </svg>
-            <span className="truncate">{n.rotulo}</span>
+            <span className="uppercase">{n.rotulo}</span>
           </button>
           {aberta === i && (
             <span
@@ -112,8 +106,10 @@ function Notas({ nota, fonte }) {
               id={`nota-${i}`}
               className="absolute bottom-full left-0 z-30 mb-2 block w-80 max-w-full rounded-controle bg-superficie p-3 shadow-camada text-apoio leading-relaxed font-normal text-texto-2 normal-case"
             >
-              <span className="mb-1 block text-apoio font-bold tracking-rotulo text-primaria uppercase">{n.tipo}</span>
-              {n.texto}
+              <span className="mb-1 block text-apoio font-bold tracking-rotulo text-primaria uppercase">{n.rotulo}</span>
+              {Array.isArray(n.texto) ? (
+                n.texto.length > 1 ? <ul className="list-disc space-y-1 pl-4">{n.texto.map((t) => <li key={t}>{t}</li>)}</ul> : n.texto[0]
+              ) : n.texto}
             </span>
           )}
         </span>
