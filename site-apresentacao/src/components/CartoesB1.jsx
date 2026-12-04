@@ -55,26 +55,23 @@ export function CartoesB1({ grupos, regiao = false, destaque }) {
               {regiao ? (
                 <>
                   <Barra rotulo="Casas" texto={`${g.casas} (${pct(g.pct)})`} fracao={g.casas / maxCasas} />
+                  <Campo rotulo="Com cardápio">{g.com_cardapio}</Campo>
                   <Barra rotulo="Avaliações com texto" texto={`${num(textos(g))} (${pct(totalTexto ? textos(g) / totalTexto : null)})`} fracao={maxTexto ? textos(g) / maxTexto : null} />
                 </>
               ) : (
-                <Par>
-                  <Campo rotulo="Casas">{g.casas}</Campo>
+                <>
                   <Campo rotulo="Região"><SeloValor texto={g.regiao} /></Campo>
-                </Par>
+                  <Par>
+                    <Campo rotulo="Casas">{g.casas}</Campo>
+                    <Campo rotulo="Com cardápio">{g.com_cardapio}</Campo>
+                  </Par>
+                  <Barra rotulo="Avaliações com texto" texto={num(textos(g))} fracao={maxTexto ? textos(g) / maxTexto : null} />
+                </>
               )}
-              <Campo rotulo="Com cardápio">{g.com_cardapio}</Campo>
               <Par>
                 <Campo rotulo="Nota média">{num(media(g, "avaliacao_media"), 2)}</Campo>
                 <Campo rotulo="Avaliações">{num(media(g, "volume_avaliacoes"))}</Campo>
               </Par>
-              {[
-                ["Estações sobre trilhos", g.tem_trilhos_1000m],
-                ["Shoppings de grande porte", g.tem_shopping_1000m],
-                ["Abre às segundas", g.abre_segunda],
-                ["Abre aos domingos", g.abre_domingo],
-              ].map(prop)}
-
               <Divisoria rotulo="Mediana" />
               <Par>
                 <Campo rotulo="Abertura">{hora(med(g, "abre_cedo_h"))}</Campo>
@@ -89,12 +86,13 @@ export function CartoesB1({ grupos, regiao = false, destaque }) {
                 <Campo rotulo="Posts">{num(media(g, "n_posts_periodo"))}</Campo>
               </Par>
 
-              {!regiao && (
-                <>
-                  <Divisoria />
-                  <Barra rotulo="Avaliações com texto" texto={num(textos(g))} fracao={maxTexto ? textos(g) / maxTexto : null} />
-                </>
-              )}
+              <Divisoria />
+              {[
+                ["Estações sobre trilhos", g.tem_trilhos_1000m],
+                ["Shoppings de grande porte", g.tem_shopping_1000m],
+                ["Abre às segundas", g.abre_segunda],
+                ["Abre aos domingos", g.abre_domingo],
+              ].map(prop)}
             </dl>
           </li>
         );

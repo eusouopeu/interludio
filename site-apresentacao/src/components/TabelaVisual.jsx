@@ -193,8 +193,8 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
   const iMarca = colunas.map((c, j) => (c.tipo === "marca" ? j : -1)).filter((j) => j >= 0);
   // Tabela com texto longo (Quadros): todo texto, até o curto ("Seção 6.1"), vai abaixo do rótulo.
   const deTexto = colunas.some((c, j) => j > 0 && c.tipo === "texto" && !c.curta && linhas.some((l) => String(l.celulas[j]?.texto ?? "").length > 12));
-  // Primeira coluna só de números curtos (posição) seguida de texto: o número, o rótulo e o texto da segunda
-  // coluna dividem a linha do título do cartão.
+  // Primeira coluna só de números curtos (posição) seguida de texto: o número e o texto da segunda
+  // coluna (sem o rótulo) dividem a linha do título do cartão.
   const numerada = colunas.length > 2 && colunas[1].tipo === "texto" && normais.length > 0 && normais.every((l) => /^\d{1,3}$/.test(String(l.celulas[0]?.texto ?? "").trim()));
   const ordemCampos = ordemCelular ?? colunas.map((_, j) => j);
   const cartoes = cartoesNoCelular && (
@@ -211,7 +211,6 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
             {numerada ? (
               <div className="flex items-baseline gap-3">
                 <span className="font-display text-subtitulo font-bold text-primaria-forte">{l.celulas[0]?.conteudo}</span>
-                <span className="shrink-0 text-apoio font-bold tracking-rotulo text-texto-sub uppercase">{colunas[1].rotulo}</span>
                 <span className="min-w-0 text-apoio text-texto-2">{celula(l, colunas[1], 1)}</span>
               </div>
             ) : (

@@ -174,7 +174,7 @@ function PremissasCelular({ t }) {
             <dl className="mt-2 space-y-2 text-apoio">
               <div className="flex items-center justify-between gap-4">
                 <dt className="font-bold tracking-rotulo text-texto-sub uppercase">{t.colunas[iCod]}</dt>
-                <dd><SeloValor texto={l[iCod]} /></dd>
+                <dd className="flex flex-wrap justify-end gap-1">{(l[iCod] ?? "").split(/\s*\+\s*/).filter(Boolean).map((c) => <SeloValor key={c} texto={c} />)}</dd>
               </div>
               {cenarios.map(([r, j]) => (
                 <div key={r} className={`flex items-center justify-between gap-4 ${r === "Provável" ? "-mx-3 rounded-full bg-selo-suave px-3 py-1" : ""}`}>
@@ -183,7 +183,7 @@ function PremissasCelular({ t }) {
                 </div>
               ))}
               <div>
-                <dt className="font-semibold text-texto-sub">{t.colunas[iAmp]}</dt>
+                <dt className="font-bold tracking-rotulo text-texto-sub uppercase">{t.colunas[iAmp]}</dt>
                 <dd className="mt-1 font-bold text-texto"><CelulaBarra conteudo={l[iAmp]} fracao={max > 0 ? (valorDe(l[iAmp]) ?? 0) / max : null} /></dd>
               </div>
             </dl>
