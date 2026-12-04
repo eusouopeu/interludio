@@ -8,6 +8,14 @@ blocos:
   - rotulo: Natureza jurídica
     valor: Ltda.
     detalhe: Sociedade limitada
-  - rotulo: Simples Nacional
-    valor: 7,95% e 11,64%
-    detalhe: Sobre A&B e sobre serviços
+    destaque: false
+  - rotulo: Forma de tributação
+    valor: Simples Nacional
+  - rotulo: Tributação sobre A&B
+    valor: 7,95%
+  - rotulo: Tributação sobre Serviços
+    valor: 11,64%
+- tipo: titulo
+  titulo: Obrigações legais
+- tipo: tabela
+  id: Quadro 17

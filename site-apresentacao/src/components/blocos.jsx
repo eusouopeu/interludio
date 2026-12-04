@@ -138,6 +138,42 @@ function TextoCelula({ texto }) {
   );
 }
 
+/* Matriz cruzada (SWOT) no celular: um cartão por quadrante externo (Oportunidades, Ameaças) e um por
+   quadrante interno (Forças, Fraquezas), com os pontos em lista e as ações cruzadas abaixo, cada uma com o rótulo. */
+function MatrizCelular({ t }) {
+  const cartoes = [];
+  const ls = t.linhas;
+  for (let i = 0; i < ls.length; i++) {
+    const l = ls[i];
+    if (!(l[0] ?? "").trim()) {
+      l.slice(1).forEach((c, k) => cartoes.push({ titulo: t.colunas[k + 1], pontos: c, acoes: [] }));
+    } else if (l.slice(1).every((c) => (c ?? "").length <= 20) && ls[i + 1]) {
+      const prox = ls[++i];
+      cartoes.push({ titulo: l[0], pontos: prox[0], acoes: l.slice(1).map((r, k) => ({ rotulo: r, texto: prox[k + 1] })) });
+    }
+  }
+  return (
+    <ul className="space-y-2">
+      {cartoes.map((c) => (
+        <li key={c.titulo} className="rounded-card border border-borda-forte bg-superficie p-4">
+          <div className="font-display text-subtitulo font-bold text-primaria-forte uppercase">{c.titulo}</div>
+          <div className="mt-2 text-apoio text-texto-2"><TextoCelula texto={c.pontos} /></div>
+          {c.acoes.length > 0 && (
+            <dl className="mt-3 space-y-2 text-apoio">
+              {c.acoes.map((a) => (
+                <div key={a.rotulo}>
+                  <dt className="font-bold tracking-rotulo text-texto-sub uppercase">{a.rotulo}</dt>
+                  <dd className="mt-1 text-texto-2">{a.texto}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 const vazio = (c) => !c || /^(-|–|n\.a\.)$/.test(c.trim());
 /* "5.742,28" → 5742.28; "(23.276,35)" e "−611,96" → negativos; texto → null. */
 function valorDe(c) {
@@ -222,7 +258,7 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
             <span className="text-primaria">{id}</span> · {emReais ? tituloBase.replace(/\s*\(R\$\)\s*$/, "") : tituloBase}
           </figcaption>
         )}
-        <TabelaVisual colunas={colunas} linhas={linhas} ordenavel={ordenavel} conclusao={conclusao ?? CONCLUSOES[id]} />
+        <TabelaVisual colunas={colunas} linhas={linhas} ordenavel={ordenavel} conclusao={conclusao ?? CONCLUSOES[id]} celular={/\\/.test(t.colunas[0] ?? "") ? <MatrizCelular t={t} /> : undefined} />
         <Notas nota={t.nota} fonte={t.fonte} />
       </figure>
     </Reveal>

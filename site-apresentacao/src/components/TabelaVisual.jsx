@@ -69,7 +69,7 @@ function comparar(a, b, tipo) {
   return String(a.texto ?? "").localeCompare(String(b.texto ?? ""), "pt-BR", { numeric: true });
 }
 
-export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, cartoesNoCelular = colunas.length >= 3 }) {
+export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, cartoesNoCelular = colunas.length >= 3, celular }) {
   const [ordem, setOrdem] = useState(null); // { j, dir: 1 | -1 }
 
   const normais = linhas.filter((l) => l.tipo !== "grupo" && l.tipo !== "total");
@@ -189,7 +189,6 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
 
   // No celular, tabela de três colunas ou mais vira um cartão por linha, com os valores em pares rótulo-valor.
   const iMarca = colunas.map((c, j) => (c.tipo === "marca" ? j : -1)).filter((j) => j >= 0);
-  const deTexto = colunas.some((c, j) => j > 0 && c.tipo === "texto" && linhas.some((l) => String(l.celulas[j]?.texto ?? "").length > 12));
   const cartoes = cartoesNoCelular && (
     <ul className="space-y-2 sm:hidden">
       {ordenadas.map((l, i) => {
@@ -197,9 +196,10 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
           return <li key={i} className="px-1 pt-3 text-apoio font-bold tracking-rotulo text-primaria-forte uppercase">{l.celulas[0]?.conteudo}</li>;
         const total = l.tipo === "total";
         return (
-          <li key={i} className={`rounded-card p-4 ${l.marcada ? "bg-primaria-suave" : "bg-superficie"} ${total ? "border-2 border-borda-forte" : "border border-borda-card"}`}>
-            {/* Título do cartão em letra de forma; nas tabelas de texto (Quadros), em peso black e roxo. */}
-            <div className={`font-display text-subtitulo uppercase ${deTexto ? "font-black text-primaria" : `font-bold ${l.marcada ? "text-primaria-forte" : "text-texto"}`}`}>{l.celulas[0]?.conteudo}</div>
+          // Todo cartão leva borda; o de total (e a linha marcada) vem em roxo claro com borda roxa escura.
+          <li key={i} className={`rounded-card border p-4 ${total || l.marcada ? "border-primaria bg-primaria-suave" : "border-borda-forte bg-superficie"}`}>
+            {/* Título do cartão em letra de forma, negrito, roxo escuro. */}
+            <div className="font-display text-subtitulo font-bold text-primaria-forte uppercase">{l.celulas[0]?.conteudo}</div>
             <dl className="mt-2 space-y-2 text-apoio">
               {colunas.map((c, j) => {
                 if (j === 0 || c.tipo === "marca") return null;
@@ -220,14 +220,14 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
                 if (c.tipo === "barra")
                   return (
                     <div key={j}>
-                      <dt className="font-bold text-texto-2">{c.rotulo}</dt>
+                      <dt className="font-semibold text-texto-sub">{c.rotulo}</dt>
                       <dd className="mt-1 font-bold text-texto">{celula(l, c, j)}</dd>
                     </div>
                   );
                 const provavel = /^provável$/i.test(String(c.rotulo).trim());
                 return (
                   <div key={j} className={`flex items-center justify-between gap-4 ${provavel ? "-mx-3 rounded-full bg-selo-suave px-3 py-1" : ""}`}>
-                    <dt className="min-w-0 font-bold text-texto-2">{c.rotulo}</dt>
+                    <dt className="min-w-0 font-semibold text-texto-sub">{c.rotulo}</dt>
                     <dd className={`shrink-0 font-bold text-texto ${calor ? "rounded-marca px-2" : ""}`} style={calor}>{curto ? cel.texto : celula(l, c, j)}</dd>
                   </div>
                 );
@@ -257,7 +257,7 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
 
   return (
     <>
-      {cartoes ? <><div className="hidden sm:block">{tabela}</div>{cartoes}</> : tabela}
+      {celular ? <><div className="hidden sm:block">{tabela}</div><div className="sm:hidden">{celular}</div></> : cartoes ? <><div className="hidden sm:block">{tabela}</div>{cartoes}</> : tabela}
       {conclusao && <p className="mt-3 max-w-(--largura-leitura) text-corpo font-semibold text-texto">{conclusao}</p>}
     </>
   );
