@@ -30,7 +30,7 @@ function Barra({ rotulo, texto, fracao }) {
 function Divisoria({ rotulo }) {
   return (
     <div className="border-t border-borda pt-3">
-      {rotulo && <p className="text-apoio font-bold tracking-rotulo text-primaria-forte uppercase">{rotulo}</p>}
+      {rotulo && <p className="text-center text-apoio font-bold tracking-rotulo text-primaria-forte uppercase">{rotulo}</p>}
     </div>
   );
 }
