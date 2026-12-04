@@ -51,28 +51,20 @@ export function CartoesB1({ grupos, regiao = false, destaque }) {
           <li key={g.grupo} className={`rounded-card border p-4 ${marcado ? "border-primaria bg-primaria-suave" : "border-borda-forte bg-superficie"}`}>
             <div className="font-display text-subtitulo font-bold text-primaria-forte uppercase">{g.grupo}</div>
             <dl className="mt-2 space-y-2 text-apoio">
-              {regiao ? (
-                <>
-                  <Par>
-                    <Campo rotulo="Casas">{g.casas}</Campo>
-                    <Campo rotulo="Com cardápio">{g.com_cardapio}</Campo>
-                  </Par>
-                  <Barra rotulo="Avaliações com texto" texto={`${num(textos(g))} (${pct(totalTexto ? textos(g) / totalTexto : null)})`} fracao={maxTexto ? textos(g) / maxTexto : null} />
-                </>
-              ) : (
-                <>
-                  <Campo rotulo="Região"><SeloValor texto={g.regiao} /></Campo>
-                  <Par>
-                    <Campo rotulo="Casas">{g.casas}</Campo>
-                    <Campo rotulo="Com cardápio">{g.com_cardapio}</Campo>
-                  </Par>
-                  <Barra rotulo="Avaliações com texto" texto={num(textos(g))} fracao={maxTexto ? textos(g) / maxTexto : null} />
-                </>
-              )}
+              {!regiao && <Campo rotulo="Região"><SeloValor texto={g.regiao} /></Campo>}
+              <Par>
+                <Campo rotulo="Casas">{g.casas}</Campo>
+                <Campo rotulo="Com cardápio">{g.com_cardapio}</Campo>
+              </Par>
               <Par>
                 <Campo rotulo="Nota média">{num(media(g, "avaliacao_media"), 2)}</Campo>
                 <Campo rotulo="Avaliações">{num(media(g, "volume_avaliacoes"))}</Campo>
               </Par>
+              <Barra
+                rotulo="Avaliações com texto"
+                texto={regiao ? `${num(textos(g))} (${pct(totalTexto ? textos(g) / totalTexto : null)})` : num(textos(g))}
+                fracao={maxTexto ? textos(g) / maxTexto : null}
+              />
               <Divisoria rotulo="Mediana" />
               <Par>
                 <Campo rotulo="Abertura">{hora(med(g, "abre_cedo_h"))}</Campo>
