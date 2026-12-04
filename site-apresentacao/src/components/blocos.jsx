@@ -509,7 +509,7 @@ function Cartoes({ b }) {
         <Cartao key={c.titulo ?? `${c.rotulo}-${i}`} textura={tex[i]} href={c.aba ? `#${c.aba}` : undefined} rotulo={c.aba ? `Ir para ${c.titulo}` : undefined} className={`${span} grid grid-rows-subgrid gap-y-2 p-6 ${centro}`}>
           {lado && (
             <div className="flex items-center gap-3 self-center">
-              {c.rotulo && <span className="shrink-0 rounded-full bg-selo px-2 py-1 text-apoio font-bold tracking-wide text-sobre-destaque">{c.rotulo}</span>}
+              {c.rotulo && <span className="shrink-0 rounded-full bg-selo px-4 py-1 text-apoio font-bold tracking-wide text-sobre-destaque">{c.rotulo}</span>}
               {c.rotulo && c.explicacao && <DicaTermo rotulo={c.rotulo} explicacao={c.explicacao} />}
               <h3 className="font-display text-corpo leading-snug font-bold text-texto">{c.titulo}</h3>
             </div>
@@ -518,7 +518,7 @@ function Cartoes({ b }) {
             <span className={`self-center ${c.rotulo ? "inline-flex items-center" : ""} ${b.centralizar || b.estilo === "contorno" ? "justify-center" : ""}`}>
               {c.rotulo && (b.estilo === "contorno"
                 ? <span className="mx-auto rounded-full border border-primaria bg-primaria-suave px-3 py-1 text-apoio font-semibold text-primaria">{c.rotulo}</span>
-                : <span className="rounded-full bg-selo px-2 py-1 text-apoio font-bold tracking-wide text-sobre-destaque">{c.rotulo}</span>)}
+                : <span className="rounded-full bg-selo px-4 py-1 text-apoio font-bold tracking-wide text-sobre-destaque">{c.rotulo}</span>)}
               {c.rotulo && <DicaTermo rotulo={c.rotulo.replace(/^[×=+]\s*/, "")} explicacao={c.explicacao} />}
             </span>
           )}

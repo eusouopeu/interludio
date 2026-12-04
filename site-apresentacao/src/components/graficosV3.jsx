@@ -395,9 +395,9 @@ export function ElogiosCriticas() {
     >
       <Area dica={d} className="overflow-x-auto">
         {/* No celular o nome do tema fica acima das barras, sem rolagem lateral. */}
-        <div className="space-y-3 sm:min-w-[34rem] sm:space-y-2">
+        <div className="space-y-1 sm:min-w-[34rem]">
           {temas.map((t) => (
-            <div key={t.tema} {...d.mostrar(linhas(t))} className="grid grid-cols-2 items-center gap-x-2 gap-y-1 rounded-controle hover:bg-barra sm:grid-cols-[11rem_1fr_1fr] sm:gap-y-2">
+            <div key={t.tema} {...d.mostrar(linhas(t))} className="grid grid-cols-2 items-center gap-x-2 gap-y-1 rounded-controle px-4 py-2 hover:bg-barra sm:grid-cols-[11rem_1fr_1fr] sm:gap-y-2">
               <span className="col-span-2 truncate text-center text-apoio font-semibold text-texto-2 sm:col-span-1 sm:text-left">{cap(t.tema)}</span>
               <span className="flex items-center justify-end gap-2">
                 <span className="text-apoio text-texto-sub tabular-nums">{fmt(t.criticas)}</span>
@@ -538,12 +538,12 @@ export function TaxaEntrada() {
       fonte="Fonte: Bloco B1 (cardápio, rede social, site ou imprensa); B1_taxa_entrada_concorrentes.csv. 34 registros; duas casas não cobram."
     >
       <Area dica={d}>
-        <div className="space-y-1">
+        <div className="space-y-0">
           {lista.map((x) => {
             const sj = x.casa.startsWith("São Jogue");
             const linhas = [x.casa, `${reais(x.util)} no dia útil · ${reais(x.fds)} no fim de semana`];
             return (
-              <div key={x.casa} {...d.mostrar(linhas)} className={`flex items-center gap-3 rounded-controle ${sj ? "bg-primaria-suave" : "hover:bg-barra"}`}>
+              <div key={x.casa} {...d.mostrar(linhas)} className={`-mx-4 flex items-center gap-3 rounded-controle px-4 py-2 ${sj ? "bg-primaria-suave" : "hover:bg-barra"}`}>
                 <span className={`w-24 shrink-0 truncate px-1 sm:w-40 text-apoio ${sj ? "font-semibold text-primaria-forte" : "text-texto-2"}`}>{x.casa}</span>
                 <span className="relative h-5 flex-1 border-b border-dotted border-borda">
                   {modo !== "fds" && <Faixa r={x.util} cor={C.h2} y="50%" />}
@@ -574,11 +574,11 @@ export function AluguelBairro() {
       fonte="Fonte: Bloco B5 (anúncios na OLX, no ZAP e no Viva Real, novembro de 2026), bairros com amostra suficiente."
     >
       <Area dica={d}>
-        <div className="space-y-1">
+        <div className="space-y-0">
           {lista.map((x) => {
             const linhas = [`${x.bairro} · ${x.anuncios} anúncios`, `mediana de R$ ${fmt(x.mediana, 2)}/m²`, `metade entre R$ ${fmt(x.p25, 2)} e R$ ${fmt(x.p75, 2)}`];
             return (
-              <div key={x.bairro} {...d.mostrar(linhas)} className="flex items-center gap-3 rounded-controle hover:bg-barra">
+              <div key={x.bairro} {...d.mostrar(linhas)} className="-mx-4 flex items-center gap-3 rounded-controle px-4 py-2 hover:bg-barra">
                 <span className="w-24 shrink-0 truncate px-1 sm:w-40 text-apoio text-texto-2">{x.bairro}</span>
                 <span className="relative h-5 flex-1">
                   <span className="absolute top-1/2 h-2 -translate-y-1/2 rounded-marca bg-serie-1" style={{ left: `${pos(x.p25)}%`, width: `${pos(x.p75) - pos(x.p25)}%` }} />
