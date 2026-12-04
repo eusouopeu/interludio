@@ -15,7 +15,7 @@ blocos:
     texto: Mediana de taxa, bebida e hambúrguer (16 casas).
   - rotulo: Gasto
     titulo: R$ 80,67
-    texto: Gasto declarado por pessoa, mediana das 21 casas.
+    texto: Gasto declarado por pessoa, mediana das 21 casas com gasto informado.
 - tipo: titulo
   titulo: Concorrentes nas metrópoles e regiões (Bloco B1)
 - tipo: grafico

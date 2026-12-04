@@ -15,7 +15,7 @@ blocos:
     detalhe: 'por semana, de terça a sábado, das 14h às 23h: cobre o pico dos concorrentes'
   - rotulo: Equipe
     valor: 3 + 1
-    detalhe: 2 atendentes e instrutores e 1 cozinheiro-chefe; o sócio na gestão, nas compras e nos imprevistos
+    detalhe: 2 atendentes que também são instrutores e 1 cozinheiro-chefe; o sócio na gestão, nas compras e nos imprevistos
 - tipo: grafico
   id: movimento
 - tipo: grafico

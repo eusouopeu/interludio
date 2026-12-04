@@ -17,7 +17,7 @@ blocos:
     texto: Fontes, técnicas de análise e unidades observadas.
   - rotulo: '04'
     titulo: Resultados
-    texto: Um resultado por objetivo específico e o objetivo geral.
+    texto: Um resultado para cada objetivo específico e um para o objetivo geral.
   - rotulo: '05'
     titulo: Considerações finais
     texto: Síntese, contribuições, limitações e próximos passos.

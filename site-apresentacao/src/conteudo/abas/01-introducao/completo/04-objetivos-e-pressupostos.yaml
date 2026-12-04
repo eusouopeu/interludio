@@ -14,7 +14,7 @@ blocos:
   - rotulo: Objetivos específicos (i) a (v)
     lista:
     - (i) Analisar o mercado e os estabelecimentos concorrentes.
-    - (ii) Definir a proposta de valor e composto de marketing.
+    - (ii) Definir a proposta de valor e o composto de marketing.
     - (iii) Estimar a demanda, a taxa de ocupação e o giro de mesa.
     - (iv) Dimensionar a operação e os requisitos jurídicos.
     - (v) Projetar investimentos, custos, receitas e os indicadores.
@@ -35,5 +35,5 @@ blocos:
     texto: Fluxo, tamanho dos grupos e permanência.
   - rotulo: '3'
     titulo: O movimento fora do pico acompanha o índice “Horários de pico” do Google Maps
-    texto: Declarado e tratado como limitação.
+    texto: Sem contagem fora do pico para confirmar; tratado como limitação (capítulo 11).
 fonte: seção 1.1; capítulo 3, seções 3.4 e 3.6; capítulo 7

@@ -12,10 +12,10 @@ blocos:
     detalhe: das avaliações o citam
   - rotulo: Elogio ao atendimento
     valor: +0,18
-    detalhe: acima da mediana da nota; com a crítica, nota de 1,93
+    detalhe: na nota quando o atendimento é elogiado; com crítica, nota de 1,93
   - rotulo: Demanda madura
     valor: '834'
     detalhe: pessoas por mês, ou 39 por dia aberto
   - rotulo: Gasto por pessoa
     valor: R$ 80,67
-    detalhe: Declarado, mediana das 21 casas (B1 e B2)
+    detalhe: Declarado, mediana das 21 casas com gasto informado (B1 e B2)

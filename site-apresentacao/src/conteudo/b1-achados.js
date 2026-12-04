@@ -39,7 +39,7 @@ export function achadosMetropoles() {
   const barato = menor(com2, "cesta_mediana");
   const seg = maior(M.filter((m) => m.casas >= 2), "seguidores");
   return [
-    `${primeira.grupo} concentra ${primeira.casas} das ${D.total_casas} casas (${pct(primeira.pct)}), ${num(primeira.casas / segunda.casas, 1)} vezes o número da segunda colocada. ${lista(empatadas)} vêm em seguida, com ${segunda.casas} cada.`,
+    `${primeira.grupo} concentra ${primeira.casas} das ${D.total_casas} casas (${pct(primeira.pct)}), ${num(primeira.casas / segunda.casas, 1)} vezes o número da segunda colocada. Seguem-se ${lista(empatadas)}, com ${segunda.casas} casas cada uma.`,
     `${umaCasa.length} metrópoles têm uma única luderia com mais de 100 avaliações: ${lista(umaCasa)}. Em Salvador, essa casa é a São Jogue, com ${num(ssa.volume_avaliacoes.mediana)} avaliações e nota ${num(ssa.avaliacao_media.mediana, 1)}.`,
     `Entre as metrópoles com ao menos duas casas com cardápio, o consumo mediano vai de ${reais(barato.cesta_mediana.mediana)} em ${barato.grupo} a ${reais(caro.cesta_mediana.mediana)} em ${caro.grupo}.`,
     `Entre as metrópoles com duas casas ou mais, ${seg.grupo} tem a maior mediana de seguidores (${milhar(seg.seguidores.mediana)}).`,
@@ -58,7 +58,7 @@ export function achadosRegioes() {
     `O Sudeste reúne ${se.casas} das ${D.total_casas} casas (${pct(se.pct)}). O Nordeste tem ${ne.casas} (${pct(ne.pct)}), entre elas a São Jogue, a única de Salvador.`,
     `O consumo mediano é de ${reais(se.cesta_mediana.mediana)} no Sudeste, contra ${reais(sul.cesta_mediana.mediana)} no Sul e ${reais(co.cesta_mediana.mediana)} no Centro-Oeste.`,
     `No Sul, nenhuma casa tem estação de metrô a até 1 km (${pct(sul.tem_metro_1000m)}); no Sudeste, ${pct(se.tem_metro_1000m)} têm.`,
-    `Entre as regiões com cinco casas ou mais, o ${domMax.grupo} tem a maior proporção de casas abertas no domingo (${pct(domMax.abre_domingo)}), e o ${segMax.grupo}, na segunda (${pct(segMax.abre_segunda)}).`,
+    `Entre as regiões com cinco casas ou mais, o ${domMax.grupo} tem a maior proporção de casas abertas no domingo (${pct(domMax.abre_domingo)}), e o ${segMax.grupo} tem a maior proporção das que abrem na segunda (${pct(segMax.abre_segunda)}).`,
     `Norte e Nordeste somam ${r("Norte").casas + ne.casas} casas: as médias dessas regiões dependem de poucos estabelecimentos.`,
   ];
 }

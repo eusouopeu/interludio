@@ -9,7 +9,7 @@ blocos:
   itens:
   - rotulo: B1
     titulo: Concorrentes
-    texto: 'Censo nas 15 metrópoles: preço, cardápio, acervo, horário.'
+    texto: 'Censo nas 15 metrópoles (14 com luderia): preço, cardápio, acervo e horário.'
   - rotulo: B2
     titulo: Avaliações espontâneas
     texto: Texto e nota no Google Maps, últimos 3 meses.

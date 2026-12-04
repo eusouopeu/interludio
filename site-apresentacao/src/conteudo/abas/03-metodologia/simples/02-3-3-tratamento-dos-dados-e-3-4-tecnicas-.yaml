@@ -10,11 +10,11 @@ blocos:
   - selo: B1
     titulo: Concorrentes
     subtitulo: Estatística descritiva
-    texto: Preço, cesta e curva semanal de 56 casas no Google Maps.
+    texto: Preço e cesta das 63 casas; curva semanal das 56 com índice “Horários de pico” no Google Maps.
   - selo: B2
     titulo: Avaliações
     subtitulo: Análise de conteúdo e PRC
-    texto: 22 temas (Bardin); recodificação cega em três rodadas, kappa de 0,79 a 0,84 (Cohen).
+    texto: 22 temas (Bardin); recodificação cega em duas rodadas, kappa de 0,83 e 0,84 (Cohen).
   - selo: B3
     titulo: Contagem
     subtitulo: Estatística descritiva e lei de Little

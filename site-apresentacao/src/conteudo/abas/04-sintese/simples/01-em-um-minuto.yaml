@@ -24,12 +24,12 @@ blocos:
   - rotulo: Payback descontado
     valor: 3,51 anos
     detalhe: Horizonte de 5 anos
-  - rotulo: Ruptura no ticket
+  - rotulo: Ruptura no gasto por pessoa
     valor: R$ 61,05
     detalhe: 24% abaixo do provável zera o VPL
   - rotulo: Receita madura
     valor: R$ 68.200/mês
-    detalhe: 39 clientes por dia, ticket de R$ 80,67
+    detalhe: 39 clientes por dia, gasto de R$ 80,67 por pessoa
 - tipo: grafico
   id: escada
 fonte: TCC_luderia_v50, capítulos 9 e 10 (modelo financeiro, TMA de 13,25% real)
