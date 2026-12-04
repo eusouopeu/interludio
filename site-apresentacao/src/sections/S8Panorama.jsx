@@ -24,6 +24,39 @@ const mediana = (xs) => {
   return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
 };
 const MEDIANA_CESTAS = mediana(CESTAS.map((p) => p.mediana));
+
+/* Consumo por pessoa no celular: o nome da casa acima da barra; a barra vai da faixa baixa à alta, com os
+   extremos fora dela e a mediana no centro, por dentro. A linha tracejada é a mediana das casas. */
+const LO = Math.min(...CESTAS.map((p) => p.baixa));
+const HI = Math.max(...CESTAS.map((p) => p.alta));
+const posicao = (v) => ((v - LO) / (HI - LO)) * 100;
+const valorCurto = (v) => num(v, Number.isInteger(v) ? 0 : 2);
+function FaixasCelular() {
+  return (
+    <div className="sm:hidden">
+      <p className="mb-2 text-apoio text-texto-sub">Valores em R$ · linha tracejada: mediana das casas ({reais(MEDIANA_CESTAS)})</p>
+      <ul className="space-y-3">
+        {CESTAS.map((p) => {
+          const ssa = salvador(p);
+          return (
+            <li key={p.nome}>
+              <span className={`block truncate text-apoio ${ssa ? "font-bold text-primaria" : "text-texto-2"}`}>{p.nome}</span>
+              <div className="relative mx-12 mt-1 h-6">
+                <span aria-hidden="true" className="absolute inset-y-0 border-l border-dashed border-texto-sub" style={{ left: `${posicao(MEDIANA_CESTAS)}%` }} />
+                {/* A barra tem largura mínima para caber a mediana; os extremos ficam colados a ela, por fora. */}
+                <span className="absolute inset-y-0 flex min-w-12 items-center justify-center rounded-marca" style={{ left: `${posicao(p.baixa)}%`, width: `${posicao(p.alta) - posicao(p.baixa)}%`, background: ssa ? COR.principal : COR.clara }}>
+                  <span className="absolute right-full pr-1 text-apoio text-texto-sub tabular-nums">{valorCurto(p.baixa)}</span>
+                  <span className={`text-apoio leading-none font-bold tabular-nums whitespace-nowrap ${ssa ? "text-sobre-primaria" : "text-texto"}`}>{valorCurto(p.mediana)}</span>
+                  <span className="absolute left-full pl-1 text-apoio text-texto-sub tabular-nums">{valorCurto(p.alta)}</span>
+                </span>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
 const MEDIDAS = [{ id: "media", rotulo: "Média" }, { id: "mediana", rotulo: "Mediana" }];
 const MODOS = [{ id: "simples", rotulo: "Simplificado" }, { id: "completo", rotulo: "Completo" }];
 const nomeMedida = { media: "média", mediana: "mediana" };
@@ -129,6 +162,8 @@ export default function S8Panorama() {
         ))}
 
         <CartaoGrafico titulo={T.cestas.titulo} descricao={T.cestas.descricao} className="md:col-span-2">
+          <FaixasCelular />
+          <div className="hidden sm:block">
           <ResponsiveContainer width="100%" height={CESTAS.length * 30 + 40}>
             <BarChart data={CESTAS} layout="vertical" margin={{ top: 4, right: 16, left: 0, bottom: 0 }}>
               <CartesianGrid horizontal={false} stroke={COR.grade} />
@@ -142,6 +177,7 @@ export default function S8Panorama() {
               </Bar>
             </BarChart>
           </ResponsiveContainer>
+          </div>
         </CartaoGrafico>
 
         <CartaoGrafico titulo={T.histCesta.titulo} descricao={T.histCesta.descricao}>

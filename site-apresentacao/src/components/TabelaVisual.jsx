@@ -212,7 +212,7 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
                 if (c.tipo === "texto" && !curto)
                   return (
                     <div key={j}>
-                      <dt className="text-corpo font-bold text-texto-sub uppercase">{c.rotulo}</dt>
+                      <dt className="text-apoio font-bold tracking-rotulo text-texto-sub uppercase">{c.rotulo}</dt>
                       <dd className="mt-1 text-texto-2">{celula(l, c, j)}</dd>
                     </div>
                   );

@@ -163,8 +163,11 @@ export default function App() {
     if (termo) setTimeout(() => rolarAteTermo(termo), 150);
   }, [modo, setModo]);
   const atalho = ehMac() ? "⌘K" : "Ctrl K";
-  const anterior = SECOES[indice - 1];
-  const proxima = SECOES[indice + 1];
+  // Anterior e próximo passam primeiro pelas seções da aba; na primeira ou na última, vão para a aba vizinha.
+  const navAba = (alvo, ultima) => alvo && { titulo: alvo.titulo, sub: partesCabecalho(alvo).sub, icone: ICONE_ABA[alvo.rotulo], ir: () => ir(alvo.id, 0, ultima) };
+  const navSecao = (s) => ({ titulo: semNumero(secoes[s].titulo ?? secoes[s].rotulo), sub: aba.titulo, icone: ICONE_ABA[aba.rotulo], ir: () => ir(ativa, s) });
+  const anterior = sec > 0 ? navSecao(sec - 1) : navAba(SECOES[indice - 1], true);
+  const proxima = sec < totalSec - 1 ? navSecao(sec + 1) : navAba(SECOES[indice + 1], false);
 
   const itemAba = (s, aoClicar) => {
     const ativo = s.id === ativa;
@@ -274,8 +277,8 @@ export default function App() {
 
         <footer className="no-print border-t border-borda">
           <div className="mx-auto grid w-full max-w-[calc(var(--largura-conteudo)+2*var(--margem-tela))] auto-rows-fr grid-cols-1 gap-4 px-(--margem-tela) py-6 sm:grid-cols-2">
-            <CartaoNav alvo={anterior} lado="anterior" ir={ir} />
-            <CartaoNav alvo={proxima} lado="proxima" ir={ir} />
+            <CartaoNav alvo={anterior} lado="anterior" />
+            <CartaoNav alvo={proxima} lado="proxima" />
           </div>
           {!proxima && <p className="pb-6 text-center text-apoio text-texto-sub">{RODAPE.fim}</p>}
         </footer>
@@ -288,16 +291,16 @@ export default function App() {
 
 /* Cartões de anterior e próximo: sempre com a mesma largura e a mesma altura (grade de duas colunas de
    linhas iguais); a linha de apoio aparece nos dois ou em nenhum, e o lado sem destino fica vazio. */
-function CartaoNav({ alvo, lado, ir }) {
+function CartaoNav({ alvo, lado }) {
   if (!alvo) return <span className="hidden sm:block" aria-hidden="true" />;
-  const { sub } = partesCabecalho(alvo);
+  const { sub } = alvo;
   return (
     <button
-      onClick={() => ir(alvo.id)}
+      onClick={alvo.ir}
       className={`flex h-full min-h-22 w-full min-w-0 cursor-pointer items-center gap-4 rounded-card border border-borda-card bg-superficie p-4 transition-colors hover:border-primaria ${lado === "proxima" ? "flex-row-reverse text-right" : "text-left"}`}
     >
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-controle bg-primaria-suave text-primaria">
-        <Heroicone nome={ICONE_ABA[alvo.rotulo] ?? "BookOpen"} />
+        <Heroicone nome={alvo.icone ?? "BookOpen"} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-apoio text-texto-sub">{lado === "proxima" ? "Próximo" : "Anterior"}</span>

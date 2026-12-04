@@ -19,3 +19,65 @@ blocos:
   - rotulo: B4 e B5 · Bases
     valor: '26'
     detalhe: Anúncios de aluguel de 100 a 150 m² nos 10 bairros de maior renda; 75 itens orçados
+- tipo: titulo
+  titulo: 3.2 Fontes e instrumentos de coleta
+  descricao: Seção 3.2; Quadro 3; Mattar (1997).
+- tipo: cartoes
+  colunas: 3
+  itens:
+  - rotulo: B1
+    titulo: Concorrentes
+    texto: 'Censo nas 15 metrópoles: preço, cardápio, acervo, horário.'
+  - rotulo: B2
+    titulo: Avaliações espontâneas
+    texto: Texto e nota no Google Maps, últimos 3 meses.
+  - rotulo: B3
+    titulo: Contagem direta
+    texto: Fluxo, permanência e tamanho dos grupos em visitas presenciais.
+  - rotulo: B4
+    titulo: Bases públicas de dados
+    texto: IBGE, Novo CAGED, FipeZap, Banco Central.
+  - rotulo: B5
+    titulo: Ativos fixos
+    texto: SINAPI e anúncios, item a item.
+- tipo: titulo
+  titulo: 3.3 Tratamento dos dados e 3.4 Técnicas de análise
+- tipo: cartoes
+  colunas: 2
+  itens:
+  - rotulo: B1 · Concorrentes
+    titulo: Estatística descritiva
+    texto: Preço, cesta e curva semanal de 56 casas no Google Maps.
+  - rotulo: B2 · Avaliações
+    titulo: Análise de conteúdo e PRC
+    texto: 22 temas (Bardin); recodificação cega em três rodadas, kappa de 0,79 a 0,84 (Cohen).
+  - rotulo: B3 · Contagem
+    titulo: Estatística descritiva e lei de Little
+    texto: Observação sistemática, não participante; porta × mesas × NFC-e.
+  - rotulo: B1 a B5 · Modelo
+    titulo: Fluxo de caixa descontado
+    texto: Cenários, tornado, ponto de ruptura e Monte Carlo com 10.000 sorteios.
+- tipo: titulo
+  titulo: 'Apêndice D: matriz de evidências'
+  descricao: Objetivo, dimensão, variáveis e instrumento.
+- tipo: cartoes
+  colunas: 3
+  itens:
+  - rotulo: (i)
+    titulo: Mercado
+    texto: 'Casas, taxa e cesta: B1 cardápios; B4 população.'
+  - rotulo: (ii)
+    titulo: Satisfação
+    texto: 'Temas e PRC: B2 texto e nota.'
+  - rotulo: (iii)
+    titulo: Demanda
+    texto: 'Circulação, grupo e permanência: B3 contagem; B1 pico.'
+  - rotulo: (iv)
+    titulo: Operação e jurídico
+    texto: 'Capacidade, equipe e tributo: B3 carga; B4 CAGED e Simples.'
+  - rotulo: (v)
+    titulo: Financeiro
+    texto: 'Investimento, custos e TMA: B5 orçamentos; B4 FipeZap e BCB.'
+  - rotulo: (vi) e (vii)
+    titulo: Risco
+    texto: 'Ruptura e gatilhos: modelo com 45 premissas.'
