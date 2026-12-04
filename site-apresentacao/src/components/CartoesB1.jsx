@@ -35,10 +35,9 @@ function Divisoria({ rotulo }) {
   );
 }
 
-/* grupos: itens de b1-estatisticas.json (metropoles ou regioes); regiao: cartões das regiões (casas e avaliações
+/* grupos: itens de b1-estatisticas.json (metropoles ou regioes); regiao: cartões das regiões (avaliações
    com texto em barra, com a porcentagem do total); destaque: linha do cartão em roxo claro. */
 export function CartoesB1({ grupos, regiao = false, destaque }) {
-  const maxCasas = Math.max(...grupos.map((g) => g.casas));
   const maxTexto = Math.max(...grupos.map((g) => g.avaliacoes_b2_com_texto ?? 0));
   const totalTexto = grupos.reduce((s, g) => s + (g.avaliacoes_b2_com_texto ?? 0), 0);
   const prop = (v) => <Barra key={v[0]} rotulo={v[0]} texto={pct(v[1])} fracao={v[1]} />;
@@ -54,8 +53,10 @@ export function CartoesB1({ grupos, regiao = false, destaque }) {
             <dl className="mt-2 space-y-2 text-apoio">
               {regiao ? (
                 <>
-                  <Barra rotulo="Casas" texto={`${g.casas} (${pct(g.pct)})`} fracao={g.casas / maxCasas} />
-                  <Campo rotulo="Com cardápio">{g.com_cardapio}</Campo>
+                  <Par>
+                    <Campo rotulo="Casas">{g.casas}</Campo>
+                    <Campo rotulo="Com cardápio">{g.com_cardapio}</Campo>
+                  </Par>
                   <Barra rotulo="Avaliações com texto" texto={`${num(textos(g))} (${pct(totalTexto ? textos(g) / totalTexto : null)})`} fracao={maxTexto ? textos(g) / maxTexto : null} />
                 </>
               ) : (
