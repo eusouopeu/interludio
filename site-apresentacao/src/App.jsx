@@ -190,7 +190,7 @@ export default function App() {
       {/* ─────────── Barra lateral (telas grandes) ─────────── */}
       <aside className="no-print fixed inset-y-0 left-0 z-40 hidden w-64 shrink-0 flex-col border-r border-borda bg-barra lg:flex">
         <div className="px-6 pt-6 pb-4">
-          <p className="font-display text-titulo font-bold">{META.titulo}</p>
+          <p className="font-display text-chamada font-bold">{META.titulo}</p>
           <p className="mt-1 text-apoio text-texto-sub">{META.subtitulo.split(",")[0]}</p>
           <button
             type="button"
@@ -213,7 +213,7 @@ export default function App() {
           <button className="absolute inset-0 cursor-default bg-texto/40" aria-label="Fechar o menu" onClick={() => setGaveta(false)} />
           <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-barra shadow-camada">
             <div className="flex items-center justify-between px-6 pt-6 pb-3">
-              <p className="font-display text-titulo font-bold">{META.titulo}</p>
+              <p className="font-display text-titulo font-bold sm:text-chamada">{META.titulo}</p>
               <button onClick={() => setGaveta(false)} aria-label="Fechar o menu" title="Fechar" className={CLASSE_BOTAO_ICONE}>
                 <Heroicone nome="XMark" className="h-6 w-6" />
               </button>

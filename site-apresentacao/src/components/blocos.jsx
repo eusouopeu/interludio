@@ -368,7 +368,7 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
     <Reveal>
       <figure>
         {mostrarTitulo && (
-          <figcaption className="mb-2 text-apoio font-semibold text-texto-2">
+          <figcaption className="mb-2 font-mono text-apoio font-semibold text-texto">
             <span className="text-primaria">{id}</span> · {semUni(tituloBase)}
           </figcaption>
         )}
@@ -526,7 +526,7 @@ function Cartoes({ b }) {
             </span>
           )}
           {usa.titulo && !lado && (
-            <h3 className={`self-center font-display leading-snug font-bold text-texto ${b.centralizar ? "text-numero-chave" : "text-corpo"}`}>
+            <h3 className={`self-center font-display leading-snug font-bold text-texto ${b.centralizar ? "text-numero-chave" : "text-corpo sm:text-chamada sm:font-semibold"}`}>
               {c.titulo && (b.centralizar ? <ValorGrande valor={c.titulo} /> : c.titulo)}
             </h3>
           )}
@@ -567,7 +567,7 @@ function Chamada({ b }) {
       <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-2/5" style={{ backgroundImage: "var(--textura-destaque)" }} />
       <div className="relative max-w-(--largura-leitura)">
         {b.rotulo && <p className="mb-2 text-apoio font-semibold tracking-rotulo text-sobre-destaque-2 uppercase">{b.rotulo}</p>}
-        <p className="font-display text-titulo font-bold text-sobre-destaque">{frase}</p>
+        <p className="font-display text-titulo font-bold text-sobre-destaque sm:text-chamada">{frase}</p>
         {resto && <p className="mt-2 text-corpo text-sobre-destaque-2">{resto}</p>}
       </div>
     </div>
@@ -586,7 +586,7 @@ function Conceitos({ b }) {
             <ul className="mt-3 space-y-3">
               {g.itens.map((c) => (
                 <li key={c.titulo}>
-                  <h3 className="font-display text-titulo leading-tight font-bold text-texto">{c.titulo}</h3>
+                  <h3 className="font-display text-titulo leading-tight font-bold text-texto sm:text-chamada sm:font-semibold">{c.titulo}</h3>
                   <p className="text-apoio text-texto-sub">{c.autores}</p>
                 </li>
               ))}

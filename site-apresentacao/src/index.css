@@ -188,7 +188,7 @@
   --text-numero-chave--line-height: 1.15;
   --text-numero-destaque: var(--tamanho-numero-destaque);
   --text-numero-destaque--line-height: 1.05;
-  --text-unidade: 0.5em;
+  --text-unidade: var(--tam-unidade);
 
   --tracking-rotulo: 0.1em;
 
@@ -223,11 +223,21 @@
   --tam-numero-chave: 2rem;
   --tam-especial: 0.9375rem;  /* título especial: Plex Mono 700, caixa alta, roxo */
   --tamanho-numero-destaque: 3rem;
+  --tam-unidade: 0.5em;
 }
+/* Desktop (decisão do Pedro, 4 de dezembro de 2026): página 42, seção 28, KPI 36 com unidade 20, título de
+   cartão 20; rótulo, apoio e corpo 1px acima do celular (12, 14, 14). */
 @media (min-width: 640px) {
   :root {
-    --tamanho-titulo-pagina: 2.25rem;
+    --tamanho-titulo-pagina: 2.625rem;
     --tamanho-numero-destaque: 3.5rem;
+    --tam-micro: 0.75rem;
+    --tam-apoio: 0.875rem;
+    --tam-corpo: 0.875rem;
+    --tam-chamada: 1.25rem;
+    --tam-titulo: 1.75rem;
+    --tam-numero-chave: 2.25rem;
+    --tam-unidade: 0.5556em;
   }
 }
 @media (max-width: 639px) {
@@ -287,6 +297,16 @@ button:active { transform: scale(0.98); }
 
 /* Plex Mono em todo rótulo em caixa alta, nos números de tabela e nos títulos especiais. */
 .uppercase { font-family: var(--font-mono); letter-spacing: 0.1em; }
+/* Desktop: rótulo mono em caixa alta menor, mais leve e menos espaçado (12px, 500, 0,04em). */
+@media (min-width: 640px) {
+  .uppercase:not(.text-subtitulo) { font-size: var(--tam-micro); font-weight: 500; letter-spacing: 0.04em; }
+  .text-unidade { font-weight: 600; }
+}
+/* Tabela: cabeçalho em Plex Sans 700 sem caixa alta; corpo em Plex Mono (célula 400, primeira coluna 500,
+   linha de grupo 600 em caixa alta, total 700); zebrado na metade da intensidade. */
+.tabela-corpo td { font-family: var(--font-mono); }
+tr.linha-grupo td { font-weight: 600; }
+.bg-zebra { background-color: color-mix(in srgb, var(--fundo) 50%, var(--superficie)); }
 .font-mono { font-variant-numeric: tabular-nums; }
 .recharts-cartesian-axis-tick text, .recharts-label { font-family: var(--font-mono); font-size: var(--tam-micro); }
 .rotulo { font-family: var(--font-mono); font-size: var(--tam-micro); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primaria); }

@@ -149,11 +149,11 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
   // A contagem recomeça depois de cada linha de grupo.
   const zebra = [];
   ordenadas.reduce((k, l) => { zebra.push(k); return l.tipo === "grupo" ? 0 : k + 1; }, 0);
-  const fundoLinha = (l, i) => (l.marcada ? "bg-primaria-suave" : zebra[i] % 2 ? "bg-fundo" : "bg-superficie");
+  const fundoLinha = (l, i) => (l.marcada ? "bg-primaria-suave" : zebra[i] % 2 ? "bg-zebra" : "bg-superficie");
 
   const tabela = (
     <div className={`overflow-x-auto rounded-card border border-borda-card bg-superficie ${longa ? "max-h-[70vh] overflow-y-auto" : ""}`}>
-      <table className={`w-full text-left text-apoio ${pesos ? "table-fixed" : ""}`}>
+      <table className={`tabela-corpo w-full text-left text-apoio ${pesos ? "table-fixed" : ""}`}>
         {pesos && <colgroup>{ordemCols.map((j) => <col key={j} style={{ width: `${(100 * (pesos[j] ?? 1)) / somaPesos}%` }} />)}</colgroup>}
         <thead className={claro ? "text-sobre-cabecalho-claro" : "text-sobre-destaque"}>
           <tr>
@@ -165,7 +165,7 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
                   key={j}
                   scope="col"
                   aria-sort={ativo ? (ordem.dir === 1 ? "ascending" : "descending") : undefined}
-                  className={`${claro ? "bg-cabecalho-claro" : "bg-cabecalho-tabela"} px-3 py-3 align-middle font-semibold ${alinhar(c.tipo, j)} ${c.tipo === "marca" ? "px-1" : ""} ${
+                  className={`${claro ? "bg-cabecalho-claro" : "bg-cabecalho-tabela"} px-3 py-3 align-middle font-bold ${alinhar(c.tipo, j)} ${c.tipo === "marca" ? "px-1" : ""} ${
                     j === 0 ? "sticky left-0 z-20" : ""
                   } ${longa ? "sticky top-0 z-10" : ""} ${longa && j === 0 ? "z-30" : ""}`}
                 >
@@ -180,15 +180,15 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
                 </th>
               );
             })}
-            {temSerie && <th scope="col" className={`${claro ? "bg-cabecalho-claro" : "bg-cabecalho-tabela"} px-3 py-3 text-center align-middle font-semibold ${longa ? "sticky top-0 z-10" : ""}`}>Evolução</th>}
+            {temSerie && <th scope="col" className={`${claro ? "bg-cabecalho-claro" : "bg-cabecalho-tabela"} px-3 py-3 text-center align-middle font-bold ${longa ? "sticky top-0 z-10" : ""}`}>Evolução</th>}
           </tr>
         </thead>
         <tbody>
           {ordenadas.map((l, i) => {
             if (l.tipo === "grupo")
               return (
-                <tr key={i} className="bg-suave">
-                  <td colSpan={colunas.length + (temSerie ? 1 : 0)} className="px-3 py-2 text-apoio font-bold tracking-rotulo text-primaria-forte uppercase">
+                <tr key={i} className="linha-grupo bg-suave">
+                  <td colSpan={colunas.length + (temSerie ? 1 : 0)} className="px-3 py-2 text-micro font-semibold text-primaria-forte uppercase">
                     <span className="sticky left-3">{l.celulas[0]?.conteudo}</span>
                   </td>
                 </tr>
@@ -201,10 +201,10 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
                   <td
                     key={j}
                     style={estiloCelula(l, c, j)}
-                    className={`px-3 py-2 ${alinhar(c.tipo, j)} ${c.tipo === "marca" ? "px-1 align-middle" : ""} ${
+                    className={`px-3 py-2 sm:py-2.5 ${alinhar(c.tipo, j)} ${c.tipo === "marca" ? "px-1 align-middle" : ""} ${
                       c.tipo === "numero" || c.tipo === "calor" || c.tipo === "serie" ? "whitespace-nowrap tabular-nums" : ""
                     } ${c.tipo === "texto" && j > 0 ? (c.longa ? "min-w-60 leading-snug" : "min-w-32 leading-snug") : ""} ${
-                      j === 0 ? `sticky left-0 z-10 ${c.tipo === "texto" ? "min-w-32 max-w-64" : ""} ${total ? "font-bold" : "font-semibold"} leading-snug ${l.marcada ? "text-primaria-forte" : "text-texto"} ${fundo}` : "text-texto-2"
+                      j === 0 ? `sticky left-0 z-10 ${c.tipo === "texto" ? "min-w-32 max-w-64" : ""} ${total ? "font-bold" : "font-medium"} leading-snug ${l.marcada ? "text-primaria-forte" : "text-texto"} ${fundo}` : "text-texto-2"
                     }`}
                   >
                     {celula(l, c, j)}

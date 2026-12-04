@@ -71,7 +71,7 @@ export function TituloSecao({ id }) {
         {s.titulo}
         {selos.filter((x) => x.oe).map((x) => <Selo key={x.texto} forte className="ml-3 align-middle">{x.texto}</Selo>)}
       </h1>
-      {sub && <p className="mt-2 max-w-(--largura-leitura) text-corpo text-texto-sub">{sub}</p>}
+      {sub && <p className="mt-2 max-w-(--largura-leitura) text-corpo text-texto-sub sm:text-[1rem]">{sub}</p>}
     </header>
   );
 }
