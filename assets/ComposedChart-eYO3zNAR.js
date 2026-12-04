@@ -1,0 +1,1 @@
+import{F as e,M as t}from"./index-ra363CP8.js";import{G as n,u as r}from"./formato-NB050CsK.js";var i=e(t()),a=[`axis`],o=(0,i.forwardRef)((e,t)=>i.createElement(r,{chartName:`ComposedChart`,defaultTooltipEventType:`axis`,validateTooltipEventTypes:a,tooltipPayloadSearcher:n,categoricalChartProps:e,ref:t}));export{o as t};
