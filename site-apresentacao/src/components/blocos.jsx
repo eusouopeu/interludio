@@ -319,14 +319,20 @@ function Cartoes({ b }) {
         {b.itens.map((c, i) => (
           /* Cartão com selo: quadrado roxo à esquerda (B1, (i)...), título, linha de fontes,
              texto e etiqueta opcional no canto. */
-          <Cartao key={c.titulo ?? i} className="flex h-full items-stretch gap-4 p-6">
-            <span className="flex min-h-16 w-16 shrink-0 items-center justify-center rounded-controle bg-primaria px-1 text-center text-apoio font-bold text-sobre-primaria sm:w-24">{c.selo}</span>
+          <Cartao key={c.titulo ?? i} className="flex h-full flex-col gap-2 p-4 md:flex-row md:items-stretch md:gap-4 md:p-6">
+            <span className="hidden min-h-16 w-24 shrink-0 items-center justify-center rounded-controle bg-primaria px-1 text-center text-apoio font-bold text-sobre-primaria md:flex">{c.selo}</span>
             <div className="min-w-0 flex-1">
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="font-display text-corpo leading-snug font-bold text-texto">{c.titulo}</h3>
-                {c.etiqueta && <span className="shrink-0 text-apoio font-semibold text-primaria-forte">{c.etiqueta}</span>}
+              {/* No celular o selo vira um código pequeno ao lado do título, e o texto ocupa a largura toda. */}
+              <div className="flex items-center gap-2">
+                <span className="inline-flex shrink-0 items-center justify-center rounded-card border border-primaria bg-primaria-suave p-3 text-apoio leading-none font-bold text-primaria md:hidden">{c.selo}</span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-1 md:gap-3">
+                    <h3 className="font-display text-corpo leading-snug font-bold text-texto">{c.titulo}</h3>
+                    {c.etiqueta && <span className="shrink-0 text-apoio font-semibold text-primaria-forte">{c.etiqueta}</span>}
+                  </div>
+                  {c.subtitulo && <p className="text-apoio text-texto-sub">{c.subtitulo}</p>}
+                </div>
               </div>
-              {c.subtitulo && <p className="text-apoio text-texto-sub">{c.subtitulo}</p>}
               {c.texto && <p className="mt-2 text-apoio leading-relaxed text-texto-2"><Rico>{c.texto}</Rico></p>}
             </div>
           </Cartao>
@@ -343,7 +349,7 @@ function Cartoes({ b }) {
   return (
     <div className={`grid gap-4 ${grade}`}>
       {b.itens.map((c, i) => (
-        <Cartao key={c.titulo ?? c.rotulo ?? i} className={`${span} grid grid-rows-subgrid gap-y-2 p-6 ${centro}`}>
+        <Cartao key={c.titulo ?? c.rotulo ?? i} href={c.aba ? `#${c.aba}` : undefined} rotulo={c.aba ? `Ir para ${c.titulo}` : undefined} className={`${span} grid grid-rows-subgrid gap-y-2 p-6 ${centro}`}>
           {usa.rotulo && (
             <span className={`self-center ${c.rotulo ? "inline-flex items-center" : ""} ${b.centralizar ? "justify-center" : ""}`}>
               {c.rotulo && <span className="rounded-full bg-selo px-2 py-1 text-apoio font-bold tracking-wide text-sobre-destaque">{c.rotulo}</span>}
@@ -500,8 +506,8 @@ function Downloads() {
   );
 }
 
-/* QR code e arquivos para baixar num cartão só (seção Agenda). O QR aparece só em telas grandes;
-   no celular o próprio site já está aberto. */
+/* QR code e arquivos para baixar num cartão só (seção Agenda). Em telas grandes o QR fica à esquerda;
+   no celular, o título abre o cartão e o QR fica no pé. */
 function ItemBaixar({ d }) {
   const base = "flex items-center gap-3 rounded-controle border py-2 pr-2 pl-4 text-left transition-colors";
   const conteudo = (
@@ -531,7 +537,8 @@ function Acompanhe() {
   const downloads = useDownloads();
   return (
     <Reveal>
-      <Cartao className="flex items-center gap-8 p-6">
+      <Cartao className="flex flex-col gap-4 p-6 lg:flex-row lg:items-center lg:gap-8">
+        <h2 className="font-display text-titulo font-bold text-texto lg:hidden">Arquivos do trabalho</h2>
         <div className="hidden shrink-0 flex-col items-center gap-3 lg:flex">
           <div className="rounded-controle bg-(--qr-fundo) p-3">
             <QRCodeSVG value={META.url} size={TAMANHO_QR} bgColor="var(--qr-fundo)" fgColor="var(--qr-tinta)" level="M" title="QR code do site da apresentação" />
@@ -540,6 +547,13 @@ function Acompanhe() {
         </div>
         <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {[...downloads.trabalho, ...downloads.planilhas].map((d) => <ItemBaixar key={d.rotulo} d={d} />)}
+        </div>
+        {/* No celular o QR fica no pé do cartão, para passar o endereço a quem está perto. */}
+        <div className="flex flex-col items-center gap-6 pt-2 lg:hidden">
+          <div className="rounded-card bg-(--qr-fundo) p-1.5">
+            <QRCodeSVG value={META.url} size={92} bgColor="var(--qr-fundo)" fgColor="var(--qr-tinta)" level="M" title="QR code do site da apresentação" />
+          </div>
+          <a href={META.url} className="text-apoio font-semibold text-primaria hover:underline">{META.url.replace(/^https?:\/\//, "")}</a>
         </div>
       </Cartao>
     </Reveal>

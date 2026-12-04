@@ -7,18 +7,23 @@ blocos:
   colunas: 5
   itens:
   - rotulo: '01'
+    aba: introducao
     titulo: Introdução
     texto: Contexto, problema, objetivos e justificativa.
   - rotulo: '02'
+    aba: referencial
     titulo: Referencial teórico
     texto: Conceitos e Quadro 1.
   - rotulo: '03'
+    aba: metodologia
     titulo: Metodologia
     texto: Fontes, técnicas de análise e unidades observadas.
   - rotulo: '04'
+    aba: sintese
     titulo: Resultados
     texto: Um resultado por objetivo específico e o objetivo geral.
   - rotulo: '05'
+    aba: consideracoes-finais
     titulo: Considerações finais
     texto: Síntese, contribuições, limitações e próximos passos.
 - tipo: acompanhe

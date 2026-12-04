@@ -93,7 +93,7 @@ export function TituloSecao({ id }) {
   );
 }
 
-export function Cartao({ children, className = "", tom = "claro" }) {
+export function Cartao({ children, className = "", tom = "claro", href, rotulo }) {
   const textura = tom === "destaque" ? { backgroundImage: "var(--textura-destaque)" } : undefined;
   const tons = {
     destaque: "bg-destaque border-destaque text-sobre-destaque",
@@ -102,6 +102,12 @@ export function Cartao({ children, className = "", tom = "claro" }) {
     escuro: "bg-texto border-texto text-sobre-primaria",
     brasa: "bg-primaria border-primaria-forte text-sobre-primaria",
   };
+  if (href)
+    return (
+      <a href={href} aria-label={rotulo} className={`rounded-card border ${tons[tom]} ${className} cursor-pointer transition-colors hover:border-primaria focus-visible:outline-2 focus-visible:outline-primaria`} style={textura}>
+        {children}
+      </a>
+    );
   return (
     <div className={`rounded-card border ${tons[tom]} ${className}`} style={textura}>
       {children}
