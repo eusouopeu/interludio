@@ -563,9 +563,8 @@ function Chamada({ b }) {
   const m = b.texto.match(/^(.+?[.!?:])\s+(.+)$/s);
   const [frase, resto] = m ? [m[1], m[2]] : [b.texto, null];
   return (
-    <div className="relative overflow-hidden rounded-card bg-destaque p-6 sm:p-8">
-      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-2/5" style={{ backgroundImage: "var(--textura-destaque)" }} />
-      <div className="relative max-w-(--largura-leitura)">
+    <div className="textura-diagonal-a rounded-card bg-destaque p-6 sm:p-8">
+      <div className="relative sm:max-w-[80%]">
         {b.rotulo && <p className="mb-2 text-apoio font-semibold tracking-rotulo text-sobre-destaque-2 uppercase">{b.rotulo}</p>}
         <p className="font-display text-titulo font-bold text-sobre-destaque sm:text-chamada">{frase}</p>
         {resto && <p className="mt-2 text-corpo text-sobre-destaque-2">{resto}</p>}
@@ -576,6 +575,8 @@ function Chamada({ b }) {
 
 /* Conceitos do plano, por capítulo: um cartão por capítulo, com o rótulo em letra de forma roxa e, abaixo,
    cada conceito em título grande e os autores em texto de apoio. */
+const faixaNoFim = (itens) => itens.length === 4 && /\s+a\s+/.test(String(itens[3].valor ?? ""));
+
 function Conceitos({ b }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -763,10 +764,13 @@ export function Bloco({ b }) {
       return <Acompanhe />;
     case "kpis":
       return (
-        <div className={`grid gap-6 ${gradeCartoes(b.itens.length)}`}>
-          {b.itens.map((k, i) => (
-            <Kpi key={k.rotulo} {...k} destaque={k.destaque ?? (!b.itens.some((x) => x.destaque != null) && b.itens.length >= 3 && i === (b.itens.length >= 4 ? 2 : 1))} />
-          ))}
+        // Quatro cartões com uma faixa "X a Y" no último: a partir de 1440 px o último ocupa 2/5 da linha e a faixa
+        // fica numa linha só.
+        <div className={`grid gap-6 ${faixaNoFim(b.itens) ? "grid-cols-1 sm:grid-cols-2 largo:grid-cols-5" : gradeCartoes(b.itens.length)}`}>
+          {b.itens.map((k, i) => {
+            const largo = faixaNoFim(b.itens) && i === b.itens.length - 1;
+            return <Kpi key={k.rotulo} {...k} largo={largo} destaque={k.destaque ?? (!b.itens.some((x) => x.destaque != null) && b.itens.length >= 3 && i === (b.itens.length >= 4 ? 2 : 1))} />;
+          })}
         </div>
       );
     case "grafico": {

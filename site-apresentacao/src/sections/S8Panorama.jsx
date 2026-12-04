@@ -150,7 +150,7 @@ export default function S8Panorama() {
           </ResponsiveContainer>
         </CartaoGrafico>
 
-        {[["abertura", D.abertura, COR.clara], ["fechamento", D.fechamento, COR.principal]].map(([k, dados, cor]) => (
+        {[["abertura", D.abertura, COR.clara], ["fechamento", D.fechamento, COR.clara]].map(([k, dados, cor]) => (
           <CartaoGrafico key={k} titulo={T[k].titulo} descricao={T[k].descricao}>
             <ResponsiveContainer width="100%" height={210}>
               <BarChart data={dados} margin={{ top: 18, right: 8, left: -24, bottom: 0 }}>
@@ -192,7 +192,7 @@ export default function S8Panorama() {
               <XAxis dataKey="faixa" tick={{ ...eixo, fontSize: eixo.fontSize }} interval={0} />
               <YAxis tick={eixo} allowDecimals={false} />
               <Tooltip content={<Dica formatar={(p) => [`R$ ${p.faixa}`, `${p.casas} casas`]} />} />
-              <Bar dataKey="casas" fill={COR.principal} radius={[4, 4, 0, 0]}>
+              <Bar dataKey="casas" fill={COR.clara} radius={[4, 4, 0, 0]}>
                 <LabelList dataKey="casas" position="top" style={{ fontSize: eixo.fontSize, fill: COR.texto }} />
               </Bar>
             </BarChart>

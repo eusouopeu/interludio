@@ -50,15 +50,17 @@ function PartesValor({ texto }) {
     /^\d/.test(p) ? p : p.trim() ? <span key={i} className="text-unidade">{p}</span> : p,
   );
 }
-export function ValorGrande({ valor, className = "" }) {
+export function ValorGrande({ valor, className = "", emLinha = false }) {
   const t = String(valor);
   const faixa = t.split(/\s+a\s+/);
+  // emLinha: a partir de 1440 px, a faixa fica numa linha só.
+  const parte = emLinha ? "block largo:inline" : "block";
   if (faixa.length === 2)
     return (
       <span className={`block ${className}`}>
-        <span className="block"><PartesValor texto={faixa[0]} /></span>
-        <span className="block text-unidade font-semibold text-texto-sub">a</span>
-        <span className="block"><PartesValor texto={faixa[1]} /></span>
+        <span className={parte}><PartesValor texto={faixa[0]} /></span>
+        <span className={`${parte} text-unidade font-semibold text-texto-sub ${emLinha ? "largo:mx-1.5" : ""}`}>a</span>
+        <span className={`${parte} whitespace-nowrap`}><PartesValor texto={faixa[1]} /></span>
       </span>
     );
   return <span className={className}><PartesValor texto={t} /></span>;
@@ -67,18 +69,18 @@ export function ValorGrande({ valor, className = "" }) {
 /* Cartão de indicador. Ocupa três linhas da grade do grupo (subgrid): rótulo, valor e detalhe ficam alinhados
    entre os cartões vizinhos, mesmo quando um rótulo quebra em duas linhas. `destaque` pinta o cartão em roxo
    escuro com textura (um por grupo). */
-export function Kpi({ rotulo, valor, detalhe, explicacao, destaque = false }) {
+export function Kpi({ rotulo, valor, detalhe, explicacao, destaque = false, largo = false }) {
   return (
     <Cartao
       tom={destaque ? "destaque" : "claro"}
-      className="row-span-3 grid grid-rows-subgrid gap-y-2 p-6 text-center"
+      className={`row-span-3 grid grid-rows-subgrid gap-y-2 p-6 text-center ${largo ? "largo:col-span-2" : ""}`}
     >
       <p className={`self-center text-apoio font-semibold tracking-rotulo uppercase ${destaque ? "text-sobre-destaque-2" : "text-primaria"}`}>
         {rotulo}
         <DicaTermo rotulo={rotulo} explicacao={explicacao} claro={destaque ? "destaque" : false} />
       </p>
       <p className={`self-center font-display text-numero-chave font-bold ${destaque ? "text-sobre-destaque" : "text-texto"}`}>
-        <ValorGrande valor={valor} />
+        <ValorGrande valor={valor} emLinha={largo} />
       </p>
       <p className={`self-start text-apoio ${destaque ? "text-sobre-destaque-2" : "text-texto-sub"}`}>{detalhe}</p>
     </Cartao>

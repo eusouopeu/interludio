@@ -44,7 +44,7 @@ export default function Barras({ b }) {
               />
               <Bar dataKey="valor" radius={[0, 4, 4, 0]} barSize={20} isAnimationActive={false}>
                 {dados.map((d) => (
-                  <Cell key={d.rotulo} fill={dest.size === 0 || dest.has(d.rotulo) ? "var(--primaria)" : "var(--serie-1)"} />
+                  <Cell key={d.rotulo} fill={dest.size === 0 ? "var(--serie-2)" : dest.has(d.rotulo) ? "var(--primaria)" : "var(--serie-1)"} />
                 ))}
                 <LabelList
                   dataKey="valor" position="right" fontSize={eixo.fontSize} fill="var(--color-texto)"

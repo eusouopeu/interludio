@@ -717,7 +717,7 @@ export function FaixaVpl({ b }) {
           <p className="mt-2 font-display text-numero-destaque font-bold"><ValorGrande valor={b.valor} /></p>
           {b.detalhe && <p className="mt-2 text-apoio text-sobre-destaque-2">{b.detalhe}</p>}
         </div>
-        <div className="flex flex-col justify-center border-t border-sobre-destaque/20 p-6 sm:p-8 md:border-t-0 md:border-l" style={{ backgroundImage: "var(--textura-destaque)" }}>
+        <div className="textura-diagonal-a flex flex-col justify-center border-t border-sobre-destaque/20 p-6 sm:p-8 md:border-t-0 md:border-l">
           <p className="text-apoio font-semibold tracking-rotulo text-sobre-destaque-2 uppercase">{b.rotulo2}<DicaTermo rotulo={b.rotulo2} explicacao={b.explicacao2} claro="destaque" /></p>
           <p className="mt-2 font-display text-numero-chave font-bold"><ValorGrande valor={b.valor2} /></p>
           <span className="mt-2 block h-2 rounded-full bg-sobre-destaque/20"><span className="block h-full rounded-full bg-sobre-destaque" style={{ width: b.valor2 }} /></span>
