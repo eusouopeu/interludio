@@ -14,7 +14,7 @@ blocos:
     detalhe: Mediana de taxa, bebida e hambúrguer (16 casas)
   - rotulo: Gasto
     valor: R$ 80,67
-    detalhe: Gasto declarado por pessoa, mediana das 21 casas com gasto informado
+    detalhe: Gasto declarado por pessoa, mediana das 21 casas
   centralizar: true
 - tipo: grafico
   id: entrada

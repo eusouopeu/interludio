@@ -12,7 +12,7 @@ blocos:
     detalhe: das avaliações o citam
   - rotulo: Elogio ao atendimento
     valor: +0,18
-    detalhe: na nota quando o atendimento é elogiado; com crítica, nota de 1,93
+    detalhe: acima da mediana com o elogio; nota de 1,93 com a crítica
   centralizar: true
 - tipo: chamada
   texto: Os instrutores indicam o jogo e explicam a regra (diferenciação); a cozinha garante qualidade e rapidez (paridade).

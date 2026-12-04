@@ -27,7 +27,7 @@ blocos:
     detalhe: De R$ 376.510 a R$ 422.960 entre o P10 e o P90
   - rotulo: Receita madura
     valor: R$ 68.200/mês
-    detalhe: 39 clientes por dia, gasto de R$ 80,67 por pessoa
+    detalhe: 39 clientes por dia, ticket de R$ 80,67
   - rotulo: Equilíbrio
     valor: R$ 44.650/mês
     detalhe: LAJIDA zero com 25,03 pessoas por dia

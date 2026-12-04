@@ -28,5 +28,5 @@ blocos:
     destaque: 'Dimensão: viabilidade'
   - rotulo: '2.4'
     titulo: Sensibilidade e ponto de ruptura
-    texto: Assaf Neto (2014). Valor de uma premissa que zera o VPL; Pfeffer e Sutton (2006) fundamentam seu uso como gatilho de decisão.
+    texto: Assaf Neto (2014); Pfeffer e Sutton (2006). Valor de uma premissa que zera o VPL.
     destaque: 'Dimensão: risco'

@@ -9,16 +9,16 @@ blocos:
   - rotulo: Natureza
     valor: Aplicada
   - rotulo: Objetivo
-    valor: Descritivo-exploratório
+    valor: Descritivo-exploratória
   - rotulo: Abordagem
-    valor: Qualitativa e quantitativa
+    valor: Quali-quanti
 - tipo: cartoes
   colunas: 2
   itens:
   - selo: B1
     titulo: Concorrentes
     subtitulo: Google Maps, Instagram
-    texto: Nome, endereço, horário de funcionamento, cardápio, preços, acervo, número de seguidores e de publicações.
+    texto: Nome, endereço, horário de funcionamento, cardápio, preços, acervo, nº de seguidores, nº de posts, etc.
     etiqueta: Censo
   - selo: B2
     titulo: Avaliações espontâneas
