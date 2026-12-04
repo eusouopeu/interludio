@@ -44,6 +44,6 @@ export const COR = {
   texto: "var(--texto-2)",
 };
 
-/* Texto dos gráficos no tamanho de apoio (--text-apoio, 14 px), em Montserrat. */
+/* Texto dos gráficos no tamanho de apoio (--text-apoio, 14 px), em IBM Plex Mono. */
 export const TAMANHO_APOIO = 14;
-export const eixo = { fontSize: TAMANHO_APOIO, fill: COR.texto, fontFamily: "Montserrat, sans-serif" };
+export const eixo = { fontSize: TAMANHO_APOIO, fill: COR.texto, fontFamily: "IBM Plex Mono, ui-monospace, monospace" };

@@ -44,22 +44,16 @@ const Icone = ({ nome, className = "h-6 w-6" }) => (
   </svg>
 );
 
-/* Tema: segue o sistema até o usuário escolher; a escolha fica só neste navegador. */
-const escuroNoSistema = () => window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+/* Tema: claro sempre por padrão (não segue o sistema); a escolha feita no botão fica salva neste navegador. */
 function useTema() {
   const [tema, setTema] = useState(() => {
-    try { return localStorage.getItem("tema") ?? "sistema"; } catch { return "sistema"; }
+    try { return localStorage.getItem("tema") === "escuro" ? "escuro" : "claro"; } catch { return "claro"; }
   });
   useEffect(() => {
-    const raiz = document.documentElement;
-    if (tema === "sistema") raiz.removeAttribute("data-tema");
-    else raiz.setAttribute("data-tema", tema);
-    try {
-      if (tema === "sistema") localStorage.removeItem("tema");
-      else localStorage.setItem("tema", tema);
-    } catch { /* sem armazenamento */ }
+    document.documentElement.setAttribute("data-tema", tema);
+    try { localStorage.setItem("tema", tema); } catch { /* sem armazenamento */ }
   }, [tema]);
-  const escuro = tema === "escuro" || (tema === "sistema" && escuroNoSistema());
+  const escuro = tema === "escuro";
   return [escuro, () => setTema(escuro ? "claro" : "escuro")];
 }
 

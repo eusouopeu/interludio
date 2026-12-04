@@ -76,8 +76,10 @@ export function TituloSecao({ id }) {
   );
 }
 
-export function Cartao({ children, className = "", tom = "claro", href, rotulo }) {
-  const textura = tom === "destaque" ? { backgroundImage: "var(--textura-destaque)" } : undefined;
+export function Cartao({ children, className = "", tom = "claro", href, rotulo, textura }) {
+  /* Textura (index.css, "Texturas"): o cartão roxo leva a diagonal A salvo outra; pontilhado só em KPI e texto. */
+  const tex = textura ?? (tom === "destaque" ? "diagonal-a" : undefined);
+  const classeTextura = tex ? `textura-${tex}` : "";
   const tons = {
     destaque: "bg-destaque border-destaque text-sobre-destaque",
     claro: "bg-superficie border-borda-card",
@@ -87,12 +89,12 @@ export function Cartao({ children, className = "", tom = "claro", href, rotulo }
   };
   if (href)
     return (
-      <a href={href} aria-label={rotulo} className={`rounded-card border ${tons[tom]} ${className} cursor-pointer transition-colors hover:border-primaria focus-visible:outline-2 focus-visible:outline-primaria`} style={textura}>
+      <a href={href} aria-label={rotulo} className={`rounded-card border ${tons[tom]} ${classeTextura} ${className} cursor-pointer transition-colors hover:border-primaria focus-visible:outline-2 focus-visible:outline-primaria`}>
         {children}
       </a>
     );
   return (
-    <div className={`rounded-card border ${tons[tom]} ${className}`} style={textura}>
+    <div className={`rounded-card border ${tons[tom]} ${classeTextura} ${className}`}>
       {children}
     </div>
   );

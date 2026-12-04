@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Variáveis do padrão único (~/Codigos/_shared/design-standards.md): todo tamanho e toda cor saem daqui,
-   com nome pelo papel. Tema claro por padrão; escuro pelo sistema (prefers-color-scheme) ou por
+   com nome pelo papel. Tema claro sempre por padrão; escuro só pelo botão de tema, que grava
    data-tema="escuro". As classes do Tailwind usam os nomes do @theme no fim do arquivo. */
 :root,
 :root[data-tema="claro"] {
@@ -19,42 +19,48 @@
   --purple-950: #3b0764;
 
   /* Superfícies e texto */
-  --fundo: #f3f4f6;          /* área do conteúdo */
-  --barra: #f9fafb;          /* barra lateral e cabeçalho */
-  --superficie: #ffffff;     /* cartões */
-  --suave: var(--purple-50); /* realce leve, cabeçalho de sanfona */
-  --texto: #111827;
-  --texto-2: #1f2937;
-  --texto-sub: #4b5563;
-  --borda: #e5e7eb;
-  --borda-forte: #d1d5db;
-  --borda-card: var(--borda-forte); /* todo cartão leva borda cinza (borda-2 do Figma) */
+  --fundo: #f4f1ea;          /* área do conteúdo */
+  --barra: #ece7dc;          /* barra lateral e cabeçalho */
+  --superficie: #fffdf9;     /* cartões */
+  --suave: #ece7dc; /* realce leve, cabeçalho de sanfona */
+  --texto: #1f1d1a;
+  --texto-2: #2e2b27;
+  --texto-sub: #6b655b;
+  --borda: #e2dccf;
+  --borda-forte: #d3ccbd;
+  --borda-card: var(--borda); /* todo cartão leva borda cinza (borda-2 do Figma) */
 
   /* Primária */
-  --primaria: var(--purple-700);
-  --primaria-forte: var(--purple-800);
-  --primaria-suave: var(--purple-100);
-  --primaria-linha: var(--purple-300);
+  --primaria: #7e22ce;
+  --primaria-forte: #6b21a8;
+  --primaria-suave: #f3e8ff;
+  --primaria-linha: #d8b4fe;
   --cabecalho-tabela: var(--selo); /* cabeçalho de tabela em roxo escuro, texto branco */
   --sobre-primaria: #ffffff;
   /* Destaque escuro: chamadas e etiquetas em roxo fechado com texto claro. */
-  --destaque: var(--purple-800);
-  --selo: var(--purple-700); /* selos, tags, pílulas e cabeçalho de tabela */
-  --selo-neutro: #6b7280; /* gray-500: selos de nível baixo e de código (R01, N1) */
-  --cabecalho-claro: var(--purple-300); /* cabeçalho das tabelas dentro de sanfona */
-  --sobre-cabecalho-claro: #111827;
-  --selo-suave: var(--purple-200); /* faixa da linha "Provável" nos cartões de tabela do celular */
-  --barra-celula: var(--purple-400); /* barra de valor dentro da célula de tabela, sobre trilho no tom do fundo */
+  --destaque: #7e22ce;
+  --selo: #7e22ce; /* selos, tags, pílulas e cabeçalho de tabela */
+  --selo-neutro: #6b655b; /* gray-500: selos de nível baixo e de código (R01, N1) */
+  --cabecalho-claro: #f3e8ff; /* cabeçalho das tabelas dentro de sanfona */
+  --sobre-cabecalho-claro: #6b21a8;
+  --selo-suave: #f3e8ff; /* faixa da linha "Provável" nos cartões de tabela do celular */
+  --barra-celula: #7e22ce; /* barra de valor dentro da célula de tabela, sobre trilho no tom do fundo */
   /* Textura do destaque: listras diagonais finas em branco translúcido sobre o roxo. */
-  --textura-destaque: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.07) 0 2px, transparent 2px 12px);
+  --textura-destaque: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.22) 0 2px, transparent 2px 9px);
   --sobre-destaque: #ffffff;
-  --sobre-destaque-2: var(--purple-200);
+  --sobre-destaque-2: #f3e8ff;
 
   /* Séries de gráfico e mapa de calor: degraus da primária, do mais claro ao mais forte. */
-  --serie-1: var(--purple-200);
-  --serie-2: var(--purple-400);
-  --serie-3: var(--purple-600);
-  --serie-4: var(--purple-800);
+  --serie-1: #e9d5ff;
+  --serie-2: #c084fc;
+  --serie-3: #9333ea;
+  --serie-4: #6b21a8;
+  /* Séries categóricas (uma cor por entidade): roxo dominante, petróleo e laranja só como 2ª e 3ª.
+     Laranja nunca em texto nem em fundo. */
+  --categoria-1: #7e22ce;
+  --categoria-2: #0f766e;
+  --categoria-3: #ea580c;
+  --trilho: #ece7dc;
 
   /* Cores semânticas (minimalismo.md): só para estado. */
   --ok: #157a45;
@@ -70,32 +76,23 @@
   --qr-tinta: #111827;
 
   /* Sombra só para camada real (popover, gaveta, busca). */
-  --sombra-camada: 0 8px 24px rgb(17 24 39 / 0.14);
+  --sombra-camada: 0 8px 24px rgb(31 29 26 / 0.14);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="claro"]) {
-    --fundo: #0d0915; --barra: #110c1a; --superficie: #1c1429; --suave: #170f24;
-    --texto: #f3f4f6; --texto-2: #e4e0ea; --texto-sub: #a59db3;
-    --borda: #2a2238; --borda-forte: #3b3150; --borda-card: var(--borda);
-    --primaria: var(--purple-400); --primaria-forte: var(--purple-300); --primaria-suave: var(--purple-950); --selo-suave: var(--purple-900); --barra-celula: var(--purple-700);
-    --primaria-linha: var(--purple-800); --cabecalho-tabela: var(--selo); --sobre-primaria: #110c1a;
-    --serie-1: var(--purple-950); --serie-2: var(--purple-800); --serie-3: var(--purple-500); --serie-4: var(--purple-300);
-    --ok: #4fae7c; --ok-suave: #163524; --alerta: #f59e0b; --alerta-suave: #3a2a0d; --erro: #e2776a; --erro-suave: #3a211d; --foco: #60a5fa;
-    --sombra-camada: 0 8px 24px rgb(0 0 0 / 0.5);
-  }
-}
 :root[data-tema="escuro"] {
-  --fundo: #0d0915; --barra: #110c1a; --superficie: #1c1429; --suave: #170f24;
-  --texto: #f3f4f6; --texto-2: #e4e0ea; --texto-sub: #a59db3;
-  --borda: #2a2238; --borda-forte: #3b3150; --borda-card: var(--borda);
-  --primaria: var(--purple-400); --primaria-forte: var(--purple-300); --primaria-suave: var(--purple-950); --selo-suave: var(--purple-900); --barra-celula: var(--purple-700);
-  --primaria-linha: var(--purple-800); --cabecalho-tabela: var(--selo); --sobre-primaria: #110c1a;
-  --serie-1: var(--purple-950); --serie-2: var(--purple-800); --serie-3: var(--purple-500); --serie-4: var(--purple-300);
+  --fundo: #1c1b19; --barra: #161514; --superficie: #33312e; --suave: #403d39;
+  --texto: #f1eee8; --texto-2: #e2ded6; --texto-sub: #b3ada4;
+  --borda: #4a4743; --borda-forte: #5c5853; --borda-card: var(--borda);
+  --primaria: #a855f7; --primaria-forte: #c084fc; --primaria-suave: #3b2a4d; --primaria-linha: #6b21a8;
+  --destaque: #6b21a8; --selo: #7e22ce; --selo-neutro: #5c5853; --selo-suave: #3b2a4d;
+  --cabecalho-tabela: #7e22ce; --cabecalho-claro: #3b2a4d; --sobre-cabecalho-claro: #e9d5ff;
+  --barra-celula: #7e22ce; --sobre-primaria: #161514; --sobre-destaque: #ffffff; --sobre-destaque-2: #f3e8ff;
+  --serie-1: #3b0764; --serie-2: #6b21a8; --serie-3: #a855f7; --serie-4: #d8b4fe;
+  --categoria-1: #a855f7; --categoria-2: #0d9488; --categoria-3: #ea580c; --trilho: #403d39;
   --ok: #4fae7c; --ok-suave: #163524; --alerta: #f59e0b; --alerta-suave: #3a2a0d; --erro: #e2776a; --erro-suave: #3a211d; --foco: #60a5fa;
   --sombra-camada: 0 8px 24px rgb(0 0 0 / 0.5);
 }
-:root { color-scheme: light dark; }
+:root { color-scheme: light; }
 :root[data-tema="claro"] { color-scheme: light; }
 :root[data-tema="escuro"] { color-scheme: dark; }
 
@@ -154,6 +151,10 @@
   --color-serie-2: var(--serie-2);
   --color-serie-3: var(--serie-3);
   --color-serie-4: var(--serie-4);
+  --color-categoria-1: var(--categoria-1);
+  --color-categoria-2: var(--categoria-2);
+  --color-categoria-3: var(--categoria-3);
+  --color-trilho: var(--trilho);
   --color-ok: var(--ok);
   --color-ok-suave: var(--ok-suave);
   --color-alerta: var(--alerta);
@@ -162,36 +163,40 @@
   --color-erro-suave: var(--erro-suave);
   --color-foco: var(--foco);
 
-  /* Montserrat em tudo, local (public/fonts). */
-  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
-  --font-display: "Montserrat", system-ui, -apple-system, sans-serif;
-  --font-mono: "Montserrat", system-ui, -apple-system, sans-serif;
+  /* IBM Plex Sans no corpo e nos títulos (700); IBM Plex Mono em rótulos, metadados, números e tabelas. Locais (public/fonts). */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
 
   /* Três tamanhos de interface (apoio, corpo, título) e os de destaque, cada um com nome. */
   --text-*: initial;
-  --text-apoio: 0.875rem;
+  --text-micro: var(--tam-micro);
+  --text-micro--line-height: 1.45;
+  --text-apoio: var(--tam-apoio);
   --text-apoio--line-height: 1.5;
-  --text-corpo: 1rem;
+  --text-corpo: var(--tam-corpo);
   --text-corpo--line-height: 1.5;
+  --text-chamada: var(--tam-chamada);
+  --text-chamada--line-height: 1.35;
   --text-subtitulo: 1.125rem;
   --text-subtitulo--line-height: 1.3;
-  --text-titulo: 1.5rem;
+  --text-titulo: var(--tam-titulo);
   --text-titulo--line-height: 1.2;
   --text-titulo-pagina: var(--tamanho-titulo-pagina);
   --text-titulo-pagina--line-height: 1.15;
-  --text-numero-chave: 2rem;
+  --text-numero-chave: var(--tam-numero-chave);
   --text-numero-chave--line-height: 1.15;
   --text-numero-destaque: var(--tamanho-numero-destaque);
   --text-numero-destaque--line-height: 1.05;
   --text-unidade: 0.5em;
 
-  --tracking-rotulo: 0.08em;
+  --tracking-rotulo: 0.1em;
 
   /* Um raio por nível: marca de gráfico, controle, cartão, folha e modal (pílula usa rounded-full). */
   --radius-*: initial;
   --radius-marca: 4px;
-  --radius-controle: 12px;
-  --radius-card: 16px;
+  --radius-controle: 8px;
+  --radius-card: 12px;
   --radius-folha: 24px;
   --radius-full: 9999px;
 
@@ -209,6 +214,14 @@
 
 :root {
   --tamanho-titulo-pagina: 1.875rem;
+  /* Escala de texto por papel. No celular vale a escala compacta (11, 13, 15, 18, 26). */
+  --tam-micro: 0.875rem;      /* rótulo em caixa alta, metadado, nota, legenda, eixo, mapa, rodapé */
+  --tam-apoio: 0.875rem;      /* tabela, pílula, navegação, texto de cartão */
+  --tam-corpo: 1rem;
+  --tam-chamada: 1rem;        /* título de cartão e de gráfico, subtítulo da página */
+  --tam-titulo: 1.5rem;       /* título de seção */
+  --tam-numero-chave: 2rem;
+  --tam-especial: 0.9375rem;  /* título especial: Plex Mono 700, caixa alta, roxo */
   --tamanho-numero-destaque: 3rem;
 }
 @media (min-width: 640px) {
@@ -217,8 +230,19 @@
     --tamanho-numero-destaque: 3.5rem;
   }
 }
+@media (max-width: 639px) {
+  :root {
+    --tam-micro: 0.6875rem; --tam-apoio: 0.8125rem; --tam-corpo: 0.8125rem; --tam-chamada: 0.9375rem;
+    --tam-titulo: 1.125rem; --tamanho-titulo-pagina: 1.625rem; --tam-numero-chave: 1.625rem; --tam-especial: 0.9375rem;
+  }
+}
 
-@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/Montserrat-Variable.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 100 700; font-display: swap; src: url("/fonts/IBMPlexSans-Variable.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: italic; font-weight: 100 700; font-display: swap; src: url("/fonts/IBMPlexSans-Variable-Italic.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/IBMPlexMono-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/IBMPlexMono-500.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/IBMPlexMono-600.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/IBMPlexMono-700.woff2") format("woff2"); }
 
 @keyframes entrar {
   from { opacity: 0; transform: translateY(8px); }
@@ -261,8 +285,49 @@ input:focus-visible { outline-color: var(--foco); }
 button:active { transform: scale(0.98); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 
+/* Plex Mono em todo rótulo em caixa alta, nos números de tabela e nos títulos especiais. */
+.uppercase { font-family: var(--font-mono); letter-spacing: 0.1em; }
+.font-mono { font-variant-numeric: tabular-nums; }
+.recharts-cartesian-axis-tick text, .recharts-label { font-family: var(--font-mono); font-size: var(--tam-micro); }
+.rotulo { font-family: var(--font-mono); font-size: var(--tam-micro); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primaria); }
+.titulo-especial { font-family: var(--font-mono); font-size: var(--tam-especial); font-weight: 700; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primaria); }
+.tabela th { font-family: var(--font-mono); font-size: var(--tam-micro); letter-spacing: 0.04em; text-transform: uppercase; }
+.tabela .num { font-family: var(--font-mono); }
+/* Pesos: total 700, coluna de categoria 600, linha de grupo 600 em caixa alta, item de grupo 500, célula comum 400. */
+.tabela tbody:has(tr.grupo) tr:not(.grupo):not(.total) > :first-child { font-weight: 500; }
+.tabela tr.grupo td { font-family: var(--font-mono); font-size: var(--tam-micro); font-weight: 600; }
+.tabela { font-size: var(--tam-apoio); }
+@media (max-width: 639px) {
+  .cartoes .tabela td { font-weight: 400; align-items: baseline; }
+  .cartoes .tabela tr.total td { font-weight: 700; }
+  .cartoes .tabela td::before { font-family: var(--font-sans); font-weight: 400; }
+  .cartoes .tabela tr > td:first-child, .cartoes .tabela tbody tr > td:first-child { font-family: var(--font-mono); font-size: var(--tam-chamada); letter-spacing: 0.06em; }
+}
+
 @media print {
   .no-print { display: none !important; }
   .papel-milimetrado { background: none; }
 }
 
+
+/* Títulos de página e de seção em IBM Plex Sans 700. */
+h1, .text-titulo, .text-titulo-pagina { font-weight: 700; }
+
+/* Texturas (design-standards.md, "Texturas"). Pontilhado roxo em parte do cartão (A canto superior direito,
+   B faixa inferior, C canto inferior direito), só em cartão de KPI ou de texto, nunca de gráfico. Diagonal
+   branca a 45° só em cartão roxo (A metade inferior direita, B área larga a partir do canto superior esquerdo).
+   Riscos verticais brancos só em barra de destaque. Um cartão texturizado por linha da grade (dois, alternados,
+   se a linha tiver quatro ou mais); o cartão roxo da linha é o primeiro; diagonal em no máximo dois por tela. */
+[class*="textura-"] { position: relative; isolation: isolate; overflow: hidden; }
+[class*="textura-"]::before { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.textura-pontos-a::before, .textura-pontos-b::before, .textura-pontos-c::before {
+  background: radial-gradient(color-mix(in srgb, var(--primaria) 35%, transparent) 1.2px, transparent 1.5px) 0 0 / 12px 12px;
+}
+.textura-pontos-a::before { top: 0; right: 0; width: 45%; height: 70%; -webkit-mask: radial-gradient(circle at 100% 0, #000 0, transparent 75%); mask: radial-gradient(circle at 100% 0, #000 0, transparent 75%); }
+.textura-pontos-b::before { left: 0; bottom: 0; width: 100%; height: 55%; -webkit-mask: linear-gradient(0deg, #000, transparent); mask: linear-gradient(0deg, #000, transparent); }
+.textura-pontos-c::before { right: 0; bottom: 0; width: 55%; height: 60%; -webkit-mask: radial-gradient(circle at 100% 100%, #000 0, transparent 75%); mask: radial-gradient(circle at 100% 100%, #000 0, transparent 75%); }
+.textura-diagonal-a::before, .textura-diagonal-b::before { background: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.22) 0 2px, transparent 2px 9px); }
+.textura-diagonal-a::before { inset: 0; -webkit-mask: linear-gradient(to bottom right, transparent 44%, #000 60%), radial-gradient(farthest-corner at 100% 100%, #000 45%, transparent 100%); -webkit-mask-composite: source-in; mask: linear-gradient(to bottom right, transparent 44%, #000 60%), radial-gradient(farthest-corner at 100% 100%, #000 45%, transparent 100%); mask-composite: intersect; }
+.textura-diagonal-b::before { top: 0; left: 0; width: 70%; height: 100%; -webkit-mask: linear-gradient(115deg, #000 20%, transparent 75%); mask: linear-gradient(115deg, #000 20%, transparent 75%); }
+.barra-riscos { background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.25) 0 1px, transparent 1px 6px); }
+:root[data-tema="escuro"] .barra-riscos { background-color: #7e22ce !important; }
