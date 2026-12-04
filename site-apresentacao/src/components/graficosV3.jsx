@@ -70,6 +70,17 @@ export function MapaCalor() {
   const legenda = modo === "casas"
     ? [[C.linha, "nenhuma"], [C.h1, "1 a 15 casas"], [C.h2, "16 a 30"], [C.h3, "31 a 45"], [C.h4, "46 a 63"]]
     : [[C.linha, "sem dado"], [C.h1, "índice abaixo de 25"], [C.h2, "25 a 49"], [C.h3, "50 a 74"], [C.h4, "75 a 100"]];
+  const celula = (k, longo, h, i) => {
+    const casas = G.calor[k][i];
+    const mov = G.curva[longo]?.[h];
+    const hh = `${h % 24}h`;
+    const linhas = modo === "casas" ? [`${NOME_DIA[k]}, ${hh}`, `${casas} de 63 casas abertas`] : [`${NOME_DIA[k]}, ${hh}`, mov == null ? "sem dado de movimento" : `índice ${fmt(mov)}`];
+    return (
+      <span key={k + h} {...d.mostrar(linhas)} className="flex h-7 items-center justify-center rounded-marca text-apoio font-medium tabular-nums outline-offset-1 hover:outline-2 hover:outline-texto" style={{ background: modo === "casas" ? corCasas(casas) : corMov(mov), color: (modo === "casas" ? casas > 30 : mov >= 50) ? "var(--sobre-primaria)" : "var(--texto)" }} aria-label={linhas.join(": ")}>
+        {modo === "casas" ? (casas > 0 ? casas : "") : mov == null ? "" : fmt(mov)}
+      </span>
+    );
+  };
   return (
     <CartaoGrafico
       conclusao="Às 18h de quinta e sexta, 61 das 63 casas estão abertas"
@@ -79,25 +90,27 @@ export function MapaCalor() {
       fonte={modo === "casas" ? "Fonte: Bloco B1 (horários de funcionamento no Google Maps, 63 casas); B1_abertos_por_hora.csv." : "Mediana dos concorrentes. Fonte: Bloco B1 (horários de pico do Google Maps); B1_curva_pico_concorrentes.csv."}
     >
       <Area dica={d} className="overflow-x-auto">
-        <div className="grid min-w-[36rem] gap-1" style={{ gridTemplateColumns: `2.5rem repeat(${horas.length}, minmax(0, 1fr))` }}>
+        {/* Desktop: dias nas linhas e horas nas colunas. */}
+        <div className="hidden min-w-[36rem] gap-1 sm:grid" style={{ gridTemplateColumns: `2.5rem repeat(${horas.length}, minmax(0, 1fr))` }}>
           {DIAS.map(([k, rot, longo]) => (
             <div key={k} className="contents">
               <span className="self-center text-apoio text-texto-sub">{rot}</span>
-              {horas.map((h, i) => {
-                const casas = G.calor[k][i];
-                const mov = G.curva[longo]?.[h];
-                const hh = `${h % 24}h`;
-                const linhas = modo === "casas" ? [`${NOME_DIA[k]}, ${hh}`, `${casas} de 63 casas abertas`] : [`${NOME_DIA[k]}, ${hh}`, mov == null ? "sem dado de movimento" : `índice ${fmt(mov)}`];
-                return (
-                  <span key={h} {...d.mostrar(linhas)} className="flex h-7 items-center justify-center rounded-marca text-apoio font-medium tabular-nums outline-offset-1 hover:outline-2 hover:outline-texto" style={{ background: modo === "casas" ? corCasas(casas) : corMov(mov), color: (modo === "casas" ? casas > 30 : mov >= 50) ? "var(--sobre-primaria)" : "var(--texto)" }} aria-label={linhas.join(": ")}>
-                    {modo === "casas" ? (casas > 0 ? casas : "") : mov == null ? "" : fmt(mov)}
-                  </span>
-                );
-              })}
+              {horas.map((h, i) => celula(k, longo, h, i))}
             </div>
           ))}
           <span />
           {horas.map((h) => <span key={h} className="text-center text-apoio text-texto-sub">{h % 24}h</span>)}
+        </div>
+        {/* Celular: transposto, com os sete dias na largura e as horas descendo. */}
+        <div className="grid gap-1 sm:hidden" style={{ gridTemplateColumns: `auto repeat(${DIAS.length}, minmax(0, 1fr))` }}>
+          <span />
+          {DIAS.map(([k, rot]) => <span key={k} className="text-center text-apoio tracking-tight text-texto-sub">{rot}</span>)}
+          {horas.map((h, i) => (
+            <div key={h} className="contents">
+              <span className="self-center text-apoio text-texto-sub tabular-nums">{h % 24}h</span>
+              {DIAS.map(([k, , longo]) => celula(k, longo, h, i))}
+            </div>
+          ))}
         </div>
       </Area>
     </CartaoGrafico>
@@ -331,16 +344,17 @@ export function ElogiosCriticas() {
     <CartaoGrafico
       conclusao="Atendimento aparece em 55,6% dos comentários, quase sempre como elogio"
       titulo="Críticas e elogios por tema (1.628 comentários)"
-      controle={<Pilulas opcoes={[{ id: "todos", rotulo: "Todos" }, { id: "elogios", rotulo: "Elogios" }, { id: "criticas", rotulo: "Críticas" }]} valor={modo} aoMudar={setModo} rotulo="Ordem dos temas" />}
+      controle={<div className="hidden sm:block"><Pilulas opcoes={[{ id: "todos", rotulo: "Todos" }, { id: "elogios", rotulo: "Elogios" }, { id: "criticas", rotulo: "Críticas" }]} valor={modo} aoMudar={setModo} rotulo="Ordem dos temas" /></div>}
       legenda={[[C.h2, "Críticas"], [C.caneta, "Elogios"]]}
       legendaAcima
       fonte="Fonte: Bloco B2 (1.628 avaliações com texto, análise de conteúdo de Bardin); B2_temas_frequencia.csv. Doze temas mais citados de 22."
     >
       <Area dica={d} className="overflow-x-auto">
-        <div className="min-w-[34rem] space-y-2">
+        {/* No celular o nome do tema fica acima das barras, sem rolagem lateral. */}
+        <div className="space-y-3 sm:min-w-[34rem] sm:space-y-2">
           {temas.map((t) => (
-            <div key={t.tema} {...d.mostrar(linhas(t))} className="grid items-center gap-2 rounded-controle hover:bg-barra" style={{ gridTemplateColumns: "11rem 1fr 1fr" }}>
-              <span className="truncate text-apoio text-texto-2">{cap(t.tema)}</span>
+            <div key={t.tema} {...d.mostrar(linhas(t))} className="grid grid-cols-2 items-center gap-x-2 gap-y-1 rounded-controle hover:bg-barra sm:grid-cols-[11rem_1fr_1fr] sm:gap-y-2">
+              <span className="col-span-2 truncate text-apoio text-texto-2 sm:col-span-1">{cap(t.tema)}</span>
               <span className="flex items-center justify-end gap-2">
                 <span className="text-apoio text-texto-sub tabular-nums">{fmt(t.criticas)}</span>
                 <span className="h-4 rounded-l-marca" style={{ width: `${(t.criticas / max) * 100}%`, background: C.h2, opacity: modo === "elogios" ? 0.35 : 1 }} />

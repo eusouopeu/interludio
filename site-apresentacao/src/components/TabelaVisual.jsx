@@ -189,6 +189,7 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
 
   // No celular, tabela de três colunas ou mais vira um cartão por linha, com os valores em pares rótulo-valor.
   const iMarca = colunas.map((c, j) => (c.tipo === "marca" ? j : -1)).filter((j) => j >= 0);
+  const deTexto = colunas.some((c, j) => j > 0 && c.tipo === "texto" && linhas.some((l) => String(l.celulas[j]?.texto ?? "").length > 12));
   const cartoes = cartoesNoCelular && (
     <ul className="space-y-2 sm:hidden">
       {ordenadas.map((l, i) => {
@@ -197,23 +198,29 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
         const total = l.tipo === "total";
         return (
           <li key={i} className={`rounded-card p-4 ${l.marcada ? "bg-primaria-suave" : "bg-superficie"} ${total ? "border-2 border-borda-forte" : "border border-borda-card"}`}>
-            <div className={`text-corpo font-bold ${l.marcada ? "text-primaria-forte" : "text-texto"}`}>{l.celulas[0]?.conteudo}</div>
+            {/* Título do cartão em letra de forma; nas tabelas de texto (Quadros), em peso black e roxo. */}
+            <div className={`font-display text-subtitulo uppercase ${deTexto ? "font-black text-primaria" : `font-bold ${l.marcada ? "text-primaria-forte" : "text-texto"}`}`}>{l.celulas[0]?.conteudo}</div>
             <dl className="mt-2 space-y-2 text-apoio">
               {colunas.map((c, j) => {
                 if (j === 0 || c.tipo === "marca") return null;
                 const cel = l.celulas[j] ?? {};
                 if (cel.texto == null || cel.texto === "") return null;
                 const calor = estiloCelula(l, c, j);
-                // Texto vai abaixo do rótulo; número, selo e barra ficam na mesma linha, à direita.
-                return c.tipo === "texto" ? (
-                  <div key={j}>
-                    <dt className="text-texto-sub">{c.rotulo}</dt>
-                    <dd className="mt-1 text-texto-2">{celula(l, c, j)}</dd>
-                  </div>
-                ) : (
-                  <div key={j} className="flex items-center justify-between gap-4">
-                    <dt className="min-w-0 text-texto-sub">{c.rotulo}</dt>
-                    <dd className={`shrink-0 font-semibold text-texto-2 ${calor ? "rounded-marca px-2" : ""} ${c.tipo === "barra" ? "w-1/2" : ""}`} style={calor}>{celula(l, c, j)}</dd>
+                // Texto longo vai abaixo do rótulo, que fica em letra de forma; número, selo, barra e texto curto
+                // ("n.a.") ficam na mesma linha, à direita, em negrito. A linha "Provável" ganha um selo roxo claro.
+                const curto = c.tipo === "texto" && String(cel.texto).length <= 12;
+                if (c.tipo === "texto" && !curto)
+                  return (
+                    <div key={j}>
+                      <dt className="text-corpo font-bold text-texto-sub uppercase">{c.rotulo}</dt>
+                      <dd className="mt-1 text-texto-2">{celula(l, c, j)}</dd>
+                    </div>
+                  );
+                const provavel = /^provável$/i.test(String(c.rotulo).trim());
+                return (
+                  <div key={j} className={`flex items-center justify-between gap-4 ${provavel ? "-mx-3 rounded-full bg-selo-suave px-3 py-1" : ""}`}>
+                    <dt className="min-w-0 font-bold text-texto-2">{c.rotulo}</dt>
+                    <dd className={`shrink-0 font-bold text-texto ${calor ? "rounded-marca px-2" : ""} ${c.tipo === "barra" ? "w-1/2" : ""}`} style={calor}>{curto ? cel.texto : celula(l, c, j)}</dd>
                   </div>
                 );
               })}

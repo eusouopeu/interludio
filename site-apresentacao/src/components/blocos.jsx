@@ -193,13 +193,17 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
     return { rotulo: c.rotulo, tipo, longa: c.longa };
   });
 
+  // Tabela em reais: o "(R$)" sai do título e vai para cada valor, menos nas linhas com unidade própria ("(%)").
+  const tituloBase = titulo ?? t.titulo;
+  const emReais = /\s*\(R\$\)\s*$/.test(tituloBase);
+  const reais = (c, j, l) => (emReais && j > 0 && !/\(%\)\s*$/.test(l[0] ?? "") && ehNumero((c ?? "").trim()) ? `R$ ${(c ?? "").trim()}` : (c ?? "").trim());
   const linhas = brutas.map((l, i) => ({
     tipo: tipoLinha(l),
     marcada: destacar.includes(i) || destacar.includes(l[0]) || destacar.includes(l[1]),
     celulas: l.map((c, j) => ({
-      texto: (c ?? "").trim(),
+      texto: reais(c, j, l),
       valor: colunas[j].tipo === "texto" ? null : valorDe(c),
-      conteudo: colunas[j].tipo === "texto" ? <TextoCelula texto={c} /> : (c ?? "").trim(),
+      conteudo: colunas[j].tipo === "texto" ? <TextoCelula texto={reais(c, j, l)} /> : reais(c, j, l),
     })),
   }));
   const ordenavel = !grupos && !linhas.some((l) => l.tipo === "total") && linhas.length >= 4 && colunas.some((c) => ["barra", "calor", "selo", "numero"].includes(c.tipo)) && !colunas.some((c) => c.tipo === "marca" || c.tipo === "serie");
@@ -209,7 +213,7 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
       <figure>
         {mostrarTitulo && (
           <figcaption className="mb-2 text-apoio font-semibold text-texto-2">
-            <span className="text-primaria">{id}</span> · {titulo ?? t.titulo}
+            <span className="text-primaria">{id}</span> · {emReais ? tituloBase.replace(/\s*\(R\$\)\s*$/, "") : tituloBase}
           </figcaption>
         )}
         <TabelaVisual colunas={colunas} linhas={linhas} ordenavel={ordenavel} conclusao={conclusao ?? CONCLUSOES[id]} />
