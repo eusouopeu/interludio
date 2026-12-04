@@ -22,7 +22,7 @@ export default function Secao({ aba, secoes, atual, irPara }) {
                 key={x.arquivo}
                 onClick={() => irPara(i)}
                 aria-current={i === atual ? "step" : undefined}
-                className={`inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-apoio transition-colors ${
+                className={`inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-apoio sm:min-h-0 sm:py-1 transition-colors ${
                   i === atual ? "bg-selo font-semibold text-sobre-destaque" : "bg-superficie font-medium text-texto-sub hover:bg-primaria-suave hover:text-primaria-forte"
                 }`}
               >

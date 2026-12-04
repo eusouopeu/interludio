@@ -46,6 +46,8 @@ export function Legenda({ itens, centro = true }) {
 /* Valor de indicador: o número no tamanho cheio; sinal, "R$", "%" e sufixos (mi, /mês, pessoas, horas) na metade
    (text-unidade). Uma faixa "X a Y" vira três linhas: o primeiro valor, o "a" e o segundo valor. */
 function PartesValor({ texto }) {
+  // Valor só de texto (Ltda., Simples Nacional) fica inteiro no tamanho do número.
+  if (!/\d/.test(texto)) return texto;
   return texto.split(/(\d[\d.,]*)/).map((p, i) =>
     /^\d/.test(p) ? p : p.trim() ? <span key={i} className="text-unidade">{p}</span> : p,
   );

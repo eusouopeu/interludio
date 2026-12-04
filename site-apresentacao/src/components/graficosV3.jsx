@@ -401,10 +401,10 @@ export function ElogiosCriticas() {
               <span className="col-span-2 truncate text-center text-apoio font-semibold text-texto-2 sm:col-span-1 sm:text-left">{cap(t.tema)}</span>
               <span className="flex items-center justify-end gap-2">
                 <span className="text-apoio text-texto-sub tabular-nums">{fmt(t.criticas)}</span>
-                <span className="h-4 rounded-l-marca" style={{ width: `${(t.criticas / max) * 100}%`, background: C.h2, opacity: modo === "elogios" ? 0.35 : 1 }} />
+                <span className="h-4 rounded-l-marca" style={{ width: `${(t.criticas / max) * 100}%`, background: C.h2 }} />
               </span>
               <span className="flex items-center gap-2 border-l border-texto/40">
-                <span className="h-4 rounded-r-marca" style={{ width: `${(t.elogios / max) * 100}%`, background: C.caneta, opacity: modo === "criticas" ? 0.35 : 1 }} />
+                <span className="h-4 rounded-r-marca" style={{ width: `${(t.elogios / max) * 100}%`, background: C.caneta }} />
                 <span className="text-apoio text-texto-sub tabular-nums">{fmt(t.elogios)}</span>
               </span>
             </div>
