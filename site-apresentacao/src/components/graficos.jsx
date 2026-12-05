@@ -144,9 +144,9 @@ export function Dica({ active, payload, formatar }) {
 
 export function CaixaDica({ linhas, className = "", style }) {
   return (
-    <div className={`pointer-events-none z-30 rounded-controle bg-texto px-3 py-2 text-apoio text-sobre-primaria shadow-camada ${className}`} style={style}>
+    <div className={`pointer-events-none z-30 rounded-controle bg-texto px-3 py-2 text-micro text-sobre-primaria shadow-camada ${className}`} style={style}>
       {linhas.map((linha, i) => (
-        <p key={i} className={i ? "" : "font-semibold"}>{linha}</p>
+        <p key={i} className={i ? "" : "text-apoio font-semibold"}>{linha}</p>
       ))}
     </div>
   );

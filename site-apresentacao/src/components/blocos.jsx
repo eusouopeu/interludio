@@ -104,7 +104,7 @@ function Notas({ nota, fonte }) {
             <span
               role="tooltip"
               id={`nota-${i}`}
-              className="absolute bottom-full left-0 z-30 mb-2 block w-80 max-w-full rounded-controle bg-superficie p-3 shadow-camada text-apoio leading-relaxed font-normal text-texto-2 normal-case"
+              className="absolute bottom-full left-0 z-30 mb-2 block w-80 max-w-full rounded-controle bg-superficie p-3 shadow-camada text-micro leading-relaxed font-normal text-texto-2 normal-case"
             >
               <span className="mb-1 block text-apoio font-bold tracking-rotulo text-primaria uppercase">{n.rotulo}</span>
               {Array.isArray(n.texto) ? (

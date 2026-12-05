@@ -36,14 +36,16 @@
   --primaria-suave: #f3e8ff;
   --aba-ativa: #d8b4fe;       /* purple-300: fundo da aba ativa na barra lateral */
   --primaria-linha: #d8b4fe;
-  --cabecalho-tabela: var(--selo); /* cabeçalho de tabela em roxo escuro, texto branco */
+  --cabecalho-tabela: var(--barra); /* cabeçalho de tabela no bege da barra lateral, texto escuro (5/12/2026) */
+  --sobre-cabecalho-tabela: var(--texto);
+  --rotulo-barra: #6f6450;   /* rótulos de grupo da barra lateral: bege escuro, 4,7:1 sobre a barra */
   --sobre-primaria: #ffffff;
   /* Destaque escuro: chamadas e etiquetas em roxo fechado com texto claro. */
   --destaque: #7e22ce;
   --selo: #7e22ce; /* selos, tags, pílulas e cabeçalho de tabela */
   --selo-neutro: #6b655b; /* gray-500: selos de nível baixo e de código (R01, N1) */
-  --cabecalho-claro: #f3e8ff; /* cabeçalho das tabelas dentro de sanfona */
-  --sobre-cabecalho-claro: #6b21a8;
+  --cabecalho-claro: var(--barra); /* cabeçalho das tabelas dentro de sanfona */
+  --sobre-cabecalho-claro: var(--texto);
   --selo-suave: #f3e8ff; /* faixa da linha "Provável" nos cartões de tabela do celular */
   --barra-celula: #c084fc; /* purple-400: barra de valor dentro da célula de tabela, sobre trilho no tom do fundo */
   /* Textura do destaque: listras diagonais finas em branco translúcido sobre o roxo. */
@@ -86,7 +88,7 @@
   --borda: #4a4743; --borda-forte: #5c5853; --borda-card: var(--borda);
   --primaria: #a855f7; --primaria-forte: #c084fc; --primaria-suave: #3b2a4d; --aba-ativa: #3b2a4d; --primaria-linha: #6b21a8;
   --destaque: #6b21a8; --selo: #7e22ce; --selo-neutro: #5c5853; --selo-suave: #3b2a4d;
-  --cabecalho-tabela: #7e22ce; --cabecalho-claro: #3b2a4d; --sobre-cabecalho-claro: #e9d5ff;
+  --rotulo-barra: #a89d89;
   --barra-celula: #7e22ce; --sobre-primaria: #161514; --sobre-destaque: #ffffff; --sobre-destaque-2: #f3e8ff;
   --serie-1: #3b0764; --serie-2: #6b21a8; --serie-3: #a855f7; --serie-4: #d8b4fe;
   --categoria-1: #a855f7; --categoria-2: #0d9488; --categoria-3: #ea580c; --trilho: #403d39;
@@ -150,6 +152,8 @@
   --color-aba-ativa: var(--aba-ativa);
   --color-primaria-linha: var(--primaria-linha);
   --color-cabecalho-tabela: var(--cabecalho-tabela);
+  --color-sobre-cabecalho-tabela: var(--sobre-cabecalho-tabela);
+  --color-rotulo-barra: var(--rotulo-barra);
   --color-sobre-primaria: var(--sobre-primaria);
   --color-destaque: var(--destaque);
   --color-selo: var(--selo);
@@ -350,6 +354,7 @@ tr.linha-grupo td.uppercase { font-weight: 600; }
 .font-mono { font-variant-numeric: tabular-nums; }
 .recharts-cartesian-axis-tick text, .recharts-label { font-family: var(--font-mono); font-size: var(--tam-micro); }
 .rotulo { font-family: var(--font-mono); font-size: var(--tam-micro); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primaria); }
+.rotulo-barra { color: var(--rotulo-barra); } /* rótulo de grupo da barra lateral */
 .titulo-especial { font-family: var(--font-mono); font-size: var(--tam-especial); font-weight: 700; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primaria); }
 .tabela th { font-family: var(--font-mono); font-size: var(--tam-micro); letter-spacing: 0.04em; text-transform: uppercase; }
 .tabela .num { font-family: var(--font-mono); }

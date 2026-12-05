@@ -167,7 +167,7 @@ export default function App() {
 
   const navegacao = (aoClicar) => GRUPOS.map((g, gi) => (
     <div key={g} className={gi > 0 ? "mt-6" : ""}>
-      <p className="px-3 pt-2 pb-1 text-apoio font-semibold tracking-rotulo text-texto-sub uppercase">{g}</p>
+      <p className="px-3 pt-2 pb-1 text-apoio font-semibold tracking-rotulo text-rotulo-barra uppercase">{g}</p>
       <ul className="space-y-1">{SECOES.filter((s) => s.grupo === g).map((s) => itemAba(s, aoClicar))}</ul>
     </div>
   ));

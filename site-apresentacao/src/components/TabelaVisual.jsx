@@ -155,7 +155,7 @@ export function TabelaVisual({ colunas, linhas, ordenavel = false, conclusao, ca
     <div className={`overflow-x-auto rounded-card border border-borda-card bg-superficie ${longa ? "max-h-[70vh] overflow-y-auto" : ""}`}>
       <table className={`tabela-corpo w-full text-left text-apoio ${pesos ? "table-fixed" : ""}`}>
         {pesos && <colgroup>{ordemCols.map((j) => <col key={j} style={{ width: `${(100 * (pesos[j] ?? 1)) / somaPesos}%` }} />)}</colgroup>}
-        <thead className={claro ? "text-sobre-cabecalho-claro" : "text-sobre-destaque"}>
+        <thead className={claro ? "text-sobre-cabecalho-claro" : "text-sobre-cabecalho-tabela"}>
           <tr>
             {ordemCols.map((j) => {
               const c = colunas[j];
