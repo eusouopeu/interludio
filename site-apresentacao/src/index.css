@@ -343,7 +343,7 @@ input, textarea, select { font-size: var(--tam-campo); }
 /* Desktop: rótulo mono em caixa alta menor e menos espaçado (12px, 700, 0,04em); células da tabela em 12px. */
 @media (min-width: 640px) {
   .uppercase:not(.text-subtitulo) { font-size: var(--tam-micro); font-weight: 700; letter-spacing: 0.04em; }
-  .tabela-corpo td { font-size: var(--tam-micro); }
+  .tabela-corpo td, .tabela-corpo th { font-size: var(--tam-micro); }
   .text-unidade { font-weight: 600; }
 }
 /* Tabela: cabeçalho em Plex Sans 700 sem caixa alta; corpo em Plex Mono (célula 400, primeira coluna 500,
