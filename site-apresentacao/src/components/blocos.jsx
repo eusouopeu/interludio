@@ -26,7 +26,7 @@ function Indisponivel({ oque }) {
       <div className="min-w-0">
         <p className="text-corpo font-semibold text-texto">{oque} não carregou.</p>
         <p className="mt-1 text-apoio text-texto-2">Recarregue a página. Se continuar faltando, a versão publicada do site está incompleta e precisa ser gerada de novo.</p>
-        <button type="button" onClick={() => window.location.reload()} className="mt-3 inline-flex min-h-11 cursor-pointer items-center rounded-controle bg-primaria px-4 text-apoio font-semibold text-sobre-primaria hover:bg-primaria-forte">
+        <button type="button" onClick={() => window.location.reload()} className="toque mt-3 inline-flex h-controle cursor-pointer items-center rounded-controle bg-primaria px-controle-x text-apoio font-semibold text-sobre-primaria hover:bg-primaria-forte">
           Recarregar
         </button>
       </div>
@@ -91,7 +91,7 @@ function Notas({ nota, fonte }) {
             onFocus={() => setAberta(i)}
             onBlur={() => setAberta(null)}
             onClick={() => setAberta(aberta === i ? null : i)}
-            className={`flex max-w-[11rem] cursor-pointer items-center gap-1 rounded-full border px-3 py-1 text-apoio font-semibold transition-colors ${
+            className={`toque flex min-h-controle-pequeno max-w-[11rem] cursor-pointer items-center gap-1 rounded-full border px-controle-x text-apoio font-semibold transition-colors ${
               aberta === i ? "border-primaria bg-primaria-suave text-primaria-forte" : "border-transparent bg-superficie text-texto-sub hover:border-primaria"
             }`}
           >

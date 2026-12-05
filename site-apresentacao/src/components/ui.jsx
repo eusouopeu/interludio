@@ -11,9 +11,10 @@ export function Reveal({ children, className = "" }) {
 }
 
 
-/* Botão-ícone sem fundo nem borda, isolado pelo espaço, com 44 px de área de toque. */
+/* Botão-ícone sem fundo nem borda, isolado pelo espaço: visível na altura de controle (32 no desktop,
+   36 no celular), com 44 px de área de toque no celular pela camada .toque. */
 export const CLASSE_BOTAO_ICONE =
-  "inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-texto-sub transition-colors hover:bg-primaria-suave hover:text-primaria";
+  "toque inline-flex h-controle w-controle shrink-0 cursor-pointer items-center justify-center rounded-full text-texto-sub transition-colors hover:bg-primaria-suave hover:text-primaria";
 
 const ROMANO = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10 };
 export const OBJETIVO = /^Objetivos? \(([ivx]+)\)(?: e \(([ivx]+)\))?:?\s*/i;

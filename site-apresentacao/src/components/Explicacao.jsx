@@ -81,8 +81,8 @@ export function Explicacao({ texto, titulo, rotulo, rotuloAcessivel, className =
   };
 
   const gatilho = rotulo
-    ? "inline-flex items-center gap-1 rounded-full border px-3 py-1 text-apoio font-semibold"
-    : "inline-flex h-5 w-5 items-center justify-center rounded-full align-middle";
+    ? "toque inline-flex min-h-controle-pequeno items-center gap-1 rounded-full border px-controle-x text-apoio font-semibold"
+    : "toque inline-flex h-5 w-5 items-center justify-center rounded-full align-middle";
   const cores = aberta
     ? rotulo ? "border-primaria bg-primaria-suave text-primaria-forte" : "bg-primaria-suave text-primaria-forte"
     : rotulo ? "border-transparent bg-superficie text-texto-sub hover:border-primaria hover:text-primaria-forte" : claro === "destaque" ? "text-sobre-destaque-2 hover:text-sobre-destaque" : claro ? "text-sobre-primaria/80 hover:text-sobre-primaria" : "text-texto-sub/80 hover:bg-primaria-suave hover:text-primaria-forte";

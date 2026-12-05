@@ -164,7 +164,7 @@ export function Pilulas({ opcoes, valor, aoMudar, rotulo }) {
             role="tab"
             aria-selected={ativo}
             onClick={() => aoMudar(o.id)}
-            className={`cursor-pointer rounded-full border px-3 py-1 text-apoio whitespace-nowrap transition-colors ${
+            className={`toque min-h-controle-pequeno cursor-pointer rounded-full border px-controle-x text-apoio whitespace-nowrap transition-colors ${
               ativo ? "border-borda-forte bg-superficie font-semibold text-texto" : "border-transparent font-medium text-texto-sub hover:text-texto"
             }`}
           >

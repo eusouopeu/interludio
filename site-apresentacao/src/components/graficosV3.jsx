@@ -495,7 +495,7 @@ export function AmostrasAuditoria({ amostras, minimo }) {
 
 function VerTodos({ aberto, alternar, rotulo }) {
   return (
-    <button onClick={alternar} aria-expanded={aberto} className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-controle bg-primaria-suave px-3 py-2 text-apoio font-semibold text-primaria-forte hover:bg-serie-1">
+    <button onClick={alternar} aria-expanded={aberto} className="toque mt-3 inline-flex h-controle cursor-pointer items-center gap-2 rounded-controle bg-primaria-suave px-controle-x text-apoio font-semibold text-primaria-forte hover:bg-serie-1">
       {aberto ? "Mostrar só os 10 primeiros" : rotulo}
       <Icone nome="ChevronDown" className={`h-3.5 w-3.5 transition-transform ${aberto ? "rotate-180" : ""}`} />
     </button>

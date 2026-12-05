@@ -105,7 +105,15 @@
   --margem-tela: 16px;
   --topo-pagina: 16px;
   --fim-pagina: 72px;
-  --toque: 44px;
+  --toque: 44px;             /* área de toque mínima no celular (padding ou ::after, não altura visível) */
+  /* Alturas de controle visíveis (design-standards.md, "Estilização"): pílula e selo clicável 28, botão e
+     campo 32 no desktop e 36 no celular, ação principal do celular 44. Padding horizontal 12 (16 no CTA). */
+  --controle-pequeno: 28px;
+  --controle: 32px;
+  --controle-cta: 44px;
+  --controle-px: 12px;
+  --controle-cta-px: 16px;
+  --tam-campo: 0.875rem;     /* fonte do campo de texto: 14 no desktop, 16 no celular (sem zoom do iOS) */
 
   --dur-micro: 180ms;
   --dur-camada: 280ms;
@@ -115,6 +123,9 @@
 }
 @media (min-width: 640px) {
   :root { --margem-tela: 24px; }
+}
+@media (max-width: 639px) {
+  :root { --controle: 36px; --tam-campo: 1rem; }
 }
 @media (min-width: 1024px) {
   :root { --topo-pagina: 32px; }
@@ -192,7 +203,17 @@
   --text-numero-destaque--line-height: 1.05;
   --text-unidade: var(--tam-unidade);
 
+  --text-campo: var(--tam-campo);
+  --text-campo--line-height: 1.4;
+
   --tracking-rotulo: 0.1em;
+
+  /* Alturas de controle (h-controle, min-h-controle-pequeno, h-controle-cta) e o padding horizontal. */
+  --spacing-controle-pequeno: var(--controle-pequeno);
+  --spacing-controle: var(--controle);
+  --spacing-controle-cta: var(--controle-cta);
+  --spacing-controle-x: var(--controle-px);
+  --spacing-controle-cta-x: var(--controle-cta-px);
 
   /* 1440 px: a partir daqui, um cartão de KPI com faixa "X a Y" ocupa 2/5 da linha. */
   --breakpoint-largo: 90rem;
@@ -298,6 +319,19 @@ input:focus-visible { outline-color: var(--foco); }
 ::-webkit-scrollbar-thumb:hover { background: var(--texto-sub); }
 
 button:active { transform: scale(0.98); }
+
+/* Área de toque de 44 × 44 px no celular sem engordar o controle visível: camada ::after invisível,
+   centrada no controle (mobile-design.md, "Tamanho visível ≠ área de toque"). */
+@media (max-width: 639px) {
+  .toque { position: relative; }
+  .toque::after {
+    content: ""; position: absolute; top: 50%; left: 50%;
+    width: max(100%, var(--toque)); height: max(100%, var(--toque));
+    transform: translate(-50%, -50%);
+  }
+}
+/* Campo de texto: fonte por variável, 16 no celular e 14 no desktop. */
+input, textarea, select { font-size: var(--tam-campo); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 
 /* Plex Mono em todo rótulo em caixa alta, nos números de tabela e nos títulos especiais. */

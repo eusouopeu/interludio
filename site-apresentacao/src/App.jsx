@@ -154,7 +154,7 @@ export default function App() {
         <button
           onClick={() => { ir(s.id); aoClicar?.(); }}
           aria-current={ativo ? "page" : undefined}
-          className={`relative flex w-full cursor-pointer items-center gap-3 rounded-controle px-3 py-2 text-left transition-colors ${ativo ? "bg-aba-ativa" : "hover:bg-borda/60"}`}
+          className={`relative flex min-h-controle w-full cursor-pointer items-center gap-3 rounded-controle px-controle-x py-1 text-left transition-colors ${ativo ? "bg-aba-ativa" : "hover:bg-borda/60"}`}
         >
           {ativo && <span className="absolute inset-y-1.5 left-0 w-[3px] rounded-full bg-primaria" />}
           <Heroicone nome={ICONE_ABA[s.rotulo] ?? "BookOpen"} className={`h-5 w-5 shrink-0 ${ativo ? "text-primaria" : "text-texto-sub"}`} />
@@ -196,7 +196,7 @@ export default function App() {
             type="button"
             onClick={() => setBusca(true)}
             title={`Buscar (/ ou ${atalho})`}
-            className="mt-4 flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-full bg-fundo px-4 text-left text-apoio text-texto-sub transition-colors hover:bg-primaria-suave hover:text-primaria-forte"
+            className="toque mt-4 flex h-controle w-full cursor-pointer items-center gap-2 rounded-full bg-fundo px-controle-x text-left text-apoio text-texto-sub transition-colors hover:bg-primaria-suave hover:text-primaria-forte"
           >
             <Heroicone nome="MagnifyingGlass" className="h-5 w-5 shrink-0" />
             <span className="flex-1">Buscar</span>
@@ -301,7 +301,7 @@ function SecoesDaAba({ secoes, atual, ir }) {
             type="button"
             onClick={() => ir(i)}
             aria-current={i === atual ? "step" : undefined}
-            className={`-ml-px block w-full cursor-pointer border-l-2 py-1 pr-2 pl-3 text-left text-apoio leading-snug ${i === atual ? "border-primaria font-semibold text-primaria-forte" : "border-transparent text-texto-sub hover:text-texto"}`}
+            className={`toque -ml-px block min-h-controle-pequeno w-full cursor-pointer border-l-2 py-1 pr-2 pl-3 text-left text-apoio leading-snug ${i === atual ? "border-primaria font-semibold text-primaria-forte" : "border-transparent text-texto-sub hover:text-texto"}`}
           >
             {semNumero(x.rotulo ?? x.titulo)}
           </button>

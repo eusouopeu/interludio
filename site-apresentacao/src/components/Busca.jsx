@@ -6,6 +6,7 @@ import { ABAS, secoesDe } from "../conteudo";
 import tabelas from "../conteudo/tabelas.json";
 import { semNumero } from "./blocos";
 import { Icone, ICONE_ABA } from "../icones";
+import { CLASSE_BOTAO_ICONE } from "./ui";
 
 const CHAVE_RECENTES = "buscas-recentes";
 const MAX_RECENTES = 5;
@@ -154,7 +155,7 @@ export function Busca({ fechar, aoIr }) {
     <div className="no-print fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Buscar no site">
       <button type="button" className="absolute inset-0 cursor-default bg-texto/40" aria-label="Fechar a busca" tabIndex={-1} onClick={fechar} />
       <div className="relative mx-auto flex h-full w-full max-w-160 flex-col overflow-hidden bg-superficie shadow-camada animate-entrar sm:mt-24 sm:h-auto sm:max-h-140 sm:w-[calc(100%-2*var(--margem-tela))] sm:rounded-folha">
-        <div className="flex items-center gap-2 border-b-2 border-borda px-2 transition-colors focus-within:border-foco sm:px-4">
+        <div className="flex items-center gap-2 border-b-2 border-borda px-2 py-2 transition-colors focus-within:border-foco sm:px-4">
           <Icone nome="MagnifyingGlass" className="ml-2 h-6 w-6 shrink-0 text-texto-sub sm:ml-0" />
           <input
             ref={campo}
@@ -169,9 +170,9 @@ export function Busca({ fechar, aoIr }) {
             aria-activedescendant={planos.length ? `resultado-${ativo}` : undefined}
             autoComplete="off"
             spellCheck={false}
-            className="min-h-14 min-w-0 flex-1 bg-transparent text-corpo text-texto outline-none placeholder:text-texto-sub focus-visible:outline-none"
+            className="h-controle min-w-0 flex-1 bg-transparent text-campo text-texto outline-none placeholder:text-texto-sub focus-visible:outline-none"
           />
-          <button type="button" onClick={fechar} aria-label="Fechar a busca" title="Fechar (Esc)" className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-texto-sub transition-colors hover:bg-primaria-suave hover:text-primaria">
+          <button type="button" onClick={fechar} aria-label="Fechar a busca" title="Fechar (Esc)" className={CLASSE_BOTAO_ICONE}>
             <Icone nome="XMark" className="h-6 w-6" />
           </button>
         </div>
@@ -185,7 +186,7 @@ export function Busca({ fechar, aoIr }) {
                   <ul>
                     {recentes.map((r) => (
                       <li key={r}>
-                        <button type="button" onClick={() => { setQ(r); setAtivo(0); }} className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-controle px-2 text-left text-corpo text-texto transition-colors hover:bg-suave">
+                        <button type="button" onClick={() => { setQ(r); setAtivo(0); }} className="toque flex min-h-controle w-full cursor-pointer items-center gap-3 rounded-controle px-2 text-left text-corpo text-texto transition-colors hover:bg-suave">
                           <Icone nome="Clock" className="h-5 w-5 shrink-0 text-texto-sub" />
                           {r}
                         </button>
@@ -199,7 +200,7 @@ export function Busca({ fechar, aoIr }) {
                 <ul className="flex flex-wrap gap-2 px-2">
                   {ABAS.map((a) => (
                     <li key={a.id}>
-                      <button type="button" onClick={() => { fechar(); aoIr({ abaId: a.id, sec: 0, termo: null }); }} className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-fundo px-4 text-apoio text-texto transition-colors hover:bg-primaria-suave hover:text-primaria-forte">
+                      <button type="button" onClick={() => { fechar(); aoIr({ abaId: a.id, sec: 0, termo: null }); }} className="toque inline-flex min-h-controle-pequeno cursor-pointer items-center gap-2 rounded-full bg-fundo px-controle-x text-apoio text-texto transition-colors hover:bg-primaria-suave hover:text-primaria-forte">
                         {a.rotulo !== "--" && <span className="font-semibold text-primaria">{a.rotulo}</span>}
                         {a.titulo}
                       </button>
@@ -215,7 +216,7 @@ export function Busca({ fechar, aoIr }) {
               <Icone nome="MagnifyingGlass" className="h-8 w-8 text-texto-sub" />
               <p className="text-corpo font-semibold text-texto">Nada encontrado para “{q.trim()}”</p>
               <p className="text-apoio text-texto-sub">Confira a grafia ou tente uma palavra só, como “demanda” ou “VPL”.</p>
-              <button type="button" onClick={() => { setQ(""); campo.current?.focus(); }} className="mt-1 inline-flex min-h-11 cursor-pointer items-center rounded-controle bg-primaria-suave px-4 text-apoio font-semibold text-primaria-forte hover:bg-serie-1">
+              <button type="button" onClick={() => { setQ(""); campo.current?.focus(); }} className="toque mt-1 inline-flex h-controle cursor-pointer items-center rounded-controle bg-primaria-suave px-controle-x text-apoio font-semibold text-primaria-forte hover:bg-serie-1">
                 Limpar a busca
               </button>
             </div>
@@ -237,7 +238,7 @@ export function Busca({ fechar, aoIr }) {
                         aria-selected={i === ativo}
                         onMouseMove={() => setAtivo(i)}
                         onClick={() => escolher(x)}
-                        className={`flex min-h-11 w-full cursor-pointer items-start gap-3 rounded-controle px-3 py-2 text-left transition-colors ${i === ativo ? "bg-suave" : ""}`}
+                        className={`toque flex min-h-controle w-full cursor-pointer items-start gap-3 rounded-controle px-controle-x py-2 text-left transition-colors ${i === ativo ? "bg-suave" : ""}`}
                       >
                         <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-controle bg-primaria-suave text-primaria">
                           <Icone nome={ICONE_ABA[x.rotulo] ?? "BookOpen"} className="h-5 w-5" />
