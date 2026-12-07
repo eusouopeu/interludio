@@ -74,7 +74,7 @@
   --chamada: var(--petroleo);   /* fundo da chamada de abertura */
   --sobre-chamada-2: #dcece9;   /* texto secundário sobre a chamada */
   --marcador: var(--petroleo);  /* pontos de lista */
-  --rotulo-cartao: #57524b;     /* rótulo em letra de forma dos cartões, 7:1 sobre a superfície */
+  --rotulo-cartao: var(--petroleo); /* rótulo em letra de forma dos cartões (petróleo, 6/12/2026) */
   --pontilhado: #57524b;        /* cor da textura pontilhada (usada a 35% nos cartões e menos no fundo) */
   --serie-neutra: #e2dfdc;      /* série secundária dos gráficos de barras */
   /* Mapa de calor: degraus do petróleo, do mais claro ao mais forte. */
@@ -111,7 +111,7 @@
   --serie-1: #3b0764; --serie-2: #6b21a8; --serie-3: #a855f7; --serie-4: #d8b4fe;
   --categoria-1: #a855f7; --categoria-2: #0d9488; --categoria-3: #ea580c; --trilho: #403d39;
   --petroleo: #2dd4bf; --petroleo-forte: #5eead4; --petroleo-suave: #173634;
-  --chamada: #115e59; --sobre-chamada-2: #ccfbf1; --marcador: #2dd4bf; --rotulo-cartao: #b3ada4; --pontilhado: #8a837a;
+  --chamada: #115e59; --sobre-chamada-2: #ccfbf1; --marcador: #2dd4bf; --rotulo-cartao: var(--petroleo); --pontilhado: #8a837a;
   --serie-neutra: #4a4743; --calor-1: #173634; --calor-2: #115e59; --calor-3: #0d9488; --calor-4: #5eead4;
   --ok: #4fae7c; --ok-suave: #163524; --alerta: #f59e0b; --alerta-suave: #3a2a0d; --erro: #e2776a; --erro-suave: #3a211d; --foco: #60a5fa;
   --sombra-camada: 0 8px 24px rgb(0 0 0 / 0.5);
