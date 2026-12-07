@@ -15,7 +15,8 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const C = {
   caneta: "var(--primaria)", forte: "var(--primaria-forte)", soft: "var(--primaria-suave)", linha: "var(--borda)", forteLinha: "var(--borda-forte)",
-  h1: "var(--serie-1)", h2: "var(--serie-2)", h3: "var(--serie-3)", h4: "var(--serie-4)", alerta: "var(--alerta)", sub: "var(--texto-sub)", texto: "var(--texto)",
+  h1: "var(--serie-1)", h2: "var(--serie-2)", h3: "var(--serie-3)", h4: "var(--serie-4)", neutra: "var(--serie-neutra)",
+  c1: "var(--calor-1)", c2: "var(--calor-2)", c3: "var(--calor-3)", c4: "var(--calor-4)", alerta: "var(--alerta)", sub: "var(--texto-sub)", texto: "var(--texto)",
 };
 const COR_REGIAO = { Sudeste: C.h3, Sul: C.h2, "Centro-Oeste": C.h1, Nordeste: C.forte, Norte: C.forteLinha };
 
@@ -65,11 +66,11 @@ export function MapaCalor() {
   const [modo, setModo] = useState("casas");
   const d = useDica();
   const horas = G.horasCalor;
-  const corCasas = (n) => (n === 0 ? C.linha : n <= 15 ? C.h1 : n <= 30 ? C.h2 : n <= 45 ? C.h3 : C.h4);
-  const corMov = (v) => (v == null ? C.linha : v < 25 ? C.h1 : v < 50 ? C.h2 : v < 75 ? C.h3 : C.h4);
+  const corCasas = (n) => (n === 0 ? C.linha : n <= 15 ? C.c1 : n <= 30 ? C.c2 : n <= 45 ? C.c3 : C.c4);
+  const corMov = (v) => (v == null ? C.linha : v < 25 ? C.c1 : v < 50 ? C.c2 : v < 75 ? C.c3 : C.c4);
   const legenda = modo === "casas"
-    ? [[C.linha, "nenhuma"], [C.h1, "1 a 15 casas"], [C.h2, "16 a 30"], [C.h3, "31 a 45"], [C.h4, "46 a 63"]]
-    : [[C.linha, "sem dado"], [C.h1, "índice abaixo de 25"], [C.h2, "25 a 49"], [C.h3, "50 a 74"], [C.h4, "75 a 100"]];
+    ? [[C.linha, "nenhuma"], [C.c1, "1 a 15 casas"], [C.c2, "16 a 30"], [C.c3, "31 a 45"], [C.c4, "46 a 63"]]
+    : [[C.linha, "sem dado"], [C.c1, "índice abaixo de 25"], [C.c2, "25 a 49"], [C.c3, "50 a 74"], [C.c4, "75 a 100"]];
   const celula = (k, longo, h, i) => {
     const casas = G.calor[k][i];
     const mov = G.curva[longo]?.[h];
@@ -153,15 +154,15 @@ export function DiasFuncionamento() {
     <CartaoGrafico
       conclusao="Sexta é o único dia em que todas as 63 abrem; segunda, só 17"
       titulo="Casas abertas por dia da semana (63 casas)"
-      legenda={[[C.caneta, "Dias do plano (terça a sábado)"], [C.h1, "Fora do plano"]]}
+      legenda={[[C.caneta, "Dias do plano (terça a sábado)"], [C.neutra, "Fora do plano"]]}
       fonte="Fonte: Bloco B1 (horários do Google Maps); B1_dias_abertos.csv."
     >
       <div className="hidden sm:block">
-        <Colunas linhas={linhas} dados={G.dias} dica={d} rotulo={(x) => x.dia} valor={(x) => x.casas} cor={(x) => (plano.has(x.dia) ? C.caneta : C.h1)} sobValor={(x) => `${fmt((x.casas / 63) * 100, 1)}%`} />
+        <Colunas linhas={linhas} dados={G.dias} dica={d} rotulo={(x) => x.dia} valor={(x) => x.casas} cor={(x) => (plano.has(x.dia) ? C.caneta : C.neutra)} sobValor={(x) => `${fmt((x.casas / 63) * 100, 1)}%`} />
       </div>
       {/* No celular, barras deitadas: o dia à esquerda e as casas com a porcentagem à direita. */}
       <div className="sm:hidden">
-        <Linhas dica={d2} max={63} itens={G.dias.map((x) => ({ rotulo: x.dia, valor: x.casas, cor: plano.has(x.dia) ? C.caneta : C.h1, dica: linhas(x) }))} direita={(x) => `${x.valor} · ${fmt((x.valor / 63) * 100, 1)}%`} />
+        <Linhas dica={d2} max={63} itens={G.dias.map((x) => ({ rotulo: x.dia, valor: x.casas, cor: plano.has(x.dia) ? C.caneta : C.neutra, dica: linhas(x) }))} direita={(x) => `${x.valor} · ${fmt((x.valor / 63) * 100, 1)}%`} />
       </div>
     </CartaoGrafico>
   );

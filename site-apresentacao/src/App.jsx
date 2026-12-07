@@ -276,7 +276,7 @@ function CartaoNav({ alvo, lado }) {
       onClick={alvo.ir}
       className={`flex h-full min-h-22 w-full min-w-0 cursor-pointer items-center gap-4 rounded-card border border-borda-card bg-superficie p-4 transition-colors hover:border-primaria ${lado === "proxima" ? "flex-row-reverse text-right" : "text-left"}`}
     >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-controle bg-primaria-suave text-primaria">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-controle bg-petroleo-suave text-petroleo">
         <Heroicone nome={alvo.icone ?? "BookOpen"} />
       </span>
       <span className="min-w-0 flex-1">

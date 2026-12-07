@@ -65,6 +65,24 @@
   --categoria-3: #ea580c;
   --trilho: #ece7dc;
 
+  /* Versão 3 das cores (6/12/2026): o roxo fica na navegação, nos selos, nas abas, no cartão de destaque e na
+     série principal; o petróleo entra na chamada, no mapa de calor e nos marcadores; o cinza quente nos rótulos
+     dos cartões, no pontilhado e na série secundária ("fora do plano"). */
+  --petroleo: #0f766e;
+  --petroleo-forte: #115e59;
+  --petroleo-suave: #dcece9;
+  --chamada: var(--petroleo);   /* fundo da chamada de abertura */
+  --sobre-chamada-2: #dcece9;   /* texto secundário sobre a chamada */
+  --marcador: var(--petroleo);  /* pontos de lista */
+  --rotulo-cartao: #57524b;     /* rótulo em letra de forma dos cartões, 7:1 sobre a superfície */
+  --pontilhado: #57524b;        /* cor da textura pontilhada (usada a 35% nos cartões e menos no fundo) */
+  --serie-neutra: #e2dfdc;      /* série secundária dos gráficos de barras */
+  /* Mapa de calor: degraus do petróleo, do mais claro ao mais forte. */
+  --calor-1: #dcece9;
+  --calor-2: #8cc5bd;
+  --calor-3: #1f8075;
+  --calor-4: #115e59;
+
   /* Cores semânticas (minimalismo.md): só para estado. */
   --ok: #157a45;
   --ok-suave: #e4f2ea;
@@ -92,6 +110,9 @@
   --barra-celula: #7e22ce; --sobre-primaria: #161514; --sobre-destaque: #ffffff; --sobre-destaque-2: #f3e8ff;
   --serie-1: #3b0764; --serie-2: #6b21a8; --serie-3: #a855f7; --serie-4: #d8b4fe;
   --categoria-1: #a855f7; --categoria-2: #0d9488; --categoria-3: #ea580c; --trilho: #403d39;
+  --petroleo: #2dd4bf; --petroleo-forte: #5eead4; --petroleo-suave: #173634;
+  --chamada: #115e59; --sobre-chamada-2: #ccfbf1; --marcador: #2dd4bf; --rotulo-cartao: #b3ada4; --pontilhado: #8a837a;
+  --serie-neutra: #4a4743; --calor-1: #173634; --calor-2: #115e59; --calor-3: #0d9488; --calor-4: #5eead4;
   --ok: #4fae7c; --ok-suave: #163524; --alerta: #f59e0b; --alerta-suave: #3a2a0d; --erro: #e2776a; --erro-suave: #3a211d; --foco: #60a5fa;
   --sombra-camada: 0 8px 24px rgb(0 0 0 / 0.5);
 }
@@ -172,6 +193,14 @@
   --color-categoria-2: var(--categoria-2);
   --color-categoria-3: var(--categoria-3);
   --color-trilho: var(--trilho);
+  --color-petroleo: var(--petroleo);
+  --color-petroleo-forte: var(--petroleo-forte);
+  --color-petroleo-suave: var(--petroleo-suave);
+  --color-fundo-chamada: var(--chamada);
+  --color-sobre-chamada-2: var(--sobre-chamada-2);
+  --color-marcador: var(--marcador);
+  --color-rotulo-cartao: var(--rotulo-cartao);
+  --color-serie-neutra: var(--serie-neutra);
   --color-ok: var(--ok);
   --color-ok-suave: var(--ok-suave);
   --color-alerta: var(--alerta);
@@ -307,7 +336,12 @@ body {
 }
 
 /* Área de conteúdo em cinza claro, para os cartões brancos se destacarem sem borda. */
-.papel-milimetrado { background-color: var(--fundo); }
+.papel-milimetrado {
+  background-color: var(--fundo);
+  /* Pontilhado de fundo (6/12/2026): a mesma grade de 12px dos cartões, bem mais leve, atrás do conteúdo. */
+  background-image: radial-gradient(color-mix(in srgb, var(--pontilhado) 16%, transparent) 1px, transparent 1.3px);
+  background-size: 12px 12px;
+}
 
 ::selection { background: var(--serie-1); color: var(--texto); }
 
@@ -378,7 +412,7 @@ tr.linha-grupo td.uppercase { font-weight: 600; }
 /* Títulos de página e de seção em IBM Plex Sans 700. */
 h1, .text-titulo, .text-titulo-pagina { font-weight: 700; }
 
-/* Texturas (design-standards.md, "Texturas"). Pontilhado roxo em parte do cartão (A canto superior direito,
+/* Texturas (design-standards.md, "Texturas"). Pontilhado cinza em parte do cartão (A canto superior direito,
    B faixa inferior, C canto inferior direito), só em cartão de KPI ou de texto, nunca de gráfico. Diagonal
    branca a 45° só em cartão roxo (A metade inferior direita, B área larga a partir do canto superior esquerdo).
    Riscos verticais brancos só em barra de destaque. Um cartão texturizado por linha da grade (dois, alternados,
@@ -386,7 +420,7 @@ h1, .text-titulo, .text-titulo-pagina { font-weight: 700; }
 [class*="textura-"] { position: relative; isolation: isolate; overflow: hidden; }
 [class*="textura-"]::before { content: ""; position: absolute; z-index: -1; pointer-events: none; }
 .textura-pontos-a::before, .textura-pontos-b::before, .textura-pontos-c::before {
-  background: radial-gradient(color-mix(in srgb, var(--primaria) 35%, transparent) 1.2px, transparent 1.5px) 0 0 / 12px 12px;
+  background: radial-gradient(color-mix(in srgb, var(--pontilhado) 35%, transparent) 1.2px, transparent 1.5px) 0 0 / 12px 12px;
 }
 .textura-pontos-a::before { top: 0; right: 0; width: 45%; height: 70%; -webkit-mask: radial-gradient(circle at 100% 0, #000 0, transparent 75%); mask: radial-gradient(circle at 100% 0, #000 0, transparent 75%); }
 .textura-pontos-b::before { left: 0; bottom: 0; width: 100%; height: 55%; -webkit-mask: linear-gradient(0deg, #000, transparent); mask: linear-gradient(0deg, #000, transparent); }

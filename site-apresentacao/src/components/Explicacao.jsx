@@ -120,7 +120,7 @@ export function Explicacao({ texto, titulo, rotulo, rotuloAcessivel, className =
             style={pos ? { position: "fixed", left: pos.left, top: pos.top, width: pos.width } : { position: "fixed", left: 0, top: 0, width: Math.min(LARGURA, window.innerWidth - MARGEM * 2), visibility: "hidden" }}
             className="z-50 block rounded-controle bg-superficie p-3 shadow-camada text-left text-micro leading-relaxed font-normal tracking-normal text-texto-2 normal-case animate-entrar"
           >
-            {titulo && <span className="mb-1 block text-apoio font-bold tracking-rotulo text-primaria uppercase">{titulo}</span>}
+            {titulo && <span className="mb-1 block text-apoio font-bold tracking-rotulo text-rotulo-cartao uppercase">{titulo}</span>}
             {paragrafos.map((p, i) => (
               <span key={i} className={`block ${i ? "mt-2" : ""}`}>{p}</span>
             ))}

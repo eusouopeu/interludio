@@ -78,7 +78,7 @@ export function Kpi({ rotulo, valor, detalhe, explicacao, destaque = false, larg
       textura={textura}
       className={`row-span-3 grid grid-rows-subgrid gap-y-2 p-6 text-center ${largo ? "largo:col-span-2" : ""}`}
     >
-      <p className={`self-center text-apoio font-semibold tracking-rotulo uppercase ${destaque ? "text-sobre-destaque-2" : "text-primaria"}`}>
+      <p className={`self-center text-apoio font-semibold tracking-rotulo uppercase ${destaque ? "text-sobre-destaque-2" : "text-rotulo-cartao"}`}>
         {rotulo}
         <DicaTermo rotulo={rotulo} explicacao={explicacao} claro={destaque ? "destaque" : false} />
       </p>
@@ -106,7 +106,7 @@ export function Achados({ titulo, itens }) {
   return (
     <Reveal>
       <Cartao className="p-6">
-        <p className="text-apoio font-semibold tracking-rotulo text-primaria uppercase">{titulo}</p>
+        <p className="text-apoio font-semibold tracking-rotulo text-rotulo-cartao uppercase">{titulo}</p>
         <ul className="mt-4 space-y-3">
           {itens.map((t) => (
             <li key={t} className="flex items-start gap-3 text-apoio text-texto-2">

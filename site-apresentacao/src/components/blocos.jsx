@@ -106,7 +106,7 @@ function Notas({ nota, fonte }) {
               id={`nota-${i}`}
               className="absolute bottom-full left-0 z-30 mb-2 block w-80 max-w-full rounded-controle bg-superficie p-3 shadow-camada text-micro leading-relaxed font-normal text-texto-2 normal-case"
             >
-              <span className="mb-1 block text-apoio font-bold tracking-rotulo text-primaria uppercase">{n.rotulo}</span>
+              <span className="mb-1 block text-apoio font-bold tracking-rotulo text-rotulo-cartao uppercase">{n.rotulo}</span>
               {Array.isArray(n.texto) ? (
                 n.texto.length > 1 ? <ul className="list-disc space-y-1 pl-4">{n.texto.map((t) => <li key={t}>{t}</li>)}</ul> : n.texto[0]
               ) : n.texto}
@@ -129,7 +129,7 @@ function TextoCelula({ texto, lista = false }) {
   return (
     <ul className="space-y-1">
       {itens.map((x) => (
-        <li key={x} className="flex gap-2"><span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primaria" />{x}</li>
+        <li key={x} className="flex gap-2"><span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-marcador" />{x}</li>
       ))}
     </ul>
   );
@@ -365,7 +365,7 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
       <figure>
         {mostrarTitulo && (
           <figcaption className="mb-2 font-mono text-apoio font-semibold text-texto">
-            <span className="text-primaria">{id}</span> · {semUni(tituloBase)}
+            <span className="text-petroleo">{id}</span> · {semUni(tituloBase)}
           </figcaption>
         )}
         {matriz ? (
@@ -447,12 +447,12 @@ function Lista({ b }) {
   return (
     <Reveal>
       <Cartao className="p-6">
-        {b.titulo && <p className="text-apoio font-semibold tracking-rotulo text-primaria uppercase">{b.titulo}</p>}
+        {b.titulo && <p className="text-apoio font-semibold tracking-rotulo text-rotulo-cartao uppercase">{b.titulo}</p>}
         {/* marcadores: false (referências em ABNT): sem marcador, alinhado à esquerda, título em negrito via **...**. */}
         <ul className="mt-3 space-y-3">
           {b.itens.map((t) => (
             <li key={t} className="flex items-start gap-3 text-apoio leading-relaxed text-texto-2">
-              {b.marcadores !== false && <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primaria" />}
+              {b.marcadores !== false && <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-marcador" />}
               <span className="min-w-0 [overflow-wrap:anywhere]"><Rico>{t}</Rico></span>
             </li>
           ))}
@@ -538,7 +538,7 @@ function Cartoes({ b }) {
                   const m = t.match(/^(\([ivxlc]+\)|OE\d+)\s*(.*)$/);
                   return (
                     <li key={t} className="flex items-start gap-3 text-apoio leading-relaxed text-texto-2">
-                      {m ? <span className="shrink-0 font-bold text-primaria">{m[1]}</span> : <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primaria" />}
+                      {m ? <span className="shrink-0 font-bold text-primaria">{m[1]}</span> : <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-marcador" />}
                       <span>{m ? m[2] : t}</span>
                     </li>
                   );
@@ -554,17 +554,17 @@ function Cartoes({ b }) {
   );
 }
 
-/* Chamada de destaque: roxo escuro com textura na faixa da direita; a primeira frase em tamanho de título e
-   negrito, o resto menor e em roxo claro, para a conclusão saltar antes da explicação. */
+/* Chamada de destaque: petróleo com textura na faixa da direita; a primeira frase em tamanho de título e
+   negrito, o resto menor e em petróleo claro, para a conclusão saltar antes da explicação. */
 function Chamada({ b }) {
   const m = b.texto.match(/^(.+?[.!?:])\s+(.+)$/s);
   const [frase, resto] = m ? [m[1], m[2]] : [b.texto, null];
   return (
-    <div className={`textura-${diagonalDe(b.texto)} rounded-card bg-destaque p-6 sm:p-8`}>
+    <div className={`textura-${diagonalDe(b.texto)} rounded-card bg-fundo-chamada p-6 sm:p-8`}>
       <div className="relative sm:max-w-[80%]">
-        {b.rotulo && <p className="mb-2 text-apoio font-semibold tracking-rotulo text-sobre-destaque-2 uppercase">{b.rotulo}</p>}
+        {b.rotulo && <p className="mb-2 text-apoio font-semibold tracking-rotulo text-sobre-chamada-2 uppercase">{b.rotulo}</p>}
         <p className="font-display text-titulo font-bold text-sobre-destaque sm:text-chamada">{frase}</p>
-        {resto && <p className="mt-2 text-corpo text-sobre-destaque-2">{resto}</p>}
+        {resto && <p className="mt-2 text-corpo text-sobre-chamada-2">{resto}</p>}
       </div>
     </div>
   );
@@ -581,7 +581,7 @@ function Conceitos({ b }) {
       {b.grupos.map((g, i) => (
         <Reveal key={g.rotulo}>
           <Cartao textura={tex[i]} className="h-full p-6">
-            <p className="text-apoio font-semibold tracking-rotulo text-primaria uppercase">{g.rotulo}</p>
+            <p className="text-apoio font-semibold tracking-rotulo text-rotulo-cartao uppercase">{g.rotulo}</p>
             <ul className="mt-3 space-y-3">
               {g.itens.map((c) => (
                 <li key={c.titulo}>
