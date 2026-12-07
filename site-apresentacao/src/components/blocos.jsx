@@ -561,7 +561,7 @@ function Chamada({ b }) {
   const [frase, resto] = m ? [m[1], m[2]] : [b.texto, null];
   return (
     <div className={`textura-${diagonalDe(b.texto)} rounded-card bg-fundo-chamada p-6 sm:p-8`}>
-      <div className="relative sm:max-w-[80%]">
+      <div className="relative">
         {b.rotulo && <p className="mb-2 text-apoio font-semibold tracking-rotulo text-sobre-chamada-2 uppercase">{b.rotulo}</p>}
         <p className="font-display text-titulo font-bold text-sobre-destaque sm:text-chamada">{frase}</p>
         {resto && <p className="mt-2 text-corpo text-sobre-chamada-2">{resto}</p>}
