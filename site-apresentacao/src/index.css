@@ -36,8 +36,8 @@
   --primaria-suave: #f3e8ff;
   --aba-ativa: #d8b4fe;       /* purple-300: fundo da aba ativa na barra lateral */
   --primaria-linha: #d8b4fe;
-  --cabecalho-tabela: #e3dccd; /* cabeçalho de tabela: um degrau abaixo do bege da barra, texto escuro (5/12/2026) */
-  --sobre-cabecalho-tabela: var(--texto);
+  --cabecalho-tabela: #4a453f; /* cabeçalho de tabela: cinza escuro quente com texto branco (6/12/2026, versão 3) */
+  --sobre-cabecalho-tabela: #ffffff;
   --rotulo-barra: #6f6450;   /* rótulos de grupo da barra lateral: bege escuro, 4,7:1 sobre a barra */
   --sobre-primaria: #ffffff;
   /* Destaque escuro: chamadas e etiquetas em roxo fechado com texto claro. */
@@ -45,7 +45,7 @@
   --selo: #7e22ce; /* selos, tags, pílulas e cabeçalho de tabela */
   --selo-neutro: #6b655b; /* gray-500: selos de nível baixo e de código (R01, N1) */
   --cabecalho-claro: var(--cabecalho-tabela); /* cabeçalho das tabelas dentro de sanfona */
-  --sobre-cabecalho-claro: var(--texto);
+  --sobre-cabecalho-claro: var(--sobre-cabecalho-tabela);
   --selo-suave: #f3e8ff; /* faixa da linha "Provável" nos cartões de tabela do celular */
   --barra-celula: #c084fc; /* purple-400: barra de valor dentro da célula de tabela, sobre trilho no tom do fundo */
   /* Textura do destaque: listras diagonais finas em branco translúcido sobre o roxo. */
@@ -106,7 +106,7 @@
   --borda: #4a4743; --borda-forte: #5c5853; --borda-card: var(--borda);
   --primaria: #a855f7; --primaria-forte: #c084fc; --primaria-suave: #3b2a4d; --aba-ativa: #3b2a4d; --primaria-linha: #6b21a8;
   --destaque: #6b21a8; --selo: #7e22ce; --selo-neutro: #5c5853; --selo-suave: #3b2a4d;
-  --rotulo-barra: #a89d89; --cabecalho-tabela: var(--barra);
+  --rotulo-barra: #a89d89; --cabecalho-tabela: #4a453f;
   --barra-celula: #7e22ce; --sobre-primaria: #161514; --sobre-destaque: #ffffff; --sobre-destaque-2: #f3e8ff;
   --serie-1: #3b0764; --serie-2: #6b21a8; --serie-3: #a855f7; --serie-4: #d8b4fe;
   --categoria-1: #a855f7; --categoria-2: #0d9488; --categoria-3: #ea580c; --trilho: #403d39;
