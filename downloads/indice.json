@@ -2,10 +2,10 @@
   "trabalho": [
     {
       "rotulo": "Texto do TCC",
-      "detalhe": "Versão mais atual (v52)",
+      "detalhe": "Versão mais atual",
       "formato": "PDF",
-      "arquivo": "downloads/TCC_luderia_v52.pdf",
-      "tamanho": 4568631
+      "arquivo": null,
+      "tamanho": null
     },
     {
       "rotulo": "White paper",
