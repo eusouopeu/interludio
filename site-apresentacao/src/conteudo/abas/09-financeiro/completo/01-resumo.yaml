@@ -4,12 +4,12 @@
 titulo: Resumo
 blocos:
 - tipo: chamada
-  texto: O negócio é viável no provável e se paga mesmo sem o valor residual. Duas premissas, a circulação no pico e o gasto por pessoa, concentram o risco.
+  texto: O negócio é viável no provável, com VPL positivo mesmo sem a perpetuidade, mas com margem estreita na demanda. Duas premissas, a circulação no pico e o gasto por pessoa, concentram o risco.
 - tipo: kpis
   itens:
   - rotulo: VPL
     valor: R$ 817.560
-    detalhe: R$ 200.800 sem o valor residual
+    detalhe: R$ 154.440 só nos 5 anos
   - rotulo: TIR real
     valor: 51,72%
     detalhe: 29,37% sem o valor residual

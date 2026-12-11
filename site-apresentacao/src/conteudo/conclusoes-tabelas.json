@@ -24,6 +24,8 @@
   "Tabela 10": "O lucro líquido sai do prejuízo no ano 0 e chega a R$ 142.770 por ano a partir do ano 2.",
   "Tabela 11": "O investimento de R$ 390.601 volta no terceiro ano (payback simples de 2,74 anos), sem depender do valor residual.",
   "Tabela 13": "O provável (VPL de R$ 817.560) fica acima da mediana do Monte Carlo (R$ 681.970); só o P10 é negativo.",
-  "Tabela 14": "O ticket médio pode cair 24% e o fluxo no pico 22% até zerar o VPL; o aluguel suporta 82% acima do provável.",
-  "Tabela 15": "O provável (38,50 pessoas por dia) usa 27% da capacidade do salão e fica 26% acima do equilíbrio econômico."
+  "Tabela 14": "Sem a perpetuidade o VPL provável segue positivo: R$ 154 mil só nos cinco anos e R$ 220 mil com o encerramento; a perpetuidade responde por 81% dos R$ 818 mil.",
+  "Tabela 15": "O ticket médio pode cair 24% e o fluxo no pico 22% até zerar o VPL; o aluguel suporta 82% acima do provável.",
+  "Tabela 16": "Com o fluxo na mediana das visitas (5,08), um ticket 10% menor já leva o VPL a −R$ 226 mil; com a média das três menores visitas (4,73), o VPL só fica positivo com ticket 10% acima do provável.",
+  "Tabela 17": "O provável (38,50 pessoas por dia) usa 27% da capacidade do salão e fica 28% acima do equilíbrio econômico, de 30,11 pessoas por dia."
 }

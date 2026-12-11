@@ -9,7 +9,7 @@
   "linhas": [
    [
     "Investir só depois de visitar os imóveis e confirmar a curva de pico em Salvador",
-    "Aluguel abaixo da ruptura de R$ 124,73 por m² e proporção do pico da São Jogue",
+    "Aluguel abaixo da ruptura de R$ 124,73 por m², proporção do pico da São Jogue, três declarações de gasto na São Jogue e ruptura do fluxo 2% abaixo da mediana das visitas",
     "10.4"
    ],
    [
@@ -210,7 +210,7 @@
    ],
    [
     "G2. Consumo baixo",
-    "Ticket médio abaixo de R$ 61,05 (ruptura, Tabela 14) por 3 meses",
+    "Ticket médio abaixo de R$ 61,05 (ruptura, Tabela 15) por 3 meses",
     "→ Taxa de entrada mais cara, revertida em consumação; → Combos de entrada com bebidas"
    ],
    [
@@ -688,8 +688,8 @@
     "5.2"
    ],
    [
-    "Deixar shopping e estação sobre trilhos fora dos critérios do ponto",
-    "Sem diferença nas avaliações dos concorrentes (Mann-Whitney, p = 0,25)",
+    "Não exigir shopping nem estação sobre trilhos no ponto, mas usá-los como critério complementar",
+    "Diferença não significativa nas avaliações (Mann-Whitney, p = 0,34 e 0,25), que não basta para afirmar nem para descartar associação",
     "5.4.2"
    ],
    [
@@ -1032,7 +1032,7 @@
    [
     "Aluguel",
     "Até R$ 124,73 por m², a ruptura do VPL, acima do 3º quartil dos anúncios (R$ 91,69)",
-    "Tabela 14"
+    "Tabela 15"
    ]
   ],
   "fonte": "elaborado pelo autor, com base nos capítulos 7, 8 e 9.",
@@ -1157,7 +1157,7 @@
   ],
   "linhas": [
    [
-    "1. Validações: visita aos imóveis e curva de pico de Salvador",
+    "1. Validações: imóveis, curva de pico, ticket local e captação",
     "–",
     "■",
     "",
@@ -1521,7 +1521,7 @@
    ],
    [
     "Tratar o fluxo no pico e o ticket médio como premissas críticas",
-    "Rupturas 22% e 24% abaixo do provável (Tabela 14)",
+    "Rupturas 22% e 24% abaixo do provável (Tabela 15)",
     "9.5"
    ]
   ],
@@ -2246,6 +2246,49 @@
   "nota": "pró-labore a valor presente = R$ 3.150 × 12 ÷ 0,1325, o mesmo em todos os sorteios, porque é decisão e não premissa; ganho total do sócio = VPL + pró-labore a valor presente; payback simples e descontado = anos até o fluxo acumulado, sem e com desconto, ficar positivo (Tabela 11)."
  },
  "Tabela 14": {
+  "titulo": "VPL por horizonte e cenário (R$ mil)",
+  "colunas": [
+   "Horizonte",
+   "Pessimista",
+   "Provável",
+   "Otimista"
+  ],
+  "linhas": [
+   [
+    "Cinco anos, sem valor no fim",
+    "-1.497,87",
+    "154,44",
+    "3.286,46"
+   ],
+   [
+    "Encerramento no ano 5, com caução, capital de giro e revenda dos ativos",
+    "-1.423,28",
+    "219,53",
+    "3.342,83"
+   ],
+   [
+    "Perpetuidade (valor residual da equação 6)",
+    "-1.441,91",
+    "817,56",
+    "7.968,56"
+   ],
+   [
+    "Valor presente do valor residual",
+    "0,00",
+    "663,12",
+    "4.682,09"
+   ],
+   [
+    "Parcela do VPL que vem da perpetuidade (%)",
+    "n.a.",
+    "81,11",
+    "58,76"
+   ]
+  ],
+  "fonte": "elaborado pelo autor, com base no modelo financeiro.",
+  "nota": "sem os gatilhos de contingência. No pessimista, o LAJIDA do ano 5 é negativo, o valor residual é zero e a linha da perpetuidade só devolve a caução e o capital de giro; com os gatilhos G5 e G6, o VPL fica em -R$ 1,08 milhão (seção 10.2). n.a.: não se aplica."
+ },
+ "Tabela 15": {
   "titulo": "Ponto de ruptura das premissas críticas (VPL = 0)",
   "colunas": [
    "ID",
@@ -2300,7 +2343,104 @@
   "fonte": "elaborado pelo autor, com base no modelo financeiro e nos Blocos B1 a B5 (10 de outubro a 16 de novembro de 2026).",
   "nota": ""
  },
- "Tabela 15": {
+ "Tabela 16": {
+  "titulo": "VPL por fluxo no pico e ticket médio (R$ mil)",
+  "colunas": [
+   "Fluxo no pico (pessoas por hora)",
+   "56,47 (-30%)",
+   "64,54 (-20%)",
+   "72,60 (-10%)",
+   "80,67 (0%)",
+   "88,74 (+10%)",
+   "96,80 (+20%)"
+  ],
+  "linhas": [
+   [
+    "4,03 (pessimista)",
+    "-715,31",
+    "-618,69",
+    "-522,13",
+    "-426,06",
+    "-363,99",
+    "-149,87"
+   ],
+   [
+    "4,50",
+    "-623,32",
+    "-515,37",
+    "-408,28",
+    "-299,46",
+    "-60,12",
+    "179,03"
+   ],
+   [
+    "4,73 (três menores)",
+    "-578,30",
+    "-465,16",
+    "-352,57",
+    "-163,03",
+    "88,58",
+    "339,29"
+   ],
+   [
+    "5,00 (ruptura)",
+    "-525,45",
+    "-406,21",
+    "-268,73",
+    "-2,87",
+    "263,14",
+    "524,20"
+   ],
+   [
+    "5,08 (mediana)",
+    "-509,79",
+    "-388,75",
+    "-225,55",
+    "44,59",
+    "314,87",
+    "578,99"
+   ],
+   [
+    "5,50",
+    "-428,07",
+    "-290,78",
+    "1,20",
+    "293,73",
+    "580,96",
+    "866,63"
+   ],
+   [
+    "6,00",
+    "-366,20",
+    "-47,47",
+    "271,14",
+    "585,43",
+    "897,27",
+    "1.209,07"
+   ],
+   [
+    "6,40 (provável)",
+    "-192,89",
+    "147,17",
+    "485,25",
+    "817,56",
+    "1.150,33",
+    "1.482,52"
+   ],
+   [
+    "7,00",
+    "67,08",
+    "439,14",
+    "802,04",
+    "1.165,75",
+    "1.529,38",
+    "1.892,56"
+   ]
+  ],
+  "fonte": "elaborado pelo autor, com base no modelo financeiro.",
+  "nota": "colunas com o ticket médio em R$ por pessoa e a variação sobre o provável, de R$ 80,67; demais premissas no provável. O valor residual só entra quando o LAJIDA do ano 5 supera o reinvestimento, o que explica os saltos nas linhas de fluxo baixo; os valores com encerramento no ano 5 estão na planilha P9_analises_parecer_v52.xlsx."
+ },
+ "Tabela 17": {
   "titulo": "Escada da demanda até a capacidade do salão",
   "colunas": [
    "Degrau",
@@ -2315,8 +2455,8 @@
    ],
    [
     "Equilíbrio econômico (VPL = 0)",
-    "30,66",
-    "Ruptura do fluxo no pico, demais premissas no provável (Tabela 14)"
+    "30,11",
+    "Ruptura do fluxo no pico, demais premissas no provável (Tabela 15)"
    ],
    [
     "Cenário provável",
