@@ -2,10 +2,10 @@
   "trabalho": [
     {
       "rotulo": "Texto do TCC",
-      "detalhe": "Versão mais atual",
+      "detalhe": "Versão mais atual (v-1)",
       "formato": "PDF",
-      "arquivo": null,
-      "tamanho": null
+      "arquivo": "downloads/TCC_luderia_v53_alteracoes-parecer.pdf",
+      "tamanho": 4744815
     },
     {
       "rotulo": "White paper",
