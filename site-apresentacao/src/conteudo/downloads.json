@@ -2,10 +2,10 @@
   "trabalho": [
     {
       "rotulo": "Texto do TCC",
-      "detalhe": "Versão mais atual (v52)",
+      "detalhe": "Versão final",
       "formato": "PDF",
-      "arquivo": "downloads/TCC_luderia_v52.pdf",
-      "tamanho": 4568631
+      "arquivo": "downloads/TCC_luderia_vfinal.pdf",
+      "tamanho": 4698652
     },
     {
       "rotulo": "White paper",
@@ -28,7 +28,7 @@
       "detalhe": "Análise de conteúdo das avaliações do Google Maps",
       "formato": "XLSX",
       "arquivo": "downloads/B2_dados_agregados.xlsx",
-      "tamanho": 1476574
+      "tamanho": 1474012
     },
     {
       "rotulo": "B3 · Contagem",
@@ -56,7 +56,7 @@
       "detalhe": "Premissas, DRE, fluxo de caixa e cenários",
       "formato": "XLSX",
       "arquivo": "downloads/P9_financeiro.xlsx",
-      "tamanho": 55293
+      "tamanho": 57573
     }
   ]
 }

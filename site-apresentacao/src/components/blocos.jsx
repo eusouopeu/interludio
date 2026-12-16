@@ -147,7 +147,7 @@ function comUnidade(v, u) {
   return `${v} ${u}`;
 }
 
-/* Premissas da análise de sensibilidade (Quadro 19) no celular: o ID e a premissa em letra de forma na mesma
+/* Premissas da análise de sensibilidade (Quadro 14) no celular: o ID e a premissa em letra de forma na mesma
    linha, o código logo abaixo, os três cenários com a unidade no valor e a amplitude no VPL em barra. */
 function PremissasCelular({ t }) {
   const col = (re) => t.colunas.findIndex((c) => re.test(c));
@@ -276,9 +276,9 @@ const TOTAL = /^(Total|Receita bruta|LAJIDA|EBITDA|Subtotal|Margem de contribui�
 // Rótulos de coluna encurtados na exibição (o dado do TMin fica como está).
 const RENOMEAR = { "Custo mensal com encargos": "Custo mensal" };
 // Ajustes por tabela nos cartões do celular: ordem dos campos, linhas de grupo fora e nota visível abaixo.
-const ORDEM_CELULAR = { "Quadro 13": [0, 1, 3, 2] };
-const SEM_GRUPOS_CELULAR = new Set(["Quadro 17"]);
-const NOTA_VISIVEL = { "Quadro 13": "Os custos mensais já incluem os encargos." };
+const ORDEM_CELULAR = { "Quadro 10": [0, 1, 3, 2] };
+const SEM_GRUPOS_CELULAR = new Set(["Quadro 13"]);
+const NOTA_VISIVEL = { "Quadro 10": "Os custos mensais já incluem os encargos." };
 const CENARIO = /^(pessimista|provável|otimista|p10|mediana|p90)$/i;
 const SEM_BARRA = /^(id|código|posição|gatilho|pessoas)$|seção|depende/i;
 const CODIGO = /^[A-Z]\d{1,2}\.?( \+ [A-Z]\d{1,2})*$/;
@@ -287,7 +287,7 @@ const unidade = (t) => (t ?? "").match(/\(([^)]*)\)\s*$/)?.[1];
 /* Tabela do TMin (tabelas.json), lida pelos dados: cada coluna vira texto, número, barra (proporção e contagem
    na mesma unidade), mapa de calor (cenários lado a lado), selo (códigos e níveis), marca (cronograma) ou
    série (anos, com minigráfico). A frase de conclusão vem de conclusoes-tabelas.json ou do bloco. */
-// semGrupos: tira as linhas de grupo (os órgãos do Quadro 17); colunasIguais: mesma largura para todas as colunas;
+// semGrupos: tira as linhas de grupo (os órgãos do Quadro 13); colunasIguais: mesma largura para todas as colunas;
 // ultimaColuna: rótulo da coluna que vai para o fim, só na tabela do desktop.
 function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conclusao, semGrupos = false, colunasIguais = false, larguras, ultimaColuna }) {
   const t = tabelas[id];
@@ -376,7 +376,7 @@ function TabelaTMin({ id, titulo, destacar = [], mostrarTitulo = true, ate, conc
         ) : (
         <TabelaVisual
           colunas={colunas} linhas={linhas} ordenavel={ordenavel} conclusao={conclusao ?? CONCLUSOES[id]}
-          celular={/\\/.test(t.colunas[0] ?? "") ? <MatrizCelular t={t} /> : id === "Quadro 19" ? <PremissasCelular t={t} /> : undefined}
+          celular={/\\/.test(t.colunas[0] ?? "") ? <MatrizCelular t={t} /> : id === "Quadro 14" ? <PremissasCelular t={t} /> : undefined}
           ordemCelular={ORDEM_CELULAR[id]} semGruposNoCelular={SEM_GRUPOS_CELULAR.has(id)} nota={NOTA_VISIVEL[id]}
           colunasIguais={colunasIguais} larguras={larguras} ordemDesktop={ultimaColuna ? ordemComUltima(colunas, ultimaColuna) : undefined}
         />

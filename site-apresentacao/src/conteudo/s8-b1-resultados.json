@@ -18,7 +18,7 @@
     },
     "cestas": {
       "titulo": "Consumo por pessoa, casa a casa",
-      "descricao": "Faixa entre o consumo baixo (bebida no P25) e o alto (bebida no P75), mais o hambúrguer não vegetariano mais barato do cardápio, nas casas com os dois itens. A taxa de entrada fica de fora: é tratada à parte no plano. A linha marca a mediana do consumo mediano. Toque numa barra para ver os três níveis."
+      "descricao": "Faixa entre o consumo baixo (bebida no P25) e o alto (bebida no P75), mais a mediana dos hambúrgueres não vegetarianos do cardápio, nas casas com os dois itens. A taxa de entrada fica de fora: é tratada à parte no plano. A linha marca a mediana do consumo mediano. Toque numa barra para ver os três níveis."
     },
     "histCesta": {
       "titulo": "Distribuição do consumo mediano",

@@ -8,11 +8,11 @@ blocos:
 - tipo: kpis
   itens:
   - rotulo: VPL
-    valor: R$ 817.560
-    detalhe: R$ 154.440 só nos 5 anos
+    valor: R$ 818.360
+    detalhe: R$ 154.820 só nos 5 anos
   - rotulo: TIR real
-    valor: 51,72%
-    detalhe: 29,37% sem o valor residual
+    valor: 51,75%
+    detalhe: 29,40% sem o valor residual
   - rotulo: Payback descontado
     valor: 3,51 anos
     detalhe: Horizonte de 5 anos
@@ -23,5 +23,5 @@ blocos:
     valor: R$ 68.200/mês
     detalhe: Mês maduro, cenário provável
   - rotulo: Equilíbrio
-    valor: R$ 44.650/mês
+    valor: R$ 44.630/mês
     detalhe: 542 pessoas por mês, 25,03 por dia aberto

@@ -670,7 +670,7 @@ export function ContagemSaoJogue() {
 
 const ESCADA = [
   ["Equilíbrio operacional (LAJIDA = 0)", 25.03],
-  ["Equilíbrio econômico (VPL = 0)", 30.66],
+  ["Equilíbrio econômico (VPL = 0)", 30.11],
   ["Cenário provável", 38.5],
   ["Capacidade do salão", 142.68],
 ];
@@ -681,7 +681,7 @@ export function EscadaDemanda() {
     <CartaoGrafico
       conclusao="O equilíbrio pede 25,03 pessoas por dia; o provável, 38,50, ocupa 27% do salão"
       titulo="Escada da demanda até a capacidade do salão (pessoas por dia aberto)"
-      fonte="Fonte: TCC_luderia_v50, capítulos 9 e 10 (modelo financeiro, TMA de 13,25% real)."
+      fonte="Fonte: TCC_luderia_v53, capítulos 9 e 10 (modelo financeiro, TMA de 13,25% real)."
     >
       <Linhas itens={itens} dica={d} max={142.68} largura="15rem" direita={(x) => fmt(x.valor, 2)} />
     </CartaoGrafico>
@@ -689,7 +689,7 @@ export function EscadaDemanda() {
 }
 
 const INVESTIMENTO = [
-  ["Reforma e instalações", 109.15, 27.94], ["Gastos pré-operacionais", 61.79, 15.82], ["Capital de giro", 58.94, 15.09],
+  ["Reforma e instalações", 109.15, 27.95], ["Gastos pré-operacionais", 61.79, 15.82], ["Capital de giro", 58.92, 15.09],
   ["Acervo inicial de jogos", 49.98, 12.8], ["Cozinha e bar", 39.58, 10.13], ["Caução do aluguel", 27.41, 7.02],
   ["Mobiliário", 18.99, 4.86], ["Itens sem cotação", 17.0, 4.35], ["Caixa e informática", 7.76, 1.99],
 ];
@@ -698,9 +698,9 @@ export function InvestimentoItem() {
   const itens = INVESTIMENTO.map(([r, v, p], i) => ({ rotulo: r, valor: v, cor: i === 0 ? C.caneta : C.h2, dica: [r, `R$ ${fmt(v, 2)} mil · ${fmt(p, 2)}% do investimento`] }));
   return (
     <CartaoGrafico
-      conclusao="Reforma e instalações levam 27,94% do investimento"
+      conclusao="Reforma e instalações levam 27,95% do investimento"
       titulo="Investimento inicial por item, cenário provável (R$ mil)"
-      fonte="Fonte: TCC_luderia_v50, capítulo 9 (Tabela 5). Total de R$ 390.600."
+      fonte="Fonte: TCC_luderia_v53, capítulo 9 (Tabela 5). Total de R$ 390.585."
     >
       <Linhas itens={itens} dica={d} max={109.15} largura="12rem" direita={(x) => `${fmt(x.valor, 2)} (${fmt(INVESTIMENTO.find((y) => y[0] === x.rotulo)[2], 2)}%)`} />
     </CartaoGrafico>

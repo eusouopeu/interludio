@@ -489,45 +489,45 @@
    "rotulo": "Consumo por pessoa (bebida + hambúrguer), nível baixo (P25)",
    "unidade": "R$",
    "n": 31.0,
-   "media": 42.0694,
-   "mediana": 41.5,
-   "dp": 12.0342,
-   "min": 16.0,
-   "p25": 35.45,
-   "p75": 50.925,
-   "max": 65.9,
-   "amplitude": 49.9,
-   "cv": 0.2861
+   "media": 50.2097,
+   "mediana": 47.0,
+   "dp": 12.4935,
+   "min": 18.0,
+   "p25": 42.5,
+   "p75": 61.45,
+   "max": 69.7,
+   "amplitude": 51.7,
+   "cv": 0.2488
   },
   "cesta_mediana": {
    "grupo": "Cardápio",
    "rotulo": "Consumo por pessoa (bebida + hambúrguer), nível mediano",
    "unidade": "R$",
    "n": 31.0,
-   "media": 47.5742,
-   "mediana": 46.0,
-   "dp": 13.9623,
-   "min": 16.0,
-   "p25": 38.0,
-   "p75": 57.8,
-   "max": 72.0,
-   "amplitude": 56.0,
-   "cv": 0.2935
+   "media": 55.7145,
+   "mediana": 54.8,
+   "dp": 14.6346,
+   "min": 18.0,
+   "p25": 47.5,
+   "p75": 67.925,
+   "max": 79.0,
+   "amplitude": 61.0,
+   "cv": 0.2627
   },
   "cesta_alta": {
    "grupo": "Cardápio",
    "rotulo": "Consumo por pessoa (bebida + hambúrguer), nível alto (P75)",
    "unidade": "R$",
    "n": 31.0,
-   "media": 53.3652,
-   "mediana": 52.0,
-   "dp": 15.1154,
-   "min": 17.0,
-   "p25": 43.11,
-   "p75": 65.95,
-   "max": 80.0,
-   "amplitude": 63.0,
-   "cv": 0.2832
+   "media": 61.5055,
+   "mediana": 60.5,
+   "dp": 16.0705,
+   "min": 19.0,
+   "p25": 51.5,
+   "p75": 72.0,
+   "max": 87.7,
+   "amplitude": 68.7,
+   "cv": 0.2613
   },
   "hamburguer_mediana": {
    "grupo": "Cardápio",
@@ -751,7 +751,7 @@
   },
   {
    "faixa": "20–40",
-   "casas": 9
+   "casas": 3
   },
   {
    "faixa": "40–60",
@@ -759,7 +759,7 @@
   },
   {
    "faixa": "60–80",
-   "casas": 7
+   "casas": 13
   }
  ],
  "hist_horas": [
@@ -1777,36 +1777,9 @@
    "nome": "Flow Games - Burgers, Cards & Comunidade",
    "metropole": "São Paulo",
    "regiao": "Sudeste",
-   "baixa": 16.0,
-   "mediana": 16.0,
-   "alta": 17.0,
-   "completa": true
-  },
-  {
-   "nome": "FORTALÚDICA - BURGERS & JOGOS",
-   "metropole": "Brasília",
-   "regiao": "Centro-Oeste",
-   "baixa": 27.0,
-   "mediana": 28.5,
-   "alta": 32.0,
-   "completa": true
-  },
-  {
-   "nome": "Cheio de Fome - Vila da Penha",
-   "metropole": "Rio de Janeiro",
-   "regiao": "Sudeste",
-   "baixa": 24.0,
-   "mediana": 31.0,
-   "alta": 43.5,
-   "completa": true
-  },
-  {
-   "nome": "Cineplay- Restaurante e Jogos",
-   "metropole": "Florianópolis",
-   "regiao": "Sul",
-   "baixa": 23.0,
-   "mediana": 31.9,
-   "alta": 34.9,
+   "baixa": 18.0,
+   "mediana": 18.0,
+   "alta": 19.0,
    "completa": true
   },
   {
@@ -1822,108 +1795,99 @@
    "nome": "Balboa's Hobby Games",
    "metropole": "Fortaleza",
    "regiao": "Nordeste",
-   "baixa": 34.0,
-   "mediana": 35.0,
-   "alta": 42.0,
-   "completa": true
-  },
-  {
-   "nome": "Dungeon Games Store",
-   "metropole": "São Paulo",
-   "regiao": "Sudeste",
-   "baixa": 32.0,
-   "mediana": 36.0,
-   "alta": 42.0,
-   "completa": true
-  },
-  {
-   "nome": "Ludoteca Sidequest",
-   "metropole": "Belém",
-   "regiao": "Norte",
-   "baixa": 35.0,
+   "baixa": 37.0,
    "mediana": 38.0,
-   "alta": 39.0,
+   "alta": 45.0,
    "completa": true
   },
   {
-   "nome": "Place Games",
-   "metropole": "São Paulo",
-   "regiao": "Sudeste",
-   "baixa": 35.9,
-   "mediana": 38.0,
-   "alta": 42.72,
+   "nome": "FORTALÚDICA - BURGERS & JOGOS",
+   "metropole": "Brasília",
+   "regiao": "Centro-Oeste",
+   "baixa": 38.0,
+   "mediana": 39.5,
+   "alta": 43.0,
    "completa": true
   },
   {
    "nome": "BoardZ Game Pub",
    "metropole": "Curitiba",
    "regiao": "Sul",
-   "baixa": 37.0,
-   "mediana": 38.0,
-   "alta": 47.0,
-   "completa": true
-  },
-  {
-   "nome": "Covil Game Bar",
-   "metropole": "São Paulo",
-   "regiao": "Sudeste",
-   "baixa": 36.0,
-   "mediana": 40.0,
-   "alta": 44.0,
-   "completa": true
-  },
-  {
-   "nome": "Covil Game Bar SBC",
-   "metropole": "São Paulo",
-   "regiao": "Sudeste",
-   "baixa": 36.0,
-   "mediana": 40.0,
-   "alta": 44.0,
-   "completa": true
-  },
-  {
-   "nome": "São Jogue - Bela Vista",
-   "metropole": "Salvador",
-   "regiao": "Nordeste",
-   "baixa": 37.0,
-   "mediana": 41.0,
-   "alta": 48.0,
-   "completa": true
-  },
-  {
-   "nome": "Arena BG | Jogos de Tabuleiro | Hamburgueria",
-   "metropole": "São Paulo",
-   "regiao": "Sudeste",
    "baixa": 43.0,
    "mediana": 44.0,
-   "alta": 47.5,
+   "alta": 53.0,
    "completa": true
   },
   {
    "nome": "Nala Land - Bar de Jogos de Tabuleiro em Recife",
    "metropole": "Recife",
    "regiao": "Nordeste",
-   "baixa": 41.5,
-   "mediana": 44.5,
-   "alta": 52.0,
+   "baixa": 42.0,
+   "mediana": 45.0,
+   "alta": 52.5,
    "completa": true
   },
   {
-   "nome": "Comdado Bar e Jogos",
-   "metropole": "Belo Horizonte",
+   "nome": "Dungeon Games Store",
+   "metropole": "São Paulo",
    "regiao": "Sudeste",
-   "baixa": 39.0,
-   "mediana": 46.0,
-   "alta": 53.0,
+   "baixa": 41.0,
+   "mediana": 45.0,
+   "alta": 51.0,
    "completa": true
   },
   {
-   "nome": "Bardo Mago",
-   "metropole": "Belo Horizonte",
+   "nome": "Covil Game Bar",
+   "metropole": "São Paulo",
    "regiao": "Sudeste",
-   "baixa": 40.0,
+   "baixa": 43.5,
+   "mediana": 47.5,
+   "alta": 51.5,
+   "completa": true
+  },
+  {
+   "nome": "Covil Game Bar SBC",
+   "metropole": "São Paulo",
+   "regiao": "Sudeste",
+   "baixa": 43.5,
+   "mediana": 47.5,
+   "alta": 51.5,
+   "completa": true
+  },
+  {
+   "nome": "Cineplay- Restaurante e Jogos",
+   "metropole": "Florianópolis",
+   "regiao": "Sul",
+   "baixa": 38.9,
+   "mediana": 47.8,
+   "alta": 50.8,
+   "completa": true
+  },
+  {
+   "nome": "Place Games",
+   "metropole": "São Paulo",
+   "regiao": "Sudeste",
+   "baixa": 45.8,
+   "mediana": 47.9,
+   "alta": 52.62,
+   "completa": true
+  },
+  {
+   "nome": "Cheio de Fome - Vila da Penha",
+   "metropole": "Rio de Janeiro",
+   "regiao": "Sudeste",
+   "baixa": 41.0,
    "mediana": 48.0,
-   "alta": 56.0,
+   "alta": 60.5,
+   "completa": true
+  },
+  {
+   "nome": "Arena BG | Jogos de Tabuleiro | Hamburgueria",
+   "metropole": "São Paulo",
+   "regiao": "Sudeste",
+   "baixa": 47.0,
+   "mediana": 48.0,
+   "alta": 51.5,
    "completa": true
   },
   {
@@ -1936,21 +1900,12 @@
    "completa": true
   },
   {
-   "nome": "Coletivo Geek",
-   "metropole": "São Paulo",
-   "regiao": "Sudeste",
-   "baixa": 42.25,
-   "mediana": 50.0,
-   "alta": 52.0,
-   "completa": true
-  },
-  {
-   "nome": "La Tabuleria",
-   "metropole": "Belo Horizonte",
-   "regiao": "Sudeste",
-   "baixa": 43.0,
-   "mediana": 54.0,
-   "alta": 60.0,
+   "nome": "Ludoteca Sidequest",
+   "metropole": "Belém",
+   "regiao": "Norte",
+   "baixa": 50.0,
+   "mediana": 53.0,
+   "alta": 54.0,
    "completa": true
   },
   {
@@ -1963,12 +1918,12 @@
    "completa": true
   },
   {
-   "nome": "Loja de Jogos - Asgard",
-   "metropole": "Brasília",
-   "regiao": "Centro-Oeste",
-   "baixa": 50.25,
+   "nome": "Coletivo Geek",
+   "metropole": "São Paulo",
+   "regiao": "Sudeste",
+   "baixa": 48.25,
    "mediana": 56.0,
-   "alta": 60.25,
+   "alta": 58.0,
    "completa": true
   },
   {
@@ -1981,75 +1936,120 @@
    "completa": true
   },
   {
-   "nome": "Fan Hour Games and Burgers",
-   "metropole": "São Paulo",
-   "regiao": "Sudeste",
-   "baixa": 51.6,
-   "mediana": 58.6,
-   "alta": 69.6,
-   "completa": true
-  },
-  {
-   "nome": "Bodogami Restaurante e Cafeteria",
-   "metropole": "São Paulo",
-   "regiao": "Sudeste",
-   "baixa": 60.0,
-   "mediana": 62.0,
-   "alta": 74.0,
-   "completa": true
-  },
-  {
-   "nome": "TabuClub",
-   "metropole": "Rio de Janeiro",
-   "regiao": "Sudeste",
+   "nome": "São Jogue - Bela Vista",
+   "metropole": "Salvador",
+   "regiao": "Nordeste",
    "baixa": 57.0,
-   "mediana": 64.0,
-   "alta": 68.75,
+   "mediana": 61.0,
+   "alta": 68.0,
    "completa": true
   },
   {
-   "nome": "Shelf Bar e Jogos",
+   "nome": "Bardo Mago",
    "metropole": "Belo Horizonte",
    "regiao": "Sudeste",
-   "baixa": 52.75,
-   "mediana": 65.0,
-   "alta": 70.0,
+   "baixa": 53.0,
+   "mediana": 61.0,
+   "alta": 69.0,
    "completa": true
   },
   {
-   "nome": "Arcadea Gaming Pub",
-   "metropole": "Porto Alegre",
-   "regiao": "Sul",
-   "baixa": 60.0,
-   "mediana": 65.0,
-   "alta": 80.0,
+   "nome": "Loja de Jogos - Asgard",
+   "metropole": "Brasília",
+   "regiao": "Centro-Oeste",
+   "baixa": 56.25,
+   "mediana": 62.0,
+   "alta": 66.25,
+   "completa": true
+  },
+  {
+   "nome": "La Tabuleria",
+   "metropole": "Belo Horizonte",
+   "regiao": "Sudeste",
+   "baixa": 51.0,
+   "mediana": 62.0,
+   "alta": 68.0,
    "completa": true
   },
   {
    "nome": "Encounter | Jogos de Tabuleiro | Board Games",
    "metropole": "São Paulo",
    "regiao": "Sudeste",
-   "baixa": 65.9,
-   "mediana": 65.9,
-   "alta": 65.9,
+   "baixa": 67.85,
+   "mediana": 67.85,
+   "alta": 67.85,
    "completa": true
   },
   {
-   "nome": "Castelos Bar & Boardgames",
+   "nome": "Comdado Bar e Jogos",
+   "metropole": "Belo Horizonte",
+   "regiao": "Sudeste",
+   "baixa": 61.0,
+   "mediana": 68.0,
+   "alta": 75.0,
+   "completa": true
+  },
+  {
+   "nome": "Bodogami Restaurante e Cafeteria",
    "metropole": "São Paulo",
    "regiao": "Sudeste",
-   "baixa": 56.9,
-   "mediana": 71.9,
-   "alta": 77.8,
+   "baixa": 69.0,
+   "mediana": 71.0,
+   "alta": 83.0,
+   "completa": true
+  },
+  {
+   "nome": "Arcadea Gaming Pub",
+   "metropole": "Porto Alegre",
+   "regiao": "Sul",
+   "baixa": 67.0,
+   "mediana": 72.0,
+   "alta": 87.0,
+   "completa": true
+  },
+  {
+   "nome": "TabuClub",
+   "metropole": "Rio de Janeiro",
+   "regiao": "Sudeste",
+   "baixa": 67.0,
+   "mediana": 74.0,
+   "alta": 78.75,
    "completa": true
   },
   {
    "nome": "Ludus Luderia",
    "metropole": "São Paulo",
    "regiao": "Sudeste",
-   "baixa": 59.0,
-   "mediana": 72.0,
-   "alta": 74.0,
+   "baixa": 63.0,
+   "mediana": 76.0,
+   "alta": 78.0,
+   "completa": true
+  },
+  {
+   "nome": "Fan Hour Games and Burgers",
+   "metropole": "São Paulo",
+   "regiao": "Sudeste",
+   "baixa": 69.7,
+   "mediana": 76.7,
+   "alta": 87.7,
+   "completa": true
+  },
+  {
+   "nome": "Castelos Bar & Boardgames",
+   "metropole": "São Paulo",
+   "regiao": "Sudeste",
+   "baixa": 61.9,
+   "mediana": 76.9,
+   "alta": 82.8,
+   "completa": true
+  },
+  {
+   "nome": "Shelf Bar e Jogos",
+   "metropole": "Belo Horizonte",
+   "regiao": "Sudeste",
+   "baixa": 66.75,
+   "mediana": 79.0,
+   "alta": 84.0,
    "completa": true
   }
  ],
@@ -2109,15 +2109,15 @@
    },
    "cesta_mediana": {
     "n": 13.0,
-    "media": 50.1077,
-    "mediana": 50.0,
-    "dp": 16.3687,
-    "min": 16.0,
-    "p25": 40.0,
-    "p75": 62.0,
-    "max": 72.0,
-    "amplitude": 56.0,
-    "cv": 0.3267
+    "media": 56.5654,
+    "mediana": 56.0,
+    "dp": 16.9968,
+    "min": 18.0,
+    "p25": 47.5,
+    "p75": 71.0,
+    "max": 76.9,
+    "amplitude": 58.9,
+    "cv": 0.3005
    },
    "abre_cedo_h": {
     "n": 23.0,
@@ -2292,15 +2292,15 @@
    },
    "cesta_mediana": {
     "n": 3.0,
-    "media": 48.3333,
+    "media": 57.3333,
     "mediana": 50.0,
-    "dp": 16.563,
-    "min": 31.0,
-    "p25": 40.5,
-    "p75": 57.0,
-    "max": 64.0,
-    "amplitude": 33.0,
-    "cv": 0.3427
+    "dp": 14.4684,
+    "min": 48.0,
+    "p25": 49.0,
+    "p75": 62.0,
+    "max": 74.0,
+    "amplitude": 26.0,
+    "cv": 0.2524
    },
    "abre_cedo_h": {
     "n": 7.0,
@@ -2475,15 +2475,15 @@
    },
    "cesta_mediana": {
     "n": 2.0,
-    "media": 42.25,
-    "mediana": 42.25,
-    "dp": 19.4454,
-    "min": 28.5,
-    "p25": 35.375,
-    "p75": 49.125,
-    "max": 56.0,
-    "amplitude": 27.5,
-    "cv": 0.4602
+    "media": 50.75,
+    "mediana": 50.75,
+    "dp": 15.9099,
+    "min": 39.5,
+    "p25": 45.125,
+    "p75": 56.375,
+    "max": 62.0,
+    "amplitude": 22.5,
+    "cv": 0.3135
    },
    "abre_cedo_h": {
     "n": 6.0,
@@ -2658,15 +2658,15 @@
    },
    "cesta_mediana": {
     "n": 4.0,
-    "media": 53.25,
-    "mediana": 51.0,
-    "dp": 8.5391,
-    "min": 46.0,
-    "p25": 47.5,
-    "p75": 56.75,
-    "max": 65.0,
-    "amplitude": 19.0,
-    "cv": 0.1604
+    "media": 67.5,
+    "mediana": 65.0,
+    "dp": 8.2664,
+    "min": 61.0,
+    "p25": 61.75,
+    "p75": 70.75,
+    "max": 79.0,
+    "amplitude": 18.0,
+    "cv": 0.1225
    },
    "abre_cedo_h": {
     "n": 6.0,
@@ -2841,13 +2841,13 @@
    },
    "cesta_mediana": {
     "n": 1.0,
-    "media": 38.0,
-    "mediana": 38.0,
+    "media": 44.0,
+    "mediana": 44.0,
     "dp": null,
-    "min": 38.0,
-    "p25": 38.0,
-    "p75": 38.0,
-    "max": 38.0,
+    "min": 44.0,
+    "p25": 44.0,
+    "p75": 44.0,
+    "max": 44.0,
     "amplitude": 0.0,
     "cv": null
    },
@@ -3171,15 +3171,15 @@
    },
    "cesta_mediana": {
     "n": 2.0,
-    "media": 32.3,
-    "mediana": 32.3,
-    "dp": 0.5657,
-    "min": 31.9,
-    "p25": 32.1,
-    "p75": 32.5,
-    "max": 32.7,
-    "amplitude": 0.8,
-    "cv": 0.0175
+    "media": 40.25,
+    "mediana": 40.25,
+    "dp": 10.6773,
+    "min": 32.7,
+    "p25": 36.475,
+    "p75": 44.025,
+    "max": 47.8,
+    "amplitude": 15.1,
+    "cv": 0.2653
    },
    "abre_cedo_h": {
     "n": 3.0,
@@ -3336,13 +3336,13 @@
    },
    "cesta_mediana": {
     "n": 1.0,
-    "media": 35.0,
-    "mediana": 35.0,
+    "media": 38.0,
+    "mediana": 38.0,
     "dp": null,
-    "min": 35.0,
-    "p25": 35.0,
-    "p75": 35.0,
-    "max": 35.0,
+    "min": 38.0,
+    "p25": 38.0,
+    "p75": 38.0,
+    "max": 38.0,
     "amplitude": 0.0,
     "cv": null
    },
@@ -3519,13 +3519,13 @@
    },
    "cesta_mediana": {
     "n": 1.0,
-    "media": 65.0,
-    "mediana": 65.0,
+    "media": 72.0,
+    "mediana": 72.0,
     "dp": null,
-    "min": 65.0,
-    "p25": 65.0,
-    "p75": 65.0,
-    "max": 65.0,
+    "min": 72.0,
+    "p25": 72.0,
+    "p75": 72.0,
+    "max": 72.0,
     "amplitude": 0.0,
     "cv": null
    },
@@ -3813,13 +3813,13 @@
    },
    "cesta_mediana": {
     "n": 1.0,
-    "media": 44.5,
-    "mediana": 44.5,
+    "media": 45.0,
+    "mediana": 45.0,
     "dp": null,
-    "min": 44.5,
-    "p25": 44.5,
-    "p75": 44.5,
-    "max": 44.5,
+    "min": 45.0,
+    "p25": 45.0,
+    "p75": 45.0,
+    "max": 45.0,
     "amplitude": 0.0,
     "cv": null
    },
@@ -3978,13 +3978,13 @@
    },
    "cesta_mediana": {
     "n": 1.0,
-    "media": 41.0,
-    "mediana": 41.0,
+    "media": 61.0,
+    "mediana": 61.0,
     "dp": null,
-    "min": 41.0,
-    "p25": 41.0,
-    "p75": 41.0,
-    "max": 41.0,
+    "min": 61.0,
+    "p25": 61.0,
+    "p75": 61.0,
+    "max": 61.0,
     "amplitude": 0.0,
     "cv": null
    },
@@ -4152,13 +4152,13 @@
    },
    "cesta_mediana": {
     "n": 1.0,
-    "media": 38.0,
-    "mediana": 38.0,
+    "media": 53.0,
+    "mediana": 53.0,
     "dp": null,
-    "min": 38.0,
-    "p25": 38.0,
-    "p75": 38.0,
-    "max": 38.0,
+    "min": 53.0,
+    "p25": 53.0,
+    "p75": 53.0,
+    "max": 53.0,
     "amplitude": 0.0,
     "cv": null
    },
@@ -4474,13 +4474,13 @@
    },
    "cesta_mediana": {
     "n": 1.0,
-    "media": 38.0,
-    "mediana": 38.0,
+    "media": 53.0,
+    "mediana": 53.0,
     "dp": null,
-    "min": 38.0,
-    "p25": 38.0,
-    "p75": 38.0,
-    "max": 38.0,
+    "min": 53.0,
+    "p25": 53.0,
+    "p75": 53.0,
+    "max": 53.0,
     "amplitude": 0.0,
     "cv": null
    },
@@ -4638,15 +4638,15 @@
    },
    "cesta_mediana": {
     "n": 3.0,
-    "media": 40.1667,
-    "mediana": 41.0,
-    "dp": 4.8045,
-    "min": 35.0,
-    "p25": 38.0,
-    "p75": 42.75,
-    "max": 44.5,
-    "amplitude": 9.5,
-    "cv": 0.1196
+    "media": 48.0,
+    "mediana": 45.0,
+    "dp": 11.7898,
+    "min": 38.0,
+    "p25": 41.5,
+    "p75": 53.0,
+    "max": 61.0,
+    "amplitude": 23.0,
+    "cv": 0.2456
    },
    "abre_cedo_h": {
     "n": 4.0,
@@ -4820,15 +4820,15 @@
    },
    "cesta_mediana": {
     "n": 2.0,
-    "media": 42.25,
-    "mediana": 42.25,
-    "dp": 19.4454,
-    "min": 28.5,
-    "p25": 35.375,
-    "p75": 49.125,
-    "max": 56.0,
-    "amplitude": 27.5,
-    "cv": 0.4602
+    "media": 50.75,
+    "mediana": 50.75,
+    "dp": 15.9099,
+    "min": 39.5,
+    "p25": 45.125,
+    "p75": 56.375,
+    "max": 62.0,
+    "amplitude": 22.5,
+    "cv": 0.3135
    },
    "abre_cedo_h": {
     "n": 7.0,
@@ -5002,15 +5002,15 @@
    },
    "cesta_mediana": {
     "n": 21.0,
-    "media": 50.6762,
-    "mediana": 50.0,
-    "dp": 14.2247,
-    "min": 16.0,
-    "p25": 40.0,
-    "p75": 62.0,
-    "max": 72.0,
-    "amplitude": 56.0,
-    "cv": 0.2807
+    "media": 58.6738,
+    "mediana": 57.0,
+    "dp": 14.9669,
+    "min": 18.0,
+    "p25": 48.0,
+    "p75": 71.0,
+    "max": 79.0,
+    "amplitude": 61.0,
+    "cv": 0.2551
    },
    "abre_cedo_h": {
     "n": 40.0,
@@ -5184,15 +5184,15 @@
    },
    "cesta_mediana": {
     "n": 4.0,
-    "media": 41.9,
-    "mediana": 35.35,
-    "dp": 15.6361,
-    "min": 31.9,
-    "p25": 32.5,
-    "p75": 44.75,
-    "max": 65.0,
-    "amplitude": 33.1,
-    "cv": 0.3732
+    "media": 49.125,
+    "mediana": 45.9,
+    "dp": 16.5436,
+    "min": 32.7,
+    "p25": 41.175,
+    "p75": 53.85,
+    "max": 72.0,
+    "amplitude": 39.3,
+    "cv": 0.3368
    },
    "abre_cedo_h": {
     "n": 11.0,

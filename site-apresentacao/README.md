@@ -39,7 +39,7 @@ resumo e os achados. O botão do canto superior direito alterna o tema claro e o
 - **Abas 9 a 13:** `src/conteudo/b1-estatisticas.json`, `b2-conteudo.json` e `auditorias.json`, com os textos em
   `s8-*.json`, `s11-*.json` e `s12-*.json`.
 - **Downloads (aba 1):** `scripts/copiar_downloads.py` copia para `public/downloads/` (fora do git) a versão
-  mais atual de cada arquivo do `tcc-luderia`: o `textos-tcc/TCC_luderia_v<n>.pdf` de maior n, o
+  mais atual de cada arquivo do `tcc-luderia`: o `textos-tcc/TCC_luderia_vfinal.pdf` (sem ele, o `TCC_luderia_v<n>.pdf` de maior n), o
   `white-paper/white_paper_luderia.pdf`, as `planilhas/B<n>_dados_agregados*.xlsx`,
   a `planilhas/quadros_do_texto.xlsx` e o modelo financeiro (`planilhas/P9_financeiro.xlsx`). O índice vai para
   `public/downloads/indice.json`, que o site lê ao abrir, e para `src/conteudo/downloads.json`, embutido como reserva.
@@ -52,7 +52,7 @@ resumo e os achados. O botão do canto superior direito alterna o tema claro e o
   `_aba.yaml` de cada pasta.
 
 Os números escritos à mão nos `.yaml` (chamadas, KPIs e cartões) seguem a apresentação final
-(`slides-vfinal.pptx`, TMin v50) e o modelo financeiro de 26/11/2026 e precisam ser conferidos quando o texto mudar.
+(`slides-vfinal.pptx`, TCC_luderia_v53) e o modelo financeiro de 15/12/2026 e precisam ser conferidos quando o texto mudar.
 
 ## Identidade visual
 

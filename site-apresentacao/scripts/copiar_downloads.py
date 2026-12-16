@@ -1,7 +1,7 @@
 """Copia para public/downloads/ os arquivos que o site oferece para baixar e grava o índice deles.
 
 Arquivos (sempre a versão mais atual, lida do projeto do TCC, `tcc-luderia`):
-- Texto do trabalho: textos-tcc/TCC_luderia_v<n>.pdf de maior n.
+- Texto do trabalho: textos-tcc/TCC_luderia_vfinal.pdf; sem ele, o TCC_luderia_v<n>.pdf de maior n.
 - White paper: textos-tcc/white-paper/white_paper_luderia.pdf.
 - Planilhas agregadas dos blocos: textos-tcc/planilhas/B<n>_dados_agregados*.xlsx, menos as de FORA.
 - Modelo financeiro: textos-tcc/planilhas/P9_financeiro.xlsx.
@@ -38,7 +38,10 @@ BLOCOS = {
 FORA = {"B1_dados_agregados_resumido.xlsx"}
 
 
-def versao(p: Path) -> int:
+def versao(p: Path) -> float:
+    """Número da versão do PDF; o "vfinal" vem antes de qualquer v<n>."""
+    if p.name.endswith("_vfinal.pdf"):
+        return float("inf")
     m = re.search(r"_v(\d+)\.pdf$", p.name)
     return int(m.group(1)) if m else -1
 
@@ -62,9 +65,10 @@ def main() -> None:
     DESTINO.mkdir(parents=True)
 
     pdf = max(TEXTOS.glob("TCC_luderia_v*.pdf"), key=versao, default=None)
-    n = versao(pdf) if pdf else None
+    n = versao(pdf) if pdf else -1
+    rotulo = "Versão final" if n == float("inf") else f"Versão mais atual (v{n})" if n >= 0 else "Versão mais atual"
     trabalho = [
-        item(pdf, "Texto do TCC", f"Versão mais atual (v{n})" if n else "Versão mais atual", "PDF"),
+        item(pdf, "Texto do TCC", rotulo, "PDF"),
         item(TEXTOS / "white-paper" / "white_paper_luderia.pdf", "White paper", "O plano em 12 páginas", "PDF"),
     ]
     # Planilhas dos blocos: as conhecidas na ordem acima; outra B<n>_dados_agregados*.xlsx nova entra no fim.
