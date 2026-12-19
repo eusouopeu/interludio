@@ -632,7 +632,7 @@ function Abas({ b }) {
   );
 }
 
-/* Botões para baixar o texto, o white paper e as planilhas. Os arquivos e o índice saem de
+/* Botões para baixar o texto, as planilhas e os scripts de coleta. Os arquivos e o índice saem de
    scripts/copiar_downloads.py, que roda antes do dev e do build; o que falta na máquina fica desativado. */
 /* Índice dos arquivos: o embutido no build e, ao abrir a página, o publicado em downloads/indice.json,
    que a sincronização automática (scripts/sincronizar_downloads.sh) troca sem refazer o site. */
@@ -685,14 +685,14 @@ function BotaoBaixar({ d, destaque }) {
   );
 }
 
-/* Arquivos do trabalho para baixar: o texto e o white paper em destaque, depois as planilhas, numa grade só. */
+/* Arquivos do trabalho para baixar: o texto em destaque, depois as planilhas e os scripts de coleta, numa grade só. */
 function Downloads() {
   const downloads = useDownloads();
   return (
     <Reveal>
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {downloads.trabalho.map((d) => <BotaoBaixar key={d.rotulo} d={d} destaque />)}
-        {downloads.planilhas.map((d) => <BotaoBaixar key={d.rotulo} d={d} />)}
+        {[...downloads.planilhas, ...(downloads.scripts ?? [])].map((d) => <BotaoBaixar key={d.rotulo} d={d} />)}
       </div>
     </Reveal>
   );
@@ -738,7 +738,7 @@ function Acompanhe() {
           <a href={META.url} className="text-apoio font-semibold text-primaria hover:underline">{META.url.replace(/^https?:\/\//, "")}</a>
         </div>
         <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {[...downloads.trabalho, ...downloads.planilhas].map((d) => <ItemBaixar key={d.rotulo} d={d} />)}
+          {[...downloads.trabalho, ...downloads.planilhas, ...(downloads.scripts ?? [])].map((d) => <ItemBaixar key={d.rotulo} d={d} />)}
         </div>
         {/* No celular o QR fica no pé do cartão, para passar o endereço a quem está perto. */}
         <div className="flex flex-col items-center gap-6 pt-2 lg:hidden">

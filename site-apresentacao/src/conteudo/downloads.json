@@ -6,13 +6,6 @@
       "formato": "PDF",
       "arquivo": "downloads/TCC_luderia_v-entregue.pdf",
       "tamanho": 4698652
-    },
-    {
-      "rotulo": "White paper",
-      "detalhe": "O plano em 12 páginas",
-      "formato": "PDF",
-      "arquivo": "downloads/white_paper_luderia.pdf",
-      "tamanho": 1381968
     }
   ],
   "planilhas": [
@@ -57,6 +50,22 @@
       "formato": "XLSX",
       "arquivo": "downloads/P9_financeiro.xlsx",
       "tamanho": 57573
+    }
+  ],
+  "scripts": [
+    {
+      "rotulo": "Scripts de coleta",
+      "detalhe": "Coletas em Python: APIs, bases públicas e páginas",
+      "formato": "ZIP",
+      "arquivo": "downloads/scripts_coleta_python.zip",
+      "tamanho": 85005
+    },
+    {
+      "rotulo": "Webscripts de coleta",
+      "detalhe": "Coletas no navegador em JavaScript, pelo Tampermonkey",
+      "formato": "ZIP",
+      "arquivo": "downloads/webscripts_coleta_javascript.zip",
+      "tamanho": 458088
     }
   ]
 }

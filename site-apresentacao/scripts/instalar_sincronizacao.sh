@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Instala (ou remove, com --remover) o agente do macOS que roda sincronizar_downloads.sh sempre que muda
-# um arquivo oferecido para baixar no site: o PDF do texto, as planilhas, os slides ou o white paper.
+# um arquivo oferecido para baixar no site: o PDF do texto, as planilhas ou os scripts de coleta.
 #
-# O agente vigia as pastas do tcc-luderia (textos-tcc/, planilhas/, slides-video/ e white-paper/), que mudam
+# O agente vigia as pastas do tcc-luderia (textos-tcc/, planilhas/ e slides-video/), que mudam
 # quando um arquivo é criado, apagado ou salvo pelo Office, e os próprios arquivos, que mudam quando um script
 # os regrava; de reserva, confere tudo a cada 15 minutos. Espera a gravação terminar e publica só o que mudou.
 # Registro em ~/Library/Logs/interludio-downloads.log.
@@ -43,9 +43,7 @@ cat > "$PLIST" <<PLIST
     <string>$TCC/textos-tcc</string>
     <string>$TCC/textos-tcc/planilhas</string>
     <string>$TCC/textos-tcc/slides-video</string>
-    <string>$TCC/textos-tcc/white-paper</string>
     <string>$TCC/textos-tcc/slides-video/slides-vfinal.pptx</string>
-    <string>$TCC/textos-tcc/white-paper/white_paper_luderia.pdf</string>
     <string>$TCC/textos-tcc/planilhas/quadros_do_texto.xlsx</string>
     <string>$TCC/textos-tcc/planilhas/P9_financeiro.xlsx</string>
 $(for f in "$TCC"/textos-tcc/planilhas/B[0-9]_dados_agregados*.xlsx; do echo "    <string>$f</string>"; done)

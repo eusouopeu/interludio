@@ -42,8 +42,10 @@ resumo e os achados. O botão do canto superior direito alterna o tema claro e o
   `s11-*.json`.
 - **Downloads (aba 1):** `scripts/copiar_downloads.py` copia para `public/downloads/` (fora do git) a versão
   mais atual de cada arquivo do `tcc-luderia`: o `textos-tcc/TCC_luderia_v-entregue.pdf` (sem ele, o `TCC_luderia_v<n>.pdf` de maior n), o
-  `white-paper/white_paper_luderia.pdf`, as `planilhas/B<n>_dados_agregados*.xlsx`,
-  a `planilhas/quadros_do_texto.xlsx` e o modelo financeiro (`planilhas/P9_financeiro.xlsx`). O índice vai para
+  as `planilhas/B<n>_dados_agregados*.xlsx`,
+  a `planilhas/quadros_do_texto.xlsx` e o modelo financeiro (`planilhas/P9_financeiro.xlsx`). Monta também dois ZIPs com os scripts de coleta
+  versionados no `tcc-luderia`: `scripts_coleta_python.zip` (`1_collect/` e os módulos que eles importam) e
+  `webscripts_coleta_javascript.zip` (os instaláveis do Tampermonkey e o script do ObservaSSA). O índice vai para
   `public/downloads/indice.json`, que o site lê ao abrir, e para `src/conteudo/downloads.json`, embutido como reserva.
   Arquivo ausente na máquina vira botão desativado. Roda antes do `dev` e do `build`.
 - **Sincronização automática dos downloads:** o agente `com.pedro.interludio-downloads` (launchd) vigia as pastas do
