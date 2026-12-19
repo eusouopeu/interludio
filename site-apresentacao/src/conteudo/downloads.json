@@ -2,9 +2,9 @@
   "trabalho": [
     {
       "rotulo": "Texto do TCC",
-      "detalhe": "Versão final",
+      "detalhe": "Versão entregue",
       "formato": "PDF",
-      "arquivo": "downloads/TCC_luderia_vfinal.pdf",
+      "arquivo": "downloads/TCC_luderia_v-entregue.pdf",
       "tamanho": 4698652
     },
     {
@@ -49,7 +49,7 @@
       "detalhe": "Anúncios de aluguel, mobiliário e reforma",
       "formato": "XLSX",
       "arquivo": "downloads/B5_dados_agregados.xlsx",
-      "tamanho": 299175
+      "tamanho": 289110
     },
     {
       "rotulo": "Modelo financeiro",

@@ -3,7 +3,9 @@
 Site de apresentação do TCC *"Dados em jogo: plano de negócios baseado em evidências para uma luderia em
 Salvador"* — Bacharelado em Administração, Escola de Administração, UFBA.
 
-Dezessete abas na barra lateral, em dois grupos: doze do **plano** (numeradas de 01 a 11, mais Referências) e cinco de **dados de apoio** (A1 a A5), para responder à banca.
+Dezesseis abas na barra lateral, em dois grupos: doze do **plano** (numeradas de 01 a 11, mais Referências) e quatro de **dados de apoio** (A1 a A4), para responder à banca.
+As bases de dados e as auditorias ficam na página do Notion, com link no fim da barra lateral e na seção Validação da
+Metodologia (endereço em `src/conteudo/site.json`, campo `notion`).
 
 | # | Aba | Capítulo do trabalho | Tempo |
 |---|---|---|---|
@@ -19,7 +21,7 @@ Dezessete abas na barra lateral, em dois grupos: doze do **plano** (numeradas de
 | 10 | Análise de riscos | 10 | 1min |
 | 11 | Considerações finais | 11 | 1min |
 | -- | Referências | Referências | 1min |
-| A1 a A5 | Panorama (B1), por metrópole, por região, análise de conteúdo (B2) e auditoria | dados | apoio |
+| A1 a A4 | Panorama (B1), por metrópole, por região e análise de conteúdo (B2) | dados | apoio |
 
 Cada aba mostra uma seção por vez: a navegação do topo escolhe a seção e passa para a anterior e a próxima, e os
 botões do rodapé passam de aba. As setas **←** e **→** do teclado passam as seções e, na primeira ou na
@@ -36,10 +38,10 @@ resumo e os achados. O botão do canto superior direito alterna o tema claro e o
 - **Tabelas e quadros:** não são digitados. `scripts/sincronizar_tabelas.py` extrai todas as tabelas e quadros do TMin
   (`textos/capitulos/`) para `src/conteudo/tabelas.json`, e o `.yaml` da seção só aponta o número ("Tabela 5").
   Depois de cada versão do texto: `pnpm run tabelas`.
-- **Abas 9 a 13:** `src/conteudo/b1-estatisticas.json`, `b2-conteudo.json` e `auditorias.json`, com os textos em
-  `s8-*.json`, `s11-*.json` e `s12-*.json`.
+- **Abas de dados (A1 a A4):** `src/conteudo/b1-estatisticas.json` e `b2-temas.json`, com os textos em `s8-*.json` e
+  `s11-*.json`.
 - **Downloads (aba 1):** `scripts/copiar_downloads.py` copia para `public/downloads/` (fora do git) a versão
-  mais atual de cada arquivo do `tcc-luderia`: o `textos-tcc/TCC_luderia_vfinal.pdf` (sem ele, o `TCC_luderia_v<n>.pdf` de maior n), o
+  mais atual de cada arquivo do `tcc-luderia`: o `textos-tcc/TCC_luderia_v-entregue.pdf` (sem ele, o `TCC_luderia_v<n>.pdf` de maior n), o
   `white-paper/white_paper_luderia.pdf`, as `planilhas/B<n>_dados_agregados*.xlsx`,
   a `planilhas/quadros_do_texto.xlsx` e o modelo financeiro (`planilhas/P9_financeiro.xlsx`). O índice vai para
   `public/downloads/indice.json`, que o site lê ao abrir, e para `src/conteudo/downloads.json`, embutido como reserva.
@@ -94,5 +96,4 @@ Esse comando roda o build e envia o resultado para a branch `gh-pages` do reposi
 
 O site mora aqui, em `~/Codigos/web/sites/Interlúdio/site-apresentacao/` (repositório público `interludio`), e não
 no repositório do TCC. Os scripts de `scripts/` leem o `tcc-luderia` em `~/Codigos/analise-dados/tcc-luderia`
-(outro lugar pela variável `TCC_LUDERIA_DIR`); os scripts do TCC que geram `b1-estatisticas.json`,
-`b2-conteudo.json` e `auditorias.json` escrevem aqui (outro lugar pela variável `INTERLUDIO_DIR`).
+(outro lugar pela variável `TCC_LUDERIA_DIR`); os scripts do TCC que geram `b1-estatisticas.json` escrevem aqui (outro lugar pela variável `INTERLUDIO_DIR`).

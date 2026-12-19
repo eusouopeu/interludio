@@ -1,5 +1,5 @@
 // Renderizador dos blocos de conteúdo das abas do plano (src/conteudo/abas/).
-// Tipos: grafico, faixa-vpl, acompanhe, kpis, titulo, downloads, texto, lista, cartoes, passos, chamada, tabela, barras, abas, sanfona, grade.
+// Tipos: grafico, faixa-vpl, acompanhe, notion, kpis, titulo, downloads, texto, lista, cartoes, passos, chamada, tabela, barras, abas, sanfona, grade.
 // As tabelas e os quadros não são digitados: vêm de src/conteudo/tabelas.json, gerado do TMin por
 // scripts/sincronizar_tabelas.py, e o bloco só aponta o número ("Tabela 9.4").
 import { lazy, Suspense, useEffect, useState } from "react";
@@ -12,7 +12,7 @@ import { Icone } from "../icones";
 import { GRAFICOS, FaixaVpl } from "./graficosV3";
 import { QRCodeSVG } from "qrcode.react";
 import downloadsEmbutidos from "../conteudo/downloads.json";
-import { META, QRCODE } from "../conteudo";
+import { META, NOTION, QRCODE } from "../conteudo";
 import { numero, slug } from "../auxiliares";
 import { Explicacao, DicaTermo } from "./Explicacao";
 
@@ -752,6 +752,21 @@ function Acompanhe() {
   );
 }
 
+/* Chamada para a página do Notion com as bases de dados e as auditorias. */
+function LinkNotion({ b }) {
+  return (
+    <Reveal>
+      <Cartao className="flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center">
+        <p className="min-w-0 flex-1 text-corpo leading-relaxed text-texto-2"><Rico>{b.texto}</Rico></p>
+        <a href={NOTION.url} target="_blank" rel="noreferrer" title={NOTION.dica} className="inline-flex min-h-controle shrink-0 items-center gap-2 rounded-controle bg-primaria px-controle-x text-apoio font-semibold text-sobre-primaria transition-colors hover:bg-primaria-forte">
+          Abrir no Notion
+          <Icone nome="ArrowUpRight" className="h-4 w-4" />
+        </a>
+      </Cartao>
+    </Reveal>
+  );
+}
+
 export function Bloco({ b }) {
   switch (b.tipo) {
     case "downloads":
@@ -760,6 +775,8 @@ export function Bloco({ b }) {
       return <QrCode />;
     case "acompanhe":
       return <Acompanhe />;
+    case "notion":
+      return <LinkNotion b={b} />;
     case "kpis":
       return (
         // Quatro cartões com uma faixa "X a Y" no último: a partir de 1440 px o último ocupa 2/5 da linha e a faixa

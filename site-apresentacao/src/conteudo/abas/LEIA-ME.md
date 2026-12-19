@@ -46,6 +46,7 @@ entre aspas para não perder o formato.
 | `barras` | gráfico de barras: `titulo`, `dados` (`rotulo`, `valor`), `unidade`, `decimais`, `fonte` |
 | `qrcode` | sem campos: QR code do site |
 | `downloads` | sem campos: arquivos para baixar (lista em `downloads.json`, gerada no build) |
+| `notion` | `texto`: cartão com o botão para a página de bases e auditorias no Notion (endereço em `site.json`) |
 | `acompanhe` | sem campos: QR code do site e arquivos para baixar num cartão só |
 
 ## Dicas de explicação

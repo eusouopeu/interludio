@@ -42,6 +42,7 @@ export const ABAS = [...doPlano, ...site.secoes].map((s, i) => {
 });
 export const META = site.meta;
 export const QRCODE = site.qrcode;
+export const NOTION = site.notion;
 export const BARRA = site.barraLateral;
 export const RODAPE = site.rodape;
 

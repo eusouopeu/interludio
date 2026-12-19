@@ -2,7 +2,7 @@
 
 Dados agregados, scripts e material de apoio do plano de negócio da **Interlúdio**, uma luderia (casa de jogos de tabuleiro), elaborado como trabalho de conclusão de curso.
 
-As bases de dados consultáveis e as auditorias da coleta (método, resultado e banco de cada conferência) estão na página [Dados e auditorias – Dados em jogo](https://www.notion.so/436cde2e8c2481f4933ee2ca92535fa4), no Notion.
+As bases de dados consultáveis e as auditorias da coleta (método, resultado e banco de cada conferência) estão na página [Dados em jogo (dados e auditorias)](https://teles-pedro.notion.site/436cde2e8c2481f4933ee2ca92535fa4), no Notion.
 
 - `texto/`: versão final do trabalho em PDF, com as figuras, os gráficos, as planilhas e os quadros
 - `dados-agregados/`: bases tratadas e resultados das coletas (B1 a B5)

@@ -48,7 +48,7 @@ export function partesCabecalho(s) {
     selos.push({ texto: seloObjetivo(m[1]) ?? m[1], forte: true, oe: !!seloObjetivo(m[1]) });
     sub = m[2].charAt(0).toUpperCase() + m[2].slice(1);
   } else if (s.grupo !== "Plano" && s.capitulo) {
-    selos.push({ texto: s.capitulo.replace(/^Dados dos blocos /, "Blocos ").replace(/^Auditoria dos blocos /, "Auditoria · "), forte: true });
+    selos.push({ texto: s.capitulo.replace(/^Dados dos blocos /, "Blocos "), forte: true });
   }
   return { selos, sub };
 }

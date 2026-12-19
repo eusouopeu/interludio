@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState, useCallback } from "react";
-import { ABAS as SECOES, META, BARRA, RODAPE, secoesDe } from "./conteudo";
+import { ABAS as SECOES, META, BARRA, NOTION, RODAPE, secoesDe } from "./conteudo";
 import { partesCabecalho, CLASSE_BOTAO_ICONE } from "./components/ui";
 import { semNumero } from "./components/blocos";
 import { Busca, rolarAteTermo, ehMac } from "./components/Busca";
@@ -13,14 +13,14 @@ const ESPECIAIS = {
   metropoles: lazy(() => import("./sections/S9Metropoles")),
   regioes: lazy(() => import("./sections/S10Regioes")),
   conteudo: lazy(() => import("./sections/S11Conteudo")),
-  auditorias: lazy(() => import("./sections/S12Auditorias")),
 };
 
 const GRUPOS = [...new Set(SECOES.map((s) => s.grupo))];
 
 /* Endereços antigos de seções fundidas ou removidas: "Demanda no mês maduro" (7) e "Escada da demanda" (8)
-   entraram na seção Demanda (6) do Plano de marketing. */
-const REDIRECIONAR = { "marketing/7": "marketing/6", "marketing/8": "marketing/6" };
+   entraram na seção Demanda (6) do Plano de marketing. A aba de auditoria saiu (19/12/2026): os resultados ficam na
+   página do Notion, com link na seção Validação da Metodologia. */
+const REDIRECIONAR = { "marketing/7": "marketing/6", "marketing/8": "marketing/6", auditorias: "metodologia/4" };
 
 /* Endereço: #<aba> ou #<aba>/<seção>, com a seção contada a partir de 1. */
 function lerHash() {
@@ -172,6 +172,21 @@ export default function App() {
     </div>
   ));
 
+  // Bases e auditorias ficam no Notion: o link fecha a barra lateral, depois das abas.
+  const linkNotion = (
+    <a
+      href={NOTION.url}
+      target="_blank"
+      rel="noreferrer"
+      title={NOTION.dica}
+      className="mt-6 flex min-h-controle w-full items-center gap-3 rounded-controle border border-borda px-controle-x py-1 text-apoio font-medium text-texto-2 transition-colors hover:border-primaria hover:text-primaria-forte"
+    >
+      <Heroicone nome="CircleStack" className="h-5 w-5 shrink-0 text-texto-sub" />
+      <span className="min-w-0 flex-1">{NOTION.titulo}</span>
+      <Heroicone nome="ArrowUpRight" className="h-4 w-4 shrink-0 text-texto-sub" />
+    </a>
+  );
+
   const autor = (
     <div className="flex items-center justify-between gap-2 border-t border-borda px-6 py-4">
       <p className="min-w-0 truncate text-apoio font-semibold">{META.autor}</p>
@@ -203,7 +218,7 @@ export default function App() {
             <kbd className="font-sans font-semibold">{atalho}</kbd>
           </button>
         </div>
-        <nav className="flex-1 overflow-y-auto px-3 pb-4" aria-label={BARRA.rotuloNavegacao}>{navegacao()}</nav>
+        <nav className="flex-1 overflow-y-auto px-3 pb-4" aria-label={BARRA.rotuloNavegacao}>{navegacao()}{linkNotion}</nav>
         {autor}
       </aside>
 
@@ -218,7 +233,7 @@ export default function App() {
                 <Heroicone nome="XMark" className="h-6 w-6" />
               </button>
             </div>
-            <nav className="flex-1 overflow-y-auto px-3 pb-4">{navegacao(() => setGaveta(false))}</nav>
+            <nav className="flex-1 overflow-y-auto px-3 pb-4">{navegacao(() => setGaveta(false))}{linkNotion}</nav>
             {autor}
           </aside>
         </div>

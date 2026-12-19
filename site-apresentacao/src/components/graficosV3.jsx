@@ -446,52 +446,6 @@ export function TemasCriticas() {
   );
 }
 
-/* ── A5 ─────────────────────────────────────────────── */
-
-const EXTENSO = ["zero", "uma", "duas", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"];
-const porExtenso = (n, cap = false) => { const t = EXTENSO[n] ?? fmt(n); return cap ? t.charAt(0).toUpperCase() + t.slice(1) : t; };
-
-/* Amostras de auditoria (aba A5). `amostras`: [{ conjunto, conferidos, total, limite }], de auditorias.json. */
-export function AmostrasAuditoria({ amostras, minimo }) {
-  const [modo, setModo] = useState("limite");
-  const d = useDica();
-  const cumpre = amostras.filter((a) => a.limite <= 5).length;
-  const maxN = Math.max(...amostras.map((a) => a.conferidos));
-  return (
-    <CartaoGrafico
-      conclusao={`${porExtenso(cumpre, true)} amostras cumprem o limite de 5%; nas outras ${porExtenso(amostras.length - cumpre)}, a população é menor que as ${minimo} conferências do critério`}
-      titulo="Itens conferidos e limite de erro por amostra de auditoria"
-      controle={<Pilulas opcoes={[{ id: "itens", rotulo: "Itens conferidos" }, { id: "limite", rotulo: "Limite de erro" }]} valor={modo} aoMudar={setModo} rotulo="Medida" />}
-      legenda={[[C.caneta, "limite até 5%: cumpre o critério"], [C.alerta, `acima de 5%: população menor que ${minimo} itens`]]}
-      descricao="Limite superior de Wilson (95%) com zero erros encontrados."
-      fonte="Fonte: registros de auditoria dos scripts (auditoria_registro.csv de cada bloco, versões de 15 a 18/11/2026), resumidos em auditorias.json."
-    >
-      <Area dica={d}>
-        <div className="space-y-2">
-          {amostras.map((a) => {
-            const ok = a.limite <= 5;
-            const linhas = [a.conjunto, `${fmt(a.conferidos)} de ${fmt(a.total)} conferidos`, `com zero erros, o erro pode chegar a ${fmt(a.limite, 1)}%`];
-            const w = modo === "limite" ? (a.limite / 25) * 100 : (a.conferidos / maxN) * 100;
-            return (
-              <div key={a.conjunto} className="flex items-center gap-3">
-                <span className="w-24 shrink-0 sm:w-44 truncate text-apoio text-texto-2">{a.conjunto}</span>
-                <span className="relative h-4 flex-1">
-                  {modo === "limite" && <span className="absolute -inset-y-1 w-px bg-texto/60" style={{ left: "20%" }} />}
-                  <span {...d.mostrar(linhas)} className="absolute inset-y-0 left-0 rounded-marca" style={{ width: `${w}%`, background: ok ? C.caneta : C.alerta }} aria-label={linhas.join(": ")} />
-                </span>
-                <span className="w-20 shrink-0 text-right text-apoio text-texto-sub tabular-nums sm:w-28">{modo === "limite" ? `≤ ${fmt(a.limite, 1)}%` : `${fmt(a.conferidos)} de ${fmt(a.total)}`}</span>
-              </div>
-            );
-          })}
-          {modo === "limite" && (
-            <div className="flex gap-3"><span className="w-24 shrink-0 sm:w-44" /><span className="relative h-4 flex-1 text-apoio text-texto-sub"><span className="absolute -translate-x-1/2" style={{ left: "20%" }}>5%</span></span><span className="w-20 shrink-0 sm:w-28" /></div>
-          )}
-        </div>
-      </Area>
-    </CartaoGrafico>
-  );
-}
-
 /* ── 05 ─────────────────────────────────────────────── */
 
 function VerTodos({ aberto, alternar, rotulo }) {

@@ -12,6 +12,11 @@
   "qrcode": {
     "titulo": "Acompanhe pelo celular"
   },
+  "notion": {
+    "titulo": "Bases de dados e auditorias",
+    "dica": "Abre a página do trabalho no Notion, em outra aba",
+    "url": "https://teles-pedro.notion.site/436cde2e8c2481f4933ee2ca92535fa4"
+  },
   "barraLateral": {
     "chapeu": "TCC · Administração · UFBA",
     "dicaTeclado": "Use ← → para passar as seções",
@@ -36,7 +41,7 @@
       "id": "metropoles",
       "n": 10,
       "titulo": "Luderias por metrópole",
-      "subtitulo": "B1: comparação entre as 13 metrópoles",
+      "subtitulo": "B1: comparação entre as 14 metrópoles",
       "tempo": "apoio",
       "subtituloLongo": "B1: estatística descritiva por metrópole",
       "grupo": "Dados de apoio",
@@ -61,16 +66,6 @@
       "subtituloLongo": "B2: análise de conteúdo das avaliações recentes",
       "grupo": "Dados de apoio",
       "capitulo": "Dados dos blocos B1 e B2"
-    },
-    {
-      "id": "auditorias",
-      "n": 13,
-      "titulo": "Auditoria da coleta",
-      "subtitulo": "Amostras, critérios e cálculo",
-      "tempo": "apoio",
-      "subtituloLongo": "Auditoria dos dados coletados por script: amostras, critérios e cálculo",
-      "grupo": "Dados de apoio",
-      "capitulo": "Auditoria dos blocos B1 e B2"
     }
   ]
 }

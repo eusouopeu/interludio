@@ -2,7 +2,7 @@
 # Em "blocos", cada item começa por "tipo" (ver LEIA-ME.md). Mudar só o texto depois dos dois-pontos.
 
 titulo: Investimento
-descricao: Modelo financeiro de 27/11/2026, com TMA de 13,25% real (capítulo 9).
+descricao: Modelo financeiro de 15/12/2026, com TMA de 13,25% real (capítulo 9).
 blocos:
 - tipo: tabela
   id: Tabela 5

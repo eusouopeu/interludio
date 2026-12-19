@@ -3,5 +3,7 @@
 
 titulo: Validação
 blocos:
+- tipo: notion
+  texto: 'As bases de dados e o resultado de cada auditoria da coleta, com as linhas conferidas, estão na página do trabalho no Notion.'
 - tipo: tabela
   id: Quadro 4
