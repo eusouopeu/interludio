@@ -151,18 +151,20 @@ def paginas(pdf, docx):
                 continue
             if isinstance(d, str):
                 d = r.named_destinations[d].dest_array
-            links.append((-round(float(a["/Rect"][1])), float(a["/Rect"][0]), ids[d[0].idnum]))
+            links.append((-round(float(a["/Rect"][1])), float(a["/Rect"][0]), (ids[d[0].idnum], *map(str, d[1:]))))
         linha = {}
         for y, _, alvo in sorted(links):
             linha[y] = alvo
-        destinos += list(linha.values())
+        for alvo in linha.values():  # título em duas linhas repete o destino: conta uma vez
+            if not destinos or destinos[-1] != alvo:
+                destinos.append(alvo)
     with zipfile.ZipFile(docx) as z:
         x = z.read("word/document.xml").decode()
     campo = re.compile(r'(PAGEREF (\S+) \\h.*?fldCharType="separate"/></w:r>.*?<w:t[^>]*>)(\d+)(</w:t>)', re.S)
     n = len(campo.findall(x))
     assert n == len(destinos), (n, len(destinos))
     it = iter(destinos)
-    x = campo.sub(lambda m: f"{m[1]}{next(it)}{m[4]}", x)
+    x = campo.sub(lambda m: f"{m[1]}{next(it)[0]}{m[4]}", x)
     grava(docx, {"word/document.xml": x.encode()})
     print(n, "páginas gravadas; introdução na página", intro)
 
