@@ -550,6 +550,11 @@
     "Limitação declarada (seção 9.1)"
    ],
    [
+    "Investimento só com capital próprio, sem cenário com financiamento",
+    "Efeito dos juros e das parcelas sobre o caixa sem medida",
+    "Limitação declarada (seção 9.2)"
+   ],
+   [
     "Acervo dimensionado por título",
     "Sem cópias extras dos jogos mais pedidos",
     "Limitação declarada"
@@ -1394,7 +1399,7 @@
     "N3 + N6"
    ]
   ],
-  "fonte": "elaborado pelo autor, com base no modelo financeiro e nos Blocos B1 a B5 (outubro e novembro de 2026).",
+  "fonte": "elaborado pelo autor, com base no modelo financeiro e nos Blocos B1 a B5 (setembro a novembro de 2026).",
   "nota": "ID é o código da premissa no registro do Apêndice E."
  },
  "Tabela 5": {
@@ -2103,7 +2108,7 @@
     "4,37 a 4,90 nas curvas mediana e média de horários de pico de 56 concorrentes (B1)"
    ]
   ],
-  "fonte": "elaborado pelo autor, com base no modelo financeiro e nos Blocos B1 a B5 (10 de outubro a 16 de novembro de 2026).",
+  "fonte": "elaborado pelo autor, com base no modelo financeiro e nos Blocos B1 a B5 (setembro a novembro de 2026).",
   "nota": ""
  },
  "Tabela 16": {

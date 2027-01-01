@@ -5,7 +5,7 @@
 #   dados-agregados/ -> dados-agregados/
 #   _src/            -> _src/
 #   textos-tcc/{figuras,graficos,planilhas,quadros}/ -> texto/...
-#   textos-tcc/TCC_luderia_v-entregue.pdf (ou, sem ele, o v<N> de maior N) -> texto/
+#   textos-tcc/TCC_luderia_v<N>.pdf de maior N (sem ele, o v-entregue) -> texto/
 #   textos-tcc/slides-video/: só deck-apresentacao.pdf, slides-vfinal.pptx (versionado), deck-canva.pptx e as
 #   notas-do-apresentador (.pdf e .docx; exportações, fora do git) -> apresentacao/
 # O que sumiu daqui some de lá. README.md e .gitignore do interludio ficam.
@@ -21,12 +21,9 @@ PUSH=1
 
 [[ -d "$DESTINO/.git" ]] || { echo "Repositório interludio não encontrado em $DESTINO" >&2; exit 1; }
 
-# A versão entregue vale sobre qualquer v<N>; sem ele, o v<N> de maior N.
-if [[ -f "$ORIGEM/textos-tcc/TCC_luderia_v-entregue.pdf" ]]; then
-  PDF="TCC_luderia_v-entregue.pdf"
-else
-  PDF="$(cd "$ORIGEM/textos-tcc" && ls TCC_luderia_v[0-9]*.pdf 2>/dev/null | sort -t v -k2 -n | tail -1)"
-fi
+# Vale o v<N> de maior N, que traz as correções depois da defesa; sem ele, a versão entregue à banca.
+PDF="$(cd "$ORIGEM/textos-tcc" && ls TCC_luderia_v[0-9]*.pdf 2>/dev/null | sort -t v -k2 -n | tail -1 || true)"
+[[ -z "$PDF" && -f "$ORIGEM/textos-tcc/TCC_luderia_v-entregue.pdf" ]] && PDF="TCC_luderia_v-entregue.pdf"
 [[ -n "$PDF" ]] || { echo "Nenhum textos-tcc/TCC_luderia_v*.pdf encontrado" >&2; exit 1; }
 
 TMP="$(mktemp -d)"

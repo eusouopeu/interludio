@@ -6,3 +6,6 @@ __pycache__/
 # Temporários do Google Drive
 .tmp.driveupload/
 .tmp.drivedownload/
+
+# Capturas de tela de trabalho do site
+site-apresentacao/*.png

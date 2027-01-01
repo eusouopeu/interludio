@@ -1,7 +1,7 @@
 """Copia para public/downloads/ os arquivos que o site oferece para baixar e grava o índice deles.
 
 Arquivos (sempre a versão mais atual, lida do projeto do TCC, `tcc-luderia`):
-- Texto do trabalho: textos-tcc/TCC_luderia_v-entregue.pdf; sem ele, o TCC_luderia_v<n>.pdf de maior n.
+- Texto do trabalho: textos-tcc/TCC_luderia_v<n>.pdf de maior n; sem ele, o TCC_luderia_v-entregue.pdf.
 - Planilhas agregadas dos blocos: textos-tcc/planilhas/B<n>_dados_agregados*.xlsx, menos as de FORA.
 - Modelo financeiro: textos-tcc/planilhas/P9_financeiro.xlsx.
 - Scripts de coleta: dois ZIPs montados aqui, só com arquivos versionados no git do projeto do TCC:
@@ -56,9 +56,9 @@ FORA = {"B1_dados_agregados_resumido.xlsx"}
 
 
 def versao(p: Path) -> float:
-    """Número da versão do PDF; a versão entregue vem antes de qualquer v<n>."""
+    """Número da versão do PDF; a versão entregue à banca só vale se não houver v<n>."""
     if p.name.endswith("_v-entregue.pdf"):
-        return float("inf")
+        return 0
     m = re.search(r"_v(\d+)\.pdf$", p.name)
     return int(m.group(1)) if m else -1
 
@@ -134,7 +134,7 @@ def main() -> None:
 
     pdf = max(TEXTOS.glob("TCC_luderia_v*.pdf"), key=versao, default=None)
     n = versao(pdf) if pdf else -1
-    rotulo = "Versão entregue" if n == float("inf") else f"Versão mais atual (v{n})" if n >= 0 else "Versão mais atual"
+    rotulo = "Versão entregue" if n == 0 else f"Versão mais atual (v{n})" if n > 0 else "Versão mais atual"
     trabalho = [
         item(pdf, "Texto do TCC", rotulo, "PDF"),
     ]

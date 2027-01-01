@@ -41,7 +41,7 @@ resumo e os achados. O botão do canto superior direito alterna o tema claro e o
 - **Abas de dados (A1 a A4):** `src/conteudo/b1-estatisticas.json` e `b2-temas.json`, com os textos em `s8-*.json` e
   `s11-*.json`.
 - **Downloads (aba 1):** `scripts/copiar_downloads.py` copia para `public/downloads/` (fora do git) a versão
-  mais atual de cada arquivo do `tcc-luderia`: o `textos-tcc/TCC_luderia_v-entregue.pdf` (sem ele, o `TCC_luderia_v<n>.pdf` de maior n), o
+  mais atual de cada arquivo do `tcc-luderia`: o `textos-tcc/TCC_luderia_v<n>.pdf` de maior n (sem ele, o `TCC_luderia_v-entregue.pdf`), o
   as `planilhas/B<n>_dados_agregados*.xlsx`,
   a `planilhas/quadros_do_texto.xlsx` e o modelo financeiro (`planilhas/P9_financeiro.xlsx`). Monta também dois ZIPs com os scripts de coleta
   versionados no `tcc-luderia`: `scripts_coleta_python.zip` (`1_collect/` e os módulos que eles importam) e
