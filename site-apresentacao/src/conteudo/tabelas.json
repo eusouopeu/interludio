@@ -1,5 +1,5 @@
 {
- "Quadro 15": {
+ "Quadro 16": {
   "titulo": "Matriz SWOT cruzada: pontos internos, pontos externos e ações",
   "colunas": [
    "",
@@ -36,7 +36,7 @@
   "fonte": "elaborado pelo autor, com base nos capítulos 5 a 9.",
   "nota": ""
  },
- "Quadro 16": {
+ "Quadro 17": {
   "titulo": "Matriz de riscos",
   "colunas": [
    "Risco",
@@ -139,9 +139,9 @@
    ]
   ],
   "fonte": "elaborado pelo autor, com base nos capítulos 5 a 9.",
-  "nota": "aluguel: custo total no 3º quartil; reforma e cozinha: reforma e instalações (I01) e cozinha e bar (I03). Gatilhos G1 a G6 no Quadro 18. n.a.: risco sem premissa própria no modelo (a São Jogue atua sobre o fluxo e o ticket médio; a lotação, sobre o número de mesas) ou sem gatilho na operação."
+  "nota": "aluguel: custo total no 3º quartil; reforma e cozinha: reforma e instalações (I01) e cozinha e bar (I03). Gatilhos G1 a G6 no Quadro 19. n.a.: risco sem premissa própria no modelo (a São Jogue atua sobre o fluxo e o ticket médio; a lotação, sobre o número de mesas) ou sem gatilho na operação."
  },
- "Quadro 17": {
+ "Quadro 18": {
   "titulo": "Medidas de expansão",
   "colunas": [
    "Medida",
@@ -163,7 +163,7 @@
   "fonte": "elaborado pelo autor. Limites dos gatilhos propostos pelo autor (N6).",
   "nota": ""
  },
- "Quadro 18": {
+ "Quadro 19": {
   "titulo": "Gatilhos de contingência, em ordem de análise",
   "colunas": [
    "Gatilho",
@@ -462,6 +462,109 @@
   "nota": ""
  },
  "Quadro 5": {
+  "titulo": "Medida usada em cada dado do plano",
+  "colunas": [
+   "Dado (bloco)",
+   "Medida usada",
+   "Outras medidas informadas",
+   "Motivo da escolha"
+  ],
+  "linhas": [
+   [
+    "Fluxo no pico (B3)",
+    "Média das quatro visitas: 6,40 pessoas por hora",
+    "Mediana, 5,08; média das três menos cheias, 4,73; ponderada pelas horas, 6,77",
+    "O mês soma as noites, inclusive as cheias"
+   ],
+   [
+    "Tamanho do grupo e permanência (B3)",
+    "Média das visitas: 3,60 pessoas e 109 minutos",
+    "Menor e maior visita: 83 e 137 minutos",
+    "As mesas ocupadas no pico são um total"
+   ],
+   [
+    "Curva dos horários de pico (B1)",
+    "Média das 56 curvas: 7,69 e 4,90 horas de pico por dia",
+    "Mediana das curvas, no cenário pessimista: 7,50 e 4,37",
+    "O dia soma as horas"
+   ],
+   [
+    "Taxa livre de risco (B4)",
+    "Média de dez anos: 5,55% ao ano",
+    "Médias anuais: de 3,89% (2019) a 7,62% (2026)",
+    "O negócio dura mais que um pico de juros"
+   ],
+   [
+    "Nota por tema (B2)",
+    "Média das avaliações que citam o tema",
+    "–",
+    "Na escala de 1 a 5, a mediana esconde diferenças entre os temas"
+   ],
+   [
+    "Nota de referência dos concorrentes (B1)",
+    "Mediana: 4,70",
+    "Média: 4,73",
+    "A referência é a casa típica"
+   ],
+   [
+    "Ticket médio (B1 e B2)",
+    "Mediana dos 21 concorrentes: R$ 80,67",
+    "Média simples, R$ 80,42; ponderada pelas declarações, R$ 88,63",
+    "A luderia é uma só casa, comparada com a casa típica"
+   ],
+   [
+    "Taxa de entrada (B1)",
+    "Medianas do menor e do maior valor nas 21 casas com preço por dia: R$ 15,00 e R$ 25,00",
+    "Mediana das 32 casas que cobram: R$ 20,00",
+    "A referência é a casa típica"
+   ],
+   [
+    "Cesta de consumo (B1)",
+    "Mediana: R$ 54,80",
+    "1º e 3º quartis: R$ 47,50 e R$ 67,92",
+    "Poucos itens caros não deslocam o valor"
+   ],
+   [
+    "Acervo e seguidores (B1)",
+    "Medianas: 312 títulos e 14.153 seguidores",
+    "Menor e maior acervo: 59 e 1.833 títulos",
+    "Poucas casas muito grandes puxariam a média"
+   ],
+   [
+    "Aluguel por m² (B5)",
+    "Mediana dos 26 anúncios: R$ 68,45",
+    "1º e 3º quartis, nos cenários: R$ 48,30 e R$ 91,69",
+    "Imóveis atípicos não deslocam o valor"
+   ],
+   [
+    "Mobiliário, cozinha e informática (B5)",
+    "Mediana das ofertas de cada item",
+    "1º e 3º quartis, nos cenários",
+    "Ofertas atípicas não deslocam o valor"
+   ],
+   [
+    "Preço dos jogos (B1)",
+    "Mediana entre as lojas",
+    "Preço médio por título, R$ 200,72, nos jogos sem preço",
+    "Ofertas atípicas não deslocam o valor"
+   ],
+   [
+    "Salário de admissão (B4)",
+    "Mediana",
+    "3º quartil, no cenário pessimista e no pró-labore",
+    "A contratação segue o salário típico do cargo"
+   ],
+   [
+    "VPL (modelo financeiro)",
+    "Valor com as premissas prováveis: R$ 818 mil",
+    "Mediana da simulação: R$ 683 mil",
+    "A mediana resume os sorteios, e não o cenário provável"
+   ]
+  ],
+  "fonte": "elaborado pelo autor, com base nos Blocos B1 a B5 e no modelo financeiro.",
+  "nota": ""
+ },
+ "Quadro 6": {
   "titulo": "Limitações e tratamento",
   "colunas": [
    "Limitação",
@@ -647,7 +750,7 @@
   "fonte": "elaborado pelo autor, com base no modelo financeiro (Apêndice E, 15 de dezembro de 2026).",
   "nota": "P10, mediana e P90 de 10 mil sorteios do Monte Carlo (Tabelas 12, 13 e G1); n.a.: não se aplica ao cenário provável, que é um só."
  },
- "Quadro 6": {
+ "Quadro 7": {
   "titulo": "Cinco forças aplicadas à luderia em Salvador",
   "colunas": [
    "Força",
@@ -678,13 +781,13 @@
    [
     "Poder dos clientes",
     "Médio",
-    "– Renda domiciliar per capita de R$ 1.900,00 na RM de Salvador, 27,67% abaixo da média das 13 RMs (IBGE, 2026c); · – Baixo custo da “troca” do estabelecimento; · – Preço do cardápio citado em apenas 4,55% das avaliações, e o da entrada em 2,76% (B2)"
+    "– Renda domiciliar per capita de R$ 1.900,00 na RM de Salvador, 27,67% abaixo da média das 13 RMs (IBGE, 2026c); · – Baixo custo da “troca” do estabelecimento; · – Preço do cardápio citado em apenas 4,95% das avaliações, e o da entrada em 2,76% (B2)"
    ]
   ],
   "fonte": "elaborado pelo autor.",
   "nota": ""
  },
- "Quadro 7": {
+ "Quadro 8": {
   "titulo": "Grade ERRC da luderia",
   "colunas": [
    "Decisão",
@@ -697,7 +800,7 @@
    ],
    [
     "Reserva por mensagem ou telefone (trocada pela reserva automatizada no site, com o horário do turno marcado)",
-    "– Atendimento online (WhatsApp, telefone e reserva a distância) com 13 críticas e nota média de 1,46 quando criticado, a segunda mais baixa da grade (B2) · – Reserva, fila ou espera citadas em 17 das 53 críticas às regras da casa, com nota média de 2,59 (B2)"
+    "– Atendimento online (WhatsApp, telefone e reserva a distância) com 15 críticas e nota média de 1,73 quando criticado, a mais baixa da grade (B2) · – Reserva, fila ou espera citadas em 18 das 62 críticas às regras da casa, com nota média de 2,50 (B2)"
    ],
    [
     "Reduzir",
@@ -705,7 +808,7 @@
    ],
    [
     "Acervo inicial enxuto (249 títulos), com ampliação acionada por gatilhos em indicadores-chave de demanda",
-    "– 249 jogos estão presentes em 13 ou mais dos 39 acervos publicados, abaixo da mediana de 312 títulos (B1); chegar à mediana custaria mais R$ 12,65 mil (seção 7.6) · – Variedade do acervo com 316 elogios e só 13 críticas – cuja nota média é de 3,38 (B2)"
+    "– 249 jogos estão presentes em 13 ou mais dos 39 acervos publicados, abaixo da mediana de 312 títulos (B1); chegar à mediana custaria mais R$ 12,65 mil (seção 7.6) · – Variedade do acervo com 356 elogios e só 16 críticas – cuja nota média é de 3,44 (B2)"
    ],
    [
     "Elevar",
@@ -713,7 +816,7 @@
    ],
    [
     "Rapidez no preparo, com cardápio composto por itens de montagem semelhante, variando nos molhos e em sobremesas terceirizadas",
-    "– Rapidez do serviço com 42 críticas e 27 elogios, um dos quatro temas com mais críticas que elogios (B2) · – Nota média de 2,50 quando criticada (B2)"
+    "– Rapidez do serviço com 45 críticas e 48 elogios, quase uma crítica por elogio – no atendimento presencial, são dez elogios por crítica (B2) · – Nota média de 2,58 quando criticada (B2)"
    ],
    [
     "Criar",
@@ -721,7 +824,7 @@
    ],
    [
     "Automação de recomendação e explicação dos jogos no website do negócio",
-    "– Indicações de jogos em 3,62% das avaliações · – Nota média de 1,25 nas 4 críticas (B2)"
+    "– Indicações de jogos em 3,32% das avaliações · – Nota média de 1,75 nas 4 críticas (B2)"
    ]
   ],
   "fonte": "elaborado pelo autor, com base nos Blocos B1 e B2.",
@@ -838,7 +941,7 @@
   "fonte": "elaborado pelo autor, com base nos Blocos B1 (novembro de 2026) e B3 (10 a 30 de outubro de 2026), no modelo financeiro (Apêndice E).",
   "nota": "pessimista com 63% do provável, a razão entre a visita menos cheia e a média das visitas (seção 9.1), e a curva mediana do índice; otimista com a visita mais cheia e a curva média; dias de pico: sexta e sábado; dias comuns: terça a quinta."
  },
- "Quadro 8": {
+ "Quadro 9": {
   "titulo": "Requisitos mínimos do ponto",
   "colunas": [
    "Requisito",
@@ -854,7 +957,7 @@
    [
     "Pavimento",
     "Térreo, com entrada voltada para a rua e rota acessível até as mesas",
-    "– Seção 7.1 · – ABNT NBR 9050"
+    "– Seção 7.1 · – NBR 9050 (ABNT, 2020)"
    ],
    [
     "Salão",
@@ -868,18 +971,18 @@
    ],
    [
     "Cozinha e depósito",
-    "Espaço para cozinha completa e depósito de A&B, com fluxo e materiais da RDC n. 216/2004",
+    "Espaço para cozinha completa e depósito de A&B, com fluxo e materiais da RDC nº 216/2004 (Brasil, 2004a)",
     "Seções 7.1 e 8.2"
    ],
    [
     "Zoneamento",
     "Zona que admita serviço de alimentação e lazer",
-    "LOUOS de Salvador"
+    "LOUOS (Salvador, 2016)"
    ],
    [
     "Lotação",
     "Compatível com 48 lugares, equipe e configuração do imóvel",
-    "– Lei estadual n. 12.929/2013 · – Corpo de Bombeiros Militar da Bahia (CBMBA)"
+    "– Lei estadual nº 12.929/2013 (Bahia, 2013) · – Corpo de Bombeiros Militar da Bahia (CBMBA)"
    ],
    [
     "Contrato",
@@ -889,7 +992,7 @@
    [
     "Horário e ruído",
     "– Funcionamento até as 23h sem restrição da zona · – Som dentro do limite noturno a partir das 22h",
-    "– Seção 7.2 · – LOUOS de Salvador · – Lei municipal n. 5.354/1998"
+    "– Seção 7.2 · – LOUOS (Salvador, 2016) · – Lei municipal nº 5.354/1998 (Salvador, 1998)"
    ],
    [
     "Aluguel",
@@ -900,7 +1003,7 @@
   "fonte": "elaborado pelo autor, com base nos capítulos 7, 8 e 9.",
   "nota": ""
  },
- "Quadro 9": {
+ "Quadro 10": {
   "titulo": "Áreas do estudo compacto",
   "colunas": [
    "Ambiente",
@@ -967,7 +1070,7 @@
   "fonte": "elaborado pelo autor, a partir da planta da Figura 3.",
   "nota": "salão por lugar de 1,28 m² e bruto por lugar de 2,28 m², para 48 lugares (8 mesas × 6)."
  },
- "Quadro 10": {
+ "Quadro 11": {
   "titulo": "Equipe proposta",
   "colunas": [
    "Função",
@@ -1004,7 +1107,7 @@
   "fonte": "elaborado pelo autor, com base em Brasil (2026c) e no modelo financeiro (Apêndices E e H).",
   "nota": "o custo inclui adicionais da escala, encargos e provisões; a memória de cálculo está no Apêndice H."
  },
- "Quadro 11": {
+ "Quadro 12": {
   "titulo": "Cronograma de implantação, por mês",
   "colunas": [
    "Etapa",
@@ -1157,7 +1260,7 @@
   "fonte": "elaborado pelo autor, com base em Brasil (2006, anexos I e III; 1995, arts. 15 e 20; 1998b; 1991a, art. 22); receita e folha do modelo financeiro (Apêndice E).",
   "nota": "n.a.: tributo incluído no DAS do Simples Nacional."
  },
- "Quadro 12": {
+ "Quadro 13": {
   "titulo": "Enquadramento das receitas no Simples Nacional",
   "colunas": [
    "Receita",
@@ -1184,7 +1287,7 @@
   "fonte": "elaborado pelo autor, com base em Brasil (2018a, art. 25, § 1º, I, III, \"m\", e VI; 2026a), na redação em vigor a partir de 2027, e nas cargas da Tabela 4.",
   "nota": ""
  },
- "Quadro 13": {
+ "Quadro 14": {
   "titulo": "Obrigações legais para abrir e operar a luderia em Salvador",
   "colunas": [
    "Obrigação",
@@ -1199,12 +1302,12 @@
    ],
    [
     "Registro da empresa e CNPJ (JUCEB e Receita Federal, pela Redesim)",
-    "– Lei n. 11.598/2007",
+    "– Lei nº 11.598/2007 (Brasil, 2007)",
     "– O primeiro passo; custo a cotar com o contador"
    ],
    [
     "Nota fiscal ao consumidor (NFC-e) (Sefaz-BA)",
-    "– RICMS-BA",
+    "– RICMS-BA (Bahia, 2012)",
     "– Emissão em todas as vendas"
    ],
    [
@@ -1214,27 +1317,27 @@
    ],
    [
     "Viabilidade de localização e alvará de funcionamento (Prefeitura, Sedur)",
-    "– LOUOS de Salvador",
-    "– Condiciona o ponto a uma zona descrita na LOUOS que admita estabelecimentos de lazer e  alimentação"
+    "– LOUOS (Salvador, 2016)",
+    "– Condiciona o ponto a uma zona descrita na LOUOS que admita estabelecimentos de lazer e alimentação"
    ],
    [
     "Requisitos da obra e do espaço no alvará (Prefeitura, Sedur)",
-    "– Código de Obras de Salvador · – Normas sanitárias e de trabalho aplicáveis",
+    "– Código de Obras (Salvador, 2017) · – Normas sanitárias e de trabalho aplicáveis",
     "– Habite-se da reforma (certificado da prefeitura de que a obra seguiu o projeto aprovado), exigido antes do alvará de funcionamento. · – Sanitários dimensionados pela lotação aprovada e pela atividade. No caso da luderia, é esperado que sejam um ambiente para os funcionários e três para os clientes (masculino, feminino e o para PcDs). · – Trocador/fraldário localizado no banheiro PcD."
    ],
    [
     "Requisitos de acessibilidade no alvará (Prefeitura, Sedur)",
-    "– Lei n. 13.146/2015, arts. 56, 57 e 69 · – ABNT NBR 9050:2020",
+    "– Lei nº 13.146/2015 (Brasil, 2015b), arts. 56, 57 e 69 · – NBR 9050 (ABNT, 2020)",
     "– Garante o acesso e a usabilidade do espaço por pessoas com deficiência, por meio de rota e de espaços de atendimento/refeição dimensionados conforme a norma. · – Disponibilização, mediante solicitação, de formato acessível de comunicação (menu e regras da casa) a consumidor com deficiência visual (Brasil, 2015b, art. 69, § 2º)."
    ],
    [
     "Licença para som ambiente (Prefeitura, Sedur)",
-    "– Lei municipal n. 5.354/1998, art. 6º",
+    "– Lei municipal nº 5.354/1998 (Salvador, 1998), art. 6º",
     "– Limite de 60 dB a partir das 22h (uma hora antes do horário de fechamento)"
    ],
    [
     "Auto de Vistoria do Corpo de Bombeiros (AVCB) e lotação (CBMBA)",
-    "– Lei estadual n. 12.929/2013",
+    "– Lei estadual nº 12.929/2013 (Bahia, 2013)",
     "– Lotação do salão define o teto de mesas (mesas do salão, O01)"
    ],
    [
@@ -1244,12 +1347,12 @@
    ],
    [
     "Licença sanitária (Vigilância sanitária municipal)",
-    "– RDC Anvisa n. 216/2004",
+    "– RDC Anvisa nº 216/2004 (Brasil, 2004a)",
     "– Cozinha com fluxo e manual de boas práticas · – Cozinheiro-chefe como o responsável pelas atividades de manipulação, com curso de capacitação (itens 4.12.1 e 4.12.2)"
    ],
    [
     "Venda de bebida alcoólica (sem licença própria)",
-    "– Lei n. 8.069/1990, art. 243 (Brasil, 2015a)",
+    "– Lei nº 8.069/1990, art. 243 (Brasil, 2015a)",
     "– Proibida a menores de 18 anos; conferência de idade no caixa"
    ],
    [
@@ -1259,8 +1362,8 @@
    ],
    [
     "Jornada e remuneração (MTE)",
-    "– CLT, arts. 71, 73, 386 e 457, § 2º · – Lei n. 605/1949 · – Portaria MTP n. 671/2021 · – Convenção coletiva SHRBS e Sindbares 2024/2026",
-    "– Carga horária de 40 horas semanais para todos os funcionários, dividida em cinco turnos de 9 horas (8 horas de trabalho e 1 hora de intervalo; Brasil, 1943, art. 71) de terça a sábado; domingo de 6 horas na medida de equipe (escala na seção 7.3) · – Adicional noturno de 35% sobre as horas a partir das 22h e piso de R$ 1.543,00 (CONVENÇÃO..., 2025) · – Folga aos domingos: quinzenal para as mulheres (Brasil, 1943, art. 386) e a cada três semanas para os homens (Brasil, 2021, art. 58, § 3º); domingo e feriado trabalhados sem folga pagos em dobro · – Refeição no local sem natureza salarial (Brasil, 1943, art. 457, § 2º)"
+    "– CLT, arts. 71, 73, 386 e 457, § 2º · – Lei nº 605/1949 (Brasil, 1949) · – Portaria MTP nº 671/2021 (Brasil, 2021) · – Convenção coletiva SHRBS e Sindbares 2024/2026",
+    "– Carga horária de 40 horas semanais para todos os funcionários, dividida em cinco turnos de 9 horas (8 horas de trabalho e 1 hora de intervalo; Brasil, 1943, art. 71) de terça a sábado; domingo de 6 horas na medida de equipe (escala na seção 7.3) · – Adicional noturno de 35% sobre as horas a partir das 22h e piso de R$ 1.543,00 (Convenção [...], 2025) · – Folga aos domingos: quinzenal para as mulheres (Brasil, 1943, art. 386) e a cada três semanas para os homens (Brasil, 2021, art. 58, § 3º); domingo e feriado trabalhados sem folga pagos em dobro · – Refeição no local sem natureza salarial (Brasil, 1943, art. 457, § 2º)"
    ],
    [
     "Saúde e segurança do trabalho (MTE)",
@@ -1274,12 +1377,12 @@
    ],
    [
     "Defesa do consumidor (Procon-BA)",
-    "– Lei n. 8.078/1990 · – Lei n. 12.291/2010 · – Lei n. 10.962/2004 · – Lei n. 13.419/2017",
+    "– Lei nº 8.078/1990 (Brasil, 1990c) · – Lei nº 12.291/2010 (Brasil, 2010) · – Lei nº 10.962/2004 (Brasil, 2004b) · – Lei nº 13.419/2017 (Brasil, 2017a)",
     "– Exemplar do CDC na recepção · – Cartazes com valor da taxa de entrada à vista antes do acesso · – Não haverá consumação mínima, taxa de serviço nem gorjeta"
    ],
    [
     "Dados de clientes (ANPD)",
-    "– Lei n. 13.709/2018",
+    "– Lei nº 13.709/2018 (Brasil, 2018b)",
     "– Reserva e cadastro com finalidade declarada e base legal de execução de contrato (art. 7º, V); indicação do encarregado pelo tratamento de dados – a pessoa que responde aos clientes e à ANPD –, com nome e contato publicados no site (art. 41) · – A idade informada no site filtra jogos sem identificar a criança, e o cadastro de criança depende do consentimento do responsável (art. 14)"
    ],
    [
@@ -1289,14 +1392,14 @@
    ],
    [
     "Música ambiente (ECAD)",
-    "Lei n. 9.610/1998, art. 68",
+    "Lei nº 9.610/1998, art. 68 (Brasil, 1998a)",
     "A execução pública de música do repertório do ECAD gera retribuição. O plano não projeta esse custo, porque prevê a execução de playlists exclusivamente com músicas com licença Creative Commons ou royalty-free liberadas para uso comercial"
    ]
   ],
   "fonte": "elaborado pelo autor.",
   "nota": ""
  },
- "Quadro 14": {
+ "Quadro 15": {
   "titulo": "Premissas de maior impacto no VPL",
   "colunas": [
    "ID",
@@ -1732,7 +1835,7 @@
    ]
   ],
   "fonte": "elaborado pelo autor, com base no modelo financeiro e em Brasil (2017c).",
-  "nota": "prazo contábil da reforma igual ao do contrato de aluguel; dos demais bens, o do Anexo III da Instrução Normativa RFB nº 1.700/2017, de 10 anos para móveis e aparelhos de cozinha e de 5 para computadores, com 5 anos estimados pelo autor para o acervo, que o anexo não lista, e para os itens sem cotação, verba que reúne bens de prazos diferentes. Vida física da reforma de 10 anos, o prazo das instalações no mesmo anexo, porque o negócio que continua renova o contrato. Acervo sem reinvestimento, porque a reposição de 10% ao ano (C13) já está nos custos fixos. n.a.: não se aplica."
+  "nota": "prazo contábil da reforma igual ao do contrato de aluguel; dos demais bens, o do Anexo III da Instrução Normativa RFB nº 1.700/2017 (Brasil, 2017c), de 10 anos para móveis e aparelhos de cozinha e de 5 para computadores, com 5 anos estimados pelo autor para o acervo, que o anexo não lista, e para os itens sem cotação, verba que reúne bens de prazos diferentes. Vida física da reforma de 10 anos, o prazo das instalações no mesmo anexo, porque o negócio que continua renova o contrato. Acervo sem reinvestimento, porque a reposição de 10% ao ano (C13) já está nos custos fixos. n.a.: não se aplica."
  },
  "Tabela 10": {
   "titulo": "Resultado do exercício projetado no cenário provável (R$)",
@@ -2208,7 +2311,7 @@
   "linhas": [
    [
     "Equilíbrio operacional (LAJIDA = 0)",
-    "25,03",
+    "25,02",
     "Equação 5 (seção 9.3)"
    ],
    [

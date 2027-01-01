@@ -5,10 +5,10 @@ tabelas `B2_bardin_*` do livro de códigos de 15/10/2026: a grade validada pela
 recodificação é a do Notion (decisão de 03/11/2026).
 
 Entradas:
-  dados-brutos/B2_avaliacoes/analise_conteudo/2026-11-03_2_comentarios_grade2.csv  (B2b_comentarios_grade2.py)
+  dados-brutos/B2_avaliacoes/analise_conteudo/2026-11-16_2_comentarios_grade2_completos.csv  (B2b_comentarios_16_11_completos.py)
   dados-agregados/B2_avaliacoes/analise_conteudo/B2_recodificacao_rodada1.csv e B2_recodificacao_rodada2.csv
 Saídas em dados-agregados/B2_avaliacoes/analise_conteudo/:
-  B2_temas_frequencia.csv      tema x polaridade: comentários, % das 1.628, nota média
+  B2_temas_frequencia.csv      tema x polaridade: comentários, % das 1.958, nota média
   B2_temas_contexto.csv        contexto (exploratório), comentários e %
   B2_temas_estabelecimentos.csv comentários e comentários com tema por estabelecimento
   B2_recodificacao_kappa.csv   kappa de Cohen por rodada e variável
@@ -21,7 +21,7 @@ Regras de contagem:
     grupos, e a soma das linhas passa do total por desenho (colunas com
     "comentarios_" + polaridade; o total de referência é o de comentários);
   - cada comentário pertence a um único estabelecimento (o da coleta): a
-    tabela por estabelecimento fecha com 1.628 (diferença zero, senão para);
+    tabela por estabelecimento fecha com 1.958 (diferença zero, senão para);
   - kappa agrupado: unidade = comentário x tema x polaridade (ou comentário x
     contexto), tabela 2x2 somada; "Costuma ir" e "Voltará" por categoria,
     com vazio = "não foi dito". Mesmo método da comparação registrada em
@@ -52,10 +52,10 @@ import graficos_comum as gc  # noqa: E402
 ROOT = Path(__file__).resolve().parents[4]
 B2 = ROOT / "dados-agregados" / "B2_avaliacoes"
 PASTA = B2 / "analise_conteudo"
-BASE = ROOT / "dados-brutos" / "B2_avaliacoes" / "analise_conteudo" / "2026-11-03_2_comentarios_grade2.csv"
+BASE = ROOT / "dados-brutos" / "B2_avaliacoes" / "analise_conteudo" / "2026-11-16_2_comentarios_grade2_completos.csv"
 GRAF = B2 / "graficos"
 FIG_CAP = ROOT / "textos-tcc" / "graficos" / "6-1_temas_avaliacoes.png"
-N_ESPERADO = 1628  # base de 03/11; com --base, o total é o do arquivo dado
+N_ESPERADO = 1958  # coleta de 16/11 (62 casas); com --base, o total é o do arquivo dado
 
 TEMAS = ["ambiente e decoração", "atendimento online", "atendimento presencial", "bebidas", "comemorações e grupos",
          "comida", "conforto e barulho", "curadoria e conservação do acervo", "espaço e lotação",

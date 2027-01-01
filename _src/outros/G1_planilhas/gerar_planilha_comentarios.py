@@ -44,7 +44,7 @@ D = ROOT / "dados"
 DADOS_AGREGADOS = ROOT / "dados-agregados"
 
 DADOS_BRUTOS = ROOT / "dados-brutos"
-NOME_CSV = "2026-11-03_2_comentarios_grade2.csv"
+NOME_CSV = "2026-11-16_2_comentarios_grade2_completos.csv"
 CANDIDATOS = [DADOS_BRUTOS / "B2_avaliacoes" / "analise_conteudo" / NOME_CSV]
 SAIDA = ROOT / "textos-tcc" / "planilhas"
 GRAF = ROOT / "textos-tcc" / "graficos" / "comentarios"
@@ -62,10 +62,11 @@ res = pd.read_excel(DADOS_AGREGADOS / "B1_estabelecimentos" / "B1_resumo_estabel
 cap = d["Place ID"].map(dict(zip(res.place_id, res.capital_endereco)))
 cap = cap.fillna(d.Estabelecimento.map(dict(zip(res.nome, res.capital_endereco))))
 d["metropole"] = cap.fillna(d["Capital do endereço"])
-REGIAO = {"Belém": "Norte", "Fortaleza": "Nordeste", "Recife": "Nordeste", "Salvador": "Nordeste",
+REGIAO = {"Belém": "Norte", "Manaus": "Norte", "Campinas": "Sudeste", "Fortaleza": "Nordeste", "Recife": "Nordeste", "Salvador": "Nordeste",
           "Brasília": "Centro-Oeste", "Goiânia": "Centro-Oeste", "São Paulo": "Sudeste", "Rio de Janeiro": "Sudeste",
           "Belo Horizonte": "Sudeste", "Vitória": "Sudeste", "Curitiba": "Sul", "Florianópolis": "Sul",
           "Porto Alegre": "Sul"}
+assert d.metropole.isin(REGIAO).all(), set(d.metropole) - set(REGIAO)
 assert d.metropole.notna().all(), d[d.metropole.isna()].Estabelecimento.unique()
 
 FAIXAS_PRECO = [(1, 20), (20, 40), (40, 60), (60, 80), (80, 100), (100, 120), (120, 140), (140, 160), (160, 180),
@@ -93,7 +94,8 @@ def faixa_preco(v):
 
 d["preco_faixa"] = d["Preço por pessoa (R$)"].map(faixa_preco)
 ESPERA = ["Sem espera", "Até 10 minutos", "De 10 a 30 minutos", "De 30 a 60 minutos", "Mais de 1 hora"]
-d["espera"] = d["Tempo de espera"].map({"Sem espera": ESPERA[0], "até 10 minutos": ESPERA[1],
+d["espera"] = d["Tempo de espera"].map({"Sem espera": ESPERA[0], "até 10 minutos": ESPERA[1], "Até 10 minutos": ESPERA[1],
+                                        "De 10 a 30 min": ESPERA[2], "De 30 a 60 min": ESPERA[3], "Mais de 1 hora": ESPERA[4],
                                         "10 a 30 minutos": ESPERA[2], "30 a 60 minutos": ESPERA[3],
                                         "mais de 1 hora": ESPERA[4], "1 hora": ESPERA[4]})
 BARULHO = ["Silencioso", "Moderado", "Alto; conversa possível", "Muito alto; conversa difícil"]
@@ -143,8 +145,7 @@ def R(col):
 
 
 NT = f'COUNTA({R("estabelecimento")})'
-FONTE = ("B2, avaliações do Google Maps até \"3 meses atrás\" (coletas de 09 a 30/10/2026), banco \"2 - Comentários\" "
-         "do Notion, base final de 03/11/2026")
+FONTE = ("B2, avaliações do Google Maps até \"3 meses atrás\" (coleta de 16/11/2026)")
 FONTE_TEMAS = FONTE + "; temas pela grade 2 de 02/11/2026 (textos-tcc/_planejamento/_instrumentos/dicionario_temas_B2.md)"
 N_CASAS = base.estabelecimento.nunique()
 
@@ -215,7 +216,7 @@ nova_aba("Tab 4", "Tabela 4 – Temas dos comentários: atendimento, comida, amb
           "% dos comentários com tema (crítica)", "% de críticas nas menções"], lin4,
          ["txt", "int", "int", "int", "pct", "pct", "pct"], FONTE_TEMAS, [26, 12, 12, 10, 14, 14, 13], g4,
          [f"Nota: temas não exclusivos; base = {nt} comentários com pelo menos um tema (de {N}).",
-          "Codificação concluída em 03/11/2026 (grade 2, 22 temas): recodificação cega do autor em 199 comentários, kappa agrupado de 0,83 e 0,84 nas rodadas 1 e 2."],
+          "Codificação concluída em 16/11/2026 (grade 2, 22 temas): recodificação cega do autor em 299 comentários, kappa agrupado de 0,83, 0,84 e 0,79 nas rodadas 1, 2 e 3."],
          nome="Temas dos comentários")
 
 # Tab 5: críticas nos comentários de nota 1 a 3
@@ -228,7 +229,7 @@ lin5 = [[TEMAS[i], f'=SUMIFS({R(f"neg_{i:02d}")},{R("nota")},"<=3")', f"=B{k}/{N
 g5 = barras_h("05_criticas_notas_baixas", [TEMAS[i] for i in ordem5],
               {"% dos comentários de nota 1 a 3": [neg[ruins.values].iloc[:, i].sum() / ruins.sum() for i in ordem5]},
               lambda v: br(v * 100, 1, suf="%"), cores=[SLATE_600], eixo_pct=True, larg_rotulo=24)
-nova_aba("Tab 5", f"Tabela 5 – O que derruba a nota: atendimento, comida, preço e rapidez lideram as críticas nos {int(ruins.sum())} comentários de nota 1 a 3",
+nova_aba("Tab 5", f"Tabela 5 – O que derruba a nota: atendimento, comida, regras da casa e rapidez lideram as críticas nos {int(ruins.sum())} comentários de nota 1 a 3",
          ["Tema criticado", "Comentários de nota 1 a 3", "% dos comentários de nota 1 a 3", "Críticas em comentários de nota 4 ou 5"],
          lin5, ["txt", "int", "pct", "int"], FONTE_TEMAS, [26, 14, 16, 16], g5,
          ["Nota: temas não exclusivos; um comentário pode criticar vários temas."], nome="O que derruba a nota")
@@ -239,7 +240,7 @@ cs = ctx.sum().sort_values(ascending=False)
 g6 = barras_h("06_contexto", [c.capitalize() for c in cs.index], {"comentários": cs.tolist()}, lambda v: br(v, 0))
 nova_aba("Tab 6", "Tabela 6 – Contexto citado (exploratório): ocasião e compra aparecem em poucos comentários",
          ["Contexto", "Comentários", "% dos comentários"], lin6, ["txt", "int", "pct"], FONTE_TEMAS, [18, 12, 14], g6,
-         ["Nota: contextos não exclusivos e sem polaridade (ocasião, aluguel e loja); variável exploratória (kappa 0,52 na recodificação cega)."],
+         ["Nota: contextos não exclusivos e sem polaridade (ocasião, aluguel e loja); variável exploratória (kappa de 0,58, 0,52 e 0,77 nas rodadas 1, 2 e 3 da recodificação cega)."],
          nome="Contexto citado")
 
 # Tab 7: preço por pessoa
@@ -277,17 +278,17 @@ nova_aba("Tab 9", "Tabela 9 – Nível de barulho: moderado na maioria das menç
          ["Nível de barulho", "Comentários", "% dos que informam"], lin9, ["txt", "int", "pct"], FONTE, [28, 12, 14], g9,
          nome="Nível de barulho")
 # Tab 10: situação da codificação
-AN = ["anterior a 30/10/2026", "Claude 30/10/2026", "Claude 02/11/2026"]
+AN = ["anterior a 30/10/2026", "Claude 30/10/2026", "Claude 02/11/2026", "Claude 16/11/2026"]
 d["Análise de temas"] = d["Análise de temas"].fillna(AN[0])
 lin10 = [[a, f'=COUNTIFS({R("analise_temas")},A{k},{R("com_tema")},1)',
           f'=COUNTIFS({R("analise_temas")},A{k},{R("com_tema")},0)', f"=B{k}+C{k}"] for k, a in enumerate(AN, 3)]
-lin10 += [["Total", "=SUM(B3:B5)", "=SUM(C3:C5)", "=SUM(D3:D5)"], ["Conferência (deve ser 0)", "", "", f"=D6-{NT}"]]
-g10 = empilhado_100("10_codificacao", ["Autor (antes de 30/10)", "Claude (30/10)", "Claude, grade 2 (02/11)"],
+lin10 += [["Total", "=SUM(B3:B6)", "=SUM(C3:C6)", "=SUM(D3:D6)"], ["Conferência (deve ser 0)", "", "", f"=D7-{NT}"]]
+g10 = empilhado_100("10_codificacao", ["Autor (antes de 30/10)", "Claude (30/10)", "Claude, grade 2 (02/11)", "Claude, grade 2 (16/11)"],
                     {"Com tema": [int(((d["Análise de temas"] == a) & (d.com_tema == 1)).sum()) for a in AN],
                      "Sem tema": [int(((d["Análise de temas"] == a) & (d.com_tema == 0)).sum()) for a in AN]})
 nova_aba("Tab 10", "Tabela 10 – Codificação dos temas: quem codificou e quantos comentários ficaram sem tema",
          ["Análise de temas", "Com tema", "Sem tema", "Comentários"], lin10, ["txt", "int", "int", "int"], FONTE_TEMAS,
-         [30, 12, 12, 12], g10, ["Nota: sem tema = comentário que não cita atributo (ex.: \"Excelente\"); não é o mesmo que não analisado. Última marca de cada comentário; a grade 2 (02/11) regravou 652. Codificação concluída em 03/11/2026, depois da recodificação cega do autor (199 comentários, duas rodadas)."],
+         [30, 12, 12, 12], g10, ["Nota: sem tema = comentário que não cita atributo (ex.: \"Excelente\"); não é o mesmo que não analisado. Última marca de cada comentário: 1.280 com código herdado da coleta de outubro e 678 codificados em 16/11/2026. Recodificação cega do autor em 299 comentários, três rodadas."],
          nome="Codificação dos temas")
 
 # Tab 11: intenção de voltar (pedido do autor, 25/11/2026), campo "Voltará" (kappa 0,75 na recodificação cega)
@@ -304,7 +305,7 @@ g11 = barras_h("11_voltaria", [r for _, r in VOLTA], {"% dos que citam": [vv.get
 nova_aba("Tab 11", "Tabela 11 – Intenção de voltar",
          ["Intenção de voltar", "Comentários", "% dos que citam", "Nota média"], lin11, ["txt", "int", "pct", "dec"],
          FONTE_TEMAS, [28, 12, 14, 12], g11,
-         ["Nota: só comentários que dizem se voltariam ou não (campo \"Voltará\"); kappa de 0,75 na recodificação cega do autor."],
+         ["Nota: só comentários que dizem se voltariam ou não (campo \"Voltará\"); kappa de 0,75 e 0,83 nas rodadas 2 e 3 da recodificação cega do autor."],
          nome="Intenção de voltar")
 
 # ---------------------------------------------------------------- base e índice

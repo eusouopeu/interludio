@@ -386,13 +386,13 @@ export function ElogiosCriticas() {
   // Temas pelo total de comentários (elogios mais críticas).
   const temas = [...G.temas].sort((a, b) => b.elogios + b.criticas - (a.elogios + a.criticas)).slice(0, 12);
   const max = Math.max(...G.temas.map((t) => Math.max(t.elogios, t.criticas)));
-  const linhas = (t) => [cap(t.tema), `${fmt(t.elogios)} elogios · ${fmt(t.criticas)} críticas`, `${fmt(((t.elogios + t.criticas) / 1628) * 100, 1)}% dos comentários`];
+  const linhas = (t) => [cap(t.tema), `${fmt(t.elogios)} elogios · ${fmt(t.criticas)} críticas`, `${fmt(((t.elogios + t.criticas) / 1958) * 100, 1)}% dos comentários`];
   return (
     <CartaoGrafico
-      conclusao="Atendimento aparece em 55,6% dos comentários, quase sempre como elogio"
-      titulo="Críticas e elogios por tema (1.628 comentários)"
+      conclusao="Atendimento aparece em 55,0% dos comentários, quase sempre como elogio"
+      titulo="Críticas e elogios por tema (1.958 comentários)"
       legenda={[[C.h2, "Críticas"], [C.caneta, "Elogios"]]}
-      fonte="Fonte: Bloco B2 (1.628 avaliações com texto, análise de conteúdo de Bardin); B2_temas_frequencia.csv. Doze temas mais citados de 22."
+      fonte="Fonte: Bloco B2 (1.958 avaliações com texto, análise de conteúdo de Bardin); B2_temas_frequencia.csv. Doze temas mais citados de 22."
     >
       <Area dica={d} className="overflow-x-auto">
         {/* No celular o nome do tema fica acima das barras, sem rolagem lateral. */}

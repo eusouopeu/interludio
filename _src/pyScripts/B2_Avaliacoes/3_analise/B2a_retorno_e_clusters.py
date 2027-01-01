@@ -41,7 +41,7 @@ decisão de voltar e contexto. Diferença entre grupos por qui-quadrado de
 independência (grupo x tema citado), com q de Benjamini-Hochberg.
 
 Entrada:
-  dados-brutos/B2_avaliacoes/analise_conteudo/2026-11-03_2_comentarios_grade2.csv (fora do git)
+  dados-brutos/B2_avaliacoes/analise_conteudo/2026-11-16_2_comentarios_grade2_completos.csv (fora do git)
   dados-agregados/B1_estabelecimentos/B1_resumo_estabelecimentos.xlsx
 Saídas em dados-agregados/B2_avaliacoes/retorno_e_clusters/:
   B2_retorno_decisao_resumo.csv     nota, aspectos, contexto e gasto por decisão
@@ -76,9 +76,9 @@ import pandas as pd  # noqa: E402
 ROOT = Path(__file__).resolve().parents[4]
 B1 = ROOT / "dados-agregados" / "B1_estabelecimentos" / "B1_resumo_estabelecimentos.xlsx"
 B2 = ROOT / "dados-agregados" / "B2_avaliacoes"
-BASE = ROOT / "dados-brutos" / "B2_avaliacoes" / "analise_conteudo" / "2026-11-03_2_comentarios_grade2.csv"
+BASE = ROOT / "dados-brutos" / "B2_avaliacoes" / "analise_conteudo" / "2026-11-16_2_comentarios_grade2_completos.csv"
 PASTA = B2 / "retorno_e_clusters"
-N_ESPERADO = 1628  # base de 03/11; com --base, o total é o do arquivo dado
+N_ESPERADO = 1958  # coleta de 16/11; com --base, o total é o do arquivo dado
 SEMENTE = 20261103
 K_CANDIDATOS = range(2, 6)
 # clientes: o gasto declarado vem em faixas (poucos valores distintos), e em uma

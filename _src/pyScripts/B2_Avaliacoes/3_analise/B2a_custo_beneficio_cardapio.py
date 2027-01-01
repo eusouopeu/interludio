@@ -48,7 +48,7 @@ import pandas as pd  # noqa: E402
 ROOT = Path(__file__).resolve().parents[4]
 B2 = ROOT / "dados-agregados" / "B2_avaliacoes"
 PASTA = B2 / "retorno_e_clusters"
-BASE = ROOT / "dados-brutos" / "B2_avaliacoes" / "analise_conteudo" / "2026-11-03_2_comentarios_grade2.csv"
+BASE = ROOT / "dados-brutos" / "B2_avaliacoes" / "analise_conteudo" / "2026-11-16_2_comentarios_grade2_completos.csv"
 ACERVO = ROOT / "dados-agregados" / "B1_acervo_jogos" / "B1_cesta_jogos.xlsx"
 
 PESSOAS = 942            # cap. 9, provável, mês maduro

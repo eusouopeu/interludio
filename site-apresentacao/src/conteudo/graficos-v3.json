@@ -468,112 +468,112 @@
  "temas": [
   {
    "tema": "atendimento presencial",
-   "elogios": 822,
-   "criticas": 92
+   "elogios": 990,
+   "criticas": 99
   },
   {
    "tema": "comida",
-   "elogios": 503,
-   "criticas": 67
+   "elogios": 625,
+   "criticas": 71
   },
   {
    "tema": "ambiente e decoração",
-   "elogios": 422,
+   "elogios": 479,
    "criticas": 6
   },
   {
    "tema": "variedade do acervo",
-   "elogios": 316,
-   "criticas": 13
+   "elogios": 356,
+   "criticas": 16
   },
   {
    "tema": "explicação de jogos",
-   "elogios": 212,
+   "elogios": 239,
    "criticas": 21
   },
   {
    "tema": "curadoria e conservação do acervo",
-   "elogios": 136,
-   "criticas": 13
+   "elogios": 179,
+   "criticas": 15
   },
   {
    "tema": "espaço e lotação",
-   "elogios": 73,
-   "criticas": 35
+   "elogios": 118,
+   "criticas": 40
   },
   {
    "tema": "bebidas",
-   "elogios": 89,
-   "criticas": 9
-  },
-  {
-   "tema": "eventos e comunidade",
-   "elogios": 89,
-   "criticas": 5
+   "elogios": 109,
+   "criticas": 13
   },
   {
    "tema": "preço de outros itens",
-   "elogios": 68,
-   "criticas": 17
+   "elogios": 84,
+   "criticas": 23
   },
   {
    "tema": "conforto e barulho",
-   "elogios": 46,
-   "criticas": 38
+   "elogios": 61,
+   "criticas": 47
   },
   {
    "tema": "preço do cardápio",
-   "elogios": 27,
-   "criticas": 48
-  },
-  {
-   "tema": "regras da casa",
-   "elogios": 17,
+   "elogios": 45,
    "criticas": 53
   },
   {
    "tema": "rapidez do serviço",
-   "elogios": 27,
-   "criticas": 42
+   "elogios": 48,
+   "criticas": 45
+  },
+  {
+   "tema": "eventos e comunidade",
+   "elogios": 78,
+   "criticas": 8
   },
   {
    "tema": "variedade do cardápio",
-   "elogios": 42,
-   "criticas": 24
+   "elogios": 49,
+   "criticas": 33
   },
   {
-   "tema": "indicações de jogos",
-   "elogios": 55,
-   "criticas": 4
+   "tema": "regras da casa",
+   "elogios": 15,
+   "criticas": 62
   },
   {
    "tema": "comemorações e grupos",
-   "elogios": 45,
-   "criticas": 6
+   "elogios": 64,
+   "criticas": 7
   },
   {
-   "tema": "preço da entrada",
-   "elogios": 21,
-   "criticas": 25
+   "tema": "indicações de jogos",
+   "elogios": 61,
+   "criticas": 4
   },
   {
    "tema": "porções",
-   "elogios": 26,
-   "criticas": 15
+   "elogios": 35,
+   "criticas": 20
+  },
+  {
+   "tema": "preço da entrada",
+   "elogios": 19,
+   "criticas": 36
   },
   {
    "tema": "limpeza",
-   "elogios": 20,
-   "criticas": 14
+   "elogios": 28,
+   "criticas": 18
   },
   {
    "tema": "atendimento online",
-   "elogios": 22,
-   "criticas": 13
+   "elogios": 25,
+   "criticas": 15
   },
   {
    "tema": "localização e acesso",
-   "elogios": 15,
+   "elogios": 17,
    "criticas": 8
   }
  ],

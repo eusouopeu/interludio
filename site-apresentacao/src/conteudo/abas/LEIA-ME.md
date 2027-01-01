@@ -41,7 +41,7 @@ entre aspas para não perder o formato.
 | `texto` | `paragrafos`: um item por parágrafo (`**trecho**` em negrito); `nota` opcional |
 | `lista` | `itens` |
 | `passos` | `itens`: `titulo`, `texto` |
-| `tabela` | `id`: o número da tabela ou quadro do TMin (`Tabela 5`, `Quadro 7`); o conteúdo vem de `tabelas.json` (`pnpm run tabelas`); opcionais: `semGrupos: true` (sem as linhas de grupo), `colunasIguais: true`, `larguras: [2, 3]` (peso de cada coluna), `ultimaColuna: Escala` (só no desktop) |
+| `tabela` | `id`: o número da tabela ou quadro do TMin (`Tabela 5`, `Quadro 8`); o conteúdo vem de `tabelas.json` (`pnpm run tabelas`); opcionais: `semGrupos: true` (sem as linhas de grupo), `colunasIguais: true`, `larguras: [2, 3]` (peso de cada coluna), `ultimaColuna: Escala` (só no desktop) |
 | `abas` | `itens`: `id`, `rotulo` e `blocos` (outros blocos dentro de cada aba) |
 | `barras` | gráfico de barras: `titulo`, `dados` (`rotulo`, `valor`), `unidade`, `decimais`, `fonte` |
 | `qrcode` | sem campos: QR code do site |

@@ -229,7 +229,8 @@ nova_aba("Tab 5", "Tabela 5 – Reforma e instalações pelo SINAPI, por grupo d
           "Pessimista (R$/m²)", "Provável (R$/m²)", "Otimista (R$/m²)"], lin5,
          ["txt", "int", "int", "dec", "dec", "dec", "dec", "dec", "dec"], FONTE_OR, [24, 8, 10, 14, 14, 14, 13, 13, 13], g5,
          notas=["Nota: R$/m² = total do grupo ÷ área do ponto no cenário; a linha Total por m² é a premissa I01 do P9. "
-                "Itens fora do SINAPI (coleta em sites) entram no grupo com o preço coletado."],
+                "Itens fora do SINAPI (coleta em sites) entram no grupo com o preço coletado. O plano aplica o valor por m² à área do modelo, "
+                "de 133,50 m² (seção 9.2): R$ 109.149,60 no provável."],
          nome="Reforma pelo SINAPI")
 for c, col in (("pessimista", "D"), ("provavel", "E"), ("otimista", "F")):
     assert abs(ob[f"total_{c}"].sum() - pr.loc["I01", f"total_{c}"]) < 0.01, c

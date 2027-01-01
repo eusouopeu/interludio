@@ -367,6 +367,8 @@ nova_aba("Tab 7", "Tabela 7 – Preços nos cardápios",
          ["txt", "int", "dec", "dec", "dec"], "B1, cardápios transcritos (B1_cardapios_itens_precos.xlsx)",
          [42, 14, 14, 14, 14], g7,
          ["Nota: cada casa entra com a mediana do próprio cardápio na categoria; quartis entre as casas.",
+          "O texto usa outros recortes: taxa de entrada de todas as fontes, 32 casas, mediana de R$ 20,00 (seção 6.3 e Tabela A2); "
+          "cesta de bebida e hambúrguer não vegetariano, 31 casas, mediana de R$ 54,80, e com a taxa, 16 casas, R$ 82,00 (seção 6.3).",
           NOTA_CESTA], nome="Preços nos cardápios")
 
 # Tab 8: onde couvert, cardápio, acervo e site foram encontrados (pedido do autor, 25/11/2026)

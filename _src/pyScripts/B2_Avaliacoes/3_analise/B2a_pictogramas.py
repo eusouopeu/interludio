@@ -24,7 +24,7 @@ Regras:
 - um comentário pode cair em vários temas (contagem não exclusiva por
   desenho), então as linhas não somam 100%; por isso não há total como soma.
 - o total de avaliações é a soma da tabela por estabelecimento (cada
-  avaliação em uma só casa) e é conferido contra o B2 (1.628).
+  avaliação em uma só casa) e é conferido contra o B2 (1.958).
 
 Saídas (dados-agregados/B2_avaliacoes/graficos/): png/ (300 dpi), svg/ (texto
 editável) e valores/ (B2_pict_*). Para atualizar depois de refazer a
@@ -53,7 +53,7 @@ AC = B2 / "analise_conteudo"
 PASTA = B2 / "graficos"
 FONTE = ("Fonte: elaboração própria com avaliações com texto do Google Maps até \"3 meses atrás\" "
          "(coletadas de 9 a 30/10/2026), codificadas por análise de conteúdo (Bardin) em 22 temas (B2).")
-TOTAL_B2 = 1628
+TOTAL_B2 = 1958
 
 
 def milhar(v):

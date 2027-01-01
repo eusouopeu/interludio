@@ -34,9 +34,9 @@ def main():
     estab = [{"metropole": r["metropole"], "nome": r["estabelecimento"], "comentarios": int(r["comentarios"]),
               "comTema": int(r["comentarios_com_tema"])} for r in ler("B2_temas_estabelecimentos.csv")]
     kappa = [{"rodada": int(r["rodada"]), "variavel": r["variavel"], "linhas": int(r["linhas"]), "kappa": n(r["kappa"]),
-              "aceita": r["aceita"] == "sim"} for r in ler("B2_recodificacao_kappa.csv")]
+              "aceita": r["aceita"] == "sim"} for a in ("B2_recodificacao_kappa.csv", "B2_recodificacao_kappa_rodada3.csv") for r in ler(a)]
     total = sum(e["comentarios"] for e in estab)
-    assert total == 1628, total  # a tabela por estabelecimento fecha com o total do B2
+    assert total == 1958, total  # a tabela por estabelecimento fecha com o total do B2
     saida = {"_leiaMe": "Gerado por scripts/sincronizar_b2.py a partir de dados-agregados/B2_avaliacoes/analise_conteudo/B2_temas_*.csv e B2_recodificacao_kappa.csv. Não editar à mão.",
              "comentarios": total, "estabelecimentos": len(estab), "temas": temas, "contexto": contexto,
              "porEstabelecimento": estab, "kappa": kappa}

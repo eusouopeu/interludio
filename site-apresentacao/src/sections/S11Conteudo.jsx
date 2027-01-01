@@ -28,8 +28,8 @@ export default function S11Conteudo() {
   const maxTema = Math.max(...temas.map((t) => t.total));
   const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
   const contexto = D.contexto.map((x) => ({ nome: x.contexto, pct: x.pct, n: x.comentarios }));
-  const kTemas = K(2, "temas");
-  const kCtx = K(1, "contexto");
+  const kTemas = K(3, "temas");
+  const kCtx = K(3, "contexto");
 
   const atend = T("atendimento presencial");
   const comida = T("comida");
@@ -72,7 +72,7 @@ export default function S11Conteudo() {
         <Kpi rotulo="Comentários analisados" valor={num(D.comentarios)} detalhe={"Avaliações com texto, até \"3 meses atrás\""} />
         <Kpi rotulo="Estabelecimentos" valor={D.estabelecimentos} detalhe="Concorrentes do B1 com avaliações no recorte" />
         <Kpi rotulo="Temas codificados" valor={D.temas.length} detalhe="Cada tema conta uma vez por comentário e polaridade" />
-        <Kpi rotulo="Concordância (kappa)" valor={num(kTemas.kappa, 2)} detalhe={`Recodificação cega, rodada 2, ${kTemas.linhas} comentários`} />
+        <Kpi rotulo="Concordância (kappa)" valor={num(kTemas.kappa, 2)} detalhe={`Recodificação cega, rodada 3, ${kTemas.linhas} comentários`} />
       </div>
       <div className="space-y-6"><ElogiosCriticas /><TemasCriticas /></div>
       <div className="grid gap-4 md:grid-cols-2">
@@ -123,7 +123,7 @@ export default function S11Conteudo() {
           </div>
         </CartaoGrafico>
 
-        <CartaoGrafico titulo={c.contexto.titulo} descricao={`${c.contexto.descricao} Concordância da recodificação: kappa de ${num(kCtx.kappa, 2)}, abaixo do critério.`}>
+        <CartaoGrafico titulo={c.contexto.titulo} descricao={`${c.contexto.descricao} Concordância da recodificação: kappa de ${num(kCtx.kappa, 2)} na rodada 3.`}>
           <ResponsiveContainer width="100%" height={contexto.length * 30 + 50}>
             <BarChart data={contexto} layout="vertical" margin={{ top: 0, right: 40, left: 0, bottom: 0 }}>
               <CartesianGrid horizontal={false} stroke={COR.grade} />

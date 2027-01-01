@@ -111,7 +111,7 @@ FIGURA_MC = ROOT / "textos-tcc" / "graficos" / "G-1_monte_carlo.png"
 SOFFICE = "/Applications/LibreOffice.app/Contents/MacOS/soffice"
 
 MESES = 60
-INSTR = "Atendente e instrutor de jogos (recreador)"
+INSTR = "Atendente"  # CBO 371410 (recreador)
 COZ = "Cozinheiro-chefe"
 # Folgas de cada semana do ciclo, entre os dias de terça a domingo (a segunda é sempre fechada).
 # Etapa 1 (decisão do autor, 12/11/2026): terça a sábado, das 14h às 23h, turnos de 8 h com 1 h de
@@ -1651,7 +1651,7 @@ def planilha(f, prem, quadro, resultados, tornado, rupt, mc, sem_residual):
         ("Receita por pessoa (R$)", "=receitas!BJ12/receitas!BJ7", float(f["gasto_casas_cesta"]["cesta_consumo"].median()),
          "Cesta de consumo mediana (taxa de entrada + bebida + hambúrguer) das casas da R04 (B1; seção 3.4)"),
         ("Taxa de entrada média por pessoa (R$)", "=(receitas!BJ8+receitas!BJ9)/receitas!BJ7", float(f["taxa_b1_mediana"]),
-         f"Mediana do couvert ou taxa de jogo nos cardápios de {f['taxa_b1_n']} concorrentes (B1)"),
+         f"Mediana da taxa de entrada no cardápio de {f['taxa_b1_n']} concorrentes (B1); com as demais fontes, 32 casas e a mesma mediana (seção 6.3)"),
         ("Pessoas atendidas por dia por funcionário", "=B3/QUADRO_N", "",
          "Equipe do desenho enxuto (aba pessoal)"),
         ("Visitas por ano ÷ população de Salvador", "=receitas!BJ7*12/C10", float(f["pop_salvador"]),

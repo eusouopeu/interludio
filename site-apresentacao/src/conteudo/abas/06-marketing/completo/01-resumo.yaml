@@ -8,11 +8,11 @@ blocos:
 - tipo: kpis
   itens:
   - rotulo: Atendimento presencial
-    valor: 55,6%
+    valor: 55,0%
     detalhe: das avaliações o citam
   - rotulo: Elogio ao atendimento
-    valor: +0,18
-    detalhe: acima da mediana da nota; com a crítica, nota de 1,93
+    valor: +0,19
+    detalhe: acima da mediana da nota; com a crítica, nota de 2,00
   - rotulo: Demanda madura
     valor: '834'
     detalhe: pessoas por mês, ou 39 por dia aberto

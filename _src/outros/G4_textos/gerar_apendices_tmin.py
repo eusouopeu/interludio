@@ -443,7 +443,7 @@ def apendice_f(d):
     ctx = "; ".join(f"{r.contexto}, {r.comentarios}" for r in c.itertuples())
     k2 = k[(k["rodada"] == 2) & (k["variavel"].str.startswith("temas"))].iloc[0]
     return [titulo("APÊNDICE F – ANÁLISE DE CONTEÚDO DAS AVALIAÇÕES (BLOCO B2)"),
-            par("As 1.628 avaliações com texto do B2 foram codificadas numa grade de 22 temas, os mesmos para elogio e crítica: "
+            par("As 1.958 avaliações com texto do B2 foram codificadas numa grade de 22 temas, os mesmos para elogio e crítica: "
                 "a coluna em que o tema entra dá a polaridade, e um tema conta uma vez por avaliação. A primeira codificação foi feita "
                 "pelo modelo de linguagem Claude, da Anthropic, com o dicionário de temas como instrução, e validada pela "
                 "recodificação cega do autor (seção 3.3). "
@@ -451,15 +451,15 @@ def apendice_f(d):
                 "avaliações com crítica."),
             legenda("Quadro F1 – Grade de temas e frequência nas avaliações"),
             tabela("Quadro", [2100, 3471, 900, 900, 1700], q1, ["left", "left", "right", "right", "right"], sz=20),
-            fonte("Fonte: elaborado pelo autor, com base no Bloco B2 (avaliações até \"3 meses atrás\", coletadas de "
-                  "9 a 30 de outubro de 2026).", fim=False),
+            fonte("Fonte: elaborado pelo autor, com base no Bloco B2 (avaliações até \"3 meses atrás\", coletadas em "
+                  "16 de novembro de 2026).", fim=False),
             nota("Nota: temas não exclusivos; uma avaliação pode elogiar e criticar vários temas. Elogio e crítica em número de "
-                 "avaliações, de 1.628."),
+                 "avaliações, de 1.958."),
             par(f"A recodificação cega cobriu 199 avaliações sorteadas com estratificação por concorrente: 139 na rodada 1, antes da "
                 f"revisão do dicionário, e 60 na rodada 2, fora das primeiras. O kappa de Cohen agrupa os temas: cada avaliação, "
                 f"tema e polaridade é uma unidade. Na rodada 2, as duas codificações tiveram {int(k2.marcas_em_comum)} marcas em comum, "
                 f"de {int(k2.marcas_autor)} do autor e {int(k2.marcas_claude)} da primeira codificação (Tabela F1). O contexto da visita, "
-                f"sem polaridade, é exploratório; nas 1.628 avaliações, aparece assim: {ctx}."),
+                f"sem polaridade, é exploratório; nas 1.958 avaliações, aparece assim: {ctx}."),
             legenda("Tabela F1 – Concordância da recodificação cega"),
             tabela("Tabela", [1000, 3871, 1400, 1200, 1600], t2, ["center", "left", "right", "right", "left"]),
             fonte("Fonte: elaborado pelo autor, com base no Bloco B2 (recodificação de 2 e 3 de novembro de 2026).", fim=False),

@@ -11,8 +11,8 @@ blocos:
     valor: '63'
     detalhe: Luderias com mais de 100 avaliações, de 164 candidatos, em 14 das 15 metrópoles da REGIC
   - rotulo: B2 · Documentos
-    valor: '1.628'
-    detalhe: Avaliações com texto, publicadas nos 3 meses antes da coleta (outubro de 2026)
+    valor: '1.958'
+    detalhe: Avaliações com texto, publicadas nos 3 meses antes da coleta (16 de novembro de 2026)
   - rotulo: B3 · Observação
     valor: '4'
     detalhe: Visitas de sexta e sábado, das 19h às 22h, nas duas unidades da São Jogue
@@ -53,7 +53,7 @@ blocos:
     texto: 22 temas (Bardin); recodificação cega em três rodadas, kappa de 0,79 a 0,84 (Cohen).
   - rotulo: B3 · Contagem
     titulo: Estatística descritiva e lei de Little
-    texto: Observação sistemática, não participante; porta × mesas × NFC-e.
+    texto: Observação sistemática, não participante; porta × mesas.
   - rotulo: B1 a B5 · Modelo
     titulo: Fluxo de caixa descontado
     texto: Cenários, tornado, ponto de ruptura e Monte Carlo com 10 mil sorteios.
