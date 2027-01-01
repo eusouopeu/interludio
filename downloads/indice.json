@@ -14,7 +14,7 @@
       "detalhe": "Estabelecimentos, cardápios, acervos e redes sociais",
       "formato": "XLSX",
       "arquivo": "downloads/B1_dados_agregados.xlsx",
-      "tamanho": 1728393
+      "tamanho": 1722272
     },
     {
       "rotulo": "B2 · Avaliações",
@@ -28,7 +28,7 @@
       "detalhe": "Ocupação, giro e NFC-e na São Jogue",
       "formato": "XLSX",
       "arquivo": "downloads/B3_dados_agregados.xlsx",
-      "tamanho": 201522
+      "tamanho": 201523
     },
     {
       "rotulo": "B4 · Bases públicas",
@@ -42,14 +42,14 @@
       "detalhe": "Anúncios de aluguel, mobiliário e reforma",
       "formato": "XLSX",
       "arquivo": "downloads/B5_dados_agregados.xlsx",
-      "tamanho": 289110
+      "tamanho": 289174
     },
     {
       "rotulo": "Modelo financeiro",
       "detalhe": "Premissas, DRE, fluxo de caixa e cenários",
       "formato": "XLSX",
       "arquivo": "downloads/P9_financeiro.xlsx",
-      "tamanho": 57573
+      "tamanho": 57569
     }
   ],
   "scripts": [
