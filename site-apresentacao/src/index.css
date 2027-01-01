@@ -336,12 +336,16 @@ body {
 }
 
 /* Área de conteúdo em cinza claro, para os cartões brancos se destacarem sem borda. */
-.papel-milimetrado {
-  background-color: var(--fundo);
-  /* Pontilhado de fundo (6/12/2026): a mesma grade de 12px dos cartões, bem mais leve, atrás do conteúdo. */
-  background-image: radial-gradient(color-mix(in srgb, var(--pontilhado) 16%, transparent) 1px, transparent 1.3px);
-  background-size: 12px 12px;
+.papel-milimetrado { background-color: var(--fundo); position: relative; isolation: isolate; }
+/* Pontilhado de fundo (6/12/2026): só duas manchas leves que somem nas bordas, no canto superior direito
+   e no canto inferior esquerdo da área de conteúdo, atrás dos cartões. */
+.papel-milimetrado::before, .papel-milimetrado::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  background: radial-gradient(color-mix(in srgb, var(--pontilhado) 22%, transparent) 1px, transparent 1.3px) 0 0 / 12px 12px;
 }
+.papel-milimetrado::before { top: 0; right: 0; width: min(560px, 60%); height: 420px; -webkit-mask: radial-gradient(circle at 100% 0, #000 0, transparent 70%); mask: radial-gradient(circle at 100% 0, #000 0, transparent 70%); }
+.papel-milimetrado::after { bottom: 0; left: 0; width: min(480px, 60%); height: 360px; -webkit-mask: radial-gradient(circle at 0 100%, #000 0, transparent 70%); mask: radial-gradient(circle at 0 100%, #000 0, transparent 70%); }
+@media (min-width: 1024px) { .papel-milimetrado::after { left: 16rem; } }
 
 ::selection { background: var(--serie-1); color: var(--texto); }
 
@@ -406,6 +410,7 @@ tr.linha-grupo td.uppercase { font-weight: 600; }
 @media print {
   .no-print { display: none !important; }
   .papel-milimetrado { background: none; }
+  .papel-milimetrado::before, .papel-milimetrado::after { display: none; }
 }
 
 

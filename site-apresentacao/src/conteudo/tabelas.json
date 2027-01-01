@@ -18,7 +18,7 @@
     "Ações FA"
    ],
    [
-    "– Taxa de entrada abaixo da São Jogue (6.3 e 9.6) · – Ponto nos dez bairros de maior renda, com 8 mesas e 48 lugares (6.4 e 7.1) · – Atendentes e sócio no salão em todas as horas abertas (7.3 e 7.5) · – Desenho enxuto e investimento por etapas (7.2 e 10.4)",
+    "– Taxa de entrada abaixo da São Jogue (6.3 e 9.6) · – Ponto nos dez bairros de maior renda, com 8 mesas e 48 lugares (6.4 e 7.1) · – Atendentes e sócio no salão em todas as horas abertas (7.3 e 7.5) · – Desenho enxuto e investimento por medidas de expansão (7.2 e 10.4)",
     "Usar a taxa de entrada menor e o ponto nos bairros de maior renda para ocupar a área sem unidade da São Jogue.",
     "Diferenciar o serviço pela orientação de jogos e pelo atendimento de mesa, mesmo se a concorrente reduzir preços."
    ],
@@ -28,7 +28,7 @@
     "Ações DA"
    ],
    [
-    "– Aluguel com 15,37% da receita, contra 3,98% no setor (9.5 e 9.6) · – Viabilidade concentrada no fluxo e no ticket médio (9.4 e 9.5) · – Fluxo dos dias comuns sem medida própria (9.1 e 11.3) · – Investimento orçado sem projeto do ponto (9.2) · – Marca nova contra uma rede com duas unidades (5.3)",
+    "– Aluguel com 15,32% da receita, contra 3,98% no setor (9.5 e 9.6) · – Viabilidade concentrada no fluxo e no ticket médio (9.4 e 9.5) · – Fluxo dos dias comuns sem medida própria (9.1 e 11.3) · – Investimento orçado sem projeto do ponto (9.2) · – Marca nova contra uma rede com duas unidades (5.3)",
     "Preservar o desenho enxuto e ampliar o acervo ou a equipe só quando a demanda medida justificar o custo.",
     "Validar o fluxo dos dias comuns e o custo do ponto antes de abrir, manter reserva de caixa e acionar G5 ou G6 se a receita não sustentar a operação."
    ]
@@ -142,9 +142,9 @@
   "nota": "aluguel: custo total no 3º quartil; reforma e cozinha: reforma e instalações (I01) e cozinha e bar (I03). Gatilhos G1 a G6 no Quadro 18. n.a.: risco sem premissa própria no modelo (a São Jogue atua sobre o fluxo e o ticket médio; a lotação, sobre o número de mesas) ou sem gatilho na operação."
  },
  "Quadro 17": {
-  "titulo": "Etapas de expansão",
+  "titulo": "Medidas de expansão",
   "colunas": [
-   "Etapa",
+   "Medida",
    "O que muda",
    "Gatilho (qualquer um, por 3 meses seguidos depois da maturação)"
   ],
@@ -194,7 +194,7 @@
    [
     "G5. Caixa negativo",
     "LAJIDA negativo por 3 meses seguidos, ou caixa abaixo de 1 mês de custo fixo",
-    "→ Renegociação do aluguel; · → Suspensão das etapas de expansão; · → Passaporte mensal e pré-venda para antecipar caixa; · → Troca do cardápio por comidas recebidas prontas (salgados como coxinha e quibe), com a dispensa de um cozinheiro"
+    "→ Renegociação do aluguel; · → Suspensão das medidas de expansão; · → Passaporte mensal e pré-venda para antecipar caixa; · → Troca do cardápio por comidas recebidas prontas (salgados como coxinha e quibe), com a dispensa de um cozinheiro"
    ],
    [
     "G6. Saída",
@@ -455,7 +455,7 @@
    [
     "B5",
     "Anúncio fora da especificação; kit lido como unidade",
-    "Requisitos mínimos por item; preço por unidade do kit; faixa em torno da mediana"
+    "Requisitos mínimos por item; preço por unidade do kit; faixa em torno da mediana; conferência dos 26 anúncios de aluguel usados no modelo, 22 deles ainda no ar"
    ]
   ],
   "fonte": "elaborado pelo autor.",
@@ -495,8 +495,8 @@
     "Índice só para a forma da curva; nível pela contagem direta; pessimista pela curva mediana"
    ],
    [
-    "Índice lido das barras por inteligência artificial",
-    "27 de 168 barras conferidas (16%) a mais de 10 pontos e 9 a mais de 15, sem direção definida; índice recalculado pelo Google no mês entre a coleta e a conferência",
+    "Horários de pico lidos por script e recalculados pelo Google entre a coleta e a conferência",
+    "27 de 168 barras conferidas (16%) a mais de 10 pontos e 9 a mais de 15, sem direção definida",
     "Média de 56 curvas, que dilui o erro de uma casa; pessimista pela mediana; curva da São Jogue conferida antes do investimento"
    ],
    [
@@ -533,6 +533,21 @@
     "Aluguel dos dez bairros de maior renda para um ponto em qualquer deles",
     "Preço médio diferente do do bairro escolhido",
     "Mediana do custo total de 26 anúncios de 100 a 150 m² com IPTU informado; faixa do 1º ao 3º quartil; pesquisa de imóveis antes do contrato"
+   ],
+   [
+    "Sem dado sobre o interesse dos dez bairros de maior renda por luderias, nem sobre o lazer que consomem",
+    "Público do ponto deduzido da renda e do censo, sem prova de demanda no bairro",
+    "Renda só para delimitar a área do ponto; demanda testada no bairro escolhido antes do aluguel (seção 10.4); estudo futuro"
+   ],
+   [
+    "Anúncios de aluguel retirados ou alterados depois da coleta",
+    "4 de 26 sem conferência; 1 aluguel e 2 valores de IPTU fora da faixa de 15%",
+    "Mediana e quartis, que um anúncio isolado pouco desloca; cotação do ponto"
+   ],
+   [
+    "Manutenção, material de limpeza e descartáveis sem cotação própria",
+    "Custo fixo um pouco subestimado",
+    "Limitação declarada (seção 9.1)"
    ],
    [
     "Acervo dimensionado por título",
@@ -999,7 +1014,7 @@
   ],
   "linhas": [
    [
-    "1. Validações: imóveis, fluxo dos dias comuns, ticket médio local e captação de clientes",
+    "1. Validações: aluguel e adequação dos imóveis, fluxo em dias comuns, consumo local, e demanda e fluxo mínimos",
     "–",
     "■",
     "",
@@ -1240,7 +1255,7 @@
    [
     "Jornada e remuneração (MTE)",
     "– CLT, arts. 71, 73, 386 e 457, § 2º · – Lei n. 605/1949 · – Portaria MTP n. 671/2021 · – Convenção coletiva SHRBS e Sindbares 2024/2026",
-    "– Carga horária de 40 horas semanais para todos os funcionários, dividida em cinco turnos de 9 horas (8 horas de trabalho e 1 hora de intervalo; Brasil, 1943, art. 71) de terça a sábado; domingo de 6 horas na etapa de equipe (escala na seção 7.3) · – Adicional noturno de 35% sobre as horas a partir das 22h e piso de R$ 1.543,00 (CONVENÇÃO..., 2025) · – Folga aos domingos: quinzenal para as mulheres (Brasil, 1943, art. 386) e a cada três semanas para os homens (Brasil, 2021, art. 58, § 3º); domingo e feriado trabalhados sem folga pagos em dobro · – Refeição no local sem natureza salarial (Brasil, 1943, art. 457, § 2º)"
+    "– Carga horária de 40 horas semanais para todos os funcionários, dividida em cinco turnos de 9 horas (8 horas de trabalho e 1 hora de intervalo; Brasil, 1943, art. 71) de terça a sábado; domingo de 6 horas na medida de equipe (escala na seção 7.3) · – Adicional noturno de 35% sobre as horas a partir das 22h e piso de R$ 1.543,00 (CONVENÇÃO..., 2025) · – Folga aos domingos: quinzenal para as mulheres (Brasil, 1943, art. 386) e a cada três semanas para os homens (Brasil, 2021, art. 58, § 3º); domingo e feriado trabalhados sem folga pagos em dobro · – Refeição no local sem natureza salarial (Brasil, 1943, art. 457, § 2º)"
    ],
    [
     "Saúde e segurança do trabalho (MTE)",
