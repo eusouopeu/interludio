@@ -3,7 +3,7 @@ Figura 9.1 - Árvore de direcionadores do modelo financeiro.
 
 Desenha como árvore o antigo Quadro 9.1: o fluxo de caixa se desdobra em
 receita, custos e investimento, e cada folha traz o cálculo resumido e os
-códigos do registro de premissas (seção 9.1). Diagrama sem dados.
+códigos do registro de premissas (seção 9.1); as decisões do sócio ficam sem código. Diagrama sem dados.
 Saída: textos-tcc/figuras/9-1_arvore_direcionadores.png.
 """
 
@@ -21,12 +21,12 @@ TAM = dc.FONTE_PT - 0.6
 
 # (ramo, título da folha, cálculo e premissas)
 FOLHAS = [
-    ("Receita", "Taxa de entrada", "pessoas × taxa de entrada\nR05, R06"),
-    ("Receita", "A&B", "pessoas × (gasto por pessoa − taxa)\nR04 a R06"),
-    ("Receita", "Aluguel de jogos", "aluguéis × preço médio × rampa\nR07 a R10"),
+    ("Receita", "Taxa de entrada", "pessoas × taxa de entrada\n(decisão do sócio)"),
+    ("Receita", "A&B", "pessoas × (ticket médio − taxa)\nR04"),
+    ("Receita", "Aluguel de jogos", "aluguéis × preço × rampa\nR07, R09, R10"),
     ("Custos", "Custos variáveis", "Simples, CMV do A&B, cartão\nC01, C02, aba simples"),
-    ("Custos", "Custos fixos", "aluguel, pessoal, pró-labore e outros\nC03 a C15"),
-    ("Investimento", "Investimento inicial", "obra, móveis, acervo, caução e giro\nI01 a I08, I10"),
+    ("Custos", "Custos fixos", "aluguel, pessoal, pró-labore e outros\nC03 a C07, C09, C11 a C14"),
+    ("Investimento", "Investimento inicial", "obra, móveis, acervo, caução e giro\nI01 a I07, I10"),
 ]
 
 
@@ -63,7 +63,7 @@ def main():
     # pessoas por mês alimenta a taxa de entrada e o A&B
     yp = (ys[0] + ys[1]) / 2
     dc.caixa(ax, x4, yp, w4, 1.75,
-             "Pessoas por mês\ncirculação no pico × horas equivalentes × dias × rampa × semanas\n"
+             "Pessoas por mês\nfluxo no pico × horas equivalentes × dias × rampa × semanas\n"
              "R01 a R03, R09, R10, O06, O07, M02", "destaque_leve", largura=30, tamanho=TAM)
     for y in ys[:2]:
         dc.seta(ax, [(x4 - w4 / 2, y), (x3 + w3 / 2, y)])

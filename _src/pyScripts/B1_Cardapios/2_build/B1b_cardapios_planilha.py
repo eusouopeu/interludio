@@ -5,11 +5,11 @@ de itens e preços.
 Fonte: os 12 aprovados na triagem final cujo link do Google Maps leva a um
 cardápio acessível (conferência de 10/10/2026) e, desde 15/10/2026, mais 16
 casas com cardápio em prints do Maps/Instagram, cardápio digital (Saipos e VUCA
-Food), página Takeat ou imagem/PDF transcritos à mão. Os 13 primeiros desses
+Food), página Takeat ou imagem/PDF transcritos por IA. Os 13 primeiros desses
 são convertidos por Cardápios/build/B1b_cardapios_transcricoes.py; Alçapão,
-Café Geek e Fortalúdica foram transcritos à mão das imagens. Em 16/10/2026, a busca
-profunda (dados-agregados/B1_cardapios/B1_cardapios_busca_profunda.csv) trouxe o TabuClub (PDF transcrito à
-mão), preços de imprensa para a Fan Hour e cardápios parciais (couvert ou poucos itens,
+Café Geek e Fortalúdica foram transcritos por IA das imagens. Em 16/10/2026, a busca
+profunda (dados-agregados/B1_cardapios/B1_cardapios_busca_profunda.csv) trouxe o TabuClub (PDF transcrito por
+IA), preços de imprensa para a Fan Hour e cardápios parciais (couvert ou poucos itens,
 de site, imprensa ou TikTok) de LudoCafé, Game Of Boards, Garagem do Nerd e Joyjoy
 (São Jogue e Asgard ganharam cardápio completo em 17/10). Em 31/10/2026, prints do
 Instagram trouxeram o couvert de 10 casas que não o tinham no cardápio (arquivos
@@ -17,8 +17,9 @@ Instagram trouxeram o couvert de 10 casas que não o tinham no cardápio (arquiv
 site) e o cartaz do couvert do LudoCafé (foto do Google Maps de jul/2024, que substitui
 o valor de jun/2024 da imprensa). Cada cardápio foi transcrito
 para um CSV em dados-brutos/B1_cardapios/transcricao/
-(um arquivo por estabelecimento, separador ";"). A transcrição é manual para
-imagens e PDFs e automática para páginas em texto (VUCA Food, Wix). As fontes
+(um arquivo por estabelecimento, separador ";"). A transcrição de
+fotos, imagens e PDFs foi feita por inteligência artificial (Claude Opus 5.5), com conferência
+por amostra (B1a_auditoria_cardapios.py); a de páginas em texto (VUCA Food, Wix), por script. As fontes
 originais (PDF, imagens, HTML) ficam em dados-brutos/B1_cardapios/ca_<cidade>/ca_<estabelecimento>/ e fora do repositório.
 
 Categorias fixas (_instrucoes/4_metodologia.md, Bloco B1):
@@ -91,7 +92,7 @@ FONTES = {
                      url="https://www.bodogami.com.br/wp-content/uploads/2025/03/cardapio_bodogami_19mar2025.pdf",
                      formato="PDF (site)", data_cardapio="2025-03-19", status="extraído", nota=""),
     "fanhour": dict(place_id="ChIJ_aN4OAxXzpQR0UH63sAeVCA", url="https://qrco.de/bdUhFc",
-                    formato="PDF (botão do Linktree), transcrito à mão", data_cardapio="2026-11-03",
+                    formato="PDF (botão do Linktree), transcrito por IA", data_cardapio="2026-11-03",
                     status="extraído", data_coleta="2026-11-11",
                     nota="PDF de 03/11/2026 no lugar dos preços de imprensa; a taxa de jogo e o Switch 2 "
                          "seguem da matéria São Paulo para Crianças (05/10/2026), fora do PDF"),
@@ -120,7 +121,7 @@ FONTES = {
                             formato="imagem (botão Ver cardápio no site)", data_cardapio="",
                             status="extraído", nota=""),
     # 15/10/2026: prints de fotos do Maps/Instagram (data por linha = data da foto)
-    **{arq: dict(place_id=pid, url="fotos do Google Maps / Instagram", formato="prints transcritos à mão",
+    **{arq: dict(place_id=pid, url="fotos do Google Maps / Instagram", formato="prints transcritos por IA",
                  data_cardapio="", status="extraído", data_coleta="2026-10-12",
                  nota="mesmo item em fotos de datas diferentes: fica a mais recente")
        for arq, pid in [("chefonplay", "ChIJc3F7ka83J5URQZ1XTl-_iak"), ("cineplay", "ChIJJz8-gcY3J5URYdZrEXdHaAk"),
@@ -143,10 +144,10 @@ FONTES = {
                     data_coleta="2026-10-12", nota="só entradas, sobremesas e drinks foram exportados"),
     "alcapao": dict(place_id="ChIJ3ekLtDjl3JQRHwtNgmINgLo",
                     url="https://static.wixstatic.com/media/113cf2_d07290d78d5140cbaf4c18b47ceb4f4a~mv2.jpeg",
-                    formato="imagem no site (Wix), transcrita à mão", data_cardapio="", status="extraído",
+                    formato="imagem no site (Wix), transcrita por IA", data_cardapio="", status="extraído",
                     data_coleta="2026-10-12", nota="cafeteria: sem bebida alcoólica no cardápio"),
     "cafegeek": dict(place_id="ChIJfyav9YI9uAARjwbBqcRm2_k", url="https://www.instagram.com/cafegeekvv/",
-                     formato="destaque 'Cardápio' do Instagram, transcrito à mão", data_cardapio="",
+                     formato="destaque 'Cardápio' do Instagram, transcrito por IA", data_cardapio="",
                      status="extraído", data_coleta="2026-10-12",
                      nota="sala medieval por hora e grupo na categoria couvert"),
     # 17/10/2026: cardápios achados pelo autor (PDFs baixados e links salvos nos favoritos)
@@ -161,17 +162,17 @@ FONTES = {
            ("nalaland", "ChIJRUjwU66WoGgRzc9yJU7jkwM", "https://nalaland.menudino.com/",
             "cardápio de delivery Menudino, exportado pelo cardapio", "", "preço de delivery"),
            ("balboas", "ChIJ0yXbI35IxwcR0_jLi-uINUU", "PDF baixado pelo autor (Canva)",
-            "PDF (Canva), transcrito à mão", "2026-01", "data pelo metadado do PDF"),
+            "PDF (Canva), transcrito por IA", "2026-01", "data pelo metadado do PDF"),
            ("saojogue", "ChIJoTlvBfMbFgcRHvuCKHBQrXQ", "PDF baixado pelo autor (Canva)",
-            "PDF (Canva), transcrito à mão", "2026-10", "unidade Bela Vista; data pelo metadado do PDF"),
+            "PDF (Canva), transcrito por IA", "2026-10", "unidade Bela Vista; data pelo metadado do PDF"),
            ("coletivogeek", "ChIJF9j3OCRbzpQRkk74_QtOk_0", "PDF baixado pelo autor (Linktree)",
-            "PDF (Canva), transcrito à mão", "2026-05", "data pelo metadado do PDF"),
+            "PDF (Canva), transcrito por IA", "2026-05", "data pelo metadado do PDF"),
            ("playeasy", "ChIJNcHw7jNYzpQRKRHPOrb4jEw",
             "https://www.canva.com/design/DAGT9cLv7FI/Vey8vkMqP5ilBVHe0H8n7w/view",
             "design no Canva, transcrito da tela", "", "só lanches prontos; sem taxa de jogo no cardápio"),
        ]},
     # 17/10/2026: prints enviados pelo autor (data por linha: foto do Maps ou idade do story)
-    **{arq: dict(place_id=pid, url=url, formato="prints transcritos à mão", data_cardapio="", status="extraído",
+    **{arq: dict(place_id=pid, url=url, formato="prints transcritos por IA", data_cardapio="", status="extraído",
                  data_coleta="2026-10-17", nota=nota)
        for arq, pid, url, nota in [
            ("ccgfloripa", "ChIJawIVeV0JM0oR5BtnD_poQeA", "foto do Google Maps (jul. 2023)",
@@ -183,12 +184,12 @@ FONTES = {
        ]},
     "fortaludica": dict(place_id="ChIJyXjE650xWpMRJL-J6QbGkt4",
                         url="https://drive.google.com/uc?export=download&id=1cl7YIKdJhuuhNCUKAO0-96czajLGInqJ",
-                        formato="PDF (Canva), transcrito à mão", data_cardapio="2025-12", status="extraído",
+                        formato="PDF (Canva), transcrito por IA", data_cardapio="2025-12", status="extraído",
                         data_coleta="2026-10-12", nota=""),
     # Busca profunda de 16/10/2026 (registro em dados-agregados/B1_cardapios/B1_cardapios_busca_profunda.csv)
     "tabuclub": dict(place_id="ChIJOcVssmeDmQARZZrnWu2mnwA",
                      url="https://drive.google.com/file/d/1-KDTgvYRZKe4R9KCWVQHRD5xiWqjSgPW/view",
-                     formato="PDF no Google Drive (link do Linktree), transcrito à mão", data_cardapio="",
+                     formato="PDF no Google Drive (link do Linktree), transcrito por IA", data_cardapio="",
                      status="extraído", data_coleta="2026-10-16", nota="sem couvert no cardápio"),
     "ludocafe": dict(place_id="ChIJx5jr3zGXpgARQGx9eX7TDmY",
                      url="https://www.tiktok.com/@ossaboresdomundo/video/7437960404552224056",
@@ -216,7 +217,7 @@ FONTES = {
     # 31/10/2026: couvert de prints do Instagram (posts e destaques) enviados pelo autor,
     # um arquivo <casa>_couvert por casa (data por linha = data do post ou do story)
     **{f"{arq}_couvert": dict(place_id=pid, url=f"https://www.instagram.com/{perfil}/",
-                              formato="print do Instagram (post ou destaque), transcrito à mão", data_cardapio="",
+                              formato="print do Instagram (post ou destaque), transcrito por IA", data_cardapio="",
                               status="extraído", data_coleta="2026-10-31", nota="só o couvert ou a taxa de entrada")
        for arq, pid, perfil in [
            ("tabuclub", "ChIJOcVssmeDmQARZZrnWu2mnwA", "tabuclubnit"),
@@ -269,11 +270,11 @@ FONTES = {
                              "ficam em adicionais (não são taxa de entrada)"),
     "espaco162": dict(place_id="ChIJBUzaCedbzpQRkSqbwW7yAvQ",
                       url="https://sites.google.com/view/espaco162/início",
-                      formato="PDF (Google Sites da casa), transcrito à mão", data_cardapio="2024-02",
+                      formato="PDF (Google Sites da casa), transcrito por IA", data_cardapio="2024-02",
                       status="extraído", data_coleta="2026-11-12",
                       nota="cardápio de fev/2024: preços podem estar defasados; refeições só no almoço"),
     "covil_sbc": dict(place_id="ChIJSU_eTQBDzpQRv_GdRUp0f-g", url="fotos do Google Maps / Instagram (unidade Guarulhos)",
-                      formato="cópia de covil.csv (prints transcritos à mão)", data_cardapio="",
+                      formato="cópia de covil.csv (prints transcritos por IA)", data_cardapio="",
                       status="extraído", data_coleta="2026-11-12",
                       nota="cardápio da marca: o perfil @covilgb atende as duas unidades e a unidade SBC não publica "
                            "cardápio próprio"),

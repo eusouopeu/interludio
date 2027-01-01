@@ -1,0 +1,110 @@
+# Texto falado em cada áudio do roteiro (transcrição corrigida), base da legenda e das notas v10. Formato: clipe|texto
+T1|Olá, meu nome é Pedro Teles, e hoje eu irei apresentar o meu trabalho de conclusão de curso, produzido sob a orientação do professor Jair Sampaio.
+N6|Essa apresentação está dividida em cinco partes: introdução, referencial, metodologia, resultados dos objetivos específicos e considerações finais.
+Q8|Começando com um pouco mais de contexto: no Brasil, o consumo de experiências tem ganhado cada vez mais espaço sobre o consumo de bens e de serviços tradicionais.
+Q9|Entre 2019 e 2023, a receita bruta do setor de serviços prestados às famílias cresceu 36,4% em termos reais. No segmento de atividades culturais, recreativas e esportivas, esse crescimento foi de 53,5%.
+Q10|E é nesse contexto que surgem as luderias. As luderias são estabelecimentos que oferecem um acervo de jogos de mesa e um espaço físico para jogá-los.
+Q11|No Brasil, o estabelecimento pioneiro nesse formato foi a Ludus Luderia, inaugurada em 2007 em São Paulo.
+Q12|Desde então, as luderias têm se difundido por outras cidades do país.
+Q13|Salvador foi uma dessas cidades, mas a sua região metropolitana até hoje só possui uma luderia com mais de 100 avaliações no Google Maps.
+Q16|Novos investimentos nesse formato enfrentam ainda um problema de falta de evidências.
+Q17|Diferentemente do que ocorre em nichos já consolidados, o Brasil ainda não conta com um levantamento setorial acerca de luderias.
+Q18|Além disso, durante as buscas deste trabalho, apenas um estudo de viabilidade sobre o formato foi encontrado, referente a um caso isolado em uma cidade do interior paulista.
+Q19|Dessa forma, o problema tratado por este trabalho pode ser sintetizado na seguinte pergunta: uma luderia em Salvador é viável? E, se for, sob quais condições?
+Q21|Para responder a essa pergunta, foram traçados sete objetivos específicos.
+Q22|Os cinco primeiros tratam da análise do mercado e da concorrência e da elaboração dos planos de marketing, operacional e financeiro.
+Q23|Os dois últimos partem desses resultados para identificar as premissas críticas e propor planos de expansão e de contingência.
+Q25|Do ponto de vista acadêmico, o trabalho ajuda a preencher uma lacuna na literatura acerca das luderias.
+Q26|Do ponto de vista gerencial, ele documenta um processo replicável de construção de premissas, que pode ser usado por empreendedores de diversos setores na fase de estruturação de seus negócios.
+Q27|Por fim, do ponto de vista social, esse trabalho busca disponibilizar mais informações sobre esse nicho para potenciais empreendedores, com o objetivo de fomentar o surgimento de mais opções de lazer alternativas às telas e ao álcool.
+Q29|O plano segue o roteiro dos 3M de Dornelas: a estrutura do mercado é analisada no capítulo 5, a demanda, no capítulo 6, e a margem, no capítulo 9.
+Q30|O Quadro 1 apresenta um resumo dos conceitos que foram utilizados na elaboração deste trabalho e o local em que cada um deles é aplicado.
+Q32|Esse trabalho consiste em um plano de negócios baseado em evidências.
+Q33|Cada decisão tomada se apoia em dados obtidos em uma pesquisa de natureza aplicada e de abordagem mista, que foi realizada entre setembro e novembro de 2026.
+Q34|Visando mitigar a insinceridade das respostas, o efeito do entrevistador e o viés de seleção dos respondentes, o trabalho se baseia principalmente em dados observacionais e relatos espontâneos.
+Q35|A coleta desses dados foi dividida em cinco blocos.
+Q36|O Bloco B1 reúne os dados das luderias encontradas na API do Google Places a partir das palavras-chave apresentadas no Apêndice A. A busca inicial identificou 164 candidatos com mais de 100 avaliações. Após a curadoria manual, foram confirmados 63 estabelecimentos ativos que oferecem jogos de mesa para uso no local.
+Q37|O Bloco B2 abrange as 1.628 avaliações com texto publicadas nos três meses anteriores à coleta, realizada em outubro de 2026.
+Q38|O Bloco B3, única coleta primária do trabalho, reúne quatro visitas à São Jogue, duas em cada unidade, realizadas numa sexta e num sábado, sempre entre as 18h30 e as 22h.
+Q39|O Bloco B4 reúne as coletas realizadas em APIs de bases públicas.
+Q40|Por fim, o Bloco B5 contém as coletas dos anúncios de aluguel, bem como os orçamentos dos 75 itens previstos no investimento inicial.
+Q42|Os scripts de coleta dos dados foram construídos com auxílio de inteligência artificial e validados de maneira indireta, por meio da comparação manual entre os dados coletados e os dados da fonte.
+Q43|Algumas auditorias, como as dos perfis das casas no Google Maps e no Instagram, tiveram caráter de censo.
+Q44|Outras, como a das curvas de horário, foram realizadas em amostras estratificadas.
+Q45|As avaliações dos clientes foram tratadas por análise de conteúdo com grade de 22 temas.
+Q46|A codificação do conteúdo foi realizada pelo modelo de linguagem Opus, da Anthropic, e validada por recodificação cega do autor.
+Q47|As auditorias e validações estão disponíveis no Notion e podem ser acessadas pelo QR Code neste slide.
+Q49|A matriz de evidências, no Apêndice D, mostra as variáveis-chave trabalhadas em cada objetivo.
+Q51|Foi encontrada a taxa de entrada em 32 das 63 luderias do levantamento, e a mediana dessas taxas foi de R$ 20 por pessoa.
+Q52|O modelo de precificação mais comum entre essas casas é o de precificação em dois níveis, baseada no dia da semana: 21 dos 32 estabelecimentos, incluída a São Jogue, possuem dois valores de taxa.
+Q53|Com base na análise dos horários de pico dos estabelecimentos, optou-se por seguir o mesmo modelo.
+Q54|Assim, de terça a quinta, a taxa de entrada da luderia é a mediana do menor valor cobrado pelas 21 casas que adotam esse modelo, R$ 15. Nas sextas e sábados, é a mediana do maior valor, R$ 25.
+Q55|Visando preservar a comparabilidade, a cesta de consumo foi definida como a mediana das bebidas somada à mediana dos hambúrgueres não vegetarianos do cardápio de cada casa. Essa combinação está presente em 31 dos 43 cardápios coletados.
+Q56|Entre as 16 casas que têm, ao mesmo tempo, gasto declarado nas avaliações, taxa de entrada conhecida e os dois itens da cesta de consumo presentes no cardápio, a mediana do gasto declarado foi de R$ 84, e a da cesta somada à taxa de entrada, de R$ 82.
+Q58|Olhando para os textos das avaliações, o atendimento presencial é o atributo mais comentado e aparece em 55,6% delas, seguido por comida, com 34%, ambiente e decoração, 26%, e variedade do acervo, 20%.
+Q60|O elogio a ele acompanhou a nota média de 4,9, em uma escala de 1 a 5, apenas 0,2 ponto acima da mediana das notas das casas.
+Q61|A crítica, por outro lado, derruba a nota média da avaliação para 1,9, quase 3 pontos abaixo da mediana.
+Q62|Dessa forma, o plano estabelece a qualidade no atendimento e na explicação dos jogos como ponto de paridade do segmento, isto é, características mínimas que o negócio precisa satisfazer para sequer ser considerado uma opção pelos clientes.
+Q63|O mesmo ocorre com a qualidade da comida, cujo elogio eleva a nota média para 4,8, e a crítica a derruba para 2,7.
+Q65|A diferenciação vem do que as outras casas entregam mal ou ainda sequer oferecem. Ela está descrita na matriz ERRC de construção do Oceano Azul.
+Q66|Entre as ações descritas nessa matriz, destaca-se a criação de um site próprio com recomendação e explicação rápida dos jogos, que permita reduzir a carga sobre os atendentes e, por conseguinte, aumentar a rapidez e a qualidade do atendimento.
+Q68|A localização do ponto comercial foi definida pela renda per capita dos bairros de Salvador, conforme o ranking do QUALISalvador.
+Q69|O plano parte do pressuposto de que os dez bairros de maior renda concentram o público com maior potencial para pagar pela experiência do negócio, e é nesses bairros que o imóvel deverá ser buscado.
+Q71|A estimativa de demanda mensal parte do fluxo de pessoas que entram na luderia por hora.
+Q72|O fluxo no pico vem da contagem direta nas quatro visitas à São Jogue.
+Q73|Optou-se por utilizar a média simples das quatro visitas: 6,4 pessoas por hora.
+Q74|Isso porque o fluxo será utilizado em cálculos operacionais e financeiros, e a mediana, apesar de descrever melhor o fluxo típico, desconsidera a magnitude dos valores acima e abaixo do ponto central.
+Q75|O cenário pessimista utiliza a demanda observada na visita menos cheia, que corresponde a 63% da do cenário provável.
+Q76|Para converter o fluxo por hora em pessoas por dia, o fluxo de pico é multiplicado pelas horas de pico equivalentes de cada dia.
+Q77|Ou seja, quantas horas no fluxo de pico resultariam no mesmo movimento daquele dia inteiro, de acordo com a curva de horários do Google Maps.
+Q78|No cenário provável, esse cálculo resulta em cerca de 49 pessoas por dia nas sextas e sábados, e 31 nas terças, quartas e quintas.
+Q79|A estimativa soma 834 pessoas por mês no ano maduro.
+Q81|Na demanda provável, de 38,5 clientes por dia, o salão utiliza em média 27% da sua capacidade.
+Q82|Apesar de o salão não limitar a demanda prevista no cenário provável, no cenário otimista a absorção da demanda pode vir a exigir a redução da duração dos turnos, de três para duas horas, o que ainda atenderia o tempo médio de permanência observado nas mesas durante as visitas.
+Q84|O negócio abre com a capacidade física de 48 lugares, distribuídos em 8 mesas, em um imóvel já dimensionado para o fluxo previsto no período maduro.
+Q85|O horário de funcionamento será de terça a sábado, das 14h às 23h.
+Q88|A equipe inicial abarca quatro pessoas: dois atendentes, um cozinheiro-chefe e o sócio-gerente.
+Q89|Os atendentes atuam tanto com a tomada de pedidos quanto com a indicação e explicação dos jogos, um acúmulo de funções observado em todas as visitas à São Jogue e que não ocasionou sobrecargas.
+Q90|O sócio-gerente fica à frente do caixa, da gestão e das compras com os fornecedores.
+Q91|A natureza jurídica será de sociedade limitada, pois ela separa o patrimônio pessoal do patrimônio da empresa.
+Q92|A forma de tributação escolhida para a empresa foi o Simples Nacional, que custa 37% menos para o negócio que o formato de Lucro Presumido.
+Q95|No cenário provável, o investimento inicial é de R$ 391 mil e será realizado integralmente com capital próprio.
+Q96|A reforma do imóvel responde pela maior parcela desse valor, 28%, seguida pelos gastos pré-operacionais, que incluem quatro meses de aluguel antes da abertura, e pelo capital de giro.
+Q97|Com 834 pessoas por mês e ticket médio de R$ 81, a receita bruta chega a R$ 68 mil mensais no período maduro.
+Q98|O ponto de equilíbrio exige aproximadamente R$ 44 mil mensais, o que equivale a 542 clientes por mês. O cenário provável fica 53% acima desse ponto.
+Q100|A Taxa Mínima de Atratividade, de 13,3% ao ano em termos reais, é o retorno mínimo que justifica investir no negócio.
+Q101|Ela soma a taxa livre de risco, de 3,4%, o prêmio de risco das ações no Brasil, ajustado pelo beta de 0,8 do setor de restaurantes, e um prêmio adicional de 4% pelo risco de liquidez que negócios de pequeno porte oferecem.
+Q103|A essa taxa, o Valor Presente Líquido do negócio é de R$ 818 mil. A Taxa Interna de Retorno é de 51,7%, e o payback descontado é de 3,5 anos, tudo isso já contabilizando o pró-labore de R$ 3.150 do sócio-gerente.
+Q105|Como o valor residual pesa muito, é importante separar os horizontes. Contando apenas os fluxos de caixa dos cinco anos projetados, o VPL é de apenas R$ 155 mil.
+Q106|A perpetuidade, que pressupõe a continuidade do negócio após os cinco anos da projeção, responde por R$ 664 mil, ou 81% do VPL previsto no cenário provável.
+Q108|O gráfico de tornado varia cada premissa entre os extremos pessimista e otimista, enquanto mantém as demais no valor provável.
+Q109|Duas premissas concentram o risco do negócio: o fluxo no pico e o ticket médio, ambas com efeito de mais de R$ 2,5 milhões no VPL entre os extremos de suas faixas.
+Q110|Essas duas premissas são as únicas que cruzam o ponto de ruptura dentro das faixas testadas. O VPL zera com fluxo de 5 pessoas por hora no pico ou com ticket médio de R$ 61 por pessoa, valores 22% e 24% abaixo do cenário provável, respectivamente.
+Q111|O fluxo é a premissa mais frágil: sua ruptura fica praticamente na mediana das quatro visitas, 5,1 pessoas por hora.
+Q113|A matriz do fluxo pelo ticket médio apresenta os impactos que a interação dessas duas premissas pode causar no negócio em cenários possíveis.
+Q114|Com fluxo mediano no lugar do médio, o VPL cai para R$ 45 mil. Com o fluxo médio das três visitas de menor movimento, ele chega a −R$ 162 mil.
+Q116|O investimento, então, depende de quatro validações.
+Q117|Primeiro, visitar os imóveis de 100 a 150 metros quadrados, para confirmar que o aluguel abaixo do ponto de ruptura é realmente possível.
+Q118|Segundo, realizar contagens diretas na São Jogue em noites de terça a quinta, com o mesmo protocolo das quatro visitas já realizadas.
+Q119|Terceiro, nessas mesmas visitas, registrar o consumo de cada mesa, para validar a cesta de consumo e o ticket médio local.
+Q120|Por fim, realizar noites de jogos pagas em bares e cafés já existentes, para confirmar a capacidade de uma nova luderia de gerar um fluxo de ao menos 5 pessoas por hora.
+Q122|Depois da abertura, indicadores-chave de caixa, receita e demanda passam a funcionar como gatilhos para medidas de expansão e de contingência.
+Q123|O plano de expansão inclui duas medidas, disparadas quando os indicadores de demanda persistem por três meses seguidos.
+Q124|Uma delas adiciona um cozinheiro e um atendente à equipe quando a demanda no pico mantém 7 das 8 mesas ocupadas, aliviando a demanda dos funcionários e permitindo ao negócio ampliar o funcionamento para incluir também os domingos.
+Q128|Os seis gatilhos de contingência seguem uma ordem específica.
+Q129|Os três primeiros tratam causas específicas de queda de receita: poucas pessoas por mesa, consumo baixo ou dias comuns fracos.
+Q130|O quarto é um alarme geral, para as causas que os três primeiros não atendem.
+Q131|Por fim, o quinto e o sexto são respostas a perdas persistentes e focam no corte de custos e na limitação de perdas.
+Q134|Na simulação de Monte Carlo, de 10 mil sorteios, já construída para considerar os gatilhos de expansão e de contingência, o VPL fica positivo em 79% dos cenários, com mediana de R$ 683 mil, indo de −R$ 338 mil no P10 até R$ 2 milhões no P90.
+Q135|É importante dizer que essa proporção não representa a probabilidade real de sucesso do negócio, uma vez que a simulação se limita às premissas, faixas e distribuição adotadas no modelo financeiro.
+Q136|Sem o valor residual, 67% dos sorteios continuam recuperando o investimento em até cinco anos.
+Q138|Dessa forma, respondendo à pergunta da pesquisa: sim, Salvador é capaz de comportar mais uma luderia, desde que o fluxo no pico fique acima de 5 pessoas por hora e o ticket médio, acima de R$ 61 por pessoa.
+Q139|O trabalho deixa contribuições nas três esferas que o justificaram.
+Q140|Na esfera acadêmica, ele ajuda a preencher a lacuna sobre luderias, trazendo um levantamento das casas ativas nas 15 metrópoles brasileiras.
+Q141|Na esfera gerencial, ele documenta todas as etapas realizadas para a definição das premissas e para a construção do plano de negócios e do modelo financeiro.
+Q142|Por fim, na esfera social, todos os scripts e os dados produzidos no trabalho foram disponibilizados em um repositório público de livre acesso, para uso tanto em outros planos de negócio quanto em futuras pesquisas sobre o nicho das luderias.
+Q144|A maior limitação do trabalho está nos dados do Bloco 3.
+Q145|Por limitações orçamentárias e geográficas, eles foram coletados em apenas quatro visitas, em duas unidades de uma única luderia, e se restringiram aos dias e horários de maior fluxo.
+B122|Por fim, estas são as obras que sustentam o método e o modelo.
+B123|A lista completa, em ABNT, está presente no trabalho em PDF.
+B124|E é isso. Obrigado pela atenção.

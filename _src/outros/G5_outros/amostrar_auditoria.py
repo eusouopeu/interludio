@@ -104,6 +104,15 @@ def sortear(df: pd.DataFrame, id_col: str, n: int, semente: int, estrato: str | 
     return amostra
 
 
+def ampliar(df: pd.DataFrame, id_col: str, ja_sorteados, k: int, semente: int, estrato: str | None = None
+            ) -> pd.DataFrame:
+    """Amplia uma amostra já conferida em `k` unidades, sem trocar as que já estão nela: sorteia `k` entre as
+    unidades de fora, com o mesmo desenho (estratos proporcionais pelos maiores restos e menores chaves).
+    Sortear de novo com n maior poderia tirar unidades já conferidas se a população ou a alocação mudarem."""
+    resto = df[~df[id_col].isin(set(ja_sorteados))]
+    return sortear(resto, id_col, k, semente, estrato=estrato)
+
+
 def gravar(amostra: pd.DataFrame, pasta: Path, nome: str, conferir: list[str], *, script: str,
            semente: int, populacao: int, origem: list[Path], desenho: str) -> Path:
     """Grava a amostra com as colunas de conferência em branco e registra o sorteio."""

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dados em jogo – white paper</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root{
+    --p50:#faf5ff;--p100:#f3e8ff;--p200:#e9d5ff;--p300:#d8b4fe;--p400:#c084fc;--p500:#a855f7;
+    --p600:#9333ea;--p700:#7e22ce;--p800:#6b21a8;--p900:#581c87;--p950:#3b0764;
+    --ink:#111018;--txt:#4b5563;--mute:#9ca3af;--rule:#e5e7eb;--g100:#f3f4f6;
+  }
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{font-family:'Inter',sans-serif;color:var(--txt);font-size:8.4pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:#fff}
+  .page:last-child{page-break-after:auto;break-after:auto}
+  .pad{padding:0 16mm}
+  .run{position:absolute;top:8mm;left:16mm;right:16mm;display:flex;justify-content:space-between;font-size:6.5pt;color:var(--mute);letter-spacing:.02em}
+  h1{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:27pt;line-height:1.06;letter-spacing:-.025em;color:var(--ink);padding-top:24mm;margin-bottom:9mm}
+  h1 .ix{color:var(--p600)}
+  h3{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:10.5pt;color:var(--ink);margin-bottom:2.2mm;letter-spacing:-.01em}
+  .lead{font-weight:600;color:var(--ink);font-size:8.6pt;line-height:1.45;margin-bottom:2mm}
+  p+p{margin-top:2mm}
+  b,strong{color:var(--ink);font-weight:600}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:10mm}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm}
+  .block+.block{margin-top:6mm}
+  ul.dots{list-style:none;margin-top:2mm}
+  ul.dots li{position:relative;padding-left:4.5mm;margin-bottom:1.3mm}
+  ul.dots li::before{content:"";position:absolute;left:0;top:1.6mm;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--p600)}
+  .kicker{display:flex;align-items:center;gap:4mm;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:10pt;color:var(--ink);margin:-4mm 0 7mm}
+  .kicker::before{content:"";width:14mm;height:.5mm;background:var(--p600)}
+  .ico{width:100%;height:100%;display:block}
+  .hatch{height:3.2mm;background:repeating-linear-gradient(-45deg,var(--p700) 0 .9mm,transparent .9mm 2.1mm)}
+  .band{position:absolute;left:0;right:0;bottom:0;background:var(--p900);color:var(--p100)}
+  .band h3,.band b,.band strong{color:#fff}
+  .band .inner{padding:10mm 16mm 12mm}
+  .band .rule{width:22mm;height:.4mm;background:var(--p400);margin-bottom:5mm}
+  .stat .num{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:27pt;line-height:1;color:#fff;letter-spacing:-.02em}
+  .stat .lab{font-weight:600;color:var(--p200);font-size:8.6pt;margin:2.4mm 0 1.4mm}
+  .stat .desc{font-size:7.6pt;color:var(--p200);opacity:.9;line-height:1.45}
+  .bigico{width:15mm;height:15mm;color:var(--p300)}
+  .cap{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:8pt;color:var(--ink);margin-bottom:1.6mm}
+  .src{font-size:6.6pt;color:var(--mute);margin-top:1.3mm;line-height:1.4}
+  /* Quadro: borda preta nas quatro faces, cabeçalho purple 700, zebrado gray 100 */
+  table{width:100%;border-collapse:collapse;font-size:7.5pt;line-height:1.35}
+  table.quadro{border:.75pt solid #000}
+  table.quadro th{background:var(--p700);color:#fff;font-weight:700;text-align:center;padding:2mm 1mm}
+  table.quadro td{padding:1mm 1.6mm;vertical-align:top;color:#1f2937}
+  table.quadro tbody tr:nth-child(even) td{background:var(--g100)}
+  /* Tabela: só traços horizontais (topo, abaixo do cabeçalho e fim) */
+  table.tabela{border-top:.75pt solid #000;border-bottom:.75pt solid #000}
+  table.tabela th{border-bottom:.5pt solid #000;font-weight:600;color:var(--ink);text-align:center;padding:1.2mm 1mm}
+  table.tabela td{padding:1mm 1.6mm;color:#1f2937}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.c{text-align:center}
+  td.b{font-weight:600;color:var(--ink)}
+  .arrowlist .it{display:grid;grid-template-columns:7mm 1fr;gap:3mm;padding:3.2mm 0;border-bottom:.3mm solid var(--rule)}
+  .arrowlist .it:first-child{border-top:.3mm solid var(--rule)}
+  .arrowlist .ic{width:6mm;height:6mm;color:var(--p600)}
+  .arrowlist h4{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:9.2pt;color:var(--ink);margin-bottom:.8mm}
+  .card{background:var(--p50);border-top:.8mm solid var(--p600);padding:4mm 3.5mm}
+  .card .ci{width:7mm;height:7mm;color:var(--p700);margin-bottom:2.5mm}
+  .card h4{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:9pt;color:var(--ink);margin-bottom:1mm}
+  .card p{font-size:7.4pt;line-height:1.4}
+  .steps .st{display:grid;grid-template-columns:18mm 1fr;gap:4mm;padding:4.2mm 0;border-top:.3mm solid var(--rule)}
+  .steps .st:last-child{border-bottom:.3mm solid var(--rule)}
+  .steps .k{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:22pt;line-height:1;color:var(--p600)}
+  .steps h4{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:10pt;color:var(--ink);margin-bottom:1mm}
+  .refs p{font-size:7.5pt;line-height:1.45;margin-bottom:2.6mm;color:#374151}
+  .refs p+p{margin-top:0}
+</style>
+</head>
+<body>
+
+<!-- 1 CAPA -->
+<section class="page" style="background:var(--p950);color:var(--p100)">
+  <div class="run" style="color:var(--p300)"><span>White paper 2026</span><span>Escola de Administração – UFBA</span></div>
+  <div style="position:absolute;right:-28mm;top:40mm;width:150mm;height:150mm;color:var(--p800)">{{i:PuzzlePiece:0.6}}</div>
+  <div class="pad" style="position:absolute;top:70mm;left:0;right:0">
+    <div style="font-family:'Inter Tight';font-weight:600;font-size:10pt;color:var(--p300);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6mm">Plano de negócios baseado em evidências</div>
+    <div style="font-family:'Inter Tight';font-weight:800;font-size:58pt;line-height:.95;letter-spacing:-.035em;color:#fff">Dados<br>em jogo</div>
+    <div style="font-size:14pt;line-height:1.35;color:var(--p200);margin-top:8mm;max-width:120mm">Uma luderia em Salvador é viável, e estas são as condições para que ela se sustente.</div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0">
+    <div class="hatch" style="background:repeating-linear-gradient(-45deg,var(--p500) 0 .9mm,transparent .9mm 2.1mm)"></div>
+    <div style="background:var(--p900);padding:11mm 16mm 13mm;display:grid;grid-template-columns:1.5fr 1fr 1.2fr;gap:8mm">
+      <div class="stat"><div class="num">R$ 817,56 mil</div><div class="lab">VPL a 13,25% real</div></div>
+      <div class="stat"><div class="num">51,72%</div><div class="lab">TIR real</div></div>
+      <div class="stat"><div class="num">78,91%</div><div class="lab">de VPL positivo em 10 mil simulações</div></div>
+    </div>
+    <div style="background:var(--p950);padding:7mm 16mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--p300)">
+      <span>Pedro Caio Feitosa Teles · orientação de Jair Sampaio Soares Junior</span><span>Salvador, novembro de 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 SUMÁRIO EXECUTIVO -->
+<section class="page">
+  <div class="run"><span>White paper 2026</span><span>Página 2</span></div>
+  <div class="pad">
+    <h1>Sumário<br>executivo</h1>
+    <div class="cols">
+      <div>
+        <div class="block">
+          <h3>A tese</h3>
+          <p class="lead">Uma luderia de 8 mesas e 48 lugares em Salvador é viável nas premissas prováveis do plano.</p>
+          <p>O estudo propõe o Interlúdio, uma luderia – estabelecimento que reúne alimentos, bebidas e um acervo de jogos de mesa para uso no local – aberta de terça a sábado, das 14h às 23h, com 3 empregados e o sócio na gerência.</p>
+          <p>A região metropolitana de Salvador tem uma única luderia consolidada para 3,62 milhões de habitantes, a terceira menor densidade entre as 15 metrópoles brasileiras analisadas.</p>
+        </div>
+        <div class="block">
+          <h3>A recomendação</h3>
+          <p>Investir, desde que, antes do contrato de locação, se valide o fluxo dos dias comuns (terça a quinta), a única premissa central que não foi medida diretamente.</p>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h3>As condições</h3>
+          <p class="lead">A viabilidade depende de duas premissas: o fluxo de clientes no horário de pico e o ticket médio.</p>
+          <ul class="dots">
+            <li>O negócio rompe com queda de 22% no fluxo, que chegaria a 5,00 pessoas por hora no pico.</li>
+            <li>Rompe também com queda de 24% no ticket médio, que chegaria a R$ 61,05 por pessoa.</li>
+            <li>Sem o valor residual, o VPL ainda é positivo: R$ 200,80 mil.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>O desenho</h3>
+          <p>O negócio começa enxuto e só cresce quando indicadores medidos na operação atingem metas definidas; seis gatilhos acionam medidas de contenção quando a demanda falta.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="band" style="height:104mm">
+    <div class="hatch" style="background:repeating-linear-gradient(-45deg,var(--p700) 0 .9mm,#fff .9mm 2.1mm)"></div>
+    <div class="inner" style="display:grid;grid-template-columns:34mm 1fr;gap:8mm">
+      <div><div class="bigico">{{i:PresentationChartLine}}</div></div>
+      <div>
+        <div class="rule"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8mm 10mm">
+          <div class="stat"><div class="num">R$ 390,60 mil</div><div class="lab">Investimento inicial</div><div class="desc">Todo com capital próprio, de R$ 296,74 mil a R$ 542,01 mil nos demais cenários.</div></div>
+          <div class="stat"><div class="num">R$ 68,20 mil</div><div class="lab">Receita bruta mensal madura</div><div class="desc">39 clientes por dia aberto e ticket médio de R$ 80,67; equilíbrio em R$ 44,65 mil.</div></div>
+          <div class="stat"><div class="num">3,51 anos</div><div class="lab">Payback descontado</div><div class="desc">A uma taxa mínima de atratividade de 13,25% real ao ano.</div></div>
+          <div class="stat"><div class="num">78,91%</div><div class="lab">VPL positivo no Monte Carlo</div><div class="desc">Em 10 mil sorteios, de -R$ 339,48 mil no P10 a R$ 2,04 milhões no P90.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 PROBLEMA -->
+<section class="page">
+  <div class="run"><span>White paper 2026</span><span>Página 3</span></div>
+  <div class="pad">
+    <h1>O problema e<br>a oportunidade</h1>
+    <div class="cols">
+      <div>
+        <div class="block">
+          <h3>Situação atual</h3>
+          <p class="lead">O consumo de experiências cresce mais que o de bens.</p>
+          <p>Entre 2019 e 2023, a receita bruta dos serviços prestados às famílias no Brasil cresceu 36,43% acima da inflação, e a das atividades culturais e recreativas, 53,47% (IBGE, 2026b; BCB, 2026b).</p>
+        </div>
+        <div class="block">
+          <h3>O formato</h3>
+          <p>As luderias, também chamadas de <i>boardgame cafes</i> ou ludobares, pertencem ao ramo do <i>competitive socialising</i>: lugares em que grupos se reúnem em torno de um jogo, em geral com comida e bebida (KAM Insight, 2022, p. 8). No Brasil, o formato começou em 2007 com a Ludus Luderia, em São Paulo, e se espalhou por outras capitais.</p>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h3>A oferta em Salvador</h3>
+          <p class="lead">Salvador tem uma luderia consolidada, a São Jogue.</p>
+          <p>Com duas unidades, 788 avaliações e nota média de 4,80 no Google Maps, ela é a única casa da região metropolitana entre as 63 com mais de 100 avaliações.</p>
+        </div>
+        <div class="block">
+          <h3>A lacuna de evidência</h3>
+          <p>Quem quer investir nesse formato não tem dados. Não há levantamento setorial sobre luderias no Brasil, e o único estudo de viabilidade encontrado trata de um caso isolado no interior paulista (Asakura; Silva; Mello, 2018, p. 1).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="band" style="height:100mm;display:grid;grid-template-columns:1fr 1fr">
+    <div style="grid-column:1/3" class="hatch"></div>
+    <div style="padding:10mm 10mm 12mm 16mm">
+      <div class="bigico" style="margin-bottom:6mm">{{i:MapPin}}</div>
+      <div class="rule"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm">
+        <div class="stat"><div class="num">63</div><div class="lab">luderias ativas</div><div class="desc">Com mais de 100 avaliações, em 14 das 15 metrópoles.</div></div>
+        <div class="stat"><div class="num">0,028</div><div class="lab">casa por 100 mil hab.</div><div class="desc">Em Salvador, a terceira menor densidade.</div></div>
+      </div>
+    </div>
+    <div style="background:var(--p700);padding:14mm 16mm 12mm 12mm;display:flex;flex-direction:column;justify-content:center">
+      <div style="font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--p200);margin-bottom:4mm">A pergunta do estudo</div>
+      <div style="font-family:'Inter Tight';font-weight:600;font-size:14.5pt;line-height:1.3;color:#fff">Uma luderia em Salvador é viável? Se for, sob quais condições de ponto, formato, preço, acervo e investimento?</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 MÉTODO -->
+<section class="page">
+  <div class="run"><span>White paper 2026</span><span>Página 4</span></div>
+  <div class="pad">
+    <h1>Decisões amarradas<br>a evidências</h1>
+    <div class="cols" style="margin-bottom:7mm">
+      <div>
+        <h3>O princípio</h3>
+        <p class="lead">Cada decisão do plano se apoia em um dado, e cada dado em uma fonte identificada.</p>
+        <p>A pesquisa, descritivo-exploratória e de abordagem mista, foi feita entre outubro e novembro de 2026.</p>
+      </div>
+      <div>
+        <h3>Sem questionários</h3>
+        <p>O estudo evitou questionários e entrevistas, sujeitos a respostas insinceras, ao efeito do entrevistador e ao viés de seleção (Mattar, 1997, p. 175, 177). No lugar deles, usou bases públicas, rastros digitais dos concorrentes e contagens feitas em visitas.</p>
+      </div>
+    </div>
+    <div class="kicker">Cinco blocos de coleta</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;margin-bottom:8mm">
+      <div class="card"><div class="ci">{{i:BuildingStorefront}}</div><h4>B1</h4><p>Os 63 concorrentes: preços, cardápios, acervos, horários e entorno.</p></div>
+      <div class="card"><div class="ci">{{i:ChatBubbleLeftRight}}</div><h4>B2</h4><p>1.628 avaliações com texto, codificadas em 22 temas.</p></div>
+      <div class="card"><div class="ci">{{i:Users}}</div><h4>B3</h4><p>Quatro noites de contagem na São Jogue, em outubro.</p></div>
+      <div class="card"><div class="ci">{{i:CircleStack}}</div><h4>B4</h4><p>IBGE, Novo CAGED, Banco Central e tabelas oficiais.</p></div>
+      <div class="card"><div class="ci">{{i:MapPin}}</div><h4>B5</h4><p>Anúncios de aluguel de 100 a 150 m² nos bairros de maior renda.</p></div>
+    </div>
+    <p style="margin-bottom:4mm">Cada premissa recebe um código que identifica o tipo de fonte, sem ordem de confiabilidade (Quadro 1). Premissas sustentadas por fontes de tipos diferentes registram todos os códigos, como N3 + N5.</p>
+    <div class="cap">Quadro 1 – Tipos de evidência das premissas</div>
+    <table class="quadro">
+      <thead><tr><th style="width:13%">Código</th><th style="width:47%">Tipo de evidência</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr><td class="c b">N1</td><td>Orçamento, cotação, contrato ou tabela oficial</td><td>Alíquotas do Simples Nacional</td></tr>
+        <tr><td class="c b">N2</td><td>Dado público estruturado</td><td>IBGE, Novo CAGED, FipeZap, Banco Central</td></tr>
+        <tr><td class="c b">N3</td><td>Benchmark de concorrentes por rastros digitais</td><td>Preços, horários e acervos do B1</td></tr>
+        <tr><td class="c b">N4</td><td>Referência setorial ou relatório</td><td>Margens típicas de bares e restaurantes</td></tr>
+        <tr><td class="c b">N5</td><td>Coleta primária comportamental</td><td>Contagem de ocupação (B3)</td></tr>
+        <tr><td class="c b">N6</td><td>Estimativa do autor</td><td>Rampa de maturação</td></tr>
+      </tbody>
+    </table>
+    <div class="src">Fonte: Teles (2026), Quadro 2.</div>
+  </div>
+  <div class="band" style="height:38mm">
+    <div class="hatch"></div>
+    <div class="inner" style="display:grid;grid-template-columns:14mm 1fr;gap:7mm;align-items:center;padding-top:7mm">
+      <div style="width:12mm;height:12mm;color:var(--p300)">{{i:CheckBadge}}</div>
+      <div style="font-size:9pt;line-height:1.45">Nenhuma das cinco premissas de maior impacto no VPL depende só de estimativa do autor (N6). Toda premissa entra em faixa – pessimista, provável e otimista –, e as limitações do método alargam a faixa da premissa que afetam.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 MERCADO -->
+<section class="page">
+  <div class="run"><span>White paper 2026</span><span>Página 5</span></div>
+  <div class="pad">
+    <h1>Mercado<br>em Salvador</h1>
+    <div class="kicker">Concorrência, preço e ponto</div>
+    <div class="cols">
+      <div>
+        <p class="lead">O mercado comporta mais uma luderia em Salvador, mas a entrada depende de três condições: o ponto, o preço de entrada e a receita de alimentos e bebidas.</p>
+        <p>O tamanho da população, sozinho, não garante a demanda. O gasto com lazer se concentra na renda alta: na Pesquisa de Orçamentos Familiares 2017-2018, os 10% com maior rendimento responderam por 49,0% das despesas com lazer e viagens (IBGE, 2021, p. 107).</p>
+        <p>O Interlúdio busca, por isso, um imóvel de 100 a 150 m² entre os dez bairros de maior renda familiar per capita de Salvador (Tabela 1). Nesses bairros, o custo mensal mediano de um imóvel desse porte, com aluguel, condomínio e IPTU, é de R$ 10,45 mil (26 anúncios).</p>
+        <div style="margin-top:5mm">
+          <div class="cap">Tabela 1 – Bairros de maior renda familiar per capita, Salvador</div>
+          <table class="tabela">
+            <thead><tr><th style="width:12%">Posição</th><th>Bairro</th><th>Renda per capita, 2018 a 2020 (R$)</th></tr></thead>
+            <tbody>
+              <tr><td class="c">1</td><td>Pituba</td><td class="n">5.742,28</td></tr>
+              <tr><td class="c">2</td><td>Itaigara</td><td class="n">5.438,74</td></tr>
+              <tr><td class="c">3</td><td>Graça</td><td class="n">5.425,88</td></tr>
+              <tr><td class="c">4</td><td>Patamares</td><td class="n">5.157,45</td></tr>
+              <tr><td class="c">5</td><td>Caminho das Árvores</td><td class="n">4.661,13</td></tr>
+              <tr><td class="c">6</td><td>Vitória</td><td class="n">4.385,77</td></tr>
+              <tr><td class="c">7</td><td>Barra</td><td class="n">4.163,10</td></tr>
+              <tr><td class="c">8</td><td>Ondina/Chame-Chame</td><td class="n">3.883,95</td></tr>
+              <tr><td class="c">9</td><td>Rio Vermelho</td><td class="n">3.713,90</td></tr>
+              <tr><td class="c">10</td><td>Canela</td><td class="n">3.675,82</td></tr>
+            </tbody>
+          </table>
+          <div class="src">Fonte: Teles (2026), Tabela 2, com base no QUALISalvador (Gomes et al., 2022, p. 185–188).</div>
+        </div>
+      </div>
+      <div class="arrowlist">
+        <div class="it"><div class="ic">{{i:ArrowUpRight}}</div><div><h4>Concorrência</h4><p>São 63 luderias ativas nas 15 metrópoles; a São Jogue, a única de Salvador, cobra R$ 22,00 de terça a quinta e R$ 28,00 no fim de semana, no alto da distribuição.</p></div></div>
+        <div class="it"><div class="ic">{{i:ArrowUpRight}}</div><div><h4>Preço de entrada</h4><p>Dos 63 concorrentes, 32 divulgam taxa de entrada, com mediana de R$ 20,00 por pessoa. Entre os 21 que cobram conforme o dia, a mínima mediana é de R$ 15,00 e a máxima, de R$ 25,00.</p></div></div>
+        <div class="it"><div class="ic">{{i:ArrowUpRight}}</div><div><h4>Gasto declarado</h4><p>Nas 21 casas com taxa conhecida, a mediana do ticket médio é de R$ 80,67 por pessoa, em 954 declarações. Num grupo de 3,60 pessoas, a visita custa R$ 290,41, cerca de 42% do gasto mensal com alimentação fora de casa de uma família baiana de renda média-alta (IBGE, 2019; BCB, 2026b).</p></div></div>
+        <div class="it"><div class="ic">{{i:ArrowUpRight}}</div><div><h4>Entorno do ponto</h4><p>A proximidade de estações sobre trilhos e de shoppings de grande porte não se associou a mais avaliações dos concorrentes (Mann-Whitney, p = 0,34 e p = 0,25) e ficou fora dos critérios de escolha do ponto.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="band" style="height:52mm">
+    <div class="hatch"></div>
+    <div class="inner" style="display:grid;grid-template-columns:repeat(3,1fr);gap:9mm;padding-top:8mm">
+      <div class="stat"><div class="num">R$ 20,00</div><div class="lab">Taxa de entrada mediana</div><div class="desc">Nos 32 concorrentes que a divulgam.</div></div>
+      <div class="stat"><div class="num">R$ 80,67</div><div class="lab">Ticket médio mediano</div><div class="desc">Em 21 casas e 954 declarações no Google Maps.</div></div>
+      <div class="stat"><div class="num">R$ 10,45 mil</div><div class="lab">Custo mensal do ponto</div><div class="desc">Mediana de 26 anúncios de 100 a 150 m².</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 PROPOSTA DE VALOR -->
+<section class="page">
+  <div class="run"><span>White paper 2026</span><span>Página 6</span></div>
+  <div class="pad">
+    <h1>Proposta de valor<br>e público</h1>
+    <div class="kicker">O que os clientes dos concorrentes elogiam e criticam</div>
+    <div style="display:grid;grid-template-columns:40mm 1fr;gap:9mm;margin-bottom:7mm">
+      <div style="width:30mm;height:30mm;color:var(--p600)">{{i:UserGroup}}</div>
+      <div>
+        <h3>Socialização em grupo pelos jogos de mesa</h3>
+        <p class="lead">O Interlúdio aposta em atendentes que indicam e explicam os jogos e trata a cozinha como requisito, não como diferencial.</p>
+        <p>A proposta sai das 1.628 avaliações com texto dos concorrentes. O atendimento funciona como atributo obrigatório: o elogio a ele acompanha nota média de 4,88, só 0,18 acima da mediana dos concorrentes, enquanto a crítica derruba a nota para 1,93. Quatro temas têm mais críticas que elogios: regras da casa, preço do cardápio, rapidez do serviço e preço da entrada.</p>
+        <p>O público provável é adulto jovem e escolarizado: no Censo Ludopedia de 2020, com 4.166 participantes, 84% têm de 19 a 40 anos e 76,6% têm ao menos o ensino superior (Ludopedia, 2020). A grade ERRC (Kim; Mauborgne, 2005) converte críticas e elogios em decisões (Quadro 2).</p>
+      </div>
+    </div>
+    <div class="cap">Quadro 2 – Grade ERRC do Interlúdio</div>
+    <table class="quadro">
+      <thead><tr><th style="width:13%">Ação</th><th style="width:44%">Decisão</th><th>Evidência</th></tr></thead>
+      <tbody>
+        <tr><td class="c b">Eliminar</td><td>Reserva por mensagem ou telefone, trocada pela reserva automática e gratuita no site</td><td>Reserva, fila ou espera em 17 das 53 críticas às regras, com nota média de 2,59</td></tr>
+        <tr><td class="c b">Reduzir</td><td>Acervo inicial de 249 títulos, abaixo da mediana de 312, ampliado por gatilhos</td><td>Títulos presentes em 13 ou mais dos 39 acervos publicados</td></tr>
+        <tr><td class="c b">Elevar</td><td>Preparo rápido, com cardápio curto de montagem semelhante</td><td>Rapidez do serviço com 42 críticas e 27 elogios</td></tr>
+        <tr><td class="c b">Criar</td><td>Recomendação e explicação dos jogos automatizadas no site</td><td>Indicações de jogos em 3,62% das avaliações</td></tr>
+      </tbody>
+    </table>
+    <div class="src">Fonte: Teles (2026), Quadro 9, com base nos Blocos B1 e B2.</div>
+  </div>
+  <div class="band" style="height:62mm">
+    <div class="hatch"></div>
+    <div class="inner" style="display:grid;grid-template-columns:repeat(3,1fr);gap:9mm;padding-top:9mm">
+      <div class="stat"><div class="num">55,59%</div><div class="lab">citam o atendimento</div><div class="desc">O tema mais presente nas avaliações, à frente da comida (34,09%) e do ambiente (26,23%).</div></div>
+      <div class="stat"><div class="num">1,93</div><div class="lab">nota média quando criticado</div><div class="desc">Quase três pontos abaixo da mediana dos concorrentes (4,70).</div></div>
+      <div class="stat"><div class="num">R$ 15 | R$ 25</div><div class="lab">taxa de entrada por turno</div><div class="desc">Terça a quinta e sexta e sábado, abaixo da São Jogue nos dois casos; o restante do ticket, R$ 60,56, vem de alimentos e bebidas.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 OPERAÇÃO -->
+<section class="page">
+  <div class="run"><span>White paper 2026</span><span>Página 7</span></div>
+  <div class="pad">
+    <h1>Operação<br>e demanda</h1>
+    <div style="display:grid;grid-template-columns:1fr 78mm;gap:9mm">
+      <div>
+        <p class="lead">O Interlúdio abre com 8 mesas e 48 lugares num imóvel já dimensionado para a operação madura (Figura 1), porque mudar de ponto custaria mais do que a folga: no cenário provável, o salão usa 27% da capacidade diária.</p>
+        <div class="steps" style="margin-top:4mm">
+          <div class="st" style="grid-template-columns:9mm 1fr;padding:3mm 0"><div style="width:6mm;height:6mm;color:var(--p600)">{{i:Clock}}</div><div><h4>Horário</h4><p>Terça a sábado, das 14h às 23h: 45 horas por semana que cobrem o pico de cada dia aberto dos concorrentes.</p></div></div>
+          <div class="st" style="grid-template-columns:9mm 1fr;padding:3mm 0"><div style="width:6mm;height:6mm;color:var(--p600)">{{i:Users}}</div><div><h4>Equipe</h4><p>Dois atendentes, que também explicam os jogos, um cozinheiro-chefe e o sócio na gerência e no caixa, com folha de R$ 8,18 mil por mês.</p></div></div>
+          <div class="st" style="grid-template-columns:9mm 1fr;padding:3mm 0"><div style="width:6mm;height:6mm;color:var(--p600)">{{i:ArrowTrendingUp}}</div><div><h4>Segunda etapa</h4><p>O segundo cozinheiro e o domingo entram quando 7 das 8 mesas ficarem ocupadas no pico por três meses; a folha passa a R$ 13,58 mil.</p></div></div>
+          <div class="st" style="grid-template-columns:9mm 1fr;padding:3mm 0"><div style="width:6mm;height:6mm;color:var(--p600)">{{i:PuzzlePiece}}</div><div><h4>Acervo</h4><p>Sleeves em todas as cartas e reposição de 10% dos títulos por ano.</p></div></div>
+          <div class="st" style="grid-template-columns:9mm 1fr;padding:3mm 0"><div style="width:6mm;height:6mm;color:var(--p600)">{{i:CalendarDays}}</div><div><h4>Implantação</h4><p>Cerca de cinco meses, com contrato, reforma e licenças no caminho crítico, e abertura no início do sexto mês. Como a CNAE não tem subclasse para luderias, o negócio se enquadra como lanchonete.</p></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="cap">Figura 1 – Estudo preliminar do salão</div>
+        <div style="background:var(--p50);padding:3mm"><img src="planta.png" style="width:100%;display:block"></div>
+        <div class="src">Fonte: Teles (2026), com base no estudo de layout do capítulo 7.</div>
+      </div>
+    </div>
+    <p style="margin:6mm 0 4mm">A demanda parte do fluxo medido em quatro noites de sexta e sábado na São Jogue, 6,40 pessoas por hora no pico. O índice "Horários de pico" de 56 concorrentes no Google Maps estende esse fluxo aos demais dias e horas (Tabela 2).</p>
+    <div class="cap">Tabela 2 – Demanda no mês maduro, por cenário</div>
+    <table class="tabela">
+      <thead><tr><th style="text-align:left">Variável</th><th>Pessimista</th><th>Provável</th><th>Otimista</th></tr></thead>
+      <tbody>
+        <tr><td>Fluxo no pico (pessoas por hora)</td><td class="n">4,03</td><td class="n">6,40</td><td class="n">11,43</td></tr>
+        <tr><td>Pessoas por dia de pico (sexta e sábado)</td><td class="n">30,23</td><td class="n">49,22</td><td class="n">87,90</td></tr>
+        <tr><td>Pessoas por dia comum (terça a quinta)</td><td class="n">17,61</td><td class="n">31,36</td><td class="n">56,01</td></tr>
+        <tr><td>Pessoas por mês</td><td class="n">490,89</td><td class="n">834,22</td><td class="n">1.489,86</td></tr>
+      </tbody>
+    </table>
+    <div class="src">Fonte: Teles (2026), Tabela 3, com base nos Blocos B1 e B3. O primeiro ano tem rampa: o movimento começa em 40% do maduro e chega a 100% no mês 9.</div>
+  </div>
+</section>
+
+<!-- 8 VIABILIDADE -->
+<section class="page">
+  <div class="run"><span>White paper 2026</span><span>Página 8</span></div>
+  <div class="pad">
+    <h1>Viabilidade<br>financeira</h1>
+    <div class="cols">
+      <div>
+        <h3>Investimento</h3>
+        <p class="lead">O investimento provável de R$ 390,60 mil, todo com capital próprio, se paga com desconto em 3,51 anos.</p>
+        <p>A reforma, os gastos pré-operacionais, que incluem quatro meses de aluguel antes da abertura, e o capital de giro somam 59% do total (Gráfico 1).</p>
+      </div>
+      <div>
+        <h3>Taxa e tributos</h3>
+        <p>A taxa mínima de atratividade (TMA), de 13,25% real, segue o CAPM: Tesouro IPCA+ 2035 médio de dez anos (5,55%) menos o <i>default spread</i> (2,13%), mais o beta de restaurantes (0,78) vezes o prêmio do Brasil (7,47%), mais quatro pontos de liquidez. No Simples Nacional, o tributo do ano maduro fica 37% abaixo do Lucro Presumido.</p>
+      </div>
+    </div>
+    <div style="margin-top:7mm">
+      <div class="cap">Gráfico 1 – Investimento inicial por item, cenário provável (R$ mil)</div>
+      <svg viewBox="0 0 500 214" style="width:100%;display:block" font-family="Inter" font-size="9">
+        <g fill="#111018" text-anchor="end">
+          <text x="150" y="16">Reforma e instalações</text><text x="150" y="39">Gastos pré-operacionais</text><text x="150" y="62">Capital de giro</text>
+          <text x="150" y="85">Acervo inicial de jogos</text><text x="150" y="108">Cozinha e bar</text><text x="150" y="131">Caução do aluguel</text>
+          <text x="150" y="154">Mobiliário</text><text x="150" y="177">Itens sem cotação</text><text x="150" y="200">Caixa e informática</text>
+        </g>
+        <g>
+          <rect x="160" y="5" width="270" height="15" fill="#7e22ce"/><rect x="160" y="28" width="152.8" height="15" fill="#7e22ce"/><rect x="160" y="51" width="145.8" height="15" fill="#7e22ce"/>
+          <rect x="160" y="74" width="123.6" height="15" fill="#d1d5db"/><rect x="160" y="97" width="97.9" height="15" fill="#d1d5db"/><rect x="160" y="120" width="67.8" height="15" fill="#d1d5db"/>
+          <rect x="160" y="143" width="47.0" height="15" fill="#d1d5db"/><rect x="160" y="166" width="42.1" height="15" fill="#d1d5db"/><rect x="160" y="189" width="19.2" height="15" fill="#d1d5db"/>
+        </g>
+        <line x1="160" x2="160" y1="1" y2="208" stroke="#9ca3af" stroke-width=".6"/>
+        <g fill="#111018">
+          <text x="436" y="16">109,15 (27,94%)</text><text x="319" y="39">61,79 (15,82%)</text><text x="312" y="62">58,94 (15,09%)</text>
+          <text x="290" y="85">49,98 (12,80%)</text><text x="264" y="108">39,58 (10,13%)</text><text x="234" y="131">27,41 (7,02%)</text>
+          <text x="213" y="154">18,99 (4,86%)</text><text x="208" y="177">17,00 (4,35%)</text><text x="185" y="200">7,76 (1,99%)</text>
+        </g>
+      </svg>
+      <div class="src">Fonte: Teles (2026), Tabela 5, com base no modelo financeiro e no Bloco B5 (SINAPI de setembro de 2026; anúncios de novembro de 2026).</div>
+    </div>
+    <p style="margin:6mm 0 4mm">Sem o valor residual, o VPL ainda é positivo, de R$ 200,80 mil, com TIR real de 29,37%. A Tabela 3 compara o cenário provável com a faixa de 10 mil sorteios da simulação de Monte Carlo.</p>
+    <div class="cap">Tabela 3 – Painel de viabilidade, provável e Monte Carlo</div>
+    <table class="tabela">
+      <thead><tr><th style="text-align:left">Indicador</th><th>Provável</th><th>P10</th><th>Mediana</th><th>P90</th></tr></thead>
+      <tbody>
+        <tr><td>Investimento inicial (R$ mil)</td><td class="n">390,60</td><td class="n">376,51</td><td class="n">398,74</td><td class="n">422,96</td></tr>
+        <tr><td>Receita bruta mensal madura (R$ mil)</td><td class="n">68,20</td><td class="n">47,59</td><td class="n">68,56</td><td class="n">95,96</td></tr>
+        <tr><td>Ponto de equilíbrio mensal (R$ mil)</td><td class="n">44,65</td><td class="n">41,67</td><td class="n">44,85</td><td class="n">48,22</td></tr>
+        <tr><td>VPL a 13,25% real (R$ mil)</td><td class="n">817,56</td><td class="n">-339,48</td><td class="n">681,97</td><td class="n">2.035,09</td></tr>
+        <tr><td>VPL sem valor residual (R$ mil)</td><td class="n">200,80</td><td class="n">-325,66</td><td class="n">190,20</td><td class="n">842,35</td></tr>
+        <tr><td>TIR real (%)</td><td class="n">51,72</td><td class="n">-20,54</td><td class="n">47,63</td><td class="n">93,36</td></tr>
+        <tr><td>Payback descontado (anos)</td><td class="n">3,51</td><td class="n">1,67</td><td class="n">3,60</td><td class="n">mais de 5</td></tr>
+      </tbody>
+    </table>
+    <div class="src">Fonte: Teles (2026), Tabela 1, com base no modelo financeiro (27 de novembro de 2026). P10, mediana e P90 de cada indicador não vêm do mesmo sorteio.</div>
+  </div>
+</section>
+
+<!-- 9 RUPTURA -->
+<section class="page">
+  <div class="run"><span>White paper 2026</span><span>Página 9</span></div>
+  <div class="pad">
+    <h1>Premissas críticas<br>e ponto de ruptura</h1>
+    <div class="cols">
+      <div>
+        <h3>Folga de demanda</h3>
+        <p class="lead">O cenário provável fica 26% acima do equilíbrio econômico e usa 27% da capacidade do salão.</p>
+        <p>O negócio tolera, portanto, perder 20% dos clientes do provável antes de o VPL zerar (Gráfico 2).</p>
+      </div>
+      <div>
+        <h3>Duas premissas decidem</h3>
+        <p>O fluxo no pico e o ticket médio têm, cada um, efeito de R$ 2,5 milhões ou mais no VPL entre os extremos da faixa, e só eles zeram o VPL dentro das faixas testadas (Tabela 4).</p>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:8mm;background:var(--p50);padding:8mm 16mm 7mm">
+    <div class="cap">Gráfico 2 – Escada da demanda até a capacidade do salão (pessoas por dia aberto)</div>
+    <svg viewBox="0 0 500 128" style="width:100%;display:block" font-family="Inter" font-size="9">
+      <g fill="#111018" text-anchor="end">
+        <text x="150" y="17">Equilíbrio operacional (LAJIDA = 0)</text><text x="150" y="47">Equilíbrio econômico (VPL = 0)</text>
+        <text x="150" y="77">Cenário provável</text><text x="150" y="107">Capacidade do salão</text>
+      </g>
+      <rect x="160" y="5" width="49.1" height="17" fill="#c084fc"/><rect x="160" y="35" width="60.1" height="17" fill="#9333ea"/>
+      <rect x="160" y="65" width="75.5" height="17" fill="#581c87"/><rect x="160" y="95" width="280" height="17" fill="#e9d5ff"/>
+      <line x1="160" x2="160" y1="1" y2="118" stroke="#9ca3af" stroke-width=".6"/>
+      <g fill="#111018"><text x="215" y="17">25,03</text><text x="226" y="47">30,66</text><text x="241" y="77" font-weight="600">38,50</text><text x="446" y="107">142,68</text></g>
+    </svg>
+    <div class="src">Fonte: Teles (2026), Tabela 15, com base no modelo financeiro e no Bloco B3 (10 a 30 de outubro de 2026).</div>
+  </div>
+  <div class="pad" style="margin-top:7mm">
+    <div class="cap">Tabela 4 – Ponto de ruptura das premissas críticas (VPL = 0)</div>
+    <table class="tabela">
+      <thead><tr><th style="text-align:left">Premissa</th><th>Provável</th><th>Ruptura</th><th style="text-align:left">Valor medido</th></tr></thead>
+      <tbody>
+        <tr><td>Fluxo no pico (pessoas por hora)</td><td class="n">6,40</td><td class="n">5,00</td><td>4,03 a 11,43 por visita, mediana de 5,08 (B3)</td></tr>
+        <tr><td>Ticket médio (R$)</td><td class="n">80,67</td><td class="n">61,05</td><td>37,50 a 112,74 entre 21 concorrentes (B2)</td></tr>
+        <tr><td>Aluguel (R$ por m² ao mês)</td><td class="n">68,45</td><td class="n">124,73</td><td>48,30 a 91,69 do 1º ao 3º quartil, 26 anúncios (B5)</td></tr>
+        <tr><td>CMV de alimentos e bebidas (% do A&amp;B)</td><td class="n">30,00</td><td class="n">48,35</td><td>29,57 no setor (IBGE, 2026b)</td></tr>
+        <tr><td>Horas de pico equivalentes por dia comum</td><td class="n">4,90</td><td class="n">2,66</td><td>4,37 a 4,90 nas curvas de 56 concorrentes (B1)</td></tr>
+      </tbody>
+    </table>
+    <div class="src">Fonte: Teles (2026), Tabela 14, com base no modelo financeiro e nos Blocos B1 a B5.</div>
+  </div>
+  <div class="band" style="height:46mm">
+    <div class="hatch"></div>
+    <div class="inner" style="display:grid;grid-template-columns:14mm 1fr;gap:7mm;align-items:center;padding-top:8mm">
+      <div style="width:12mm;height:12mm;color:var(--p300)">{{i:ExclamationTriangle}}</div>
+      <div style="font-size:9pt;line-height:1.5">O fluxo é a premissa mais frágil: a ruptura, de 5,00 pessoas por hora, fica logo abaixo da mediana das quatro visitas (5,08). Os 78,91% de VPL positivo do Monte Carlo dependem das faixas, da distribuição e da independência entre as premissas e não equivalem a uma probabilidade real de sucesso.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 RISCOS -->
+<section class="page">
+  <div class="run"><span>White paper 2026</span><span>Página 10</span></div>
+  <div class="pad">
+    <h1>Riscos e gatilhos<br>de decisão</h1>
+    <div class="cols" style="margin-bottom:7mm">
+      <div>
+        <h3>Regras no lugar de previsões</h3>
+        <p class="lead">A expansão só acontece quando a demanda medida pede, e seis gatilhos acionam medidas de contenção quando ela falta.</p>
+        <p>Os riscos de maior impacto são o ticket médio abaixo de R$ 61,05, o fluxo no pico abaixo de 5,00 pessoas por hora e a abertura de uma unidade da São Jogue perto do ponto, ou com preço menor.</p>
+      </div>
+      <div>
+        <h3>Expansão por etapas</h3>
+        <p>Cada etapa exige que um gatilho se mantenha por três meses seguidos depois da maturação.</p>
+        <ul class="dots">
+          <li><b>Acervo:</b> de 249 para 312 títulos, com R$ 12,65 mil, quando pedidos de jogos fora do acervo chegam a 10% das mesas.</li>
+          <li><b>Equipe:</b> terceiro atendente, segundo cozinheiro e domingo das 14h às 20h, quando a demanda no pico chega a 7 das 8 mesas.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-bottom:4mm">Os gatilhos de contingência são lidos em ordem: os três primeiros apontam uma causa específica, o quarto é o alarme geral e os dois últimos passam da recuperação da receita para a limitação da perda (Quadro 3).</p>
+    <div class="cap">Quadro 3 – Gatilhos de contingência, em ordem de análise</div>
+    <table class="quadro">
+      <thead><tr><th style="width:21%">Gatilho</th><th style="width:38%">Condição</th><th>Medidas</th></tr></thead>
+      <tbody>
+        <tr><td class="b">G1. Pouca gente por mesa</td><td>Média abaixo de 3 pessoas por mesa por 3 meses</td><td>Taxa por mesa; desconto progressivo por pessoa</td></tr>
+        <tr><td class="b">G2. Consumo baixo</td><td>Ticket médio abaixo de R$ 61,05 por 3 meses</td><td>Entrada revertida em consumação; combos com bebidas</td></tr>
+        <tr><td class="b">G3. Dias comuns fracos</td><td>Fluxo de terça a quinta abaixo de 50% do de pico por 3 meses</td><td>Passaporte mensal; eventos fechados; se persistir, fechar na terça</td></tr>
+        <tr><td class="b">G4. Demanda baixa</td><td>Receita abaixo de R$ 44,65 mil por 2 meses, sem causa em G1 a G3</td><td>Marketing para escolas, empresas e grupos; eventos; reserva com sinal</td></tr>
+        <tr><td class="b">G5. Caixa negativo</td><td>LAJIDA negativo por 3 meses ou caixa abaixo de 1 mês de custo fixo</td><td>Renegociar o aluguel; suspender a expansão; cardápio de itens prontos</td></tr>
+        <tr><td class="b">G6. Saída</td><td>LAJIDA de 6 meses negativo após o mês 12, com G5 ativo</td><td>Troca de formato ou encerramento, com venda do acervo e do mobiliário</td></tr>
+      </tbody>
+    </table>
+    <div class="src">Fonte: Teles (2026), Quadro 24. Limites propostos pelo autor (N6), salvo o equilíbrio operacional.</div>
+  </div>
+  <div class="band" style="height:62mm">
+    <div class="hatch"></div>
+    <div class="inner" style="display:grid;grid-template-columns:34mm 1fr 1fr;gap:8mm;padding-top:9mm">
+      <div><div class="bigico">{{i:ShieldExclamation}}</div></div>
+      <div class="stat"><div class="num">R$ 1,44 mi</div><div class="lab">Perda no pessimista, sem gatilhos</div><div class="desc">VPL negativo se a operação seguisse até o fim do horizonte.</div></div>
+      <div class="stat"><div class="num">R$ 1,08 mi</div><div class="lab">Perda com os gatilhos</div><div class="desc">O encerramento com a revenda dos ativos interrompe o prejuízo.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 RECOMENDAÇÕES -->
+<section class="page">
+  <div class="run"><span>White paper 2026</span><span>Página 11</span></div>
+  <div class="pad">
+    <h1>Recomendações</h1>
+    <p class="lead" style="max-width:150mm;margin:-3mm 0 7mm">Investir em etapas, com duas validações antes do contrato de locação e o acompanhamento mensal das premissas críticas depois da abertura.</p>
+    <div class="steps">
+      <div class="st"><div class="k">01</div><div><h4>Visitar os imóveis</h4><p>Imóveis de 100 a 150 m² nos dez bairros de maior renda, com aluguel abaixo de R$ 124,73 por m², e orçar a reforma sobre o imóvel escolhido.</p></div></div>
+      <div class="st"><div class="k">02</div><div><h4>Validar a curva de pico em Salvador</h4><p>Conferir no Google Maps da São Jogue a proporção entre os dias comuns e os de pico, a premissa que nenhuma visita mediu.</p></div></div>
+      <div class="st"><div class="k">03</div><div><h4>Abrir enxuto</h4><p>249 títulos, 3 empregados e o sócio, de terça a sábado.</p></div></div>
+      <div class="st"><div class="k">04</div><div><h4>Medir todo mês</h4><p>Ocupação no pico, ticket médio, jogos pedidos e custo da mercadoria vendida (CMV), com os dados do caixa, da nota fiscal e do site de recomendação.</p></div></div>
+      <div class="st"><div class="k">05</div><div><h4>Expandir ou conter só pelos gatilhos</h4><p>Sem antecipar custos fixos.</p></div></div>
+    </div>
+  </div>
+  <div class="band" style="height:72mm">
+    <div class="hatch"></div>
+    <div class="inner" style="display:grid;grid-template-columns:34mm 1fr;gap:8mm;padding-top:11mm">
+      <div><div class="bigico">{{i:LightBulb}}</div></div>
+      <div>
+        <div class="rule"></div>
+        <h3 style="font-size:13pt;margin-bottom:3mm">Um roteiro que vale além deste caso</h3>
+        <p style="font-size:9pt;line-height:1.55">Premissas com fonte e código de evidência, ruptura calculada para cada uma e gatilhos medidos na operação servem a outros negócios de lazer em fase de estruturação. Os scripts e os dados tratados estão disponíveis em repositório público.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 REFERÊNCIAS -->
+<section class="page">
+  <div class="run"><span>White paper 2026</span><span>Página 12</span></div>
+  <div class="pad refs">
+    <h1>Referências</h1>
+    <p>ASAKURA, P. N.; SILVA, A. R. da; MELLO, D. A. Estudo de viabilidade econômica de um boardgame café no município de Ourinhos/SP. <b>Anais do CIC – FIO</b>, Ourinhos, 2018. Disponível em: http://www.cic.fio.edu.br/anaisCIC/anais2018/pdf/05_01.pdf.</p>
+    <p>BANCO CENTRAL DO BRASIL (BCB). <b>Sistema Gerenciador de Séries Temporais (SGS)</b>: séries 432, 433, 1619 e 13522. Brasília, 2026b. Disponível em: https://www3.bcb.gov.br/sgspub/. Acesso em: 15 nov. 2026.</p>
+    <p>GOMES, Almerinda et al. Salvador: ecos da escravidão e da desigualdade em uma economia periférica. In: SANTOS, Elisabete et al. (org.). <b>QUALISalvador</b>: qualidade do ambiente urbano na cidade da Bahia. 2. ed. Salvador: EDUFBA, 2022. p. 155–188.</p>
+    <p>IBGE. <b>Pesquisa Anual de Serviços (PAS)</b>: tabelas 2611, 2619 e 10758. Rio de Janeiro: IBGE, 2026b. Disponível em: https://sidra.ibge.gov.br/tabela/2611. Acesso em: 2 nov. 2026.</p>
+    <p>IBGE. <b>Pesquisa de Orçamentos Familiares 2017-2018</b>: perfil das despesas no Brasil: indicadores selecionados de alimentação, transporte, lazer e inclusão financeira. Rio de Janeiro: IBGE, 2021. Disponível em: https://biblioteca.ibge.gov.br/visualizacao/livros/liv101844.pdf. Acesso em: 2 nov. 2026.</p>
+    <p>IBGE. <b>Pesquisa de Orçamentos Familiares 2017-2018</b>: tabelas 6715 e 6972. Rio de Janeiro: IBGE, 2019. Disponível em: https://sidra.ibge.gov.br/tabela/6715. Acesso em: 2 nov. 2026.</p>
+    <p>KAM INSIGHT. <b>Competitive socialising</b>: winning a new customer occasion. KAM Media, 2022. Disponível em: https://kaminsight.com/wp-content/uploads/sites/2044/2023/07/KAM-Competitive-Socialising-Feb-22.pdf.</p>
+    <p>KIM, W. Chan; MAUBORGNE, Renée. <b>A estratégia do oceano azul</b>: como criar novos mercados e tornar a concorrência irrelevante. Rio de Janeiro: Elsevier, 2005. E-book.</p>
+    <p>LUDOPEDIA. <b>Censo Ludopedia</b>: resultado. [S. l.]: Ludopedia, 2020. Disponível em: https://www.ludopedia.com.br/censo/resultado. Acesso em: 15 nov. 2026.</p>
+    <p>MATTAR, Fauze Najib. <b>Pesquisa de marketing</b>: metodologia, planejamento. v. 1. 4. ed. São Paulo: Atlas, 1997.</p>
+    <p>TELES, Pedro Caio Feitosa. <b>Dados em jogo</b>: plano de negócios baseado em evidências para uma luderia em Salvador. 2026. Trabalho de Conclusão de Curso (Bacharelado em Administração) – Escola de Administração, Universidade Federal da Bahia, Salvador, 2026.</p>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0">
+    <div class="hatch"></div>
+    <div style="background:var(--p950);color:var(--p200);padding:9mm 16mm;display:flex;justify-content:space-between;align-items:center;font-size:8pt">
+      <span style="font-family:'Inter Tight';font-weight:800;font-size:16pt;color:#fff;letter-spacing:-.02em">Dados em jogo</span>
+      <span>Pedro Caio Feitosa Teles · Escola de Administração – UFBA · 2026</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

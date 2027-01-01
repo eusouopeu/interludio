@@ -24,7 +24,7 @@ Fontes:
                                                       -> títulos do acervo
   dados-agregados/B2_avaliacoes/B2_cobertura_coleta.csv -> avaliações no recorte
 
-Cesta por pessoa (textos-tcc/_planejamento/_arquivo/registro_previo_luderia.md): couvert ou
+Cesta por pessoa (arquivos-tcc-luderia/textos-tcc/planejamento/registro_previo_luderia.md): couvert ou
 taxa de jogo + uma bebida + uma entrada ou um prato principal, com os preços do
 cardápio da própria casa, em três níveis: baixa (percentil 25 de cada
 categoria), mediana e alta (percentil 75). Couvert que não aparece no cardápio
@@ -185,9 +185,11 @@ def cesta():
             entrada_ou_prato_p25=q(com, .25), entrada_ou_prato_mediana=q(com, .5), entrada_ou_prato_p75=q(com, .75),
             hamburguer_mediana=q(g[g.subcategoria == "hambúrguer"].preco, .5),
             hamburguer_min_nao_veg=q(g[(g.subcategoria == "hambúrguer") & ~g.apply(vegetariano, axis=1)].preco, 0),
+            hamburguer_mediana_nao_veg=q(g[(g.subcategoria == "hambúrguer") & ~g.apply(vegetariano, axis=1)].preco, .5),
             batata_mediana=q(g[g.subcategoria == "batata"].preco, .5),
             cerveja_mediana=q(g[g.subcategoria == "cerveja"].preco, .5),
             refrigerante_mediana=q(g[g.subcategoria == "refrigerante"].preco, .5),
+            bebida_min=q(beb, 0),
             drinks_mediana=q(g[g.subcategoria == "drinks"].preco, .5),
             data_cardapio=", ".join(sorted({str(x) for x in g.data_cardapio.dropna() if str(x) != "nan"})) or "sem data"))
     return pd.DataFrame(linhas)
@@ -264,8 +266,8 @@ CESTA_COLS = ["place_id", "nome", "capital_endereco", "itens_com_preco", "couver
               "couvert_p25", "couvert_mediana", "couvert_p75", "bebida_p25", "bebida_mediana", "bebida_p75",
               "entrada_ou_prato_p25", "entrada_ou_prato_mediana", "entrada_ou_prato_p75",
               "cesta_baixa", "cesta_mediana", "cesta_alta",
-              "hamburguer_mediana", "hamburguer_min_nao_veg", "batata_mediana", "cerveja_mediana", "refrigerante_mediana", "drinks_mediana",
-              "data_cardapio"]
+              "hamburguer_mediana", "hamburguer_mediana_nao_veg", "hamburguer_min_nao_veg", "batata_mediana", "cerveja_mediana", "refrigerante_mediana", "drinks_mediana",
+              "bebida_min", "data_cardapio"]
 REAIS = '"R$" #,##0.00'
 
 
@@ -323,7 +325,7 @@ def main():
         for nivel, suf in [("cesta_baixa", "p25"), ("cesta_mediana", "mediana"), ("cesta_alta", "p75")]:
             wc[f"{col[nivel]}{r}"] = (f"=IF(OR({col['couvert_' + suf]}{r}=\"\",{col['bebida_' + suf]}{r}=\"\",{col['entrada_ou_prato_' + suf]}{r}=\"\"),\"\","
                                       f"{col['couvert_' + suf]}{r}+{col['bebida_' + suf]}{r}+{col['entrada_ou_prato_' + suf]}{r})")
-        for c in CESTA_COLS[5:23]:
+        for c in CESTA_COLS[5:25]:
             wc[f"{col[c]}{r}"].number_format = REAIS
     estilo_cabecalho(wc, len(CESTA_COLS))
     larguras(wc, 12, {"nome": 34, "capital_endereco": 16, "place_id": 12, "data_cardapio": 20})

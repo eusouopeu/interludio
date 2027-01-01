@@ -75,6 +75,7 @@ USOS = {
 FONTE_USO = {
     "bcb": "financeiro",
     "fipezap": "financeiro",
+    "tesouro": "financeiro",
     "concla": "juridico",
     "legislacao": "juridico",
     "receita_cnpj": "juridico",

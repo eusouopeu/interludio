@@ -12,7 +12,7 @@ antes de 14/10/2026) à cidade e ao nome curto da pasta. Estabelecimento novo en
 aqui antes de rodar a coleta.
 
 As demais pastas ca_ (ca_arena_bg, ca_bodogami, ca_fan_hour, ca_place_games,
-ca_shelf_bar) guardam originais transcritos à mão em dados-brutos/B1_cardapios/transcricao/
+ca_shelf_bar) guardam originais transcritos por IA em dados-brutos/B1_cardapios/transcricao/
 e não passam pela coleta nem pelo OCR.
 """
 import pathlib

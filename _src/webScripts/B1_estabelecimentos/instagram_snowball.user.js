@@ -29,7 +29,7 @@
  *    /<perfil>/following/), rola, baixa e pausa antes da próxima. Abrir um perfil
  *    recarrega a página; a fila fica no localStorage e continua sozinha.
  *  - Menu das sementes (mesmo padrão do coletor de preços): o seletor do topo traz as 11
- *    sementes da rodada 1 e as 41 próximas, por capital, com ✓ coletada, ◐ capturada em
+ *    sementes da rodada 1 e as 39 próximas, por capital (sem Machado Games e Ilusões Industriais, fora da população), com ✓ coletada, ◐ capturada em
  *    parte, ! sem lista e ○ falta. Escolher uma roda a fila só com ela (abre o perfil, a
  *    lista, rola e baixa); "Próximo" faz o mesmo com a próxima que falta (primeiro no mesmo
  *    grupo); "Coletada"/"Desfazer" marca à mão; "Só as que faltam" esconde as prontas.

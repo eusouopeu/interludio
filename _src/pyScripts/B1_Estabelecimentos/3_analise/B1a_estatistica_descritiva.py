@@ -36,6 +36,7 @@ Uso:
     python3 "_src/pyScripts/B1_Estabelecimentos/3_analise/B1a_estatistica_descritiva.py"
 """
 # Caminhos: _src/extras/ (log comum); log em ../logs/
+import os
 import sys
 from pathlib import Path
 _AQUI = Path(__file__).resolve()
@@ -58,7 +59,7 @@ RESUMO = ROOT / "dados-agregados" / "B1_estabelecimentos" / "B1_resumo_estabelec
 PASTA = ROOT / "dados-agregados" / "B1_estabelecimentos" / "4_estatistica_descritiva"
 SAIDA_GERAL = PASTA / "B1_estatistica_descritiva_geral.xlsx"
 SAIDA_GRUPO = PASTA / "B1_estatistica_descritiva_por_grupo.xlsx"
-SAIDA_SITE = ROOT.parent / "interludio" / "site-apresentacao" / "src" / "conteudo" / "b1-estatisticas.json"
+SAIDA_SITE = Path(os.environ.get("INTERLUDIO_DIR", Path.home() / "Codigos" / "web" / "sites" / "Interlúdio")) / "site-apresentacao" / "src" / "conteudo" / "b1-estatisticas.json"
 DATA_REF = date(2026, 10, 15)
 FONTE = "Arial"
 
@@ -153,15 +154,16 @@ def montar_dados():
         ok = c[f"bebida_{suf}"].notna() & c[f"entrada_ou_prato_{suf}"].notna()
         c[f"consumo_{nivel}"] = (c[f"bebida_{suf}"] + c[f"entrada_ou_prato_{suf}"]).where(ok).round(2)
         c[f"cesta_{nivel}"] = (c[f"consumo_{nivel}"] + c[f"couvert_{suf}"]).where(ok & achou).round(2)
-        # site: consumo por pessoa = bebida + hambúrguer não vegetariano mais barato (decisão de 04/11/2026, a
-        # mesma do TMin, seção 5.4.1); o couvert fica fora, porque a taxa de entrada é tratada à parte (seção 6.3).
-        # Os campos mantêm o nome cesta_site_* para não mexer nas abas do site; os rótulos dizem "consumo".
-        okh = c[f"bebida_{suf}"].notna() & c["hamburguer_min_nao_veg"].notna()
-        c[f"cesta_site_{nivel}"] = (c[f"bebida_{suf}"] + c["hamburguer_min_nao_veg"]).where(okh).round(2)
+        # site: consumo por pessoa = bebida + mediana dos hambúrgueres não vegetarianos do cardápio (16/12/2026,
+        # a mesma do trabalho, seção 5.4.1; antes, o hambúrguer mais barato); o couvert fica fora, porque a taxa
+        # de entrada é tratada à parte (seção 6.3). Os campos mantêm o nome cesta_site_* para não mexer nas abas
+        # do site; os rótulos dizem "consumo".
+        okh = c[f"bebida_{suf}"].notna() & c["hamburguer_mediana_nao_veg"].notna()
+        c[f"cesta_site_{nivel}"] = (c[f"bebida_{suf}"] + c["hamburguer_mediana_nao_veg"]).where(okh).round(2)
     c["couvert_mediana"] = c["couvert_mediana"].where(achou)
     precos = ["couvert_mediana", "bebida_mediana", "entrada_ou_prato_mediana", "consumo_baixa", "consumo_mediana",
               "consumo_alta", "cesta_baixa", "cesta_mediana", "cesta_alta", "cesta_site_baixa", "cesta_site_mediana",
-              "cesta_site_alta", "hamburguer_mediana", "hamburguer_min_nao_veg", "batata_mediana", "cerveja_mediana", "refrigerante_mediana",
+              "cesta_site_alta", "hamburguer_mediana", "hamburguer_mediana_nao_veg", "hamburguer_min_nao_veg", "batata_mediana", "cerveja_mediana", "refrigerante_mediana",
               "drinks_mediana"]
     d = e.drop(columns=["cesta_baixa", "cesta_mediana", "cesta_alta"]).merge(
         c[["place_id", *precos]], on="place_id", how="left")
@@ -441,17 +443,12 @@ def site(d):
             if grp == "metropole":
                 item["regiao"] = REGIAO[g]
             for c in ["avaliacao_media", "volume_avaliacoes", "seguidores", "interacoes_por_post", "cesta_mediana",
-                      "abre_cedo_h", "fecha_tarde_h", "horas_semana", "n_posts_periodo", "dist_metro_m", "dist_trilhos_m", "bebida_mediana",
+                      "fecha_tarde_h", "horas_semana", "n_posts_periodo", "dist_metro_m", "dist_trilhos_m", "bebida_mediana",
                       "entrada_ou_prato_mediana", "couvert_mediana"]:
                 item[c] = resumo(s["cesta_site_mediana" if c == "cesta_mediana" else c])
             for c in ["tem_metro_1000m", "tem_trilhos_1000m", "abre_domingo", "abre_segunda"]:
                 m = s[c].mean()
                 item[c] = None if pd.isna(m) else round(float(m), 4)
-            # Shopping de porte até 1000 m, só entre as casas em que o porte foi buscado.
-            sh = num(s.shopping_porte_1000m).dropna()
-            item["tem_shopping_1000m"] = round(float((sh > 0).mean()), 4) if len(sh) else None
-            item["n_shopping_buscado"] = int(len(sh))
-            item["avaliacoes_b2_com_texto"] = int(num(s.avaliacoes_b2_com_texto).fillna(0).sum())
             item["com_cardapio"] = int(s.tem_cardapio.sum())
             item["avaliacoes_b2"] = int(num(s.avaliacoes_b2).fillna(0).sum())
             out.append(item)
@@ -497,7 +494,7 @@ def site(d):
         "fechamento": contagem_hora("fecha_tarde_h"),
         "dispersao_instagram": pontos(["seguidores", "interacoes_por_post"]),
         "dispersao_google": pontos(["volume_avaliacoes", "avaliacao_media"]),
-        # consumo = bebida e hambúrguer não vegetariano mais barato no cardápio; casa sem um
+        # consumo = bebida e mediana dos hambúrgueres não vegetarianos do cardápio; casa sem um
         # dos dois fica de fora.
         "cestas": sorted(({"nome": r.nome, "metropole": r.metropole, "regiao": r.regiao,
                            "baixa": float(r.cesta_site_baixa), "mediana": float(r.cesta_site_mediana),
@@ -539,7 +536,7 @@ def main():
     print(d.regiao.value_counts().reindex(ORDEM_REGIAO).to_string())
     print("soma por região:", d.regiao.value_counts().sum(), "| soma por metrópole:", d.metropole.value_counts().sum())
     for p in (SAIDA_GERAL, SAIDA_GRUPO, SAIDA_SITE):
-        print("->", p.relative_to(ROOT.parent))
+        print("->", p)
 
 
 if __name__ == "__main__":

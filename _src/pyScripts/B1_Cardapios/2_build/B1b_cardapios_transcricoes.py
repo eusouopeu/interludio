@@ -1,11 +1,11 @@
 """
-Bloco B1 - converte os cardápios extraídos fora da transcrição manual para o
+Bloco B1 - converte os prints transcritos por IA e os cardápios digitais para o
 formato de dados-brutos/B1_cardapios/transcricao/ (um CSV por estabelecimento,
 ";"), que o B1b_cardapios_planilha.py junta na planilha de itens e preços.
 
 Fontes convertidas:
   - prints (dados-agregados/B1_cardapios/B1_cardapios_prints_itens.csv): 9 casas, fotos do Maps
-    ou do Instagram transcritas à mão; o mesmo item em fotos de datas
+    ou do Instagram transcritas por IA; o mesmo item em fotos de datas
     diferentes fica só na mais recente (foto sem data perde para a datada);
   - cardápios digitais (dados-agregados/B1_cardapios/B1_cardapios_digitais_itens.csv): Bardo Mago,
     La Tabuleria e Toca do Rato (Saipos e VUCA Food); jogos à venda e avisos

@@ -3,8 +3,9 @@ Bloco B2 - gasto por pessoa declarado nas avaliações contra a cesta de consumo
 de cada casa (B1), para a premissa de gasto por pessoa do cap. 9 (R04).
 
 Cesta de consumo (decisão do autor, 04/11/2026; antes, bebida + entrada ou
-prato): taxa de entrada + bebida + hambúrguer da casa. A bebida é a mediana do
-cardápio da casa, e o hambúrguer, o mais barato sem ser vegetariano
+prato): taxa de entrada + mediana das bebidas + mediana dos hambúrgueres não
+vegetarianos do cardápio da casa (decisão de 16/12/2026: antes, o hambúrguer
+mais barato). Piso (cesta_piso): taxa + bebida e hambúrguer mais baratos.
 (B1_resumo_estabelecimentos, aba cesta).
 
 Gasto declarado: campo "preço por pessoa" do Google Maps, pelo ponto médio da
@@ -135,9 +136,10 @@ def main():
 
     xl = ROOT / "dados-agregados" / "B1_estabelecimentos" / "B1_resumo_estabelecimentos.xlsx"
     ce = pd.read_excel(xl, sheet_name="cesta")
-    ce["bebida_mais_hamburguer"] = ce["bebida_mediana"] + ce["hamburguer_min_nao_veg"]
+    ce["bebida_mais_hamburguer"] = ce["bebida_mediana"] + ce["hamburguer_mediana_nao_veg"]
+    ce["piso_bebida_hamburguer"] = ce["bebida_min"] + ce["hamburguer_min_nao_veg"]
     es = pd.read_excel(xl, sheet_name="estabelecimentos")
-    COLS = ["place_id", "bebida_mediana", "hamburguer_min_nao_veg", "bebida_mais_hamburguer"]
+    COLS = ["place_id", "bebida_mediana", "hamburguer_mediana_nao_veg", "bebida_mais_hamburguer", "piso_bebida_hamburguer"]
 
     def taxa(r):
         if r["place_id"] not in TAXAS:
@@ -153,6 +155,7 @@ def main():
         x = base.merge(ce[COLS], on="place_id", how="left").merge(es[["place_id"] + DIAS], on="place_id", how="left")
         x = pd.concat([x, x.apply(taxa, axis=1)], axis=1).drop(columns=DIAS)
         x["cesta_consumo"] = x["bebida_mais_hamburguer"] + x["taxa_ponderada"]
+        x["cesta_piso"] = x["piso_bebida_hamburguer"] + x["taxa_ponderada"]
         x["parcela_taxa"] = x["taxa_ponderada"] / x["cesta_consumo"]
         return x
 

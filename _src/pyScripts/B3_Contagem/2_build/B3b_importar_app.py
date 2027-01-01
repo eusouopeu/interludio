@@ -1,5 +1,5 @@
 """
-Bloco B3 - consolida as exportações do app de observação (_src/outros/App_Observacao/)
+Bloco B3 - consolida as exportações do app de observação (~/Codigos/web/sites/Interlúdio/app-coleta/)
 de cada observador numa tabela única por conteúdo, entrada do B3a_contagem.py.
 
 Cada visita tem dois observadores simultâneos (POV1 e POV2), para que um cubra

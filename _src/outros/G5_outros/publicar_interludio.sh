@@ -5,7 +5,7 @@
 #   dados-agregados/ -> dados-agregados/
 #   _src/            -> _src/
 #   textos-tcc/{figuras,graficos,planilhas,quadros}/ -> texto/...
-#   textos-tcc/TCC_luderia_v<N>.pdf de maior N -> texto/
+#   textos-tcc/TCC_luderia_v-entregue.pdf (ou, sem ele, o v<N> de maior N) -> texto/
 #   textos-tcc/slides-video/: só deck-apresentacao.pdf, slides-vfinal.pptx (versionado), deck-canva.pptx e as
 #   notas-do-apresentador (.pdf e .docx; exportações, fora do git) -> apresentacao/
 # O que sumiu daqui some de lá. README.md e .gitignore do interludio ficam.
@@ -15,13 +15,18 @@
 set -euo pipefail
 
 ORIGEM="$(cd "$(dirname "$0")/../../.." && pwd)"
-DESTINO="${INTERLUDIO_DIR:-$(dirname "$ORIGEM")/interludio}"
+DESTINO="${INTERLUDIO_DIR:-$HOME/Codigos/web/sites/Interlúdio}"
 PUSH=1
 [[ "${1:-}" == "--sem-push" ]] && PUSH=0
 
 [[ -d "$DESTINO/.git" ]] || { echo "Repositório interludio não encontrado em $DESTINO" >&2; exit 1; }
 
-PDF="$(cd "$ORIGEM/textos-tcc" && ls TCC_luderia_v*.pdf 2>/dev/null | sort -t v -k2 -n | tail -1)"
+# A versão entregue vale sobre qualquer v<N>; sem ele, o v<N> de maior N.
+if [[ -f "$ORIGEM/textos-tcc/TCC_luderia_v-entregue.pdf" ]]; then
+  PDF="TCC_luderia_v-entregue.pdf"
+else
+  PDF="$(cd "$ORIGEM/textos-tcc" && ls TCC_luderia_v[0-9]*.pdf 2>/dev/null | sort -t v -k2 -n | tail -1)"
+fi
 [[ -n "$PDF" ]] || { echo "Nenhum textos-tcc/TCC_luderia_v*.pdf encontrado" >&2; exit 1; }
 
 TMP="$(mktemp -d)"
@@ -34,7 +39,9 @@ copiar() {  # copiar <pasta de origem> <pasta no destino>
 
 copiar dados-agregados dados-agregados
 copiar _src _src
-for p in figuras graficos planilhas quadros; do copiar "textos-tcc/$p" "texto/$p"; done
+for p in figuras graficos planilhas quadros; do
+  [[ -d "$ORIGEM/textos-tcc/$p" ]] && copiar "textos-tcc/$p" "texto/$p"  # quadros/ saiu do projeto em 31/12/2026
+done || true
 cp "$ORIGEM/textos-tcc/$PDF" "$TMP/texto/"
 mkdir -p "$TMP/apresentacao"
 for f in deck-apresentacao.pdf slides-vfinal.pptx deck-canva.pptx notas-do-apresentador.pdf notas-do-apresentador.docx; do

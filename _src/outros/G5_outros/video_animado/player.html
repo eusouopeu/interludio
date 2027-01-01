@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dados em jogo · vídeo da apresentação animado</title>
+<!-- Player controlado por relógio: render(t) desenha o quadro do instante t (s), sem animação CSS.
+     Lê linha.js e camadas/ (gerados pelo camadas.py na pasta de trabalho; o render.py copia este arquivo e fontes/ para lá).
+     Cada slide é o fundo (slide sem os grupos animados) e uma camada por grupo, com gatilho na fala.
+     Efeitos: sobe (aparece subindo 30 px), fade, dir (revela da esquerda para a direita), baixo (de cima para baixo),
+     cresce (barras crescem a partir do eixo), passos (revela coluna a coluna, para o waffle) e conta (número sobe de zero
+     até o valor e dá lugar à camada exata). Linhas de tabela (lin) esmaecem quando outra linha está em foco (focos).
+     Fronteira: escada do VPL = 0 desenhada sobre a matriz, e as células negativas piscam em vermelho.
+     Troca de slide: chicote lateral de 0,55 s com desfoque, ou fusão (trans = funde) quando o slide continua o tema.
+     Abrir com ?t=123 para ver um instante, ou ?play para tocar. -->
+<style>
+@font-face { font-family: "Rubik"; font-weight: 700; src: url("fontes/Rubik-Bold.ttf"); }
+@font-face { font-family: "Poppins"; font-weight: 700; src: url("fontes/Poppins-Bold.ttf"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #F8FAFC; }
+#palco { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.slide { position: absolute; inset: 0; display: none; will-change: transform; }
+.slide img { position: absolute; display: block; }
+.slide img.base { left: 0; top: 0; width: 1920px; height: 1080px; }
+.conta { position: absolute; display: flex; align-items: center; font-weight: 700; line-height: 1; white-space: nowrap; }
+.pisca { position: absolute; background: #DC2626; border-radius: 3px; }
+svg.fronteira { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+</style>
+</head>
+<body>
+<div id="palco"></div>
+<script src="linha.js"></script>
+<script>
+const CHICOTE = 0.55, T_SOBE = 0.6, T_FADE = 0.8, T_DIR = 1.1, T_CRESCE = 1.2, T_PASSOS = 2.6, PASSOS = 50, T_CONTA = window.T_CONTA || 0.9,
+      DESLOC = 30, ESMAECE = 0.65, T_LINHA = 1.6, T_PISCA = 0.9;
+const palco = document.getElementById("palco");
+const clamp = v => Math.max(0, Math.min(1, v));
+const sai = p => 1 - Math.pow(1 - p, 3);                                   // ease-out cúbico
+const suave = a => a * a * a * (a * (a * 6 - 15) + 10);                    // o mesmo do destaques.py
+const num = (c, x) => {                                                    // número no formato do slide (1.234,56)
+  let [i, d] = x.toFixed(c.dec).split(".");
+  if (c.mil) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return i + (d ? "," + d : "");
+};
+const fmt = (c, x) => c.pre + num(c, x) + c.suf;
+
+const slides = LINHA.map(s => {
+  const el = document.createElement("div"); el.className = "slide";
+  const b = document.createElement("img"); b.className = "base"; b.src = "camadas/" + s.base; el.append(b);
+  const cams = s.camadas.map(c => {
+    const i = document.createElement("img"); i.src = "camadas/" + c.src;
+    Object.assign(i.style, {left: c.x + "px", top: c.y + "px", width: c.w + "px", height: c.h + "px"});
+    el.append(i);
+    let txt = null;
+    if (c.fx === "conta") {
+      txt = document.createElement("div"); txt.className = "conta";
+      const k = c.conta, esq = k.alinha === "left";
+      Object.assign(txt.style, {left: (esq ? c.x : c.x + c.w / 2 - 600) + "px", width: (esq ? 1200 : 1200) + "px",
+        justifyContent: esq ? "flex-start" : "center", top: c.y + "px", height: c.h + "px",
+        fontFamily: `"${k.fonte.replace(/ (Bold|SemiBold|ExtraBold)$/, "")}"`, fontSize: (k.pt * 4 / 3).toFixed(1) + "px", color: "#" + k.cor});
+      if (k.seg) {   // corpos diferentes no mesmo texto (R$ 818 mil): prefixo e sufixo fixos, só o número conta
+        const sp = (t, px) => { const e = document.createElement("span"); e.textContent = t; e.style.fontSize = px.toFixed(1) + "px"; e.style.whiteSpace = "pre"; return e; };
+        const caixa = document.createElement("span"); caixa.style.display = "inline-block";
+        caixa.append(sp(k.pre, k.seg[0]), txt.num = sp("", k.seg[1]), sp(k.suf, k.seg[2]));
+        txt.append(caixa);
+      }
+      el.append(txt);
+    }
+    // tabelas: a revelação acompanha a fala, até 70% do que resta do slide (de 1,5 a 14 s)
+    const d = c.fx === "baixo" ? Math.max(1.5, Math.min(14, 0.7 * (s.dur - c.t))) : c.fx === "dir" ? T_DIR : c.fx === "fade" ? T_FADE
+            : c.fx === "cresce" ? T_CRESCE : c.fx === "passos" ? T_PASSOS : c.fx === "conta" ? T_CONTA : T_SOBE;
+    return {...c, el: i, txt, d};
+  });
+  let fr = null;
+  if (s.fronteira) {
+    const f = s.fronteira, NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "fronteira");
+    const caixas = f.negativas.map(([x, y, w, h]) => {
+      const d = document.createElement("div"); d.className = "pisca";
+      Object.assign(d.style, {left: x + "px", top: y + "px", width: w + "px", height: h + "px", opacity: 0}); el.append(d); return d;
+    });
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", "M" + f.pts.map(q => q.join(" ")).join(" L"));
+    Object.assign(p.style, {fill: "none", stroke: "#DC2626", strokeWidth: 6, strokeLinejoin: "round", strokeLinecap: "round"});
+    svg.append(p); el.append(svg);
+    const L = f.pts.slice(1).reduce((v, q, i) => v + Math.hypot(q[0] - f.pts[i][0], q[1] - f.pts[i][1]), 0);
+    p.style.strokeDasharray = L;
+    fr = {...f, path: p, caixas, L};
+  }
+  palco.append(el);
+  return {...s, el, cams, fr};
+});
+window.pronto = Promise.all([...document.images].map(i => i.decode()).concat([document.fonts.load('700 40px "Rubik"'), document.fonts.load('700 40px "Poppins"')]));
+window.pronto.catch(() => {});   // o vídeo (render.py) exige tudo decodificado; a apresentação ao vivo não depende disto
+
+function foco(s, lt) {   // [índice da linha em foco, força de 0 a 1]
+  if (!s.focos) return [-1, 0];
+  for (const [a, b, k] of s.focos) {
+    if (lt >= a - 0.25 && lt <= b + 0.25) return [k, Math.min(clamp((lt - a + 0.25) / 0.25), clamp((b + 0.25 - lt) / 0.25))];
+  }
+  return [-1, 0];
+}
+
+function estado(s, lt) {   // aplica o estado do slide no instante local lt; devolve uma assinatura do quadro
+  let sig = "";
+  const [fk, ff] = foco(s, lt);
+  s.cams.forEach((c, j) => {
+    const bruto = clamp((lt - c.t) / c.d), p = sai(bruto), st = c.el.style;
+    st.visibility = p > 0 ? "visible" : "hidden";
+    if (c.fx === "sobe") { st.opacity = p; st.transform = `translateY(${((1 - p) * DESLOC).toFixed(2)}px)`; }
+    else if (c.fx === "fade") st.opacity = p;
+    else if (c.fx === "dir") st.clipPath = `inset(0 ${((1 - p) * 100).toFixed(2)}% 0 0)`;
+    else if (c.fx === "baixo") st.clipPath = `inset(0 0 ${((1 - bruto) * 100).toFixed(2)}% 0)`;
+    else if (c.fx === "cresce") { st.transformOrigin = "left center"; st.transform = `scaleX(${p.toFixed(4)})`; }
+    else if (c.fx === "passos") st.clipPath = `inset(0 ${((1 - Math.floor(bruto * PASSOS) / PASSOS) * 100).toFixed(2)}% 0 0)`;
+    else if (c.fx === "conta") {
+      st.visibility = bruto >= 1 ? "visible" : "hidden";
+      c.txt.style.visibility = bruto > 0 && bruto < 1 ? "visible" : "hidden";
+      if (bruto > 0 && bruto < 1) { if (c.txt.num) c.txt.num.textContent = num(c.conta, c.conta.v * p); else c.txt.textContent = fmt(c.conta, c.conta.v * p); }
+    }
+    if (c.lin) st.opacity = (+st.opacity || (p > 0 ? 1 : 0)) * (fk >= 0 && fk !== j ? 1 - ESMAECE * ff : 1);
+    sig += p.toFixed(3) + (bruto >= 1 ? "!" : "") + ",";   // o fim exato também muda o quadro (número que contava dá lugar à camada)
+  });
+  if (s.fr) {
+    const f = s.fr, a = sai(clamp((lt - f.t) / T_LINHA));
+    f.path.style.visibility = a > 0 ? "visible" : "hidden";
+    f.path.style.strokeDashoffset = (f.L * (1 - a)).toFixed(1);
+    const q = clamp((lt - f.t - T_LINHA - 0.1) / T_PISCA), op = (Math.sin(Math.PI * q) * 0.55).toFixed(3);
+    f.caixas.forEach(d => { d.style.opacity = op; });
+    sig += "f" + a.toFixed(3) + op;
+  }
+  return sig + "F" + fk + ff.toFixed(3);
+}
+
+function render(t) {
+  let k = slides.findIndex(s => t < s.inicio + s.dur); if (k < 0) k = slides.length - 1;
+  const s = slides[k], lt = t - s.inicio;
+  slides.forEach(x => { x.el.style.display = "none"; x.el.style.opacity = 1; });
+  s.el.style.display = "block";
+  let sig = k + ":" + estado(s, lt);
+  if (k > 0 && lt < CHICOTE) {
+    const a = suave(clamp(lt / CHICOTE)), ant = slides[k - 1];
+    estado(ant, ant.dur); ant.el.style.display = "block";
+    if (s.trans === "funde") {                 // fusão: o cabeçalho igual fica parado e o conteúdo troca no lugar
+      ant.el.style.transform = s.el.style.transform = "none"; ant.el.style.filter = s.el.style.filter = "none";
+      s.el.style.opacity = a.toFixed(4);
+    } else {                                   // chicote: o slide anterior, já completo, sai para a esquerda
+      const borra = Math.sin(Math.PI * a) * 12;
+      ant.el.style.transform = `translateX(${(-a * 1920).toFixed(1)}px)`;
+      s.el.style.transform = `translateX(${((1 - a) * 1920).toFixed(1)}px)`;
+      ant.el.style.filter = s.el.style.filter = borra > 0.1 ? `blur(${borra.toFixed(1)}px)` : "none";
+    }
+    sig += "|c" + a.toFixed(4);
+  } else { s.el.style.transform = "none"; s.el.style.filter = "none"; }
+  return sig;
+}
+window.render = render;
+
+// Apresentação ao vivo (?vivo, linha do ao_vivo.py): cada clique (→, espaço, PageDown ou o passador) toca o passo
+// seguinte em tempo real e para no fim dele; ← volta ao fim do passo anterior. Tela cheia com F.
+// Abre assim que a capa carrega; as demais imagens seguem em segundo plano, com três novas tentativas em caso de falha.
+// O aviso do rodapé só aparece na capa e some quando tudo está na memória (daí em diante, dispensa a internet).
+function carrega() {
+  const imgs = [...palco.querySelectorAll("img")], aviso = document.createElement("div");
+  Object.assign(aviso.style, {position: "fixed", right: "16px", bottom: "12px", font: "14px sans-serif", color: "#fff",
+    background: "rgba(0,0,0,.55)", padding: "4px 10px", borderRadius: "6px", zIndex: 9});
+  document.body.append(aviso);
+  let ok = 0, falhas = 0, naCapa = true;
+  const mostra = () => {
+    aviso.textContent = falhas ? `${falhas} imagens não carregaram: recarregue a página` : `Carregando ${ok} de ${imgs.length}`;
+    aviso.style.display = naCapa && ok < imgs.length ? "block" : "none";
+  };
+  imgs.forEach(i => {
+    const src = i.getAttribute("src"); let n = 0, fim = false;
+    const deu = () => { if (!fim) { fim = true; ok++; mostra(); } };
+    const falhou = () => { if (fim) return; if (++n > 3) { fim = true; falhas++; mostra(); } else setTimeout(() => { i.src = src + "?r=" + n; }, 800 * n); };
+    if (i.complete) i.naturalWidth ? deu() : falhou();
+    i.addEventListener("load", deu); i.addEventListener("error", falhou);
+  });
+  mostra();
+  return v => { naCapa = v; mostra(); };
+}
+function aoVivo() {
+  const capa = carrega();
+  const ini = (window.PASSOS || []).flat(), fins = ini.slice(1).concat([DURACAO]);
+  let k = 0, t = 0, alvo = 0, rel = null;
+  palco.style.transformOrigin = "0 0";
+  const ajusta = () => { const e = Math.min(innerWidth / 1920, innerHeight / 1080);
+    palco.style.transform = `translate(${(innerWidth - 1920 * e) / 2}px, ${(innerHeight - 1080 * e) / 2}px) scale(${e})`; };
+  document.documentElement.style.background = document.body.style.background = "#000";
+  document.body.style.width = "100vw"; document.body.style.height = "100vh"; ajusta(); addEventListener("resize", ajusta);
+  const laco = agora => { if (rel === null) rel = agora - t * 1000; t = Math.min(alvo, (agora - rel) / 1000); render(t);
+    if (t < alvo) requestAnimationFrame(laco); else rel = null; };
+  const vai = j => { k = Math.max(0, Math.min(ini.length - 1, j)); t = ini[k]; alvo = fins[k] - 0.001; rel = null; capa(k === 0); requestAnimationFrame(laco); };
+  addEventListener("keydown", e => {
+    if (["ArrowRight", " ", "PageDown", "Enter"].includes(e.key)) { e.preventDefault(); if (k < ini.length - 1) vai(k + 1); }
+    else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); k = Math.max(0, k - 1); t = alvo = fins[k] - 0.001; capa(k === 0); render(t); }
+    else if (e.key === "f" || e.key === "F") document.documentElement.requestFullscreen();
+    else if (e.key === "Home") vai(0);
+  });
+  addEventListener("click", () => { if (k < ini.length - 1) vai(k + 1); });
+  vai(0);
+}
+const q = new URLSearchParams(location.search);
+if (q.has("vivo")) aoVivo(); else window.onload = () => { window.pronto.then(() => { render(+(q.get("t") || 0));
+  if (q.has("play")) { const t0 = performance.now() - 1000 * (+(q.get("t") || 0));
+    const laco = () => { render((performance.now() - t0) / 1000 % DURACAO); requestAnimationFrame(laco); }; laco(); } }); };
+</script>
+</body>
+</html>

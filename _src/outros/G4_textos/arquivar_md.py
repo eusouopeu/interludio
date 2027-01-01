@@ -3,7 +3,7 @@
 Quando um dado do trabalho muda, os capítulos afetados ganham versão nova no
 próprio .md de textos-tcc/capitulos/ (o .docx só é regerado no fechamento de uma
 versão para a orientação). Antes de editar, este script copia cada .md para
-textos-tcc/capitulos/_arquivo/<nome>_AAAA-MM-DD_HHmm.md, com a data e a hora da
+~/Codigos/analise-dados/arquivos-tcc-luderia/textos-tcc/capitulos/<nome>_AAAA-MM-DD_HHmm.md, com a data e a hora da
 cópia; o .md da pasta continua com o mesmo nome e passa a ser a versão nova.
 
 Uso:
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 CAP = ROOT / "textos-tcc" / "capitulos"
-ARQ = CAP / "_arquivo"
+ARQ = ROOT.parent / "arquivos-tcc-luderia" / "textos-tcc" / "capitulos"  # versões superadas fora do repositório (1c_versoes.md)
 
 
 def arquivar(md: Path, carimbo: str) -> Path:
@@ -24,7 +24,7 @@ def arquivar(md: Path, carimbo: str) -> Path:
     md = md.resolve()
     if md.parent != CAP or md.suffix != ".md":
         raise SystemExit(f"Não é um capítulo de textos-tcc/capitulos/: {md}")
-    ARQ.mkdir(exist_ok=True)
+    ARQ.mkdir(parents=True, exist_ok=True)
     destino = ARQ / f"{md.stem}_{carimbo}.md"
     if destino.exists():  # duas cópias no mesmo minuto: a primeira vale
         return destino
@@ -37,7 +37,7 @@ def main() -> None:
         raise SystemExit(__doc__)
     carimbo = datetime.now().strftime("%Y-%m-%d_%H%M")
     for arg in sys.argv[1:]:
-        print(f"arquivado: {arquivar(Path(arg), carimbo).relative_to(ROOT)}")
+        print(f"arquivado: {arquivar(Path(arg), carimbo).relative_to(ROOT.parent)}")
 
 
 if __name__ == "__main__":

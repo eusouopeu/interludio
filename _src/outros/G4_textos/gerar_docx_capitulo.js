@@ -22,7 +22,7 @@
 // textos-tcc/capitulos/TMax/ (.md em TMax/_md/, só dos capítulos que diferem). A saída
 // leva o texto só quando o capítulo difere entre as versões (<nome>_<TMin|TMax>_v<n>;
 // senão, <nome>_v<n>), com n = maior versão já existente + 1; a anterior vai para
-// a pasta _arquivo/ ao lado.
+// arquivos-tcc-luderia/, no mesmo caminho da pasta, fora do repositório (pastaArquivo).
 //
 // Uso: node "_src/outros/G4_textos/gerar_docx_capitulo.js" textos-tcc/capitulos/6_plano_de_marketing.md
 // Trabalho inteiro (cada capítulo começa em página nova), com PDF:
@@ -83,9 +83,17 @@ if (PARTES_MODO) {
     : path.join(path.basename(dir) === "_md" ? path.dirname(dir) : dir, nome);
 }
 
-// Próxima versão de <BASE>[_<TEXTO>]: procura na pasta e em _arquivo/ e arquiva as atuais.
+// Pasta de versões superadas: arquivos-tcc-luderia/<caminho da pasta sem "_" inicial>; a raiz de
+// textos-tcc/ vai para textos-tcc/trabalho/ (1c_versoes.md; mesma regra de G5_outros/pasta_arquivo.py).
+function pastaArquivo(dir) {
+  const partes = path.relative(ROOT, path.resolve(dir)).split(path.sep).map((p) => p.replace(/^[_.]+/, ""));
+  if (partes.length === 1 && partes[0] === "textos-tcc") partes.push("trabalho");
+  return path.join(path.dirname(ROOT), "arquivos-tcc-luderia", ...partes);
+}
+
+// Próxima versão de <BASE>[_<TEXTO>]: procura na pasta e na pasta de arquivo e arquiva as atuais.
 function versionar(base, texto) {
-  const dir = path.dirname(base), arq = path.join(dir, "_arquivo");
+  const dir = path.dirname(base), arq = pastaArquivo(dir);
   const sufixo = texto ? `_${texto}` : "";
   // sem sufixo, os nomes antigos com _TMin contam na numeração (TCC_luderia_TMin_v32 → TCC_luderia_v33)
   const re = new RegExp(`^${path.basename(base).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${sufixo || "(?:_TMin)?"}_v(\\d+)\\.(docx|pdf)$`);

@@ -1,0 +1,2 @@
+﻿gerado_em;script;arquivo;semente;populacao;n;wilson_sup_zero_erros_pct;desenho;origem;sha256_origem
+2026-12-17 05:41;auditoria_estrato_complementar.py;B5_auditoria_mobiliario_complementar.csv;20261015;552;73;5.0;estrato complementar: 73 das 552 ofertas fora das 179 filtradas (coleta de 731), proporcional por categoria, maiores restos;2026-11-03_0111_cozinha_bar_precos.csv | 2026-11-03_0111_equipamentos_precos.csv | 2026-11-03_0111_mobiliario_precos.csv | 2026-11-03_0111_obra_reforma_precos.csv;73a6c860f4a08d9e6ddd399a2aaeaa65afbeb64d49e820aca8638316a20c0f5d

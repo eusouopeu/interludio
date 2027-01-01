@@ -17,7 +17,7 @@ Regras de atribuição (uma unidade, um grupo):
     de outubro inclusive); só os contadores do perfil (B1b_instagram_resumo.py) e a auditoria
     ficam restritos às coletas dos 10 dias até 16/11/2026 (decisão de 16/11/2026);
   - perfis errados ou de casas fora da população (@ludocafe_editora, @dominariacg.sp, @coviljogos,
-    @ilusoesindustriais) ficam em dados-agregados/B1_redes_sociais/_arquivo/;
+    @ilusoesindustriais) ficam em arquivos-tcc-luderia/dados-agregados/B1_redes_sociais/;
   - cada casa recebe um único tipo (tipo_casa: casa de jogos ou loja com espaço de jogo),
     pelo dicionário ESTAB da análise de conteúdo do B2, para que as duas
     análises usem a mesma tipologia.

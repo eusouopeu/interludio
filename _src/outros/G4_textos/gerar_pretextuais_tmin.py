@@ -59,11 +59,14 @@ SIGLAS = {
     "DA": "Cruzamento da matriz SWOT entre fraquezas e ameaças",
     "DFC": "Demonstração dos fluxos de caixa",
     "DRE": "Demonstração do resultado do exercício",
-    "EBITDA": "Lucro antes de juros, impostos, depreciação e amortização (Earnings Before Interest, Taxes, Depreciation and Amortization)",
     "EC": "Emenda Constitucional",
     "ECAD": "Escritório Central de Arrecadação e Distribuição",
     "ERRC": "Eliminar, reduzir, elevar e criar",
-    "FA, FO, DO": "Cruzamentos da matriz SWOT (forças × ameaças, forças × oportunidades, fraquezas × oportunidades)",
+    "FA": "Cruzamento da matriz SWOT entre forças e ameaças",
+    "FO": "Cruzamento da matriz SWOT entre forças e oportunidades",
+    "FOFA": "Forças, oportunidades, fraquezas e ameaças (SWOT em português)",
+    "DO": "Cruzamento da matriz SWOT entre fraquezas e oportunidades",
+    "LAJIDA": "Lucro antes de juros, impostos, depreciação e amortização",
     "FGTS": "Fundo de Garantia do Tempo de Serviço",
     "FIPE": "Fundação Instituto de Pesquisas Econômicas",
     "IBGE": "Instituto Brasileiro de Geografia e Estatística",
@@ -347,7 +350,7 @@ def main():
     # Listas separadas por tipo (24/11/2026): figuras, gráficos, quadros, tabelas e equações. Cada item é
     # (texto da entrada, texto procurado no PDF); a equação entra pelo nome em NOMES_EQUACOES e é
     # procurada pela fórmula, que termina no número entre parênteses.
-    listas = {"FIGURAS": [], "GRÁFICOS": [], "QUADROS": [], "TABELAS": [], "EQUAÇÕES": []}
+    listas = {"FIGURAS": [], "GRÁFICOS": [], "QUADROS": [], "TABELAS": []}  # lista de equações retirada em 27/11/2026
     sumario = []
     for e in corpo:
         if e.startswith("<w:tbl"):
@@ -363,9 +366,6 @@ def main():
         elif m := re.match(r"(Figura|Gráfico|Quadro|Tabela) [\dA-H.]+ –", s):
             chave = {"Figura": "FIGURAS", "Gráfico": "GRÁFICOS", "Quadro": "QUADROS", "Tabela": "TABELAS"}[m[1]]
             listas[chave].append((s, s))
-        elif (m := re.search(r" = .*\((\d+)\)$", s)) and len(s) < 120:
-            n = int(m[1])
-            listas["EQUAÇÕES"].append((f"Equação {n} – {NOMES_EQUACOES[n]}", s))
     i_ref = next(i for i, e in enumerate(corpo) if txt(e).upper() == "REFERÊNCIAS")
     texto = " ".join(html.unescape(" ".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", e))) for e in corpo[:i_ref] if not re.search(r'<w:pStyle w:val="(Title|Heading\d)"', e[:300]))
     usadas, faltam = siglas_usadas(texto)

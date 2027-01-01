@@ -1,7 +1,7 @@
 """
 Bloco B1 - amostra de auditoria das transcrições de cardápio: fidelidade do
 item, do preço e da categoria ao cardápio original (_instrucoes/4_metodologia.md
-§3.4; a transcrição, por OCR ou à mão, é o instrumento conferido).
+§3.4; a transcrição, por IA ou por script, é o instrumento conferido).
 
 Desenho: 200 itens com preço, cada casa um estrato, mínimo de 3 por casa (ou
 todos, se tiver menos), resto na proporção do número de itens da casa descontado

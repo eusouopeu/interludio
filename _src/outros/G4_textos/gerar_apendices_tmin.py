@@ -34,6 +34,8 @@ B3 = ROOT / "dados-agregados" / "B3_contagem"
 B2 = ROOT / "dados-agregados" / "B2_avaliacoes" / "analise_conteudo"
 FIG_MC = ROOT / "textos-tcc" / "graficos" / "G-1_monte_carlo.png"
 LETRAS = "ABCDEFGH"
+# decisões do sócio (27/11/2026, comentários do autor no .docx): usadas no modelo, mas fora do registro de premissas
+DECISOES_SOCIO = {"R05", "R06", "R08", "C08", "C10", "I08"}
 DATA_MODELO = "18 de novembro de 2026"  # versão do modelo financeiro de que saem os apêndices E e G
 
 
@@ -190,13 +192,12 @@ def dados():
     est = pd.read_excel(ROOT / "dados-agregados" / "B1_estabelecimentos" / "B1_resumo_estabelecimentos.xlsx", sheet_name="estabelecimentos")
     vis = pd.read_csv(B3 / "contagem_resumo_visitas.csv", sep=";", encoding="utf-8-sig")
     vis = vis[vis["observador"] != "media"]
-    notas = pd.read_csv(B3 / "contagem_notas_intervalo.csv", sep=";", encoding="utf-8-sig")
     temas = pd.read_csv(B2 / "B2_temas_frequencia.csv", sep=";", encoding="utf-8-sig")
     kappa = pd.read_csv(B2 / "B2_recodificacao_kappa.csv", sep=";", encoding="utf-8-sig")
     # rodada 3 (16/11/2026): B2a_kappa_rodada3.py, a partir da exportação do Notion feita pelo autor
     kappa3 = pd.read_csv(B2 / "B2_recodificacao_kappa_rodada3.csv", sep=";", encoding="utf-8-sig")
     ctx = pd.read_csv(B2 / "B2_temas_contexto.csv", sep=";", encoding="utf-8-sig")
-    return dict(f=f, prem=prem, quadro=quadro, det=det, folha=folha, mc=mc, est=est, vis=vis, notas=notas,
+    return dict(f=f, prem=prem, quadro=quadro, det=det, folha=folha, mc=mc, est=est, vis=vis,
                 temas=temas, kappa=kappa, kappa3=kappa3, ctx=ctx)
 
 
@@ -212,7 +213,7 @@ def taxas_entrada():
     linhas = [["Concorrente", "Capital", "Dia útil", "Fim de semana"]] + ta.values.tolist()
     return [par("A Tabela A2 traz a taxa de entrada de cada concorrente que a divulga, usada no preço da luderia (seção 6.3)."),
             legenda("Tabela A2 – Taxa de entrada por pessoa nos concorrentes que a divulgam (R$)"),
-            tabela("Tabela", [3071, 2300, 1800, 1900], linhas, ["left", "left", "right", "right"], sz=18),
+            tabela("Tabela", [3071, 2300, 1800, 1900], linhas, ["left", "left", "right", "right"], sz=20),
             fonte(notas["fonte"], fim=False), nota("Nota: " + notas["nota"].replace("em negrito, a São Jogue", "São Jogue"))]
 
 
@@ -241,7 +242,8 @@ def apendice_a(d):
     lista = est.sort_values(["capital_endereco", "volume_avaliacoes"], ascending=[True, False])
     t2 = [["Concorrente", "Metrópole", "Nota (1 a 5)", "Avaliações"]] + [
         [r.nome, r.capital_endereco, num(r.avaliacao_media), brl(r.volume_avaliacoes, 0)] for r in lista.itertuples()]
-    fonte_b1 = "Fonte: elaborado pelo autor, com base no Bloco B1 (Google Places API, setembro a 12 de novembro de 2026)."
+    fonte_busca = "Fonte: elaborado pelo autor, com base no Bloco B1 (Google Places API, setembro a novembro de 2026)."
+    fonte_b1 = "Fonte: elaborado pelo autor, com base no Bloco B1 (Google Places API; busca de setembro a 12 de novembro de 2026; nota e número de avaliações coletados em 16 de novembro de 2026)."
     q1, n_termos, n_cap, sem_termo = termos_busca(est)
     return [titulo("APÊNDICE A – CONCORRENTES DO BLOCO B1"),
             par(f"A busca inicial pela Google Places API levantou 164 candidatos com mais de 100 avaliações nas 14 capitais metropolitanas "
@@ -251,14 +253,14 @@ def apendice_a(d):
                 "A busca cruzou "
                 f"{n_termos} termos com {n_cap} capitais (Quadro A1). A Tabela A1 lista os concorrentes, com a nota e o número de avaliações no Google Maps."),
             legenda("Quadro A1 – Termos da busca na Google Places API"),
-            tabela("Quadro", [4871, 2300, 1900], q1, ["left", "right", "right"], sz=18),
-            fonte(fonte_b1, fim=False),
+            tabela("Quadro", [4871, 2300, 1900], q1, ["left", "right", "right"], sz=20),
+            fonte(fonte_busca, fim=False),
             nota(f"Nota: contagens só dos 164 candidatos do recorte da busca inicial (mais de 100 avaliações) e dos {len(est)} aprovados. "
                  "Um estabelecimento pode ser achado por vários termos, então as linhas não somam o total. "
                  + (f"{len(sem_termo)} aprovados não foram retornados por nenhum termo e entraram pelo Acervo de Jogos ou pela segunda rodada de buscas: "
                     + ", ".join(sem_termo) + "." if sem_termo else "")),
             legenda("Tabela A1 – Concorrentes aprovados"),
-            tabela("Tabela", [4271, 2300, 1300, 1200], t2, ["left", "left", "right", "right"], sz=18),
+            tabela("Tabela", [4271, 2300, 1300, 1200], t2, ["left", "left", "right", "right"], sz=20),
             fonte(fonte_b1)] + taxas_entrada(), dict(concorrentes=len(est))
 
 
@@ -271,10 +273,6 @@ def apendice_b(d):
         t1.append([r.visita_inicio[:10].split("-")[2] + "/" + r.visita_inicio[5:7], UNIDADE[r.unidade], num(round(r.horas_observadas, 2)),
                    brl(r.pessoas_por_hora), str(int(r.grupos_mesa)), num(round(r.tamanho_grupo_mesa, 2)),
                    num(round(r.permanencia_mesa_media_min)), num(round(r.mesas_ocupadas, 2)), num(round(r.ocupacao_mesas_pico_pct, 2))])
-    n = d["notas"]
-    t2 = [["Unidade", "De", "Até", "Dias", "NFC-e emitidas", "NFC-e por dia"]] + [
-        [UNIDADE[r.unidade], r.de[8:10] + "/" + r.de[5:7] + " " + r.de[11:16], r.ate[8:10] + "/" + r.ate[5:7] + " " + r.ate[11:16],
-         num(round(r.dias, 2)), str(int(r.notas_emitidas)), num(round(r.notas_por_dia, 2))] for r in n.itertuples()]
     return [titulo("APÊNDICE B – CONTAGEM DIRETA NA SÃO JOGUE (BLOCO B3)"),
             par(f"A contagem direta cobriu {len(v)} visitas às duas unidades da São Jogue, em noites de sexta e sábado de outubro de 2026. "
                 "O observador fica sentado a uma mesa como cliente, e essa mesa sai dos registros e do denominador. Um aplicativo para "
@@ -286,14 +284,7 @@ def apendice_b(d):
             fonte("Fonte: elaborado pelo autor, com base no Bloco B3 (10 a 30 de outubro de 2026).", fim=False),
             nota("Nota: visita pela data de início. Circulação: pessoas que entraram pela porta ÷ horas observadas, sem quem já estava "
                  "dentro na chegada. Mesas ocupadas em média = ocupação média × mesas da unidade; pessoas por grupo e "
-                 "permanência só dos grupos sentados durante a visita."),
-            par("As vendas fora das horas observadas vêm da numeração das notas fiscais. A NFC-e de uma compra do autor no início e no "
-                "fim de cada visita dá o número da nota, e a diferença entre duas visitas da mesma unidade dá as notas emitidas no "
-                "intervalo (Tabela B2). Como a nota só sai a pedido do cliente, o valor é um piso das vendas, e não uma contagem de clientes: "
-                "o número de pessoas por nota não foi medido."),
-            legenda("Tabela B2 – Notas fiscais emitidas entre visitas"),
-            tabela("Tabela", [1771, 1800, 1800, 1000, 1350, 1350], t2, ["left", "left", "left", "right", "right", "right"]),
-            fonte("Fonte: elaborado pelo autor, com base no Bloco B3 (NFC-e da São Jogue, 10 a 30 de outubro de 2026).")], {}
+                 "permanência só dos grupos sentados durante a visita.")], {}
 
 
 def apendice_c(d):
@@ -308,7 +299,9 @@ def apendice_c(d):
          ["Fipe, FipeZap", "Locação comercial", "Salvador; julho de 2026", "Aluguel (C04)"],
          ["LC n. 123/2006", "Anexos I e III", "Vigentes em 2026", "Simples Nacional (seção 8.1)"],
          ["IBGE, CONCLA", "CNAE 2.3", "Subclasses; 2026", "Enquadramento (seção 8.1)"],
-         ["BCB", "SGS 432, 1619 e 13522; Focus", "Brasil; Focus de 6 de novembro de 2026", "Taxa de desconto (M01)"]]
+         ["BCB", "SGS 432, 1619 e 13522; Focus", "Brasil; Focus de 6 de novembro de 2026", "Contexto da taxa de desconto (seção 9.1)"],
+         ["Tesouro Nacional", "Taxas do Tesouro Direto (Tesouro IPCA+ 2035)", "Brasil; 28 nov. 2016 a 26 nov. 2026", "Taxa de desconto (M01)"],
+         ["Damodaran (NYU Stern)", "Betas por setor; prêmios de risco por país", "EUA e Brasil; janeiro de 2026", "Taxa de desconto (M01)"]]
     s = pd.concat([d["f"]["simples"]["I"], d["f"]["simples"]["III"]])
     t2 = [["Anexo", "Faixa", "Receita bruta em 12 meses (R$)", "Alíquota nominal (%)", "Parcela a deduzir (R$)"]] + [
         [r.anexo, str(int(r.faixa)), f"{brl(r.rbt12_min)} a {brl(r.rbt12_max)}", num(r.aliquota_nominal_pct), brl(r.parcela_deduzir)]
@@ -335,10 +328,10 @@ def apendice_c(d):
 def apendice_d(d):
     q = [["Decisão", "Pergunta", "Dado usado (premissas)", "Fonte", "Código(s)"],
          ["Bairro", "Onde instalar o ponto?", "Maior renda familiar per capita entre os 160 bairros; estação de metrô a até 1.000 m", "QUALISalvador (B4); B1", "N2 + N3"],
-         ["Modelo de cobrança", "Como o mercado cobra a entrada?", "Taxa por dia e turno nos concorrentes; NFC-e da São Jogue", "B1; B3", "N3 + N5"],
-         ["Taxa de entrada", "Quanto cobrar por pessoa?", "Média da taxa nas 21 casas que cobram conforme o dia, incluída a São Jogue (R05 e R06)", "B1", "N3"],
+         ["Modelo de cobrança", "Como o mercado cobra a entrada?", "Taxa por dia e turno nos concorrentes", "B1", "N3"],
+         ["Taxa de entrada", "Quanto cobrar por pessoa?", "Média da taxa nas 21 casas que cobram conforme o dia, incluída a São Jogue", "B1", "N3"],
          ["Consumo", "Quanto cada pessoa gasta?", "Gasto por pessoa declarado no Google Maps em 21 casas (954 declarações) e cesta de consumo de 16 casas (R04)", "B1; B2", "N3"],
-         ["Demanda", "Quantas pessoas entram por dia?", "Circulação no pico nas visitas e pelas NFC-e (R01); índice \"Horários de pico\" dos concorrentes no fim de semana (R02)", "B1; B3", "N5 + N3"],
+         ["Demanda", "Quantas pessoas entram por dia?", "Circulação no pico nas visitas (R01); índice \"Horários de pico\" dos concorrentes no fim de semana (R02)", "B1; B3", "N5 + N3"],
          ["Dia útil", "Quanto o dia útil recebe do fim de semana?", "Índice \"Horários de pico\" dos concorrentes de terça a quinta (R03)", "B1", "N3"],
          ["Mesas e grupo", "Quantas mesas o salão precisa?", "Mesas, pessoas por mesa e permanência nas visitas (O01 a O03)", "B3", "N5 + N6"],
          ["Horário", "Em que dias e horas abrir?", "Horário de 63 concorrentes (O04 a O07)", "B1", "N3"],
@@ -347,7 +340,7 @@ def apendice_d(d):
          ["Ponto", "Quanto custa o ponto?", "Aluguel por m² (C04); área (C03)", "FipeZap (B4); autor", "N2 + N6"],
          ["Custo das mercadorias", "Qual o CMV do A&B?", "Mercadorias dos serviços de alimentação, 2023 e 2024 (C01)", "PAS (B4)", "N2"],
          ["Regime tributário", "Qual a carga sobre a receita?", "Anexos I e III; CNAE", "LC n. 123/2006; CONCLA", "N1"],
-         ["Taxa de desconto", "Qual o custo de oportunidade?", "Selic e IPCA projetados; prêmio de risco (M01)", "BCB (B4); autor", "N2 + N6"],
+         ["Taxa de desconto", "Qual o custo de oportunidade?", "Tesouro IPCA+ médio, beta setorial e prêmio de país; prêmio de liquidez (M01)", "Tesouro Nacional (B4); Damodaran; autor", "N2 + N6"],
          ["Investimento", "Quanto custa abrir?", "Reforma, mobiliário, cozinha e informática, item a item (I01 a I04); pré-operacionais (I06); itens sem cotação (I10)", "SINAPI e anúncios de sites (B5); autor", "N2 + N3 + N6"]]
     return [titulo("APÊNDICE D – MATRIZ DE EVIDÊNCIAS"),
             par("A matriz liga cada decisão do plano à pergunta que ela responde, ao dado usado, à fonte e ao código do tipo de evidência "
@@ -361,20 +354,20 @@ def apendice_d(d):
 # Quadro E2 (25/11/2026): fórmulas usadas no texto, com o cálculo do cenário provável do v50
 E2_CAB = ["Fórmula", "Expressão", "Cálculo no cenário provável", "Seção"]
 E2_LINHAS = [
-    ["Pessoas por dia (equação 1)", "circulação no pico × horas de pico equivalentes do dia", "6,40 × 7,69 = 49,22 pessoas no fim de semana; 6,40 × 4,90 = 31,36 no dia útil", "6.6"],
-    ["Receita por pessoa (equação 2)", "gasto por pessoa + aluguel de jogos", "80,42 + 1,08 = R$ 81,50", "9"],
-    ["Juro real (equação 3)", "(1 + Selic) ÷ (1 + IPCA esperado) − 1", "1,1375 ÷ 1,0490 − 1 = 8,44% ao ano", "9.1"],
-    ["Margem por pessoa (equação 4)", "receita por pessoa − Simples − CMV − cartão", "81,50 − 7,35 − 17,35 − 2,45 = R$ 54,35", "9.3"],
-    ["Pessoas no equilíbrio (equação 5)", "custos fixos ÷ margem por pessoa", "29.469,67 ÷ 54,35 = 542 pessoas por mês", "9.3"],
-    ["Valor residual (equação 6)", "(EBITDA do ano 5 − reinvestimento) ÷ TMA", "(190.531 − 21.725) ÷ 0,15 = R$ 1.125.379", "9.3"],
-    ["Fluxo descontado", "fluxo do ano t ÷ 1,15 elevado a t", "Tabela 9", "9.3"],
-    ["Valor presente líquido (VPL)", "soma dos fluxos descontados − investimento inicial", "R$ 705,08 mil", "2.4 e 9.4"],
-    ["Taxa interna de retorno (TIR)", "taxa que zera o VPL", "51,07% ao ano, real", "2.4 e 9.4"],
-    ["Payback descontado", "prazo em que o fluxo descontado acumulado recupera o investimento", "3,53 anos", "2.4 e 9.4"],
-    ["Pró-labore a valor presente", "pró-labore mensal × 12 ÷ TMA", "3.150,00 × 12 ÷ 0,15 = R$ 252,00 mil", "9.4"],
-    ["Ganho total do sócio", "VPL + pró-labore a valor presente", "705,08 + 252,00 = R$ 957,08 mil", "9.4"],
-    ["Alíquota efetiva do Simples Nacional", "(receita bruta em 12 meses × alíquota nominal − parcela a deduzir) ÷ receita bruta em 12 meses", "7,94% sobre o A&B e 11,63% sobre os serviços no ano maduro", "8.1 e Apêndice C"],
-    ["Circulação na entrada", "pessoas que entraram pela porta ÷ horas observadas", "Tabela B1", "Apêndice B"],
+    ["Pessoas por dia (equação 1)", "fluxo no pico × horas de pico equivalentes do dia", "6,40 × 7,69 = 49,22 pessoas no dia de pico; 6,40 × 4,90 = 31,36 no dia comum", "6.6"],
+    ["TMA (equação 2)", "(Tesouro IPCA+ médio − default spread) + beta × prêmio de ações do Brasil + prêmio de liquidez", "(5,55 − 2,13) + 0,78 × 7,47 + 4,00 = 13,25% ao ano", "9.1"],
+    ["Margem por pessoa (equação 3)", "ticket médio − Simples − CMV − cartão", "80,67 − 7,16 − 18,17 − 2,42 = R$ 52,93", "9.3"],
+    ["Receita mensal (equação 4)", "pessoas × ticket médio + aluguéis × preço do aluguel", "834,22 × 80,67 + 30 × 30,00 = R$ 68,20 mil por mês", "9.3"],
+    ["Pessoas no equilíbrio (equação 5)", "(custos fixos − aluguel de jogos líquido) ÷ margem por pessoa", "(29.460,93 − 768,20) ÷ 52,93 = 542 pessoas por mês", "9.3"],
+    ["Valor residual (equação 6)", "(LAJIDA do ano 5 − reinvestimento) ÷ TMA", "(185.510 − 21.725) ÷ 0,1325 = R$ 1.236.114", "9.3"],
+    ["Fluxo descontado", "fluxo do ano t ÷ 1,1325 elevado a t", "Tabela 11", "9.3"],
+    ["Valor presente líquido (VPL)", "soma dos fluxos descontados − investimento inicial", "R$ 818,36 mil", "2.4 e 9.4"],
+    ["Taxa interna de retorno (TIR)", "taxa que zera o VPL", "51,75% ao ano, real", "2.4 e 9.4"],
+    ["Payback descontado", "prazo em que o fluxo descontado acumulado recupera o investimento", "3,51 anos", "2.4 e 9.4"],
+    ["Pró-labore a valor presente", "pró-labore mensal × 12 ÷ TMA", "3.150,00 × 12 ÷ 0,1325 = R$ 285,28 mil", "9.4"],
+    ["Ganho total do sócio", "VPL + pró-labore a valor presente", "818,36 + 285,28 = R$ 1.103,65 mil", "9.4"],
+    ["Alíquota efetiva do Simples Nacional", "(receita bruta em 12 meses × alíquota nominal − parcela a deduzir) ÷ receita bruta em 12 meses", "7,95% sobre o A&B e 11,64% sobre os serviços no ano maduro", "8.1 e Apêndice C"],
+    ["Fluxo na entrada", "pessoas que entraram pela porta ÷ horas observadas", "Tabela B1", "Apêndice B"],
     ["Mesas ocupadas em média", "ocupação média × mesas da unidade", "Tabela B1", "Apêndice B"],
 ]
 E2_LARG = [2100, 2600, 2971, 1400]
@@ -383,23 +376,26 @@ E2_FONTE = "Fonte: elaborado pelo autor, com base em Bruni (2018), Assaf Neto (2
 
 
 def apendice_e(d):
+    prem = [p for p in d["prem"] if p["id"] not in DECISOES_SOCIO]
     linhas = [["ID", "Premissa (unidade)", "Pessimista", "Provável", "Otimista", "Fonte", "Código(s)"]]
-    for p in d["prem"]:
+    for p in prem:
         linhas.append([p["id"], f"{p['nome']} ({unidade_rotulo(p['unidade'])})", valor(p["pess"], p["unidade"]),
                        valor(p["prov"], p["unidade"]), valor(p["otim"], p["unidade"]), p["fonte"], p["nivel"]])
     return [titulo("APÊNDICE E – REGISTRO DE PREMISSAS"),
-            par(f"O modelo da análise financeira tem {len(d['prem'])} premissas, cada uma com faixa pessimista, provável e otimista, fonte e código(s) "
+            par(f"O modelo da análise financeira tem {len(prem)} premissas, cada uma com faixa pessimista, provável e otimista, fonte e código(s) "
                 "do tipo de evidência (Quadro E1). O código da premissa indica o grupo: O, operação; R, receita; C, custos; I, investimento; M, parâmetros do "
-                "modelo. Nas unidades em %, os valores estão em pontos percentuais. As fórmulas usadas no texto, com o cálculo no cenário provável e a "
+                "modelo. As decisões do sócio – taxas de entrada, pró-labore, marketing, capital de giro e preço do aluguel de jogos – não são premissas e ficam fora do "
+                "quadro; os códigos seguem a numeração do modelo, e as lacunas (R05, R06, R08, C08, C10 e I08) correspondem a essas decisões. "
+                "Nas unidades em %, os valores estão em pontos percentuais. As fórmulas usadas no texto, com o cálculo no cenário provável e a "
                 "seção em que aparecem, estão no Quadro E2."),
             legenda("Quadro E1 – Registro de premissas do modelo financeiro"),
             tabela("Quadro", [550, 2450, 1050, 1050, 1050, 2221, 700], linhas,
-                   ["center", "left", "center", "center", "center", "left", "center"], sz=18),
+                   ["center", "left", "center", "center", "center", "left", "center"], sz=20),
             fonte("Fonte: elaborado pelo autor, com base no modelo financeiro e nos Blocos B1, B3 e B4 (outubro e novembro de 2026)."),
             legenda(E2_TITULO),
-            tabela("Quadro", E2_LARG, [E2_CAB] + E2_LINHAS, ["left", "left", "left", "center"], sz=18),
+            tabela("Quadro", E2_LARG, [E2_CAB] + E2_LINHAS, ["left", "left", "left", "center"], sz=20),
             fonte(E2_FONTE)], \
-        dict(premissas=len(d["prem"]))
+        dict(premissas=len(prem))
 
 
 # o que cada tema marca (resumo da descrição do banco "2 - Comentários" e do dicionário de 2 de novembro de 2026)
@@ -454,7 +450,7 @@ def apendice_f(d):
                 "O Quadro F1 traz a grade, o número de avaliações que elogiam e que criticam cada tema e a nota média das "
                 "avaliações com crítica."),
             legenda("Quadro F1 – Grade de temas e frequência nas avaliações"),
-            tabela("Quadro", [2100, 3471, 900, 900, 1700], q1, ["left", "left", "right", "right", "right"], sz=18),
+            tabela("Quadro", [2100, 3471, 900, 900, 1700], q1, ["left", "left", "right", "right", "right"], sz=20),
             fonte("Fonte: elaborado pelo autor, com base no Bloco B2 (avaliações até \"3 meses atrás\", coletadas de "
                   "9 a 30 de outubro de 2026).", fim=False),
             nota("Nota: temas não exclusivos; uma avaliação pode elogiar e criticar vários temas. Elogio e crítica em número de "
@@ -532,14 +528,14 @@ def apendice_g(d):
                 "recebe um valor contínuo de uma distribuição PERT entre o pessimista e o otimista, com moda no provável. A PERT usa os "
                 "três valores que o registro de premissas já tem (Apêndice E) e concentra a probabilidade perto do provável, enquanto a "
                 "triangular, com os mesmos três valores, dá mais peso às pontas; a uniforme ignoraria o provável. Há três exceções. As pessoas por mesa (O02), que só limitam o salão, vão de 2 a 6. A taxa "
-                "mínima de atratividade fica no provável, 15%: o risco já está no fluxo de caixa, e sorteá-la contaria o risco duas vezes. O valor residual (M03), fixo em 1 nos cenários da análise financeira, vira a fração da "
+                "mínima de atratividade fica no provável, 13,25%: o risco já está no fluxo de caixa, e sorteá-la contaria o risco duas vezes. O valor residual (M03), fixo em 1 nos cenários da análise financeira, vira a fração da "
                 "perpetuidade que se realiza, sorteada entre 0 e 1 com moda em 1: a perpetuidade supõe que o resultado do ano 5 se repete para "
                 "sempre, e o sorteio desconta a chance de isso não acontecer."),
             par("A simulação inclui as decisões de gestão da análise estratégica e de riscos. As 8 mesas e o imóvel para a operação completa já estão instalados na abertura; "
                 "quando a demanda sorteada no pico alcança 87,50% da capacidade do salão, a partir do ano 2 entram um atendente, um segundo cozinheiro e o domingo, "
                 "sem mesas adicionais nem mudança de imóvel. O gatilho operacional prevê a permanência do limite por três meses após a maturação; o Monte Carlo "
-                "aplica o limiar ao cenário sorteado, sem simular essa persistência mês a mês. Se o EBITDA de um ano, a partir do ano 2, fica "
-                "negativo, o gatilho G5 troca o cardápio por comidas recebidas prontas e corta um cozinheiro no ano seguinte. Se o EBITDA segue negativo, o gatilho G6 "
+                "aplica o limiar ao cenário sorteado, sem simular essa persistência mês a mês. Se o LAJIDA de um ano, a partir do ano 2, fica "
+                "negativo, o gatilho G5 troca o cardápio por comidas recebidas prontas e corta um cozinheiro no ano seguinte. Se o LAJIDA segue negativo, o gatilho G6 "
                 "encerra o negócio no fim desse ano, com a devolução da caução e do capital de giro e a revenda dos ativos (I09), sem valor "
                 "residual. No cenário que chega ao ano 5, entra a fração sorteada do valor residual, e a caução e o capital de giro ficam no negócio, como no plano "
                 "financeiro. A semente é fixa, e o resultado se repete a cada execução."),
@@ -577,7 +573,7 @@ def apendice_h(d):
     elementos = [titulo("APÊNDICE H – MEMÓRIA DE CÁLCULO TRABALHISTA"),
                  par("A tabela discrimina os componentes médios do custo mensal por empregado e o total por cargo, conforme a escala da seção 7.3. Os valores são produzidos pelo mesmo modelo financeiro que alimenta a análise financeira; arredondamentos podem gerar diferenças de centavos."),
                  legenda("Tabela H1 – Memória mensal do custo trabalhista por cargo (R$)"),
-                 tabela("Tabela", [4671, 2200, 2200], linhas, ["left", "right", "right"], sz=18),
+                 tabela("Tabela", [4671, 2200, 2200], linhas, ["left", "right", "right"], sz=20),
                  par(f"Folha mensal total dos empregados: R$ {brl(sum(totais))}."),
                  fonte(f"Fonte: elaborado pelo autor, com base no Novo CAGED e no modelo financeiro ({DATA_MODELO})."),
                  nota("Nota: os componentes são médias por empregado dentro do cargo; os totais multiplicam os custos individuais pela quantidade de empregados. A contribuição patronal previdenciária está incluída no DAS do Simples Nacional. Refeições da equipe não integram a folha e aparecem separadas no plano operacional.")]

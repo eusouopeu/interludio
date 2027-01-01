@@ -3,7 +3,7 @@ Bloco B2 - resumo da análise de conteúdo (Bardin) para a aba 11 do site de
 apresentação.
 
 Lê as tabelas de B2a_conteudo_bardin.py e os achados do §3 de
-textos-tcc/_planejamento/_instrumentos/_arquivo/analise_conteudo_bardin_B2.md e grava um JSON com:
+arquivos-tcc-luderia/textos-tcc/planejamento/instrumentos/analise_conteudo_bardin_B2.md e grava um JSON com:
   - números do corpus (comentários analisados, estabelecimentos, tipos, notas);
   - menções por categoria e polaridade, por tipo de estabelecimento, em % dos
     comentários e em % ponderado por estabelecimento;
@@ -17,13 +17,14 @@ Cada comentário pertence a um único estabelecimento e cada estabelecimento a
 um único tipo; a soma dos comentários por tipo fecha com o total analisado.
 
 Entradas: dados-agregados/B2_avaliacoes/analise_conteudo/B2_*.csv
-          textos-tcc/_planejamento/_instrumentos/_arquivo/analise_conteudo_bardin_B2.md
+          arquivos-tcc-luderia/textos-tcc/planejamento/instrumentos/analise_conteudo_bardin_B2.md
 Saída:    _src/site-apresentacao/src/conteudo/b2-conteudo.json
 
 Uso:
     python3 "_src/pyScripts/B2_Avaliacoes/3_analise/B2a_conteudo_site.py"
 """
 # Caminhos: _src/extras/ (log comum); log em ../logs/
+import os
 import sys
 from pathlib import Path
 _AQUI = Path(__file__).resolve()
@@ -39,8 +40,8 @@ import pandas as pd
 
 ROOT = _AQUI.parents[4]
 PASTA = ROOT / "dados-agregados" / "B2_avaliacoes" / "analise_conteudo"
-DOC = ROOT / "textos-tcc" / "_planejamento" / "_instrumentos" / "_arquivo" / "analise_conteudo_bardin_B2.md"
-SAIDA = ROOT.parent / "interludio" / "site-apresentacao" / "src" / "conteudo" / "b2-conteudo.json"
+DOC = ROOT.parent / "arquivos-tcc-luderia" / "textos-tcc" / "planejamento" / "instrumentos" / "analise_conteudo_bardin_B2.md"
+SAIDA = Path(os.environ.get("INTERLUDIO_DIR", Path.home() / "Codigos" / "web" / "sites" / "Interlúdio")) / "site-apresentacao" / "src" / "conteudo" / "b2-conteudo.json"
 TIPOS = {"total": "total", "casa de jogos": "casas", "loja com espaço de jogo": "lojas"}
 
 

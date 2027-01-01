@@ -16,7 +16,7 @@ script para.
 
 Modelo em preços constantes (out/2026), com TMA real. Mensal nos 60 meses
 (rampa de maturação no ano 1), anual na DRE e no fluxo de caixa. No ano 5
-entra o valor residual (M03): perpetuidade sem crescimento do EBITDA do ano 5
+entra o valor residual (M03): perpetuidade sem crescimento do LAJIDA do ano 5
 menos o reinvestimento anual (igual à depreciação), à TMA, com piso zero. Com
 valor residual, o negócio segue aberto, e a caução e o capital de giro ficam
 nele (já estão no valor da perpetuidade); sem valor residual (M03 = 0 ou
@@ -26,9 +26,9 @@ que contava o mesmo dinheiro duas vezes). A aba sensibilidade mostra o VPL com
 e sem o valor residual.
 
 Receita (decisão do autor, 02/11/2026): pessoas por dia de fim de semana =
-circulação no pico (pessoas que entram por hora nas visitas do B3, sem escala
-pelas mesas; pessimista pelas NFC-e) × horas de pico equivalentes do fim de semana
-(R02); dia útil = mesma circulação × horas de pico equivalentes do dia útil (R03).
+fluxo no pico (pessoas que entram por hora nas visitas do B3, sem escala
+pelas mesas; pessimista a uma fração do provável, a da visita menos cheia) × horas de pico equivalentes do fim de semana
+(R02); dia comum = mesmo fluxo × horas de pico equivalentes do dia comum (R03).
 As horas vêm do índice "Horários de pico" do Google Maps dos concorrentes (soma do
 índice médio nas horas do plano ÷ índice médio nas janelas das visitas;
 B1a_horas_pico_indice.py, decisão do autor de 12/11/2026, que trocou a contagem de
@@ -52,14 +52,13 @@ escala de ESCALA_EXP. O imóvel e as 8 mesas já estão completos desde a abertu
 A remuneração soma ao salário os adicionais legais da escala (ESCALA): noturno,
 hora noturna reduzida, repouso sobre eles e feriados em dobro; os encargos e o
 vale-transporte (C07) saem da mesma conta, linha a linha (custo_empregado).
-A São Jogue entra como referência de comportamento (circulação, pessoas por
-mesa, permanência), não de porte. A circulação fica limitada ao salão:
+A São Jogue entra como referência de comportamento (fluxo, pessoas por
+mesa, permanência), não de porte. O fluxo fica limitado ao salão:
 pessoas por hora ≤ mesas × pessoas por mesa ÷ permanência (B3).
 
 Entradas: B1 (cesta de jogos; couvert dos cardápios; horas de pico pelo índice,
 B1a_horas_pico_indice.py), B2 (gasto por pessoa e cesta por casa,
-B2a_gasto_por_pessoa.py), B3 (contagem_resumo_visitas.csv,
-contagem_notas_intervalo.csv), B5 (orçamento e anúncios de aluguel), B4 (CAGED,
+B2a_gasto_por_pessoa.py), B3 (contagem_resumo_visitas.csv), B5 (orçamento e anúncios de aluguel), B4 (CAGED,
 BCB, Simples Nacional, IBGE PAS e população). As premissas de valor fixo
 (decisões e estimativas do autor) ficam em textos-tcc/capitulos/modelo_financeiro/
 P9_premissas_autor.xlsx, com fonte, código do tipo de evidência e justificativa:
@@ -163,7 +162,9 @@ ROT_NOTURNO = f"Adicional noturno ({ADIC_NOTURNO:.0%})"
 HORA_EXTRA = 0.50  # CF, art. 7º, XVI: a hora reduzida das 22h às 23h passa da jornada contratada
 FERIADOS_ANO = 14  # 9 nacionais, 2 de julho (BA) e 4 de Salvador (Lei n. 9.093/1995) [AV]
 TARIFA_VT = 5.90  # ônibus de Salvador desde 05/01/2026; ida e volta por dia trabalhado (Lei n. 7.418/1985)
-SEMANAS_MES = 365.25 / 7 / 12
+# semanas por mês: a mesma M02 da receita (52 ÷ 12) em todas as contagens mensais do modelo (pessoal,
+# refeições e utilidades), para que receita e custos usem um só calendário (pedido do autor, 15/12/2026)
+SEMANAS_MES = 52 / 12
 # vida útil física (anos), que define o reinvestimento anual na perpetuidade do valor residual
 # (15/11/2026, pedido do autor): só os itens físicos que se repõem; o acervo já se repõe pela C13 nos
 # custos fixos e os gastos pré-operacionais não se repetem
@@ -195,6 +196,8 @@ MC_FAIXA = {"O02": (2.0, 6.0), "M03": (0.0, 1.0)}
 # decisões do sócio, não estado do mundo: ficam fora do sorteio mesmo se os três cenários voltarem a
 # divergir (C08 pró-labore, C10 marketing, I08 capital de giro e R08 preço do aluguel, 16/11/2026)
 MC_FIXAS = {"M01", "C08", "C10", "I08", "R08"}
+# decisões do sócio: ficam no modelo (aba premissas), mas fora do registro do Apêndice E (decisão de 27/11/2026)
+DECISOES_SOCIO = {"R05", "R06", "C08", "C10", "I08", "R08"}
 MC_EXPANSAO = 0  # mesas a mais na etapa de equipe: nenhuma, as 8 mesas abrem com a luderia (15/11/2026)
 # dez bairros de maior renda familiar per capita do QUALISalvador (Tabela 6.1); Ondina/Chame-Chame
 # aparece nos portais como Ondina
@@ -229,9 +232,9 @@ UTIL_FAIXA = (1.25, 0.85)  # pessimista e otimista sobre o consumo provável (N6
 
 def utilidades(area: float, pessoas: float) -> dict:
     """Utilidades por mês (C09) no provável: energia, água e esgoto, gás e internet."""
-    abertas = HORAS_SEM * 52 / 12
-    dias = 5 * 52 / 12
-    horas = {"aberto": abertas, "operacao": abertas + dias, "24h": 365.25 * 24 / 12}
+    abertas = HORAS_SEM * SEMANAS_MES
+    dias = 5 * SEMANAS_MES
+    horas = {"aberto": abertas, "operacao": abertas + dias, "24h": 7 * 24 * SEMANAS_MES}
     kwh = 0.0
     for _, kw, uso, h_dia in ENERGIA_EQUIP:
         kw = kw if kw is not None else ILUMINACAO_W_M2 * area / 1000
@@ -262,13 +265,12 @@ BAIRROS_ALUGUEL = ("Pituba", "Itaigara", "Graça", "Patamares", "Caminho das Ár
 # ---------------------------------------------------------------- dados-fonte
 def ler_fontes() -> dict:
     f = {}
-    # B3: médias das visitas (observador válido) e notas por dia
+    # B3: médias das visitas (observador válido)
     r = pd.read_csv(B3 / "contagem_resumo_visitas.csv", sep=";", encoding="utf-8-sig")
     r = r[r["observador"] != "media"]
     f["visitas"] = r
     # mesas ocupadas em média em cada visita (ocupação média × mesas da unidade)
     f["mesas_ocupadas"] = r["ocupacao_mesas_media_pct"] / 100 * r["mesas_denominador"]
-    f["notas"] = pd.read_csv(B3 / "contagem_notas_intervalo.csv", sep=";", encoding="utf-8-sig")
     # B1: cesta de jogos (acervo inicial) e taxas de jogo dos concorrentes
     ai = pd.read_excel(DADOS_AGREGADOS / "B1_acervo_jogos" / "B1_cesta_jogos.xlsx", sheet_name="acervo_inicial")
     f["acervo"] = dict(zip(ai["tamanho"], ai["custo_provavel_rs"]))
@@ -304,7 +306,7 @@ def ler_fontes() -> dict:
     tx.loc["sao_jogue"] = [TAXA_SAO_JOGUE[0], TAXA_SAO_JOGUE[1]]
     f["taxa_menor"], f["taxa_maior"], f["taxa_n"] = tx["min"].mean(), tx["max"].mean(), len(tx)
     f["taxa_menor_mediana"], f["taxa_maior_mediana"] = tx["min"].median(), tx["max"].median()
-    co = (ce["bebida_mediana"] + ce["hamburguer_min_nao_veg"]).dropna()
+    co = (ce["bebida_mediana"] + ce["hamburguer_mediana_nao_veg"]).dropna()  # cesta: medianas da bebida e do hambúrguer (16/12)
     f["couvert_media"], f["couvert_n"], f["couvert_mediana"] = cv.mean(), len(cv), cv.median()
     f["cesta_consumo_media"], f["cesta_consumo_n"], f["cesta_consumo_mediana"] = co.mean(), len(co), co.median()
     f["couvert_q"], f["cesta_q"] = cv.quantile([.25, .75]).tolist(), co.quantile([.25, .75]).tolist()
@@ -361,6 +363,17 @@ def ler_fontes() -> dict:
     focus = pd.read_csv(DADOS_AGREGADOS / "B4_financeiro" / "[B4] Expectativas Focus 2026-2030 (BCB).csv")
     f["ipca_2027"] = focus[(focus["Indicador"] == "IPCA") & (focus["DataReferencia"] == 2027)]["Mediana"].iloc[0]
     f["juro_real"] = ((1 + f["selic"] / 100) / (1 + f["ipca_2027"] / 100) - 1) * 100
+    # TMA pelo CAPM em base real (decisão do autor, 27/11/2026, L51): taxa livre de risco = média de
+    # 10 anos do Tesouro IPCA+ 2035 menos o default spread do Brasil, para não contar o risco-país
+    # duas vezes; prêmio = βU de Restaurant/Dining × ERP do Brasil (Damodaran, jan./2026), com
+    # βL = βU porque D/E = 0; prêmio de liquidez de 3 a 5 p.p. (autor, N6) dá os cenários.
+    tes = pd.read_csv(next((DADOS_AGREGADOS / "B4_financeiro").glob("[[]B4[]] Tesouro IPCA+ 2035 Taxa Anual *.csv")))
+    f["ntnb_media"] = tes.loc[tes["ano"] == "10 anos", "taxa_media"].iloc[0]
+    f["ntnb_anual"] = tes[tes["ano"] != "10 anos"].set_index("ano")["taxa_media"]
+    f["capm"] = {"default_spread": 2.13, "beta_u": 0.78, "erp_maduro": 4.23, "crp": 3.24}
+    f["capm"]["erp_brasil"] = f["capm"]["erp_maduro"] + f["capm"]["crp"]
+    f["ke_sem_liquidez"] = f["ntnb_media"] - f["capm"]["default_spread"] + f["capm"]["beta_u"] * f["capm"]["erp_brasil"]
+    f["tma"] = {c: round((f["ke_sem_liquidez"] + liq) / 100, 4) for c, liq in (("pessimista", 5), ("provavel", 4), ("otimista", 3))}
     pas_c = pd.read_csv(DADOS_AGREGADOS / "B4_financeiro" / "[B4] Serviços às Famílias Custos 2019-2023 (IBGE PAS).csv")
     pas_r = pd.read_csv(DADOS_AGREGADOS / "B4_financeiro" / "[B4] Serviços às Famílias Receita 2019-2023 (IBGE PAS).csv")
     sel = lambda d, var: d[(d["periodo"] == 2023) & (d["variavel"] == var)
@@ -410,8 +423,8 @@ def custo_empregado(sal: float, cargo: str, folgas: tuple, anos_aviso: int = 5, 
     sh = sal / (jornada[cargo] * 5)  # salário-hora: divisor de 5 × a jornada semanal
     n = noites[cargo] / len(escala[cargo]) * SEMANAS_MES  # noites depois das 22h por mês
     dias_sem = 6 - sum(len(sem) for sem in folgas) / len(folgas)  # dias trabalhados por semana
-    dom, fer = 365.25 / 7 / 12, FERIADOS_ANO / 12
-    repouso = (dom + fer) / (365.25 / 12 - dom - fer)  # dias de repouso ÷ dias úteis do mês
+    dom, fer = SEMANAS_MES, FERIADOS_ANO / 12
+    repouso = (dom + fer) / (7 * SEMANAS_MES - dom - fer)  # dias de repouso ÷ dias úteis do mês
     c = {"Salário": sal,
          ROT_NOTURNO: n * 1.0 * sh * ADIC_NOTURNO,
          "Hora noturna reduzida (hora extra de 50%)": n / 7 * sh * (1 + ADIC_NOTURNO) * (1 + HORA_EXTRA)}
@@ -473,18 +486,15 @@ def premissas(f) -> list[dict]:
     """Registro de premissas (§3). Percentuais como fração. Ordem = ordem da aba."""
     vis = f["visitas"]
     pg, pm = vis["tamanho_grupo_mesa"], vis["permanencia_mesa_media_min"]
-    # circulação no pico: pessoas que entram por hora nas visitas, sem escala pelas mesas (a demanda
+    # fluxo no pico: pessoas que entram por hora nas visitas, sem escala pelas mesas (a demanda
     # vem do público, não do salão, até ele lotar); provável na média e otimista na maior visita.
-    # Pessimista: NFC-e por dia de cada unidade convertidas em pessoas por hora no pico, com as horas
-    # de pico equivalentes dos sete dias do horário da São Jogue pela curva média do índice; média
-    # das duas unidades (decisões do autor, 02/11/2026; curva do índice em 12/11/2026)
+    # Pessimista: fração do provável igual à da visita menos cheia (visita menos cheia ÷ média das visitas);
+    # otimista: a visita mais cheia. A análise das NFC-e saiu do trabalho (decisão do autor, 27/11/2026,
+    # a pedido da orientação)
     circ = vis["pessoas_por_hora"]
     f["circulacao_visitas"] = circ
-    eq_sj = sum(f["horas_pico_sj"]["media"].values())
-    nf = f["notas"].set_index("unidade")
-    por_nota = [nf.loc[u, "notas_emitidas"] / nf.loc[u, "dias"] * 7 / eq_sj for u in ("BV", "PA")]
-    circ_nfce = sum(por_nota) / len(por_nota)
-    f["circulacao_nfce"], f["horas_pico_sj_semana"] = por_nota, eq_sj
+    razao_fluxo_pess = circ.min() / circ.mean()
+    f["razao_fluxo_pess"] = razao_fluxo_pess
     # gasto por pessoa (seção 3.4): média das declarações dentro de cada casa e, entre as casas, a mediana
     # (referência da luderia típica); mínimo e máximo dos gastos médios das casas (B2); parcela da taxa
     gc = f["gasto_casas"]
@@ -494,7 +504,7 @@ def premissas(f) -> list[dict]:
     f["gasto_casas_cesta"] = gcc
     f["gasto"], f["parcela_taxa"] = gasto, parcela
     # horas de pico equivalentes: provável e otimista pela curva média do índice, pessimista pela
-    # mediana; etapa inicial com fim de semana = sexta e sábado (domingo fechado), dia útil = terça a
+    # mediana; etapa inicial com fim de semana = sexta e sábado (domingo fechado), dia comum = terça a
     # quinta; a etapa de equipe abre o domingo
     hp, hpm = f["horas_pico"]["media"], f["horas_pico"]["mediana"]
     fds = lambda h: (h["sexta"] + h["sabado"]) / 2
@@ -513,7 +523,7 @@ def premissas(f) -> list[dict]:
     # premissas de valor fixo: lidas de textos-tcc/capitulos/modelo_financeiro/P9_premissas_autor.xlsx (edita-se a planilha, não o código)
     au = pd.read_excel(PREMISSAS_AUTOR, sheet_name="premissas", dtype={"id": str}).set_index("id")
     num = lambda x: int(x) if float(x).is_integer() else float(x)
-    pessoas_ref = circ.mean() * (r15 * au.at["O06", "provavel"] + r05 * au.at["O07", "provavel"]) * 52 / 12
+    pessoas_ref = circ.mean() * (r15 * au.at["O06", "provavel"] + r05 * au.at["O07", "provavel"]) * SEMANAS_MES
     u = utilidades(f["area_media"], pessoas_ref)
     f["utilidades"], f["utilidades_pessoas"] = u, pessoas_ref
     A = lambda pid: R(pid, au.at[pid, "nome"], au.at[pid, "unidade"], *[num(au.at[pid, c]) for c in ("pessimista", "provavel", "otimista")],
@@ -521,25 +531,25 @@ def premissas(f) -> list[dict]:
     return [
         R("O01", "Mesas do salão", "mesas", MESAS, MESAS, MESAS,
           "Decisão do autor (16/11/2026): 8 mesas e 48 lugares desde a abertura; layout preliminar de 115 a 135 m²", "N6",
-          f"Capacidade física completa desde a abertura, sem expansão de mesas nem mudança de imóvel; limita a circulação no pico a {f['teto_circ']:.1f} pessoas por hora (mesas × pessoas por mesa ÷ permanência). O imóvel selecionado, na faixa de 100 a 150 m², deve comportar o layout preliminar de 115 a 135 m²."),
+          f"Capacidade física completa desde a abertura, sem expansão de mesas nem mudança de imóvel; limita a fluxo no pico a {f['teto_circ']:.1f} pessoas por hora (mesas × pessoas por mesa ÷ permanência). O imóvel selecionado, na faixa de 100 a 150 m², deve comportar o layout preliminar de 115 a 135 m²."),
         R("O02", "Pessoas por mesa ocupada", "pessoas", 2.5, round(pg.mean(), 1), 5.5,
           "B3, 4 visitas (out/2026); faixa do autor", "N5 + N6",
           f"Média das visitas {pg.mean():.1f} (de {pg.min():.1f} a {pg.max():.1f}); não entra na receita, só no teto do salão (O01)."),
         R("O03", "Permanência média", "min", 137, round(pm.mean()), 83,
           "B3, 4 visitas (out/2026)", "N5",
           f"Médias por visita de {pm.min():.0f} a {pm.max():.0f} min; não entra na receita, só no teto do salão (O01)."),
-        R("R01", "Circulação no pico de fim de semana", "pessoas por hora", *[round(z, 2) for z in (circ_nfce, circ.mean(), circ.max())],
-          "B3, 4 visitas nas noites de sexta e sábado e NFC-e entre visitas (out/2026)", "N5",
-          f"Pessoas que entram por hora na São Jogue, sem escala pelas mesas: provável na média das visitas e otimista na maior. Pessimista: NFC-e por semana (uma nota por pessoa, só a pedido) ÷ {eq_sj:.2f} h de pico equivalentes nos sete dias do horário da São Jogue (curva média do índice); média da Bela Vista ({por_nota[0]:.2f}) e da Paralela ({por_nota[1]:.2f})."),
-        R("R03", "Horas de pico equivalentes por dia útil", "h", round(r05_pess, 2), round(r05, 2), round(r05, 2),
+        R("R01", "Fluxo no pico", "pessoas por hora", *[round(z, 2) for z in (circ.mean() * razao_fluxo_pess, circ.mean(), circ.max())],
+          "B3, 4 visitas nas noites de sexta e sábado (out/2026)", "N5",
+          f"Pessoas que entram por hora na São Jogue, sem escala pelas mesas: provável na média das visitas e otimista na maior. Pessimista em {razao_fluxo_pess:.0%} do provável, a razão entre a visita menos cheia ({circ.min():.2f}) e a média das visitas ({circ.mean():.2f})."),
+        R("R03", "Horas de pico equivalentes por dia comum", "h", round(r05_pess, 2), round(r05, 2), round(r05, 2),
           f"B1: índice \"Horários de pico\" do Google Maps de {f['n_casas_indice']} concorrentes (nov/2026)", "N3",
           f"Soma do índice médio das casas abertas em cada hora do plano (14h às 23h) ÷ índice médio nas janelas das visitas do B3; média de terça ({hp['terca']:.2f}), quarta ({hp['quarta']:.2f}) e quinta ({hp['quinta']:.2f}), {r05 / r15:.1%} do fim de semana. Pessimista pela curva mediana."),
-        R("R04", "Gasto por pessoa (cesta de consumo)", "R$ por pessoa", *[round(z, 2) for z in gasto],
-          f"B2, preço por pessoa declarado no Google Maps, {int(gc['avaliacoes'].sum())} avaliações de {len(gc)} casas", "N3",
-          "Mediana dos gastos médios das casas com taxa de entrada conhecida (dentro de cada casa, a média das declarações; seção 3.4); pessimista e otimista na casa de menor e de maior gasto."),
+        R("R04", "Ticket médio (cesta de consumo)", "R$ por pessoa", *[round(z, 2) for z in gasto],
+          f"B2, preço por pessoa declarado no Google Maps, {int(gc['avaliacoes'].sum())} avaliações de {len(gc)} casas; mediana dos tickets médios das casas", "N3",
+          "Mediana dos tickets médios das casas com taxa de entrada conhecida (dentro de cada casa, a média das declarações; seção 3.4); pessimista e otimista na casa de menor e de maior gasto."),
         R("R05", "Taxa de entrada de terça a quinta", "R$ por pessoa", *[round(f["taxa_menor_mediana"], 2)] * 3,
           f"B1, mediana do menor valor da taxa nas {f['taxa_n']} casas que cobram conforme o dia, incluída a São Jogue (seção 6.3)", "N3",
-          "Preço adotado nos dias úteis, igual nos cenários; o restante do gasto por pessoa (R04) é A&B. Separa a receita de taxa (anexo III) da de A&B (anexo I e CMV)."),
+          "Preço adotado nos dias comuns, igual nos cenários; o restante do gasto por pessoa (R04) é A&B. Separa a receita de taxa (anexo III) da de A&B (anexo I e CMV)."),
         A("R06"),
         A("R07"),
         A("R08"),
@@ -575,7 +585,7 @@ def premissas(f) -> list[dict]:
         A("C08"),
         R("C09", "Utilidades (energia, água e esgoto, gás, internet)", "R$ por mês",
           *[round(u["total"] * k, 2) for k in (UTIL_FAIXA[0], 1, UTIL_FAIXA[1])],
-          "Neoenergia Coelba (ANEEL REH n. 3.578/2026, B3), Embasa (AGERSA n. 001/2026, comercial) e ANP (GLP P13 em Salvador, out-nov/2026); consumos do autor", "N2 + N6",
+          "Neoenergia Coelba (tarifa B3; ANEEL, 2026), Embasa (AGERSA n. 001/2026, comercial) e ANP (GLP P13 em Salvador, out-nov/2026); consumos do autor", "N2 + N6",
           f"Energia {u['kwh']:,.0f} kWh a R$ {u['preco_kwh']:.4f} com ICMS e PIS/Cofins (R$ {u['energia']:,.0f}); água {u['m3']:.1f} m³ com esgoto de 80% (R$ {u['agua_esgoto']:,.0f}); GLP {u['glp_kg']:.0f} kg (R$ {u['gas']:,.0f}); internet R$ {u['internet']:,.0f}. Consumo dos equipamentos do B5 nas {HORAS_SEM} h abertas e de {pessoas_ref:,.0f} pessoas por mês no provável; pessimista e otimista com {UTIL_FAIXA[0] - 1:.0%} a mais e {1 - UTIL_FAIXA[1]:.0%} a menos de consumo. Cresce com as horas abertas quando o domingo abre."),
         A("C10"),
         A("C11"),
@@ -598,16 +608,17 @@ def premissas(f) -> list[dict]:
           "B1, acervos de 39 concorrentes (out. a nov./2026) e preço de venda nas lojas online", "N3",
           f"Joelho da curva de presença: os {f['acervo_titulos']['joelho']} jogos presentes em 13 ou mais dos 39 acervos (regra do joelho, decisão do autor de 02/11 mantida em 15/11/2026, L39; etapa 1 da P7); provável pela mediana de venda de cada jogo, ± 15% (3º quartil da variação do preço do mesmo jogo entre lojas); a São Jogue lista 370."),
         R("I06", "Gastos pré-operacionais", "R$",
-          *[round(PREOP_BASE[c] + MESES_ALUGUEL_IMPLANTACAO * f["custo_total_q"][i], 2) for c, i in (("pessimista", 2), ("provavel", 1), ("otimista", 0))],
+          *[round(PREOP_BASE[c] + MESES_ALUGUEL_IMPLANTACAO * round(f["area_media"], 1) * round(f["aluguel_m2_q"][i], 2) * (1 + round(f["encargos_pct"], 4)), 2)
+            for c, i in (("pessimista", 2), ("provavel", 1), ("otimista", 0))],
           "Estimativa do autor (projeto, licenças, contratação e lançamento) e B5 (aluguel)", "N3 + N6",
           f"Base de R$ {PREOP_BASE['otimista']:,} a R$ {PREOP_BASE['pessimista']:,} (provável R$ {PREOP_BASE['provavel']:,}) mais {MESES_ALUGUEL_IMPLANTACAO} meses de aluguel com condomínio e IPTU entre o contrato e a abertura (Quadro 7.3), pelo custo total do cenário (C03 × C04 × (1 + C05)); decisão do autor, 16/11/2026."),
         A("I07"),
         A("I08"),
         A("I09"),
         A("I10"),
-        R("M01", "Taxa mínima de atratividade (real)", "% ao ano", 0.18, 0.15, 0.12,
-          "BCB: Selic meta e Focus (B4); prêmio de risco do autor", "N2 + N6",
-          f"Juro real de {f['juro_real']:.1f}% (Selic {f['selic']:.1f}% e IPCA esperado de {f['ipca_2027']:.1f}% para 2027) mais 3 a 9 p.p. de risco de pequeno negócio."),
+        R("M01", "Taxa mínima de atratividade (real)", "% ao ano", f["tma"]["pessimista"], f["tma"]["provavel"], f["tma"]["otimista"],
+          "Tesouro Nacional (Tesouro IPCA+ 2035, B4); Damodaran (jan./2026); prêmio de liquidez do autor", "N2 + N6",
+          f"CAPM real: média de 10 anos do Tesouro IPCA+ 2035 ({f['ntnb_media']:.2f}%) menos o default spread do Brasil ({f['capm']['default_spread']:.2f}%), mais βU de restaurantes ({f['capm']['beta_u']:.2f}) × ERP do Brasil ({f['capm']['erp_brasil']:.2f}%), igual a {f['ke_sem_liquidez']:.2f}%, mais 3 a 5 p.p. de prêmio de liquidez."),
         R("M02", "Semanas por mês", "semanas", 52 / 12, 52 / 12, 52 / 12, "Calendário", "N1", "52 semanas ÷ 12 meses."),
         A("M03"),
     ]
@@ -656,7 +667,7 @@ def calcula(f, v: dict, folha: float) -> dict:
     def custo_fixo(fl, refeicoes, util):
         return (aluguel * (1 + v["C05"]) + fl * (1 + v["C06"]) * (1 + v["C07"]) + v["C08"] + v["C09"] * util
                 + v["C10"] + v["C11"] + v["C12"] + v["I05"] * v["C13"] / 12 + v["C14"] * refeicoes)
-    fixos = custo_fixo(folha, round(refeicoes_mes(), 1), 1.0)
+    fixos = custo_fixo(folha, refeicoes_mes(), 1.0)
     m["fixos"] = fixos
     if exp:
         m.loc[m["expandido"], "fixos"] = custo_fixo(exp["folha"], exp["refeicoes"], HORAS_SEM_EXP / HORAS_SEM)
@@ -678,10 +689,29 @@ def calcula(f, v: dict, folha: float) -> dict:
             break
         acum += d
     mc_pct = 1 - (ano.loc[ANOS, ["simples", "cmv", "cartao"]].sum() / ano.loc[ANOS, "bruta"])
-    return dict(vpl=vpl, tir=tir(fc), payback=payback, investimento=total_inv, inv=inv, fc=fc, residual=residual,
+    # equilíbrio (27/11/2026, L50): quem aluga jogos não é quem joga no salão, então o aluguel de jogos
+    # não entra na receita por pessoa; a margem líquida dele abate os custos fixos, e a margem de
+    # contribuição usada no equilíbrio é só a das pessoas (taxa de entrada e A&B)
+    alug5 = m.loc[m["ano"] == ANOS, "alug"].sum()
+    alug_liq5 = alug5 * (1 - al_iii[ANOS] - v["C02"])
+    mc_pessoas = (ano.loc[ANOS, "bruta"] - ano.loc[ANOS, ["simples", "cmv", "cartao"]].sum() - alug_liq5) / (ano.loc[ANOS, "bruta"] - alug5)
+    receita_equilibrio = (fixos - alug_liq5 / 12) / mc_pessoas + alug5 / 12
+    return dict(vpl=vpl, tir=tir(fc), payback=payback, payback_simples=payback_de(fc), investimento=total_inv, inv=inv, fc=fc, residual=residual,
                 receita_madura=m["bruta"].iloc[-1], pessoas_madura=m["pessoas"].iloc[-1],
-                fixos=fixos, ebitda5=ano.loc[ANOS, "ebitda"], mc_pct=mc_pct,
-                receita_equilibrio=fixos / mc_pct, alug_madura=m["alug"].iloc[-1], ano=ano, m=m)
+                fixos=fixos, ebitda5=ano.loc[ANOS, "ebitda"], mc_pct=mc_pct, mc_pessoas=mc_pessoas,
+                alug_liq_mes=alug_liq5 / 12, receita_equilibrio=receita_equilibrio, alug_madura=m["alug"].iloc[-1], ano=ano, m=m)
+
+
+def payback_de(fluxos: list) -> float:
+    """Anos até o acumulado dos fluxos virar positivo, com interpolação linear no ano da virada; nan se
+    não vira no horizonte. Com os fluxos descontados, dá o payback descontado; com os nominais, o simples
+    (27/11/2026, pedido do autor: payback simples ao lado do descontado nas Tabelas 9 e 11)."""
+    acum = 0.0
+    for t, x in enumerate(fluxos):
+        if t and acum < 0 <= acum + x:
+            return t - 1 + (-acum) / x
+        acum += x
+    return float("nan")
 
 
 def tir(fc: list) -> float:
@@ -736,9 +766,9 @@ def calcula_mc(f, v: dict, folha: float, quadro) -> dict:
     - etapa de equipe: se a demanda sorteada no pico (R01) alcança GATILHO_MESAS, isto é, 87,5% da
       capacidade de 8 mesas, a partir do ano 2 passa a considerar 3 instrutores, 2 cozinheiros e o
       domingo das 14h às 20h (f["exp"]). As 8 mesas já estão instaladas na abertura (MC_EXPANSAO = 0);
-    - G5: ano (a partir do 2) com EBITDA negativo corta, no ano seguinte, um cozinheiro
+    - G5: ano (a partir do 2) com LAJIDA negativo corta, no ano seguinte, um cozinheiro
       (cardápio de comidas recebidas prontas), com encargos;
-    - G6: se o EBITDA segue negativo com o G5 ativo, a luderia fecha no fim desse ano e recupera
+    - G6: se o LAJIDA segue negativo com o G5 ativo, a luderia fecha no fim desse ano e recupera
       caução, capital de giro e a revenda dos ativos (I09); sem valor residual."""
     teto = v["O01"] * v["O02"] * 60 / v["O03"]
     expande = v["R01"] >= GATILHO_MESAS * teto
@@ -774,7 +804,10 @@ def calcula_mc(f, v: dict, folha: float, quadro) -> dict:
             break
         acum += dsc
     vpl_sem = sum(x / (1 + v["M01"]) ** t for t, x in enumerate(fc_sem))
-    return dict(vpl=sum(desc), payback=payback, expande=expande, g5=g5, fechou=fechou,
+    # payback sem o valor residual (parecer da orientação, 10/12/2026, item k): com a perpetuidade somada ao
+    # fluxo do ano 5, todo cenário de VPL positivo "se paga" no ano 5, e a proporção coincide com P(VPL > 0)
+    payback_sem = payback_de([x / (1 + v["M01"]) ** t for t, x in enumerate(fc_sem)])
+    return dict(vpl=sum(desc), payback=payback, payback_sem=payback_sem, payback_simples=payback_de(fc), expande=expande, g5=g5, fechou=fechou,
                 vpl_sem=vpl_sem, tir=tir(fc), tir_sem=tir(fc_sem), investimento=r["investimento"],
                 receita_madura=r["receita_madura"], equilibrio=r["receita_equilibrio"],
                 ebitda5=0.0 if fechou else e)
@@ -806,9 +839,10 @@ def monte_carlo(f, prem, folha, quadro) -> dict:
     # que não fecha em 5 anos conta como infinito e TIR inexistente (fluxo sem troca de sinal), como -infinito
     ind = pd.DataFrame(linhas)
     ind["payback"] = ind["payback"].fillna(float("inf"))
+    ind["payback_simples"] = ind["payback_simples"].fillna(float("inf"))
     for c in ("tir", "tir_sem"):
         ind[c] = ind[c].fillna(float("-inf"))
-    cols = ["investimento", "receita_madura", "equilibrio", "ebitda5", "vpl", "vpl_sem", "tir", "tir_sem", "payback"]
+    cols = ["investimento", "receita_madura", "equilibrio", "ebitda5", "vpl", "vpl_sem", "tir", "tir_sem", "payback", "payback_simples"]
     percentis = {c: {q: float(ind[c].quantile(q, interpolation="nearest")) for q in (.10, .50, .90)} for c in cols}
     return dict(vpls=vpls, percentis=percentis, prob_positivo=(s > 0).mean(), media=s.mean(),
                 # percentis pelo cenário mais próximo, como os da Tabela 8 (mesma mediana nas duas tabelas)
@@ -1006,44 +1040,106 @@ def planilha(f, prem, quadro, resultados, tornado, rupt, mc, sem_residual):
     ws = wb.create_sheet("pessoal")
     det = pessoal_detalhe(quadro)
     linhas_c = list(det[quadro[0][0]]["pessoas"][0])  # linhas do custo, do salário ao custo mensal
-    cab = ["Cargo", "CBO", "Pessoas"] + [f"{ln} (R$)" for ln in linhas_c] + ["Fonte do salário"]
+    # entradas da escala por pessoa (15/12/2026): as linhas do custo saem delas por fórmula, com os
+    # parâmetros legais no bloco abaixo da tabela e as semanas por mês da M02
+    entradas = ["Jornada semanal (h)", "Noites depois das 22h por semana", "Dias trabalhados por semana"]
+    cab = ["Cargo", "CBO", "Pessoas"] + entradas + [f"{ln} (R$)" for ln in linhas_c] + ["Fonte do salário"]
     nc = len(cab)
     titulo(ws, "Quadro de pessoal de referência: custo mensal de cada pessoa da escala, cenário provável", nc)
     for j, h in enumerate(cab, 1):
         ws.cell(2, j, h)
-    col = {ln: 4 + k for k, ln in enumerate(linhas_c)}
+    col = {ln: 7 + k for k, ln in enumerate(linhas_c)}
+    L = {ln: get_column_letter(c) for ln, c in col.items()}
+    L_AV = next(L[ln] for ln in linhas_c if ln.startswith("Aviso prévio"))
+    escala, jornada, noites = ETAPAS["etapa1"]
+    sem_soma = (4, 5)  # jornada e noites não se somam nos subtotais; dias trabalhados, sim (refeições)
+
+    def formulas(r):
+        sh = f"G{r}/(D{r}*5)"  # salário-hora: divisor de 5 × a jornada semanal
+        n = f"E{r}*P_M02"  # noites depois das 22h por mês
+        fo = {
+            ROT_NOTURNO: f"={n}*{sh}*PES_ADIC_NOT",
+            "Hora noturna reduzida (hora extra de 50%)": f"={n}/7*{sh}*(1+PES_ADIC_NOT)*(1+PES_HORA_EXTRA)",
+            "Repouso semanal sobre os adicionais": f"=({L[ROT_NOTURNO]}{r}+{L['Hora noturna reduzida (hora extra de 50%)']}{r})*PES_REPOUSO",
+            "Feriados trabalhados em dobro": f"=PES_FERIADOS*6/7*F{r}/6/12*2*G{r}/30",
+            "Remuneração": f"=SUM(G{r}:{L['Feriados trabalhados em dobro']}{r})",
+            "FGTS (8%)": f"=0.08*{L['Remuneração']}{r}",
+            "13º salário (1/12)": f"={L['Remuneração']}{r}/12",
+            "Férias com 1/3 (1/12 × 4/3)": f"={L['Remuneração']}{r}/12*4/3",
+            "FGTS sobre 13º e férias": f"=0.08*({L['13º salário (1/12)']}{r}+{L['Férias com 1/3 (1/12 × 4/3)']}{r})",
+            "FGTS sobre o aviso prévio": f"=0.08*{L_AV}{r}",
+            "Multa de 40% do FGTS (provisão)": f"=0.4*({L['FGTS (8%)']}{r}+{L['FGTS sobre 13º e férias']}{r}+{L['FGTS sobre o aviso prévio']}{r})",
+            "INSS patronal, RAT e terceiros (no DAS)": 0,
+            "Vale-transporte (parte do empregador)": f"=MAX(0,2*PES_TARIFA_VT*F{r}*P_M02-0.06*G{r})",
+            "Custo mensal": f"={L['Remuneração']}{r}+SUM({L['FGTS (8%)']}{r}:{L['Vale-transporte (parte do empregador)']}{r})",
+        }
+        fo[next(ln for ln in linhas_c if ln.startswith("Aviso prévio"))] = f"=G{r}*PES_AVISO_DIAS/30/PES_AVISO_MESES"
+        return fo
+
     r, subtot = 3, []
     for cargo, cbo, q, sal, fonte in quadro:
         r_ini = r
-        for i, pes in enumerate(det[cargo]["pessoas"], 1):
+        for i, (pes, fl) in enumerate(zip(det[cargo]["pessoas"], escala[cargo]), 1):
             ws.cell(r, 1, f"{cargo} {i}"); ws.cell(r, 2, cbo); ws.cell(r, 3, 1)
-            for ln in linhas_c:
-                ws.cell(r, col[ln], pes[ln])
+            ws.cell(r, 4, jornada[cargo]); ws.cell(r, 5, noites[cargo] / len(escala[cargo]))
+            ws.cell(r, 6, 6 - sum(len(sem) for sem in fl) / len(fl))
+            ws.cell(r, 7, sal)
+            fo = formulas(r)
+            for ln in linhas_c[1:]:
+                ws.cell(r, col[ln], fo[ln])
             ws.cell(r, nc, fonte)
             r += 1
         ws.cell(r, 1, f"Subtotal – {cargo.lower()}")
         for j in range(3, nc):
-            L = get_column_letter(j)
-            ws.cell(r, j, f"=SUM({L}{r_ini}:{L}{r - 1})")
+            if j not in sem_soma:
+                Lj = get_column_letter(j)
+                ws.cell(r, j, f"=SUM({Lj}{r_ini}:{Lj}{r - 1})")
         subtot.append(r)
         r += 1
     rt = r
     ws.cell(rt, 1, "Total")
     for j in range(3, nc):
-        L = get_column_letter(j)
-        ws.cell(rt, j, "=" + "+".join(f"{L}{x}" for x in subtot))
+        if j not in sem_soma:
+            Lj = get_column_letter(j)
+            ws.cell(rt, j, "=" + "+".join(f"{Lj}{x}" for x in subtot))
     estilo(ws, 2, rt, nc, MOEDA)
     for rr in range(3, rt + 1):
         ws.cell(rr, 3).number_format = INT
+        ws.cell(rr, 4).number_format = INT
+        ws.cell(rr, 5).number_format = ws.cell(rr, 6).number_format = DEC2
         ws.cell(rr, 2).alignment = Alignment(horizontal="center", vertical="center")
-    L_REM = get_column_letter(col["Remuneração"])
+    L_REM, L_CUSTO = L["Remuneração"], L["Custo mensal"]
     wb.defined_names["FOLHA_REF"] = DefinedName("FOLHA_REF", attr_text=f"pessoal!${L_REM}${rt}")
     wb.defined_names["QUADRO_N"] = DefinedName("QUADRO_N", attr_text=f"pessoal!$C${rt}")
-    nota(ws, rt + 2, "Fonte: Novo CAGED (MTE), salário de admissão, mediana, ago/2025 a jul/2026 (B4). Adicionais pela escala de turnos de 7 h "
+    # refeições da equipe: uma por dia trabalhado, nas semanas por mês da M02 (antes, valor fixo de 65,2)
+    wb.defined_names["REFEICOES"] = DefinedName("REFEICOES", attr_text=f"pessoal!$F${rt}*premissas!$G${linha_de['M02']}")
+    # parâmetros legais da escala (os mesmos de custo_empregado)
+    rp = rt + 2
+    ws.cell(rp, 1, "Parâmetros")
+    ws.cell(rp, 1).font = NEGRITO
+    params = [("PES_ADIC_NOT", "Adicional noturno (CCT SHRBS × Sindbares)", ADIC_NOTURNO, PCT),
+              ("PES_HORA_EXTRA", "Hora extra (CF, art. 7º, XVI)", HORA_EXTRA, PCT),
+              ("PES_FERIADOS", "Feriados por ano (Salvador)", FERIADOS_ANO, INT),
+              ("PES_REPOUSO", "Dias de repouso ÷ dias úteis do mês", f"=(P_M02+D{rp + 3}/12)/(7*P_M02-P_M02-D{rp + 3}/12)", "0.0000"),
+              ("PES_TARIFA_VT", "Tarifa de ônibus de Salvador (R$)", TARIFA_VT, MOEDA),
+              ("PES_AVISO_DIAS", "Dias de aviso prévio (provisão)", 30 + 3 * (5 - 1), INT),
+              ("PES_AVISO_MESES", "Meses até a rescisão (provisão)", 5 * 12, INT)]
+    for k, (nome, rot, val, fmt) in enumerate(params, 1):
+        ws.cell(rp + k, 1, rot); ws.cell(rp + k, 4, val)
+        ws.cell(rp + k, 4).number_format = fmt
+        ws.cell(rp + k, 1).font = ws.cell(rp + k, 4).font = FONTE
+        wb.defined_names[nome] = DefinedName(nome, attr_text=f"pessoal!$D${rp + k}")
+    # encargos do provável (C07) e utilidades (C09) por fórmula na aba premissas
+    wp = wb["premissas"]
+    r07 = linha_de["C07"]
+    wp.cell(r07, 5, f"=(pessoal!${L_CUSTO}${rt}-pessoal!${L_REM}${rt})/pessoal!${L_REM}${rt}")
+    nota(ws, rp + len(params) + 2, "Fonte: Novo CAGED (MTE), salário de admissão, mediana, ago/2025 a jul/2026 (B4). Adicionais pela escala de turnos de 7 h "
          "(noturno, hora noturna reduzida, repouso sobre eles e feriados em dobro; CLT, art. 73; Lei n. 605/1949, art. 9º). "
          "A remuneração soma o salário e os adicionais; o total dela é a folha de referência das abas custos e premissas "
-         "(acréscimo salarial C06 e encargos C07). INSS patronal, RAT e terceiros ficam no DAS do Simples (LC n. 123/2006, art. 13).", nc)
-    for j, w in enumerate([26, 9, 9] + [14] * len(linhas_c) + [50], 1):
+         "(acréscimo salarial C06 e encargos C07, provável por fórmula). INSS patronal, RAT e terceiros ficam no DAS do Simples (LC n. 123/2006, art. 13). "
+         "Cada linha do custo sai das entradas da escala (jornada, noites e dias trabalhados), do salário e dos parâmetros acima, com as semanas por mês da M02; "
+         "a soma dos dias trabalhados × M02 dá as refeições da equipe (C14).", nc)
+    for j, w in enumerate([26, 9, 9] + [12] * len(entradas) + [14] * len(linhas_c) + [50], 1):
         ws.column_dimensions[get_column_letter(j)].width = w
     ws.freeze_panes = "B3"
 
@@ -1102,11 +1198,11 @@ def planilha(f, prem, quadro, resultados, tornado, rupt, mc, sem_residual):
     ws = wb.create_sheet("receitas")
     titulo(ws, "Receitas mensais projetadas (preços de out/2026)", 2 + MESES)
     ws["A2"], ws["A3"] = "Mês", "Ano"
-    linhas = {4: "Fator de rampa (% da ocupação madura)", 5: "Pessoas, fim de semana", 6: "Pessoas, dia útil",
-              7: "Pessoas atendidas", 8: "Taxa de entrada, fim de semana (R$)", 9: "Taxa de entrada, dia útil (R$)",
+    linhas = {4: "Fator de rampa (% da ocupação madura)", 5: "Pessoas, fim de semana", 6: "Pessoas, dia comum",
+              7: "Pessoas atendidas", 8: "Taxa de entrada, fim de semana (R$)", 9: "Taxa de entrada, dia comum (R$)",
               10: "Alimentos e bebidas (R$)", 11: "Aluguel de jogos (R$)", 12: "Receita bruta (R$)",
-              14: "Circulação no pico (limitada ao salão)",
-              16: "Teto da circulação no pico (O01 × O02 × 60 ÷ O03, pessoas por hora)"}
+              14: "Fluxo no pico (limitado ao salão)",
+              16: "Teto do fluxo no pico (O01 × O02 × 60 ÷ O03, pessoas por hora)"}
     for r, t in linhas.items():
         ws.cell(r, 1, t)
     ws["B16"] = "=P_O01*P_O02*60/P_O03"
@@ -1233,32 +1329,71 @@ def planilha(f, prem, quadro, resultados, tornado, rupt, mc, sem_residual):
     titulo(ws, "Utilidades por mês no provável (C09), pelas tarifas vigentes em nov/2026", 5)
     for j, h in enumerate(["Item", "Potência média (kW)", "Horas por mês", "Quantidade por mês", "Valor (R$ por mês)"], 1):
         ws.cell(2, j, h)
-    abertas, dias = HORAS_SEM * 52 / 12, 5 * 52 / 12
-    horas = {"aberto": abertas, "operacao": abertas + dias, "24h": 365.25 * 24 / 12}
+    # tudo por fórmula (15/12/2026): horas pelas premissas O04 a O07 e M02, iluminação pela área C03,
+    # equipe pelo quadro de pessoal e tarifas no bloco de parâmetros abaixo da tabela
+    abertas, dias = "(P_O04+P_O05)*P_M02", "(P_O06+P_O07)*P_M02"
+    horas = {"aberto": f"={abertas}", "operacao": f"={abertas}+{dias}", "24h": "=7*24*P_M02"}
     ws.cell(3, 1, "Energia elétrica (kWh), Neoenergia Coelba, B3")
     r = 4
     for n, kw, uso, h_dia in ENERGIA_EQUIP:
-        kw = ILUMINACAO_W_M2 * f["area_media"] / 1000 if kw is None else kw
-        ws.cell(r, 1, n); ws.cell(r, 2, kw); ws.cell(r, 3, h_dia * dias if uso == "cozinha" else horas[uso])
+        kw = "=UT_W_M2*P_C03/1000" if kw is None else kw
+        ws.cell(r, 1, n); ws.cell(r, 2, kw); ws.cell(r, 3, f"={h_dia}*{dias}" if uso == "cozinha" else horas[uso])
         ws.cell(r, 4, f"=B{r}*C{r}")
         r += 1
     ws.cell(3, 4, f"=SUM(D4:D{r - 1})")
-    ws.cell(3, 5, f"=D3*{u['preco_kwh']}")
-    for n, q, val in (("Água e esgoto (m³), Embasa, comercial", u["m3"], u["agua_esgoto"]),
-                      ("Gás GLP (kg), média do P13 em Salvador (ANP)", u["glp_kg"], u["gas"]),
-                      ("Internet (plano de fibra)", 1, u["internet"])):
-        ws.cell(r, 1, n); ws.cell(r, 4, q); ws.cell(r, 5, val)
-        r += 1
+    ws.cell(3, 5, "=D3*UT_TARIFA/(1-UT_ICMS-UT_PIS_COFINS)")
+    ra = r
+    ws.cell(ra, 1, "Água e esgoto (m³), Embasa, comercial")
+    ws.cell(ra, 4, f"=(UT_CLIENTES*UT_L_CLIENTE+QUADRO_N*UT_L_EMPREGADO*{dias}+P_C03*UT_L_M2*{dias})/1000")
+    ws.cell(ra, 5, f"=(UT_AGUA_FIXA+MAX(0,MIN(D{ra},10)-6)*UT_AGUA_7_10+MAX(0,MIN(D{ra},50)-10)*UT_AGUA_11_50"
+                   f"+MAX(0,D{ra}-50)*UT_AGUA_51)*(1+UT_ESGOTO)")
+    ws.cell(ra + 1, 1, "Gás GLP (kg), média do P13 em Salvador (ANP)")
+    ws.cell(ra + 1, 4, f"=UT_CLIENTES*UT_GLP_CLIENTE+UT_GLP_DIA*{dias}")
+    ws.cell(ra + 1, 5, f"=D{ra + 1}*UT_GLP_P13/13")
+    ws.cell(ra + 2, 1, "Internet (plano de fibra)"); ws.cell(ra + 2, 4, 1); ws.cell(ra + 2, 5, "=UT_INTERNET")
+    r = ra + 3
     ws.cell(r, 1, "Total"); ws.cell(r, 5, f"=E3+SUM(E{r - 3}:E{r - 1})")
     estilo(ws, 2, r, 5, DEC2)
+    r_total_util = r
+    assert len(ENERGIA_EQUIP) == 10 and [k for k in AGUA_FAIXAS][0][0] == 10 and AGUA_FAIXAS[1][0] == 50
     for rr in range(3, r + 1):
         ws.cell(rr, 5).number_format = MOEDA
     for rr in range(4, 4 + len(ENERGIA_EQUIP)):
         ws.cell(rr, 1).alignment = Alignment(horizontal="left", vertical="center", wrap_text=True, indent=1)
-    kwh_eq = sum((ILUMINACAO_W_M2 * f["area_media"] / 1000 if kw is None else kw) * (h * dias if uso == "cozinha" else horas[uso])
-                 for _, kw, uso, h in ENERGIA_EQUIP)
-    assert abs(kwh_eq - u["kwh"]) < 1e-6 and abs(kwh_eq * u["preco_kwh"] - u["energia"]) < 1e-6  # mesma conta de utilidades()
     nota(ws, r + 2, f"Fonte: Neoenergia Coelba, tarifa B3 convencional de R$ {ENERGIA_TARIFA:.5f} por kWh sem tributos (ANEEL, REH n. 3.578/2026), com ICMS de {ENERGIA_ICMS:.1%} e PIS/Cofins de {ENERGIA_PIS_COFINS:.0%} por dentro (R$ {u['preco_kwh']:.4f} por kWh); Embasa, tabela de 2026 (AGERSA n. 001/2026), comercial, R$ {AGUA_FIXA:.2f} até 6 m³ e esgoto de {ESGOTO_PCT:.0%} da água; ANP, GLP P13 em Salvador a R$ {GLP_P13:.2f}. Consumos do autor (N6): equipamentos do orçamento do B5 nas {HORAS_SEM} h abertas por semana (operação = horas abertas mais uma hora de preparo por dia; cozinha = horas de uso por dia aberto), {AGUA_L_PESSOA} L de água e {GLP_KG_PESSOA:.2f} kg de GLP por cliente, com {f['utilidades_pessoas']:,.0f} clientes por mês no provável.", 5)
+    rp = r + 4
+    ws.cell(rp, 1, "Parâmetros"); ws.cell(rp, 1).font = NEGRITO
+    params = [("UT_TARIFA", "Tarifa B3 sem tributos (R$ por kWh)", ENERGIA_TARIFA, "0.00000"),
+              ("UT_ICMS", "ICMS por dentro", ENERGIA_ICMS, PCT),
+              ("UT_PIS_COFINS", "PIS/Cofins por dentro", ENERGIA_PIS_COFINS, PCT),
+              ("UT_W_M2", "Iluminação LED (W por m²)", ILUMINACAO_W_M2, INT),
+              ("UT_CLIENTES", "Clientes por mês no provável (R01 × horas de pico × dias × M02)", f["utilidades_pessoas"], DEC2),
+              ("UT_L_CLIENTE", "Água por cliente (L)", AGUA_L_PESSOA, INT),
+              ("UT_L_EMPREGADO", "Água por empregado por dia (L)", AGUA_L_EMPREGADO_DIA, INT),
+              ("UT_L_M2", "Água de limpeza por m² por dia (L)", AGUA_L_M2_DIA, DEC2),
+              ("UT_AGUA_FIXA", "Água: valor fixo até 6 m³ (R$)", AGUA_FIXA, MOEDA),
+              ("UT_AGUA_7_10", "Água: R$ por m³ de 7 a 10", AGUA_FAIXAS[0][1], MOEDA),
+              ("UT_AGUA_11_50", "Água: R$ por m³ de 11 a 50", AGUA_FAIXAS[1][1], MOEDA),
+              ("UT_AGUA_51", "Água: R$ por m³ acima de 50", AGUA_FAIXAS[2][1], MOEDA),
+              ("UT_ESGOTO", "Esgoto (% da água)", ESGOTO_PCT, PCT),
+              ("UT_GLP_P13", "GLP P13 em Salvador (R$ por 13 kg)", GLP_P13, MOEDA),
+              ("UT_GLP_CLIENTE", "GLP por cliente (kg)", GLP_KG_PESSOA, DEC2),
+              ("UT_GLP_DIA", "GLP de preaquecimento por dia aberto (kg)", GLP_KG_DIA, DEC2),
+              ("UT_INTERNET", "Internet (R$ por mês)", INTERNET, MOEDA)]
+    for k, (nome, rot, val, fmt) in enumerate(params, 1):
+        ws.cell(rp + k, 1, rot); ws.cell(rp + k, 2, val)
+        ws.cell(rp + k, 2).number_format = fmt
+        ws.cell(rp + k, 1).font = ws.cell(rp + k, 2).font = FONTE
+        wb.defined_names[nome] = DefinedName(nome, attr_text=f"utilidades!$B${rp + k}")
+    # C09 por fórmula: provável = total desta aba; pessimista e otimista pelas faixas de consumo (UTIL_FAIXA)
+    r09 = linha_de["C09"]
+    wp.cell(r09, 5, f"=utilidades!$E${r_total_util}")
+    wp.cell(r09, 4, f"=E{r09}*{UTIL_FAIXA[0]}")
+    wp.cell(r09, 6, f"=E{r09}*{UTIL_FAIXA[1]}")
+    # I06 por fórmula: base do autor + meses de aluguel entre o contrato e a abertura × custo total do cenário
+    r06, r03, r04, r05 = (linha_de[k] for k in ("I06", "C03", "C04", "C05"))
+    for col_, cen in zip("DEF", CENARIOS):
+        wp[f"{col_}{r06}"] = f"={PREOP_BASE[cen]}+{MESES_ALUGUEL_IMPLANTACAO}*{col_}{r03}*{col_}{r04}*(1+{col_}{r05})"
     ws.column_dimensions["A"].width = 60
     for col in "BCDE":
         ws.column_dimensions[col].width = 16
@@ -1279,7 +1414,7 @@ def planilha(f, prem, quadro, resultados, tornado, rupt, mc, sem_residual):
               (8, "(-) Taxa de cartão", lambda c: "=-" + soma("custos", 6, c)),
               (9, "Margem de contribuição", lambda c: f"={c}6+{c}7+{c}8"),
               (10, "(-) Custos fixos", lambda c: "=-" + soma("custos", 18, c)),
-              (11, "EBITDA", lambda c: f"={c}9+{c}10"),
+              (11, "LAJIDA", lambda c: f"={c}9+{c}10"),
               (12, "(-) Despesas pré-operacionais", lambda c: "=-investimento!$B$8" if c == "B" else "=0"),
               (13, "(-) Depreciação e amortização", lambda c: "=0" if c == "B" else "=-investimento!$D$12"),
               (14, "Lucro líquido", lambda c: f"={c}11+{c}12+{c}13"),
@@ -1306,9 +1441,10 @@ def planilha(f, prem, quadro, resultados, tornado, rupt, mc, sem_residual):
         ws.cell(2, 2 + t, f"Ano {t}")
         ws.cell(3, 2 + t, t)
     ws["A3"] = "Ano (número)"
-    rot = {4: "Investimento", 5: "EBITDA", 6: "Retorno da caução e do capital de giro (só sem valor residual)", 7: "Fluxo líquido",
+    rot = {4: "Investimento", 5: "LAJIDA", 6: "Retorno da caução e do capital de giro (só sem valor residual)", 7: "Fluxo líquido",
            8: "Fator de desconto", 9: "Fluxo descontado", 10: "Fluxo descontado acumulado",
-           11: "Payback descontado (auxiliar)", 12: "Valor residual (perpetuidade sem crescimento, piso zero)"}
+           11: "Payback descontado (auxiliar)", 12: "Valor residual (perpetuidade sem crescimento, piso zero)",
+           13: "Fluxo líquido acumulado (sem desconto)", 14: "Payback simples (auxiliar)"}
     for r, n in rot.items():
         ws.cell(r, 1, n)
     for t in range(ANOS + 1):
@@ -1325,12 +1461,15 @@ def planilha(f, prem, quadro, resultados, tornado, rupt, mc, sem_residual):
         if t:
             p = get_column_letter(1 + t)
             ws[f"{c}11"] = f'=IF(AND({p}10<0,{c}10>=0),{p}3+(-{p}10)/{c}9,"")'
-    estilo(ws, 2, 12, 2 + ANOS, MOEDA)
+        ws[f"{c}13"] = f"={c}7" if t == 0 else f"={get_column_letter(1 + t)}13+{c}7"
+        if t:
+            ws[f"{c}14"] = f'=IF(AND({p}13<0,{c}13>=0),{p}3+(-{p}13)/{c}7,"")'
+    estilo(ws, 2, 14, 2 + ANOS, MOEDA)
     for t in range(ANOS + 1):
         c = get_column_letter(2 + t)
         ws[f"{c}3"].number_format = "0"
         ws[f"{c}8"].number_format = "0.0000"
-        ws[f"{c}11"].number_format = DEC2
+        ws[f"{c}11"].number_format = ws[f"{c}14"].number_format = DEC2
     ws.column_dimensions["A"].width = 38
     for t in range(ANOS + 1):
         ws.column_dimensions[get_column_letter(2 + t)].width = 16
@@ -1347,16 +1486,16 @@ def planilha(f, prem, quadro, resultados, tornado, rupt, mc, sem_residual):
            ("Payback descontado", '=IF(COUNT(fluxo_caixa!C11:G11)=0,"mais de 5 anos",MIN(fluxo_caixa!C11:G11))', "anos"),
            ("Receita bruta mensal madura (mês 60)", "=receitas!BJ12", "R$"),
            ("Custos fixos mensais", "=custos!BJ18", "R$"),
-           ("Margem de contribuição (ano 5)", "=dre!G9/dre!G4", "% da receita bruta"),
-           ("Receita bruta mensal de equilíbrio", "=B9/B10", "R$"),
+           ("Margem de contribuição das pessoas, sem o aluguel de jogos (ano 5)", "=(dre!G9-SUMIF(receitas!$C$3:$BJ$3,5,receitas!$C$11:$BJ$11)*(1-simples!F25-P_C02))/(dre!G4-SUMIF(receitas!$C$3:$BJ$3,5,receitas!$C$11:$BJ$11))", "% da receita das pessoas"),
+           ("Receita bruta mensal de equilíbrio (aluguel de jogos líquido abate os custos fixos)", "=(B9-SUMIF(receitas!$C$3:$BJ$3,5,receitas!$C$11:$BJ$11)*(1-simples!F25-P_C02)/12)/B10+SUMIF(receitas!$C$3:$BJ$3,5,receitas!$C$11:$BJ$11)/12", "R$"),
            ("Receita madura ÷ receita de equilíbrio", "=B8/B11", "vezes"),
-           ("Circulação de equilíbrio no pico de fim de semana (dia útil na mesma proporção)", "=P_R01*(B11-receitas!BJ11)/(B8-receitas!BJ11)", "pessoas por hora"),
-           ("Pessoas por dia de equilíbrio, fim de semana", "=B13*P_R02", "pessoas")]
+           ("Fluxo de equilíbrio no pico (dias comuns na mesma proporção)", "=receitas!BJ14*(B11-receitas!BJ11)/(B8-receitas!BJ11)", "pessoas por hora"),
+           ("Pessoas por dia de equilíbrio, fim de semana", "=B13*P_R02", "pessoas"),
+           ("Payback simples", '=IF(COUNT(fluxo_caixa!C14:G14)=0,"mais de 5 anos",MIN(fluxo_caixa!C14:G14))', "anos")]
     for i, (n, fo, u) in enumerate(ind):
         ws.cell(3 + i, 1, n); ws.cell(3 + i, 2, fo); ws.cell(3 + i, 3, u)
     rt = 2 + len(ind)
     wb.defined_names["P_CEN"] = DefinedName("P_CEN", attr_text="premissas!$D$2")
-    wb.defined_names["REFEICOES"] = DefinedName("REFEICOES", attr_text=str(round(refeicoes_mes(), 1)))
     estilo(ws, 2, rt, 3, MOEDA)
     ws["B6"].number_format = PCT
     ws["B7"].number_format = DEC2
@@ -1365,7 +1504,7 @@ def planilha(f, prem, quadro, resultados, tornado, rupt, mc, sem_residual):
     ws["B13"].number_format = ws["B14"].number_format = DEC2
     ws["B12"].number_format = DEC2
     ws["B3"].alignment = Alignment(horizontal="right")
-    nota(ws, rt + 2, "Fonte: abas fluxo_caixa, dre, receitas e custos. Circulação de equilíbrio por aproximação linear: a receita sem o aluguel de jogos cresce na proporção da circulação.", 3)
+    nota(ws, rt + 2, "Fonte: abas fluxo_caixa, dre, receitas e custos. Fluxo de equilíbrio por aproximação linear: a receita sem o aluguel de jogos cresce na proporção da circulação.", 3)
     ws.column_dimensions["A"].width = 58
     ws.column_dimensions["B"].width = 18
     ws.column_dimensions["C"].width = 20
@@ -1373,7 +1512,7 @@ def planilha(f, prem, quadro, resultados, tornado, rupt, mc, sem_residual):
     # ---- sensibilidade (valores do Python)
     ws = wb.create_sheet("sensibilidade")
     titulo(ws, "Cenários, tornado e pontos de ruptura (calculados pelo script com as mesmas fórmulas)", 7)
-    for j, h in enumerate(["Cenário", "Investimento (R$)", "Receita mensal madura (R$)", "EBITDA do ano 5 (R$)", "VPL (R$)", "TIR real", "Payback descontado (anos)"], 1):
+    for j, h in enumerate(["Cenário", "Investimento (R$)", "Receita mensal madura (R$)", "LAJIDA do ano 5 (R$)", "VPL (R$)", "TIR real", "Payback descontado (anos)"], 1):
         ws.cell(2, j, h)
     for i, cen in enumerate(CENARIOS):
         res = resultados[cen]
@@ -1476,22 +1615,22 @@ def planilha(f, prem, quadro, resultados, tornado, rupt, mc, sem_residual):
     for j, h in enumerate(["Indicador", "P10", "Mediana", "P90"], 1):
         ws.cell(rp, j, h).font = NEGRITO
     nomes = [("investimento", "Investimento inicial (R$)", MOEDA), ("receita_madura", "Receita bruta mensal madura (R$)", MOEDA),
-             ("equilibrio", "Ponto de equilíbrio mensal (R$)", MOEDA), ("ebitda5", "EBITDA do ano 5 (R$)", MOEDA),
+             ("equilibrio", "Ponto de equilíbrio mensal (R$)", MOEDA), ("ebitda5", "LAJIDA do ano 5 (R$)", MOEDA),
              ("vpl", "VPL (R$)", MOEDA), ("vpl_sem", "VPL sem valor residual (R$)", MOEDA),
              ("tir", "TIR real", PCT), ("tir_sem", "TIR real sem valor residual", PCT),
-             ("payback", "Payback descontado (anos)", DEC2)]
+             ("payback", "Payback descontado (anos)", DEC2), ("payback_simples", "Payback simples (anos)", DEC2)]
     for i, (k, nome, fmt) in enumerate(nomes):
         ws.cell(rp + 1 + i, 1, nome)
         for j, q in enumerate((.10, .50, .90), 2):
             x = mc["percentis"][k][q]
-            ws.cell(rp + 1 + i, j, x if abs(x) != float("inf") else ("mais de 5" if k == "payback" else "não há"))
+            ws.cell(rp + 1 + i, j, x if abs(x) != float("inf") else ("mais de 5" if k.startswith("payback") else "não há"))
             ws.cell(rp + 1 + i, j).number_format = fmt
     rt = rp + len(nomes)
     ws.column_dimensions["C"].width = ws.column_dimensions["D"].width = 18
     nota(ws, rt + 2, "Fonte: elaboração própria. Distribuição PERT contínua entre o pessimista e o otimista da aba premissas, com moda no "
          "provável, salvo: pessoas por mesa de 2 a 6; TMA fixa "
          "no provável; valor residual realizado de 0 a 1, moda em 1 (M03). Demanda no pico a 87,5% do salão abre a etapa de equipe "
-         "(instrutor, segundo cozinheiro e domingo) a partir do ano 2, sem mesas novas; EBITDA anual negativo a partir do ano 2 aciona o G5 "
+         "(instrutor, segundo cozinheiro e domingo) a partir do ano 2, sem mesas novas; LAJIDA anual negativo a partir do ano 2 aciona o G5 "
          "(corte de um cozinheiro) e, se persistir, o G6 (encerramento com revenda dos ativos, I09). "
          f"Premissas independentes entre si; semente {SEMENTE}. Valores gravados pelo script.", 2)
     ws.column_dimensions["A"].width = 58
@@ -1502,7 +1641,6 @@ def planilha(f, prem, quadro, resultados, tornado, rupt, mc, sem_residual):
     titulo(ws, "Triangulação da receita e checagens de coerência (cenário ativo, mês 60)", 4)
     for j, h in enumerate(["Checagem", "Modelo", "Referência", "Fonte da referência"], 1):
         ws.cell(2, j, h)
-    notas = f["notas"].set_index("unidade")
     ch = [
         ("Pessoas atendidas por dia", "=receitas!BJ7/(P_M02*7)", "=P_O01*P_O02*(P_O04+P_O05)*60/P_O03/7",
          "Capacidade: todas as mesas ocupadas todas as horas, com a permanência média"),
@@ -1510,17 +1648,13 @@ def planilha(f, prem, quadro, resultados, tornado, rupt, mc, sem_residual):
         ("Mesas ocupadas no pico ÷ mesas do salão", "=P_R01*P_O03/60/P_O02/P_O01", "", "Tem de ficar abaixo de 100%"),
         ("Horas de pico equivalentes por dia de fim de semana", "=P_R02", "=P_O04/P_O06",
          "Horas abertas por dia de fim de semana: as horas de pico equivalentes têm de caber no horário"),
-        ("Pessoas atendidas por dia × NFC-e da Bela Vista", "=B3", float(notas.loc["BV", "notas_emitidas"] / notas.loc["BV", "dias"]),
-         "NFC-e emitidas por dia, São Jogue Bela Vista, 10/10 a 16/10/2026 (B3); nota emitida só a pedido, sem medida de pessoas por nota: ordem de grandeza"),
-        ("Pessoas atendidas por dia × NFC-e da Paralela", "=B3", float(notas.loc["PA", "notas_emitidas"] / notas.loc["PA", "dias"]),
-         "NFC-e por dia, São Jogue Paralela, 17/10 a 30/10/2026 (B3), com o fim de semana da eleição; ordem de grandeza"),
         ("Receita por pessoa (R$)", "=receitas!BJ12/receitas!BJ7", float(f["gasto_casas_cesta"]["cesta_consumo"].median()),
          "Cesta de consumo mediana (taxa de entrada + bebida + hambúrguer) das casas da R04 (B1; seção 3.4)"),
         ("Taxa de entrada média por pessoa (R$)", "=(receitas!BJ8+receitas!BJ9)/receitas!BJ7", float(f["taxa_b1_mediana"]),
          f"Mediana do couvert ou taxa de jogo nos cardápios de {f['taxa_b1_n']} concorrentes (B1)"),
         ("Pessoas atendidas por dia por funcionário", "=B3/QUADRO_N", "",
          "Equipe do desenho enxuto (aba pessoal)"),
-        ("Visitas por ano ÷ população de Salvador", "=receitas!BJ7*12/C12", float(f["pop_salvador"]),
+        ("Visitas por ano ÷ população de Salvador", "=receitas!BJ7*12/C10", float(f["pop_salvador"]),
          "População estimada de Salvador em 2026 (IBGE, B4); visitas, não pessoas distintas"),
         ("Meses até a maturidade", "=P_R10", "", "Entre 6 e 12 meses (estimativa do autor)"),
     ]
@@ -1529,11 +1663,11 @@ def planilha(f, prem, quadro, resultados, tornado, rupt, mc, sem_residual):
         ws.cell(r, 1, n); ws.cell(r, 2, mo); ws.cell(r, 3, ref if ref != "" else None); ws.cell(r, 4, fonte)
     rt = 2 + len(ch)
     estilo(ws, 2, rt, 4, DEC2)
-    ws["B4"].number_format = ws["B5"].number_format = ws["B12"].number_format = "0.000%"
-    for r in (9, 10):
+    ws["B4"].number_format = ws["B5"].number_format = ws["B10"].number_format = "0.000%"
+    for r in (7, 8):
         ws[f"B{r}"].number_format = ws[f"C{r}"].number_format = MOEDA
-    ws["C12"].number_format = INT
-    nota(ws, rt + 2, "Fonte: abas do modelo e Blocos B1, B3 e B4. A comparação com as notas é de ordem de grandeza: a NFC-e só é emitida quando o cliente pede.", 4)
+    ws["C10"].number_format = INT
+    nota(ws, rt + 2, "Fonte: abas do modelo e Blocos B1, B2, B3 e B4.", 4)
     for col, w in zip("ABCD", (48, 18, 18, 70)):
         ws.column_dimensions[col].width = w
     sumario(wb, "P9 - Plano financeiro: modelo da luderia")
@@ -1647,11 +1781,15 @@ def conferir_sincronia() -> None:
             achado = [norm(getattr(r, c)) for c in cols]
             if esperado is None:
                 erros.append(f"{nome_arq}: {r.id} fora da aba premissas do modelo")
-            elif achado != esperado:
-                difs = [c for c, a, b in zip(cols, achado, esperado) if a != b]
+            else:
+                # célula com fórmula na aba premissas (C07, C09 e I06): o valor calculado é conferido
+                # pelo VPL no LibreOffice, não aqui
+                difs = [c for c, a, b in zip(cols, achado, esperado) if a != b and not str(b).startswith("=")]
+                if not difs:
+                    continue
                 erros.append(f"{nome_arq}: {r.id} diverge do modelo em {', '.join(difs)}")
-        if nome_arq == "registro" and set(df.id) != set(modelo):
-            erros.append(f"registro: ids {sorted(set(modelo) ^ set(df.id))} sem par")
+        if nome_arq == "registro" and set(df.id) != set(modelo) - DECISOES_SOCIO:
+            erros.append(f"registro: ids {sorted((set(modelo) - DECISOES_SOCIO) ^ set(df.id))} sem par")
     if erros:
         raise SystemExit("Premissas fora de sincronia com o modelo:\n- " + "\n- ".join(erros))
     print(f"Sincronia: {REGISTRO.name} e {PREMISSAS_AUTOR.name} = aba premissas de {SAIDA.name} ({len(modelo)} premissas)")
@@ -1689,7 +1827,7 @@ def main():
     print(f"Etapa de equipe: {f['exp']['O01']} mesas fixas, {f['exp_quadro']}, folha R$ {f['exp']['folha']:,.2f}"
           f" (etapa 1: R$ {folha:,.2f}), {f['exp']['refeicoes']:.1f} refeições, horas de pico do fim de semana {f['exp']['R02']:.2f}")
     wb = planilha(f, prem, quadro, resultados, tornado, rupt, mc, sem_residual)
-    registro = pd.DataFrame(prem).rename(columns={"pess": "pessimista", "prov": "provavel", "otim": "otimista", "just": "justificativa"})
+    registro = pd.DataFrame([p for p in prem if p["id"] not in DECISOES_SOCIO]).rename(columns={"pess": "pessimista", "prov": "provavel", "otim": "otimista", "just": "justificativa"})
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     wb.save(SAIDA)
     gravar_premissas(registro[COLS_PREMISSAS], REGISTRO, "Registro de premissas do modelo financeiro (saída de gerar_modelo_financeiro.py; não editar)")
@@ -1714,8 +1852,7 @@ def main():
           f" consumo (bebida + hambúrguer) médio: R$ {f['cesta_consumo_media']:.2f} (n={f['cesta_consumo_n']}, mediana {f['cesta_consumo_mediana']:.2f})")
     print("Mesas ocupadas por visita:", [round(x, 2) for x in f["mesas_ocupadas"]])
     print("Circulação no pico por visita:", [round(x, 2) for x in f["circulacao_visitas"]],
-          f"| pelas NFC-e (BV, PA): {[round(x, 2) for x in f['circulacao_nfce']]} com {f['horas_pico_sj_semana']:.2f} h de pico por semana"
-          f" | teto do salão {f['teto_circ']:.2f} pessoas/h")
+          f"| pessimista em {f['razao_fluxo_pess']:.1%} do provável | teto do salão {f['teto_circ']:.2f} pessoas/h")
     print(f"Gasto por pessoa (B2): {[round(x, 2) for x in f['gasto']]}; parcela da taxa {f['parcela_taxa']:.4f};"
           f" horas de pico equivalentes: {f['horas_pico']}")
     print(f"Folha de referência (remuneração com adicionais): R$ {folha:,.2f} ({sum(q for _, _, q, _, _ in quadro)} pessoas;"
@@ -1723,13 +1860,13 @@ def main():
     for cargo, *_ in quadro:
         for i, p in enumerate(det[cargo]["pessoas"], 1):
             print(f"  {cargo} {i}: " + " | ".join(f"{k} {x:,.2f}" for k, x in p.items()))
-    print(f"Juro real: {f['juro_real']:.2f}%; PAS mercadorias: {f['pas_mercadorias_pct']:.1f}%; taxa B1 mediana {f['taxa_b1_mediana']} (n={f['taxa_b1_n']})")
+    print(f"Ke sem liquidez: {f['ke_sem_liquidez']:.4f}%; TMA {f['tma']}; juro real Selic/Focus: {f['juro_real']:.2f}%; PAS mercadorias: {f['pas_mercadorias_pct']:.1f}%; taxa B1 mediana {f['taxa_b1_mediana']} (n={f['taxa_b1_n']})")
     for cen in CENARIOS:
         r = resultados[cen]
         print(f"\n[{cen}] invest {r['investimento']:,.0f} | receita madura {r['receita_madura']:,.0f}/mês | pessoas {r['pessoas_madura']:,.0f}/mês"
-              f" | fixos {r['fixos']:,.0f} | MC {r['mc_pct']:.1%} | equilíbrio {r['receita_equilibrio']:,.0f} | EBITDA5 {r['ebitda5']:,.0f}"
+              f" | fixos {r['fixos']:,.0f} | MC {r['mc_pct']:.1%} | equilíbrio {r['receita_equilibrio']:,.0f} | LAJIDA5 {r['ebitda5']:,.0f}"
               f" | VPL {r['vpl']:,.0f} (sem valor residual {sem_residual[cen]['vpl']:,.0f}; residual {r['residual']:,.0f})"
-              f" | TIR {r['tir']:.1%} | payback {r['payback']:.2f}")
+              f" | TIR {r['tir']:.1%} | payback {r['payback']:.2f} | payback simples {r['payback_simples']:.2f}")
         print("   inv:", {k: round(x) for k, x in r["inv"].items()})
         print("   anos:", r["ano"].round(0).to_dict("index"))
         # decomposição entre remuneração do capital (VPL) e do trabalho (pró-labore a valor presente,

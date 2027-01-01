@@ -62,7 +62,7 @@ def texto_pdf(pdf):
 def main():
     TRANSCRICAO.mkdir(exist_ok=True)
     linhas = []
-    # nome nas saídas -> pasta; as pastas "Cardápio …" (prints transcritos à mão) ficam fora do OCR
+    # nome nas saídas -> pasta; as pastas "Cardápio …" (prints transcritos por IA) ficam fora do OCR
     pastas = {nome: pasta_original(nome) for nome in PASTAS if not nome.startswith("Cardápio ")}
     pastas[JOGOS_COVIL[0]] = JOGOS_COVIL[1]
     for nome, pasta in sorted(pastas.items()):

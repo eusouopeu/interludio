@@ -1,8 +1,9 @@
 """
-Bloco B1 - Figura 5.4: consumo por pessoa (bebida mediana + hambúrguer mais barato
-não vegetariano) por metrópole, mediana entre as casas com os dois itens no cardápio.
+Bloco B1 - Figura 5.4: consumo por pessoa (mediana das bebidas + mediana dos hambúrgueres
+não vegetarianos do cardápio de cada casa) por metrópole, mediana entre as casas com os dois itens no cardápio.
 
-A cesta segue a decisão de 04/11/2026 (hambúrguer no lugar de "uma entrada ou prato").
+A cesta segue as decisões de 04/11/2026 (hambúrguer no lugar de "uma entrada ou prato")
+e de 16/12/2026 (mediana dos hambúrgueres no lugar do mais barato).
 
 Entrada: dados-agregados/B1_estabelecimentos/B1_resumo_estabelecimentos.xlsx (aba cesta)
 Saída: textos-tcc/graficos/5-4_consumo_por_metropole.png; imprime as estatísticas do texto (5.3.2).
@@ -30,12 +31,12 @@ FIG = ROOT / "textos-tcc" / "graficos"
 
 def main():
     c = pd.read_excel(B1, sheet_name="cesta")
-    c["consumo"] = c["bebida_mediana"] + c["hamburguer_min_nao_veg"]
+    c["consumo"] = c["bebida_mediana"] + c["hamburguer_mediana_nao_veg"]
     s = c.dropna(subset=["consumo"])
     print(f"{len(s)} casas; mediana R$ {s.consumo.median():.2f}; "
           f"FIQ R$ {s.consumo.quantile(.25):.2f} a R$ {s.consumo.quantile(.75):.2f}; "
           f"de R$ {s.consumo.min():.2f} a R$ {s.consumo.max():.2f}")
-    print(s[s.nome.str.contains("Jogue")][["nome", "bebida_mediana", "hamburguer_min_nao_veg", "consumo"]].to_string(index=False))
+    print(s[s.nome.str.contains("Jogue")][["nome", "bebida_mediana", "hamburguer_mediana_nao_veg", "consumo"]].to_string(index=False))
     cm = s.groupby("capital_endereco").consumo.median().sort_values(ascending=False)
     assert s.groupby("capital_endereco").size().sum() == len(s)
     est.GRAF = FIG

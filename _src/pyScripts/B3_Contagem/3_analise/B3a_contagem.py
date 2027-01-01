@@ -1,5 +1,5 @@
 """
-Bloco B3 - análise das visitas registradas no app de observação (_src/outros/App_Observacao/).
+Bloco B3 - análise das visitas registradas no app de observação (~/Codigos/web/sites/Interlúdio/app-coleta/).
 
 Entrada: os CSVs exportados pelo app (Ajustes › Exportar, ou o botão de envio da
 unidade), consolidados por build/B3b_importar_app.py em

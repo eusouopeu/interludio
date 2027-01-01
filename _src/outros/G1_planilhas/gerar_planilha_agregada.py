@@ -4,8 +4,8 @@ Planilhas com os dados agregados da pesquisa (B1, B3 e B4) e gráficos, uma por 
 Lê só arquivos processados de `dados-agregados/` e grava em `textos-tcc/planilhas/`
 (DMax = versão completa, com todos os dados coletados; a DMin, essencial, será
 definida pelo autor; ver _docs/_instrucoes/1c_versoes.md):
-`B1_dados_agregados.xlsx`, `B1_dados_agregados_resumido.xlsx` (sem
-eventos, dias e temas do Instagram e sem o custo do acervo),
+`B1_dados_agregados.xlsx` (uma planilha por bloco; a versão resumida foi
+arquivada em 15/12/2026, a pedido do autor),
 `B3_dados_agregados.xlsx` e `B4_dados_agregados.xlsx`, uma aba por tabela,
 com a figura ao lado, e os gráficos em PNG (300 dpi) em `textos-tcc/graficos/agregados/`. Monta
 tudo numa pasta só e depois separa, renumerando as tabelas de cada arquivo.
@@ -122,9 +122,9 @@ _it = pd.read_excel(CARD / "B1_cardapios_itens_precos.xlsx", sheet_name="itens")
 _fo = pd.read_excel(CARD / "B1_cardapios_itens_precos.xlsx", sheet_name="fontes")
 _bm = pd.read_csv(CARD / "B1_busca_minuciosa_taxa_cardapio_acervo.csv", sep=";")
 _sec = pd.read_csv(CARD / "B1_couvert_fontes_secundarias.csv", sep=";")
-# "prints transcritos à mão" diz o canal na coluna da URL (foto do Google Maps, destaque do Instagram)
-_it["canal"] = [canal(u if f == "prints transcritos à mão" else f) for f, u in zip(_it.formato_fonte, _it.url_cardapio)]
-_fo["canal"] = [canal(f"{f} {u}") if f == "prints transcritos à mão" else canal(f) for f, u in zip(_fo.formato, _fo.url)]
+# "prints transcritos por IA" diz o canal na coluna da URL (foto do Google Maps, destaque do Instagram)
+_it["canal"] = [canal(u if f == "prints transcritos por IA" else f) for f, u in zip(_it.formato_fonte, _it.url_cardapio)]
+_fo["canal"] = [canal(f"{f} {u}") if f == "prints transcritos por IA" else canal(f) for f, u in zip(_fo.formato, _fo.url)]
 _cv = _it[_it.categoria == "couvert ou taxa de jogo"].groupby("place_id").canal.apply(list)
 _bmt = _bm[_bm.dado == "taxa de entrada"]
 _bm_enc = _bmt[_bmt.situacao == "encontrada"].groupby("place_id").fonte.apply(lambda f: [canal(x) for x in f])
@@ -646,6 +646,9 @@ nova_aba("Tab 17", "Tabela 17 – Aluguel comercial por m²: Salvador está entr
          notas=["Nota: onde o FipeZap não cobre o comercial, estimativa pelo residencial vezes a razão comercial/residencial das capitais cobertas."])
 
 sa = pd.read_csv(DADOS_AGREGADOS / "B4_multiuso" / "[B4] Salário Admissão por Capital 2025-2026 (CAGED).csv")
+# recreador do modelo financeiro (C2 do Apêndice C): CNAE 56 com amostra pequena em Salvador, então o
+# modelo usa todas as atividades; a linha entra no fim da tabela para o valor do texto aparecer aqui
+rec_todas = sa[(sa.recorte == "todas as atividades") & (sa.ocupacao == "Recreador")].set_index("capital")
 sa = sa[sa.recorte == "CNAE 56 - alimentação"]
 ssa = sa[sa.capital == "Salvador"].set_index("ocupacao")
 sbr = sa[sa.capital == "27 capitais"].set_index("ocupacao")
@@ -653,6 +656,11 @@ ocup = ssa.salario_mediana.sort_values(ascending=False).index.tolist()
 linhas_t18 = [[o, ssa.loc[o, "admissoes"], ssa.loc[o, "salario_mediana"], sbr.loc[o, "admissoes"],
                sbr.loc[o, "salario_mediana"], f"=C{k}/E{k}", "sim" if ssa.loc[o, "amostra_pequena"] else "não"]
               for k, o in enumerate(ocup, 3)]
+k_rec = 3 + len(linhas_t18)
+linhas_t18.append(["Recreador, todas as atividades (usado no modelo)", rec_todas.loc["Salvador", "admissoes"],
+                   rec_todas.loc["Salvador", "salario_mediana"], rec_todas.loc["27 capitais", "admissoes"],
+                   rec_todas.loc["27 capitais", "salario_mediana"], f"=C{k_rec}/E{k_rec}",
+                   "sim" if rec_todas.loc["Salvador", "amostra_pequena"] else "não"])
 g18 = barras_h("18_salario_admissao", ocup, {"Salvador": [ssa.loc[o, "salario_mediana"] for o in ocup],
                                              "27 capitais": [sbr.loc[o, "salario_mediana"] for o in ocup]},
                lambda v: br(v, 0, pre="R$ "), larg_rotulo=24)
@@ -660,7 +668,10 @@ nova_aba("Tab 18", "Tabela 18 – Salário de admissão em alimentação: Salvad
          ["Ocupação", "Salvador: admissões", "Salvador: salário mediano (R$)", "27 capitais: admissões",
           "27 capitais: salário mediano (R$)", "Salvador ÷ 27 capitais", "Amostra pequena em Salvador"], linhas_t18,
          ["txt", "int", "dec", "int", "dec", "pct", "cen"],
-         "B4, Novo CAGED (admissões de 08/2025 a 07/2026, CNAE 56 – alimentação)", [34, 12, 14, 12, 14, 12, 12], g18, nome="Salário de admissão")
+         "B4, Novo CAGED (admissões de 08/2025 a 07/2026, CNAE 56 – alimentação; última linha, todas as atividades)",
+         [34, 12, 14, 12, 14, 12, 12], g18, nome="Salário de admissão",
+         notas=["Nota: o recreador tem amostra pequena na alimentação em Salvador (8 admissões); o modelo financeiro "
+                "e a Tabela C2 usam a mediana de todas as atividades, na última linha."])
 
 sn = pd.read_csv(DADOS_AGREGADOS / "B4_juridico" / "[B4] Faixas e Alíquotas por Anexo 2026 (Simples Nacional).csv")
 sn = sn[sn.anexo.isin(["I", "III"])]
@@ -774,8 +785,6 @@ wb.save(total)
 TABS = [a for a, _, _ in INDICE]
 IG = ["Tab 9", "Tab 10", "Tab 11", "Tab 12"]
 B1_COMPLETA = [f"Tab {k}" for k in range(1, 15)]
-# Resumida: as tabelas do Instagram trocadas pelas do recorte de 01/07 a 01/11/2026 (mesma numeração).
-B1_RESUMIDA = [(a, a + "r") if a in IG else a for a in B1_COMPLETA]
 B3_TABS, B4_TABS = ["Tab 15a", "Tab 15b", "Tab 15c"], [f"Tab {k}" for k in range(16, 22)]
 assert set(B1_COMPLETA + [a + "r" for a in IG] + B3_TABS + B4_TABS) == set(TABS)
 BASE_B1 = [(ABA_BASE, f"Base das {N} casas do B1", FONTE_B1)]
@@ -784,25 +793,10 @@ NOTA_FORA = "Fora, por pedido do autor (30/10/2026): comentários do B2 (planilh
 feitos = dividir(total, INDICE, [
     (SAIDA / "B1_dados_agregados.xlsx", "Dados agregados do B1 (estabelecimentos) – TCC Luderia, versão completa",
      B1_COMPLETA, BASE_B1, [NOTA_FORA, "Tabelas 9 a 12: todos os posts coletados das casas, de qualquer data.", NOTA_GRAF]),
-    (SAIDA / "B1_dados_agregados_resumido.xlsx", "Dados agregados do B1 (estabelecimentos) – TCC Luderia, versão resumida",
-     B1_RESUMIDA, BASE_B1,
-     [NOTA_FORA, "Versão resumida: tabelas 9 a 12 só com os posts publicados de 01/07 a 01/11/2026, a janela da "
-      "estatística descritiva; base sem as colunas de trilhos (trem, VLT), que nenhuma tabela usa.", NOTA_GRAF]),
     (SAIDA / "B3_dados_agregados.xlsx", "Dados agregados do B3 (contagem direta) – TCC Luderia", B3_TABS, [], [NOTA_GRAF]),
     (SAIDA / "B4_dados_agregados.xlsx", "Dados agregados do B4 (bases públicas) – TCC Luderia", B4_TABS, [], [NOTA_GRAF]),
 ])
 total.unlink()
-# Resumida: tira da base as colunas sem uso (as últimas, para não deslocar as fórmulas).
-from openpyxl import load_workbook
-res = SAIDA / "B1_dados_agregados_resumido.xlsx"
-wr = load_workbook(res)
-wsb = wr[ABA_BASE]
-n_ok = len(COLS) - len(COLS_SO_COMPLETA)
-for m in list(wsb.merged_cells.ranges):
-    wsb.unmerge_cells(str(m))
-wsb.delete_cols(n_ok + 1, len(COLS_SO_COMPLETA))
-wsb.merge_cells(start_row=1, start_column=1, end_row=1, end_column=n_ok)
-wr.save(res)
 for caminho, n in feitos:
     print(f"{caminho.relative_to(ROOT)}: {n} tabelas")
 print(f"{len(list(GRAF.glob('*.png')))} gráficos em {GRAF.relative_to(ROOT)}")

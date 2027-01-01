@@ -14,7 +14,7 @@ Saídas:
   dados-brutos/B1_estabelecimentos/B1_notas_volume_<data>.jsonl   (resposta da API, uma linha por casa)
   dados-agregados/B1_estabelecimentos/B1_notas_volume.csv          (antes × depois, por casa)
   as duas entradas, com avaliacao_media, volume_avaliacoes e data_coleta trocadas
-  (as versões anteriores vão antes para o _arquivo/ de cada pasta, com data e hora no nome).
+  (as versões anteriores vão antes para a pasta de cada uma em arquivos-tcc-luderia/, com data e hora no nome).
 
 Uso:
     python3 "_src/pyScripts/B1_Estabelecimentos/1_collect/B1c_notas_volume.py"
@@ -25,6 +25,7 @@ from pathlib import Path
 _AQUI = Path(__file__).resolve()
 sys.path[:0] = [*map(str, (_AQUI.parents[3] / "outros").glob("G[0-9]_*")), str(_AQUI.parents[1] / "5_outros")]
 from log_execucao import registrar_execucao  # noqa: E402
+from pasta_arquivo import pasta_arquivo  # noqa: E402
 if __name__ == "__main__":
     registrar_execucao(__file__)
 
@@ -49,10 +50,10 @@ CARIMBO = AGORA.strftime("%Y-%m-%d_%H%M")
 
 
 def arquivar(p: Path) -> None:
-    destino = p.parent / "_arquivo" / f"{p.stem}_{CARIMBO}{p.suffix}"
-    destino.parent.mkdir(exist_ok=True)
+    destino = pasta_arquivo(p.parent) / f"{p.stem}_{CARIMBO}{p.suffix}"
+    destino.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(p, destino)
-    print(f"arquivado: {destino.relative_to(ROOT)}")
+    print(f"arquivado: {destino.relative_to(ROOT.parent)}")
 
 
 def main():

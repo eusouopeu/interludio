@@ -1,4 +1,5 @@
-// Gera textos-tcc/_planejamento/_arquivo/projeto_pesquisa_luderia.docx a partir de textos-tcc/_planejamento/_arquivo/projeto_pesquisa_luderia.md.
+// Gera o projeto_pesquisa_luderia.docx a partir do .md, ambos em arquivos-tcc-luderia/textos-tcc/planejamento/
+// (versões superadas fora do repositório, 1c_versoes.md).
 //
 // Formato acadêmico (ABNT): A4 retrato, margens de 3 cm (superior e esquerda) e
 // 2 cm (inferior e direita), Arial 12, espaçamento 1,5, texto justificado com
@@ -19,8 +20,9 @@ const {
 } = require("docx");
 
 const ROOT = path.resolve(__dirname, "..", "..", "..");
-const MD = path.join(ROOT, "textos-tcc", "_planejamento", "_arquivo", "projeto_pesquisa_luderia.md");
-const OUT = path.join(ROOT, "textos-tcc", "_planejamento", "_arquivo", "projeto_pesquisa_luderia.docx");
+const PLAN_ARQ = path.join(path.dirname(ROOT), "arquivos-tcc-luderia", "textos-tcc", "planejamento");
+const MD = path.join(PLAN_ARQ, "projeto_pesquisa_luderia.md");
+const OUT = path.join(PLAN_ARQ, "projeto_pesquisa_luderia.docx");
 
 const FONTE = "Arial";
 const TAM = 24;        // 12 pt

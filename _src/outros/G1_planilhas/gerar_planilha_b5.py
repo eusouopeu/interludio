@@ -47,7 +47,7 @@ def ultimo(pasta, padrao):
 
 
 FONTE_AL = "B5, anúncios de imóveis comerciais para alugar no OLX, no ZAP e no Viva Real (Salvador, nov/2026)"
-FONTE_OR = "B5, orçamento da etapa 1: SINAPI BA (Caixa, set/2026, sem desoneração, com BDI) e coletas em sites (set/2026)"
+FONTE_OR = "B5, orçamento da etapa 1: SINAPI BA (Caixa, set/2026, sem desoneração, com BDI) e coletas na Amazon e no Mercado Livre (3/11/2026)"
 
 # ---------------------------------------------------------------- Tab 1: buscas
 cob = ler(ultimo(AL, "[[]B5[]] Cobertura das Buscas de Aluguel *.csv"))
